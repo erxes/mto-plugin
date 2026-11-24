@@ -1,0 +1,1 @@
+ALTER TABLE "mto_website_registrations" ALTER COLUMN "customer_id" DROP NOT NULL;

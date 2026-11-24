@@ -1,0 +1,19 @@
+{
+  "Partner": "Түнш",
+  "partner": "Түнш",
+  "partners": "Түншүүд",
+  "add-partner": "Түнш нэмэх",
+  "all-partners": "Бүх түнш",
+  "no-partners": "Одоогоор түнш алга",
+  "no-partner-matches": "Шүүлтэд тохирох түнш алга",
+  "partner-type": "Төрөл",
+  "partner-type-support": "Дэмжигч байгууллага",
+  "partner-type-international": "Олон улсын байгууллага",
+  "partner-type-investor": "Хөрөнгө оруулагч",
+  "partner-type-partner": "Хамтрагч байгууллага",
+  "partner-logo": "Лого",
+  "partner-save-failed": "Түншийг хадгалж чадсангүй",
+  "partner-actions": "Түншийн үйлдлүүд",
+  "delete-partner-confirm": "{{name}} — устгах уу?",
+  "delete-partners-confirm": "Сонгосон түншүүдийг устгах уу?"
+}

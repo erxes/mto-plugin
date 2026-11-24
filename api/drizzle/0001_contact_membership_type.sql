@@ -1,0 +1,1 @@
+ALTER TABLE "mto_contacts" ADD COLUMN "membership_type_id" text NOT NULL;

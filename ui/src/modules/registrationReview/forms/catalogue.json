@@ -1,0 +1,5428 @@
+{
+  "forms": [
+    {
+      "membershipTypeId": "tour_operator",
+      "title": "Тур оператор",
+      "paymentProofKey": "receipt",
+      "activityCategoryKey": "activityCategory",
+      "layout": "tabs",
+      "sections": [
+        {
+          "key": "profile",
+          "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+          "fields": [
+            {
+              "key": "profileBusinessNameEn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (англи)",
+              "required": true
+            },
+            {
+              "key": "profileBusinessNameMn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (монгол)",
+              "required": true
+            },
+            {
+              "key": "profilePhone",
+              "kind": "text",
+              "label": "Утас",
+              "required": true
+            },
+            {
+              "key": "profileEmail",
+              "kind": "text",
+              "label": "И-мэйл",
+              "required": true
+            },
+            {
+              "key": "profileWebsite",
+              "kind": "text",
+              "label": "Вэбсайт",
+              "required": false
+            },
+            {
+              "key": "profileAddress",
+              "kind": "text",
+              "label": "Хаяг",
+              "required": false
+            },
+            {
+              "key": "profileCertificateNo",
+              "kind": "text",
+              "label": "Гэрчилгээний дугаар",
+              "required": false
+            },
+            {
+              "key": "profileDomain",
+              "kind": "text",
+              "label": "Домэйн",
+              "required": false
+            },
+            {
+              "key": "profileBundleId",
+              "kind": "text",
+              "label": "Багц",
+              "required": false
+            },
+            {
+              "key": "profileBundleTitle",
+              "kind": "text",
+              "label": "Багцын гарчиг",
+              "required": false
+            },
+            {
+              "key": "profileBundleType",
+              "kind": "text",
+              "label": "Багцын төрөл",
+              "required": false
+            },
+            {
+              "key": "profileBundleName",
+              "kind": "text",
+              "label": "Багцын нэр",
+              "required": false
+            },
+            {
+              "key": "profileBundleDescription",
+              "kind": "text",
+              "label": "Багцын тайлбар",
+              "required": false
+            },
+            {
+              "key": "profileIsActive",
+              "kind": "boolean",
+              "label": "Идэвхтэй",
+              "required": false
+            },
+            {
+              "key": "profileIcon",
+              "kind": "file",
+              "label": "Лого",
+              "required": false
+            },
+            {
+              "key": "profileCoverImages",
+              "kind": "file_list",
+              "label": "Cover зураг",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "certificateAddress",
+          "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+          "fields": [
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateCity",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateDistrict",
+              "location": "district",
+              "label": "Дүүрэг / Сум"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateKhoroo",
+              "location": "khoroo",
+              "label": "Хороо / Баг"
+            }
+          ]
+        },
+        {
+          "key": "basicInformation",
+          "title": "Үндсэн мэдээлэл",
+          "fields": [
+            {
+              "key": "legalEntityName",
+              "kind": "text",
+              "label": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (монгол)",
+              "required": false
+            },
+            {
+              "key": "legalEntityNameEn",
+              "kind": "text",
+              "label": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (англи)",
+              "required": false
+            },
+            {
+              "key": "businessName",
+              "kind": "text",
+              "label": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (монгол)",
+              "required": false
+            },
+            {
+              "key": "businessNameEn",
+              "kind": "text",
+              "label": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (англи)",
+              "required": false
+            },
+            {
+              "key": "legalEntityType",
+              "kind": "select",
+              "label": "Хуулийн этгээдийн төрөл",
+              "required": false,
+              "options": [
+                {
+                  "value": "Ан",
+                  "label": "Ан"
+                },
+                {
+                  "value": "Агнуур",
+                  "label": "Агнуур"
+                }
+              ]
+            },
+            {
+              "key": "registrationCertificateCopy",
+              "kind": "file",
+              "label": "Улсын бүртгэлийн гэрчилгээний хуулбар (ар, өвөргүй)",
+              "required": false
+            },
+            {
+              "key": "registrationNumber",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн регистрийн дугаар     /нөхөх/",
+              "required": false
+            },
+            {
+              "key": "activityCode",
+              "kind": "text",
+              "label": "Улсын бүртгэлийн гэрчилгээн дээрх үйл ажиллагаа эрхлэх код (аялал жуулчлалын чиглэлийн код)",
+              "required": false
+            },
+            {
+              "key": "establishedDate",
+              "kind": "date",
+              "label": "Үүсгэн байгуулагдсан огноо",
+              "required": false
+            },
+            {
+              "key": "foreignInvestment",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Гадны хөрөнгө оруулалттай эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Тийм",
+                  "label": "Тийм"
+                },
+                {
+                  "value": "Үгүй",
+                  "label": "Үгүй"
+                }
+              ]
+            },
+            {
+              "key": "country",
+              "kind": "text",
+              "label": "Улс",
+              "required": false,
+              "showWhen": {
+                "key": "foreignInvestment",
+                "value": "Тийм"
+              }
+            },
+            {
+              "key": "shareholderCount",
+              "kind": "text",
+              "label": "Хувь эзэмшигчийн тоо",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "zakhirlinMedeelel",
+          "title": "Захирлын мэдээлэл",
+          "fields": [
+            {
+              "key": "ownerLastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": true
+            },
+            {
+              "key": "ownerName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": true
+            },
+            {
+              "key": "ownerPhone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": true
+            },
+            {
+              "key": "email",
+              "kind": "text",
+              "label": "Мэйл хаяг ",
+              "required": true
+            },
+            {
+              "key": "profession",
+              "kind": "select",
+              "label": "Мэргэжил",
+              "required": true,
+              "options": [
+                {
+                  "value": "Аялал жуулчлал",
+                  "label": "Аялал жуулчлал"
+                },
+                {
+                  "value": "Зочлох үйлчилгээ",
+                  "label": "Зочлох үйлчилгээ"
+                },
+                {
+                  "value": "Бизнес удирдлага",
+                  "label": "Бизнес удирдлага"
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "ownerAgeRange",
+              "kind": "select",
+              "label": "Нас",
+              "required": true,
+              "options": [
+                {
+                  "value": "18-24",
+                  "label": "18-24"
+                },
+                {
+                  "value": "25-34",
+                  "label": "25-34"
+                },
+                {
+                  "value": "35-44",
+                  "label": "35-44"
+                },
+                {
+                  "value": "45-54",
+                  "label": "45-54"
+                },
+                {
+                  "value": "55-64",
+                  "label": "55-64"
+                },
+                {
+                  "value": "65-аас дээш",
+                  "label": "65-аас дээш"
+                }
+              ]
+            },
+            {
+              "key": "ownerGender",
+              "kind": "select",
+              "label": "Хүйс",
+              "required": true,
+              "options": [
+                {
+                  "value": "Эрэгтэй",
+                  "label": "Эрэгтэй"
+                },
+                {
+                  "value": "Эмэгтэй",
+                  "label": "Эмэгтэй"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "uilAjillagaaErkhlekhKhayag",
+          "title": "Үйл ажиллагаа эрхлэх хаяг",
+          "fields": [
+            {
+              "key": "city",
+              "kind": "select",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг",
+              "required": true
+            },
+            {
+              "key": "district",
+              "kind": "select",
+              "location": "district",
+              "label": "Дүүрэг / Сум",
+              "required": false
+            },
+            {
+              "key": "khoroo",
+              "kind": "select",
+              "location": "khoroo",
+              "label": "Хороо / Баг",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan",
+          "title": "Байгууллагын цахим хуудас(АЖТХуулийн 7.2.7-д заасан)",
+          "fields": [
+            {
+              "key": "instagram",
+              "kind": "text",
+              "label": "Instagram",
+              "required": false
+            },
+            {
+              "key": "facebook",
+              "kind": "text",
+              "label": "Facebook",
+              "required": false
+            },
+            {
+              "key": "website",
+              "kind": "text",
+              "label": "Вэбсайт",
+              "required": false
+            },
+            {
+              "key": "wechat",
+              "kind": "text",
+              "label": "Wechat",
+              "required": false
+            },
+            {
+              "key": "other",
+              "kind": "text",
+              "label": "Бусад /линк холбох/",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "staff",
+          "title": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
+          "repeat": true,
+          "fields": [
+            {
+              "key": "employmentType",
+              "kind": "select",
+              "label": "Ажилтны төрөл",
+              "required": true,
+              "options": [
+                {
+                  "value": "Үндсэн ажилтан",
+                  "label": "Үндсэн ажилтан"
+                },
+                {
+                  "value": "Гэрээт ажилтан",
+                  "label": "Гэрээт ажилтан"
+                }
+              ]
+            },
+            {
+              "key": "position",
+              "kind": "text",
+              "label": "Албан тушаал",
+              "required": false
+            },
+            {
+              "key": "name",
+              "kind": "text",
+              "label": "Овог, нэр",
+              "required": false
+            },
+            {
+              "key": "profession",
+              "kind": "text",
+              "label": "Мэргэжил",
+              "required": false
+            },
+            {
+              "key": "taxNumber",
+              "kind": "text",
+              "label": "Татвар төлөгчийн дугаар",
+              "required": false
+            },
+            {
+              "key": "years",
+              "kind": "select",
+              "label": "АЖ салбарт ажилласан жил",
+              "required": false,
+              "options": [
+                {
+                  "value": "1–2 жил",
+                  "label": "1–2 жил"
+                },
+                {
+                  "value": "3–5 жил",
+                  "label": "3–5 жил"
+                },
+                {
+                  "value": "6–10 жил",
+                  "label": "6–10 жил"
+                },
+                {
+                  "value": "10-с дээш",
+                  "label": "10-с дээш"
+                }
+              ]
+            },
+            {
+              "key": "phone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "aANIinTatvarTologchiinTodorkhoilolt",
+          "title": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
+          "fields": [
+            {
+              "key": "taxPayerCode",
+              "kind": "text",
+              "label": "Татвар төлөгчийн код /заавал /",
+              "required": false
+            },
+            {
+              "key": "taxCertificate",
+              "kind": "file",
+              "label": "Тодорхойлолт PDF/заавал/",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "aANIinNdshimtgelTololtiinTodorkhoilolt",
+          "title": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
+          "fields": [
+            {
+              "key": "socialInsuranceCode",
+              "kind": "text",
+              "label": "НДШ төлөгчийн код ",
+              "required": true
+            },
+            {
+              "key": "socialInsuranceEmployeeCount",
+              "kind": "text",
+              "label": "НДШ төлдөг ажилтны тоо нөхөх ",
+              "required": true
+            },
+            {
+              "key": "socialInsuranceCertificate",
+              "kind": "file_list",
+              "label": "Тодорхойлолт PDF ",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "baiguullaginKhariutslaginDaatgalGerchilgeeGereeTatajOruulakh",
+          "title": "Байгууллагын хариуцлагын даатгал",
+          "fields": [
+            {
+              "key": "insuranceContractPeriod",
+              "kind": "date",
+              "label": " Гэрээний хугацаа эхлэх болон дуусах хугацаа",
+              "required": false
+            },
+            {
+              "key": "liabilityInsurance",
+              "kind": "checkbox_group",
+              "label": "Байгууллагын хариуцлагын даатгал ",
+              "required": false,
+              "options": [
+                {
+                  "value": "Миг даатгал",
+                  "label": "Миг даатгал "
+                },
+                {
+                  "value": "Бодь даатгал",
+                  "label": "Бодь даатгал "
+                },
+                {
+                  "value": "Номин даатгал",
+                  "label": "Номин даатгал"
+                },
+                {
+                  "value": "Ард даатгал",
+                  "label": "Ард даатгал "
+                },
+                {
+                  "value": "Монгол даатгал",
+                  "label": "Монгол даатгал "
+                },
+                {
+                  "value": "Хаан даатгал",
+                  "label": "Хаан даатгал "
+                },
+                {
+                  "value": "Мөнх даатгал",
+                  "label": "Мөнх даатгал "
+                },
+                {
+                  "value": "Практикал даатгал",
+                  "label": "Практикал даатгал "
+                },
+                {
+                  "value": "Мандал даатгал",
+                  "label": "Мандал даатгал "
+                },
+                {
+                  "value": "Агула даатгал",
+                  "label": "Агула даатгал "
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад "
+                }
+              ]
+            },
+            {
+              "key": "insuranceValuation",
+              "kind": "multiselect",
+              "label": "Байгууллагын даатгалын үнэлгээгий дүн ",
+              "required": false,
+              "options": [
+                {
+                  "value": "50 саяаас доош",
+                  "label": "50 саяаас доош "
+                },
+                {
+                  "value": "50-100 сая хүртэл",
+                  "label": "50-100 сая хүртэл "
+                },
+                {
+                  "value": "100 саяас дээш",
+                  "label": "100 саяас дээш "
+                }
+              ]
+            },
+            {
+              "key": "insuranceContract",
+              "kind": "file",
+              "label": "Хариуцлагын даатгалын гэрчилгээний хуулбар PDF",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "activityCategory",
+          "title": "АЖТХуулийн 12-т заасан ангилал",
+          "fields": [
+            {
+              "key": "activityCategory",
+              "kind": "checkbox_group",
+              "label": "АЖТХуулийн 12-т заасан ангилал",
+              "required": false,
+              "radio": true,
+              "options": [
+                {
+                  "value": "2.1.1 Монгол Улсаас бусад улс руу хийх АЖ-ийн үйлчилгээ",
+                  "label": "2.1.1 Монгол Улсаас бусад улс руу хийх АЖ-ийн үйлчилгээ"
+                },
+                {
+                  "value": "12.1.2 Бусад улсаас Монгол Улс руу хийх АЖ-ийн үйлчилгээ",
+                  "label": "12.1.2 Бусад улсаас Монгол Улс руу хийх АЖ-ийн үйлчилгээ"
+                },
+                {
+                  "value": "12.1.3 Олон улсын аялал жуулчлалын үйлчилгээ, Дээрх 2 үйлчилгээг хамт эрхлэх",
+                  "label": "12.1.3 Олон улсын аялал жуулчлалын үйлчилгээ, Дээрх 2 үйлчилгээг хамт эрхлэх "
+                }
+              ]
+            },
+            {
+              "key": "productTypes",
+              "kind": "checkbox_group",
+              "label": "АЖТХуулийн 12.2.2-т заасан бүтээгдэхүүний нэр төрөл",
+              "required": false,
+              "options": [
+                {
+                  "value": "Амралт зугаалгын",
+                  "label": "Амралт зугаалгын"
+                },
+                {
+                  "value": "Адал явдалт",
+                  "label": "Адал явдалт "
+                },
+                {
+                  "value": "Соёлын",
+                  "label": "Соёлын "
+                },
+                {
+                  "value": "Эко",
+                  "label": "Эко"
+                },
+                {
+                  "value": "Эрүүл мэндийн",
+                  "label": "Эрүүл мэндийн"
+                },
+                {
+                  "value": "Бизнесийн",
+                  "label": "Бизнесийн"
+                },
+                {
+                  "value": "Шашны зан үйлийн",
+                  "label": "Шашны зан үйлийн"
+                },
+                {
+                  "value": "Спортын",
+                  "label": "Спортын"
+                },
+                {
+                  "value": "Хоолны",
+                  "label": "Хоолны"
+                },
+                {
+                  "value": "Боловсролын",
+                  "label": "Боловсролын"
+                },
+                {
+                  "value": "Хил орчмын",
+                  "label": "Хил орчмын"
+                },
+                {
+                  "value": "Тусгай хэрэгцээт",
+                  "label": "Тусгай хэрэгцээт"
+                },
+                {
+                  "value": "Сайн дурын",
+                  "label": "Сайн дурын"
+                },
+                {
+                  "value": "Тусгай сонирхлын",
+                  "label": "Тусгай сонирхлын"
+                }
+              ]
+            },
+            {
+              "key": "membershipRequest",
+              "kind": "textarea",
+              "label": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "kholbooBarinMedeelelOgokhAjiltan",
+          "title": "Холбоо барин мэдээлэл өгөх ажилтан / 1 - 2 хүн оруулж болох/",
+          "fields": [
+            {
+              "key": "contactPhone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": false
+            },
+            {
+              "key": "contactName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": false
+            },
+            {
+              "key": "contactPosition",
+              "kind": "text",
+              "label": "Албан тушаал",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "feePaidDate",
+          "title": "Гишүүний татвар төлсөн баримт",
+          "fields": [
+            {
+              "key": "feePaidDate",
+              "kind": "date",
+              "label": "Гишүүний хураамж төлсөн огноо",
+              "required": false
+            },
+            {
+              "key": "receipt",
+              "kind": "file",
+              "label": "Баримтаа PDF -ээр хавсаргах ",
+              "required": false
+            },
+            {
+              "key": "registeredBy",
+              "kind": "text",
+              "label": " Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "branchAssociationAnswer",
+          "title": "Салбар холбоо",
+          "leading": true,
+          "fields": [
+            {
+              "key": "branchAssociationJoin",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орох эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Орно"
+                },
+                {
+                  "value": "No",
+                  "label": "Орохгүй"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineReason",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орохгүй шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationJoin",
+                "value": "No"
+              },
+              "options": [
+                {
+                  "value": "Мэдээлэл судалж байгаа",
+                  "label": "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно."
+                },
+                {
+                  "value": "Одоогоор шаардлагагүй",
+                  "label": "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй."
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineOther",
+              "kind": "textarea",
+              "label": "Бусад шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationDeclineReason",
+                "value": "Бусад",
+                "also": {
+                  "key": "branchAssociationJoin",
+                  "value": "No"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "membershipTypeId": "tourist_camp",
+      "title": "Ресорт, жуулчны бааз",
+      "paymentProofKey": "receipt",
+      "layout": "tabs",
+      "sections": [
+        {
+          "key": "profile",
+          "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+          "fields": [
+            {
+              "key": "profileBusinessNameEn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (англи)",
+              "required": true
+            },
+            {
+              "key": "profileBusinessNameMn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (монгол)",
+              "required": true
+            },
+            {
+              "key": "profilePhone",
+              "kind": "text",
+              "label": "Утас",
+              "required": true
+            },
+            {
+              "key": "profileEmail",
+              "kind": "text",
+              "label": "И-мэйл",
+              "required": true
+            },
+            {
+              "key": "profileWebsite",
+              "kind": "text",
+              "label": "Вэбсайт",
+              "required": false
+            },
+            {
+              "key": "profileAddress",
+              "kind": "text",
+              "label": "Хаяг",
+              "required": false
+            },
+            {
+              "key": "profileCertificateNo",
+              "kind": "text",
+              "label": "Гэрчилгээний дугаар",
+              "required": false
+            },
+            {
+              "key": "profileDomain",
+              "kind": "text",
+              "label": "Домэйн",
+              "required": false
+            },
+            {
+              "key": "profileBundleId",
+              "kind": "text",
+              "label": "Багц",
+              "required": false
+            },
+            {
+              "key": "profileBundleTitle",
+              "kind": "text",
+              "label": "Багцын гарчиг",
+              "required": false
+            },
+            {
+              "key": "profileBundleType",
+              "kind": "text",
+              "label": "Багцын төрөл",
+              "required": false
+            },
+            {
+              "key": "profileBundleName",
+              "kind": "text",
+              "label": "Багцын нэр",
+              "required": false
+            },
+            {
+              "key": "profileBundleDescription",
+              "kind": "text",
+              "label": "Багцын тайлбар",
+              "required": false
+            },
+            {
+              "key": "profileIsActive",
+              "kind": "boolean",
+              "label": "Идэвхтэй",
+              "required": false
+            },
+            {
+              "key": "profileIcon",
+              "kind": "file",
+              "label": "Лого",
+              "required": false
+            },
+            {
+              "key": "profileCoverImages",
+              "kind": "file_list",
+              "label": "Cover зураг",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "certificateAddress",
+          "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+          "fields": [
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateCity",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateDistrict",
+              "location": "district",
+              "label": "Дүүрэг / Сум"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateKhoroo",
+              "location": "khoroo",
+              "label": "Хороо / Баг"
+            }
+          ]
+        },
+        {
+          "key": "basicInformation",
+          "title": "Үндсэн мэдээлэл",
+          "fields": [
+            {
+              "key": "legalEntityName",
+              "kind": "text",
+              "label": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (монгол)",
+              "required": true
+            },
+            {
+              "key": "legalEntityNameEn",
+              "kind": "text",
+              "label": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (англи)",
+              "required": true
+            },
+            {
+              "key": "businessName",
+              "kind": "text",
+              "label": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (монгол)",
+              "required": true
+            },
+            {
+              "key": "businessNameEn",
+              "kind": "text",
+              "label": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (англи)",
+              "required": true
+            },
+            {
+              "key": "registrationCertificateCopy",
+              "kind": "file_list",
+              "label": "Улсын бүртгэлийн гэрчилгээний хуулбар (ар, өвөргүй)",
+              "required": true
+            },
+            {
+              "key": "registrationNumber",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн регистрийн дугаар     ",
+              "required": true
+            },
+            {
+              "key": "activityCode",
+              "kind": "text",
+              "label": "Улсын бүртгэлийн гэрчилгээн дээрх үйл ажиллагаа эрхлэх код",
+              "required": true
+            },
+            {
+              "key": "establishedDate",
+              "kind": "date",
+              "label": "Үүсгэн байгуулагдсан огноо",
+              "required": false
+            },
+            {
+              "key": "foreignInvestment",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Гадны хөрөнгө оруулалттай эсэх",
+              "required": false,
+              "acknowledgment": true,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Тийм"
+                },
+                {
+                  "value": "No",
+                  "label": "Үгүй"
+                }
+              ]
+            },
+            {
+              "key": "country",
+              "kind": "text",
+              "label": "Улс",
+              "required": false,
+              "showWhen": {
+                "key": "foreignInvestment",
+                "value": "Yes"
+              }
+            },
+            {
+              "key": "shareholderCount",
+              "kind": "text",
+              "label": "Хувь эзэмшигчийн тоо",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "zakhirlinMedeelel",
+          "title": "Захирлын мэдээлэл",
+          "fields": [
+            {
+              "key": "ownerLastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": false
+            },
+            {
+              "key": "ownerName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": false
+            },
+            {
+              "key": "ownerPhone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": false
+            },
+            {
+              "key": "email",
+              "kind": "text",
+              "label": "Имэйл хаяг",
+              "required": false
+            },
+            {
+              "key": "profession",
+              "kind": "select",
+              "label": "Мэргэжил",
+              "required": false,
+              "options": [
+                {
+                  "value": "Аялал жуулчлал",
+                  "label": "Аялал жуулчлал"
+                },
+                {
+                  "value": "Зочлох үйлчилгээ",
+                  "label": "Зочлох үйлчилгээ"
+                },
+                {
+                  "value": "Бизнес удирдлага",
+                  "label": "Бизнес удирдлага"
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "ownerAgeRange",
+              "kind": "select",
+              "label": "Нас",
+              "required": false,
+              "options": [
+                {
+                  "value": "18-24",
+                  "label": "18-24"
+                },
+                {
+                  "value": "25-34",
+                  "label": "25-34"
+                },
+                {
+                  "value": "35-44",
+                  "label": "35-44"
+                },
+                {
+                  "value": "45-54",
+                  "label": "45-54"
+                },
+                {
+                  "value": "55-64",
+                  "label": "55-64"
+                },
+                {
+                  "value": "65-аас дээш",
+                  "label": "65-аас дээш"
+                }
+              ]
+            },
+            {
+              "key": "ownerGender",
+              "kind": "select",
+              "label": "Хүйс",
+              "required": false,
+              "options": [
+                {
+                  "value": "Эрэгтэй",
+                  "label": "Эрэгтэй"
+                },
+                {
+                  "value": "Эмэгтэй",
+                  "label": "Эмэгтэй"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "uilAjillagaaErkhlekhKhayag",
+          "title": "Үйл ажиллагаа эрхлэх хаяг",
+          "fields": [
+            {
+              "key": "city",
+              "kind": "select",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг",
+              "legacyKey": "aimag",
+              "required": false
+            },
+            {
+              "key": "district",
+              "kind": "select",
+              "location": "district",
+              "label": "Дүүрэг / Сум",
+              "required": false
+            },
+            {
+              "key": "khoroo",
+              "kind": "select",
+              "location": "khoroo",
+              "label": "Хороо / Баг",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan",
+          "title": "Байгууллагын цахим хуудас(АЖТХуулийн 7.2.7-д заасан)",
+          "fields": [
+            {
+              "key": "instagram",
+              "kind": "text",
+              "label": "Instagram",
+              "required": false
+            },
+            {
+              "key": "facebook",
+              "kind": "text",
+              "label": "Facebook",
+              "required": false
+            },
+            {
+              "key": "website",
+              "kind": "text",
+              "label": "Вэбсайт",
+              "required": false
+            },
+            {
+              "key": "wechat",
+              "kind": "text",
+              "label": "Wechat",
+              "required": false
+            },
+            {
+              "key": "other",
+              "kind": "text",
+              "label": "Бусад /линк холбох/",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "staff",
+          "title": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
+          "repeat": true,
+          "fields": [
+            {
+              "key": "employmentType",
+              "kind": "select",
+              "label": "Ажилтны төрөл",
+              "required": false,
+              "options": [
+                {
+                  "value": "Үндсэн ажилтан",
+                  "label": "Үндсэн ажилтан"
+                },
+                {
+                  "value": "Гэрээт ажилтан",
+                  "label": "Гэрээт ажилтан"
+                }
+              ]
+            },
+            {
+              "key": "position",
+              "kind": "text",
+              "label": "Албан тушаал",
+              "required": false
+            },
+            {
+              "key": "name",
+              "kind": "text",
+              "label": "Овог, нэр",
+              "required": false
+            },
+            {
+              "key": "profession",
+              "kind": "text",
+              "label": "Мэргэжил",
+              "required": false
+            },
+            {
+              "key": "professionalLicensePhoto",
+              "kind": "file",
+              "label": "Мэргэжлийн үнэмлэхний зураг",
+              "required": false
+            },
+            {
+              "key": "professionalLicenseNumber",
+              "kind": "text",
+              "label": "Мэргэжлийн үнэмлэхний дугаар",
+              "required": false
+            },
+            {
+              "key": "taxNumber",
+              "kind": "text",
+              "label": "Татвар төлөгчийн дугаар",
+              "required": false
+            },
+            {
+              "key": "years",
+              "kind": "select",
+              "label": "АЖ салбарт ажилласан жил",
+              "required": false,
+              "options": [
+                {
+                  "value": "1–2 жил",
+                  "label": "1–2 жил"
+                },
+                {
+                  "value": "3–5 жил",
+                  "label": "3–5 жил"
+                },
+                {
+                  "value": "6–10 жил",
+                  "label": "6–10 жил"
+                },
+                {
+                  "value": "10-с дээш",
+                  "label": "10-с дээш"
+                }
+              ]
+            },
+            {
+              "key": "phone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "aANIinTatvarTologchiinTodorkhoilolt",
+          "title": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
+          "fields": [
+            {
+              "key": "taxPayerCode",
+              "kind": "text",
+              "label": "Татвар төлөгчийн код ",
+              "required": true
+            },
+            {
+              "key": "taxCertificate",
+              "kind": "file",
+              "label": "Тодорхойлолт PDF",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "aANIinNdshimtgelTololtiinTodorkhoilolt",
+          "title": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
+          "fields": [
+            {
+              "key": "socialInsuranceCode",
+              "kind": "text",
+              "label": "НДШ төлөгчийн код",
+              "required": true
+            },
+            {
+              "key": "socialInsuranceEmployeeCount",
+              "kind": "text",
+              "label": "НДШ төлдөг ажилтны тоо нөхөх ",
+              "required": true
+            },
+            {
+              "key": "socialInsuranceCertificate",
+              "kind": "text",
+              "label": "Тодорхойлолт PDF",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "tokhirlinGerchilgee",
+          "title": "Тохирлын гэрчилгээ",
+          "fields": [
+            {
+              "key": "conformityCertificateNumber",
+              "kind": "text",
+              "label": "Тохирлын гэрчилгээний дугаар",
+              "required": false
+            },
+            {
+              "key": "conformityCertificate",
+              "kind": "file",
+              "label": " PDF",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "odniZereglel",
+          "title": "Одны зэрэглэл",
+          "fields": [
+            {
+              "key": "starCertificateNumber",
+              "kind": "text",
+              "label": "Одны гэрчилгээний дугаар ",
+              "required": false
+            },
+            {
+              "key": "ratingStartDate",
+              "kind": "date",
+              "label": "Зэрэглэлийн эхлэх хугацаа",
+              "required": false
+            },
+            {
+              "key": "ratingEndDate",
+              "kind": "date",
+              "label": "Зэрэглэлийн дуусах хугацаа",
+              "required": false
+            },
+            {
+              "key": "starCertificate",
+              "kind": "file",
+              "label": "PDF",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "khuchinChadal",
+          "title": "Хүчин чадал",
+          "fields": [
+            {
+              "key": "summerCapacity",
+              "kind": "text",
+              "label": "Зун",
+              "required": false
+            },
+            {
+              "key": "autumnCapacity",
+              "kind": "text",
+              "label": "Намар",
+              "required": false
+            },
+            {
+              "key": "springCapacity",
+              "kind": "text",
+              "label": "Хавар",
+              "required": false
+            },
+            {
+              "key": "winterCapacity",
+              "kind": "text",
+              "label": "Өвөл",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "membership",
+          "title": "Гишүүнчлэл",
+          "fields": [
+            {
+              "key": "membershipRequest",
+              "kind": "textarea",
+              "label": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "kholbooBarinMedeelelOgokhAjiltan12KhunOruuljBolokh",
+          "title": "Холбоо барин мэдээлэл өгөх ажилтан",
+          "fields": [
+            {
+              "key": "contactPhone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": false
+            },
+            {
+              "key": "contactName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": false
+            },
+            {
+              "key": "contactPosition",
+              "kind": "text",
+              "label": "Албан тушаал",
+              "required": false
+            },
+            {
+              "key": "contactEmail",
+              "kind": "text",
+              "label": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг ",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "gishuuniiTatvarTolsonBarimt",
+          "title": "Гишүүний татвар төлсөн баримт",
+          "fields": [
+            {
+              "key": "feePaidDate",
+              "kind": "date",
+              "label": "Хураамж төлсөн он сар өдөр",
+              "required": true
+            },
+            {
+              "key": "receipt",
+              "kind": "file",
+              "label": "Баримтаа PDF -ээр хавсаргах ",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson",
+          "title": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болхыг зөвшөөрсөн",
+          "fields": [
+            {
+              "key": "registeredBy",
+              "kind": "text",
+              "label": "Бүртгэл хийлгэсэн хүн",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "branchAssociationAnswer",
+          "title": "Салбар холбоо",
+          "leading": true,
+          "fields": [
+            {
+              "key": "branchAssociationJoin",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орох эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Орно"
+                },
+                {
+                  "value": "No",
+                  "label": "Орохгүй"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineReason",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орохгүй шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationJoin",
+                "value": "No"
+              },
+              "options": [
+                {
+                  "value": "Мэдээлэл судалж байгаа",
+                  "label": "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно."
+                },
+                {
+                  "value": "Одоогоор шаардлагагүй",
+                  "label": "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй."
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineOther",
+              "kind": "textarea",
+              "label": "Бусад шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationDeclineReason",
+                "value": "Бусад",
+                "also": {
+                  "key": "branchAssociationJoin",
+                  "value": "No"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "membershipTypeId": "hotel",
+      "title": "Зочид буудал",
+      "layout": "tabs",
+      "paymentProofKey": "receipt",
+      "sections": [
+        {
+          "key": "profile",
+          "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+          "fields": [
+            {
+              "key": "profileBusinessNameEn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (англи)",
+              "required": true
+            },
+            {
+              "key": "profileBusinessNameMn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (монгол)",
+              "required": true
+            },
+            {
+              "key": "profilePhone",
+              "kind": "text",
+              "label": "Утас",
+              "required": true
+            },
+            {
+              "key": "profileEmail",
+              "kind": "text",
+              "label": "И-мэйл",
+              "required": true
+            },
+            {
+              "key": "profileWebsite",
+              "kind": "text",
+              "label": "Вэбсайт",
+              "required": false
+            },
+            {
+              "key": "profileAddress",
+              "kind": "text",
+              "label": "Хаяг",
+              "required": false
+            },
+            {
+              "key": "profileCertificateNo",
+              "kind": "text",
+              "label": "Гэрчилгээний дугаар",
+              "required": false
+            },
+            {
+              "key": "profileDomain",
+              "kind": "text",
+              "label": "Домэйн",
+              "required": false
+            },
+            {
+              "key": "profileBundleId",
+              "kind": "text",
+              "label": "Багц",
+              "required": false
+            },
+            {
+              "key": "profileBundleTitle",
+              "kind": "text",
+              "label": "Багцын гарчиг",
+              "required": false
+            },
+            {
+              "key": "profileBundleType",
+              "kind": "text",
+              "label": "Багцын төрөл",
+              "required": false
+            },
+            {
+              "key": "profileBundleName",
+              "kind": "text",
+              "label": "Багцын нэр",
+              "required": false
+            },
+            {
+              "key": "profileBundleDescription",
+              "kind": "text",
+              "label": "Багцын тайлбар",
+              "required": false
+            },
+            {
+              "key": "profileIsActive",
+              "kind": "boolean",
+              "label": "Идэвхтэй",
+              "required": false
+            },
+            {
+              "key": "profileIcon",
+              "kind": "file",
+              "label": "Лого",
+              "required": false
+            },
+            {
+              "key": "profileCoverImages",
+              "kind": "file_list",
+              "label": "Cover зураг",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "certificateAddress",
+          "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+          "fields": [
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateCity",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateDistrict",
+              "location": "district",
+              "label": "Дүүрэг / Сум"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateKhoroo",
+              "location": "khoroo",
+              "label": "Хороо / Баг"
+            }
+          ]
+        },
+        {
+          "key": "basicInformation",
+          "title": "Үндсэн мэдээлэл",
+          "fields": [
+            {
+              "key": "legalEntityName",
+              "kind": "text",
+              "label": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (монгол)",
+              "required": false
+            },
+            {
+              "key": "legalEntityNameEn",
+              "kind": "text",
+              "label": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (англи)",
+              "required": false
+            },
+            {
+              "key": "businessName",
+              "kind": "text",
+              "label": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (монгол)",
+              "required": false
+            },
+            {
+              "key": "businessNameEn",
+              "kind": "text",
+              "label": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (англи)",
+              "required": false
+            },
+            {
+              "key": "registrationCertificateCopy",
+              "kind": "file",
+              "label": "Улсын бүртгэлийн гэрчилгээний хуулбар (ар, өвөргүй)",
+              "required": false
+            },
+            {
+              "key": "registrationNumber",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн регистрийн дугаар   ",
+              "required": false
+            },
+            {
+              "key": "activityCode",
+              "kind": "text",
+              "label": "Улсын бүртгэлийн гэрчилгээн дээрх үйл ажиллагаа эрхлэх код",
+              "required": false
+            },
+            {
+              "key": "establishedDate",
+              "kind": "date",
+              "label": "Үүсгэн байгуулагдсан огноо",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "foreignInvestment",
+          "title": "Гадны хөрөнгө оруулалттай эсэх",
+          "fields": [
+            {
+              "key": "foreignInvestment",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Гадны хөрөнгө оруулалттай эсэх",
+              "required": true,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Тийм"
+                },
+                {
+                  "value": "No",
+                  "label": "Үгүй"
+                }
+              ]
+            },
+            {
+              "key": "country",
+              "kind": "text",
+              "label": "Улсын нэр ",
+              "required": true,
+              "showWhen": {
+                "key": "foreignInvestment",
+                "value": "Yes"
+              }
+            },
+            {
+              "key": "shareholderCount",
+              "kind": "text",
+              "label": "Хувь эзэмшигчийн тоо",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "zakhirlinMedeelel",
+          "title": "Захирлын мэдээлэл",
+          "fields": [
+            {
+              "key": "ownerLastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": true
+            },
+            {
+              "key": "ownerName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": true
+            },
+            {
+              "key": "ownerPhone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": true
+            },
+            {
+              "key": "email",
+              "kind": "text",
+              "label": "Мэйл хаяг",
+              "required": true
+            },
+            {
+              "key": "profession",
+              "kind": "select",
+              "label": "Мэргэжил",
+              "required": true,
+              "options": [
+                {
+                  "value": "Аялал жуулчлал",
+                  "label": "Аялал жуулчлал"
+                },
+                {
+                  "value": "Зочлох үйлчилгээ",
+                  "label": "Зочлох үйлчилгээ"
+                },
+                {
+                  "value": "Бизнес удирдлага",
+                  "label": "Бизнес удирдлага"
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "ownerAgeRange",
+              "kind": "select",
+              "label": "Нас",
+              "required": true,
+              "options": [
+                {
+                  "value": "18-24",
+                  "label": "18-24"
+                },
+                {
+                  "value": "25-34",
+                  "label": "25-34"
+                },
+                {
+                  "value": "35-44",
+                  "label": "35-44"
+                },
+                {
+                  "value": "45-54",
+                  "label": "45-54"
+                },
+                {
+                  "value": "55-64",
+                  "label": "55-64"
+                },
+                {
+                  "value": "65-аас дээш",
+                  "label": "65-аас дээш"
+                }
+              ]
+            },
+            {
+              "key": "ownerGender",
+              "kind": "select",
+              "label": "Хүйс",
+              "required": true,
+              "options": [
+                {
+                  "value": "Эрэгтэй",
+                  "label": "Эрэгтэй"
+                },
+                {
+                  "value": "Эмэгтэй",
+                  "label": "Эмэгтэй"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "uilAjillagaaErkhlekhKhayag",
+          "title": "Үйл ажиллагаа эрхлэх хаяг",
+          "fields": [
+            {
+              "key": "city",
+              "kind": "select",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг",
+              "legacyKey": "aimag",
+              "required": false
+            },
+            {
+              "key": "district",
+              "kind": "select",
+              "location": "district",
+              "label": "Дүүрэг / Сум",
+              "required": false
+            },
+            {
+              "key": "khoroo",
+              "kind": "select",
+              "location": "khoroo",
+              "label": "Хороо / Баг",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan",
+          "title": "Байгууллагын цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
+          "fields": [
+            {
+              "key": "instagram",
+              "kind": "text",
+              "label": "Instagram",
+              "required": false
+            },
+            {
+              "key": "facebook",
+              "kind": "text",
+              "label": "Facebook",
+              "required": false
+            },
+            {
+              "key": "website",
+              "kind": "text",
+              "label": "Вэбсайт",
+              "required": false
+            },
+            {
+              "key": "wechat",
+              "kind": "text",
+              "label": "Wechat",
+              "required": false
+            },
+            {
+              "key": "other",
+              "kind": "text",
+              "label": "Бусад /линк холбох/",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "staff",
+          "title": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
+          "repeat": true,
+          "fields": [
+            {
+              "key": "employmentType",
+              "kind": "select",
+              "label": "Ажилтны төрөл",
+              "required": false,
+              "options": [
+                {
+                  "value": "Үндсэн ажилтан",
+                  "label": "Үндсэн ажилтан"
+                },
+                {
+                  "value": "Гэрээт ажилтан",
+                  "label": "Гэрээт ажилтан"
+                }
+              ]
+            },
+            {
+              "key": "position",
+              "kind": "text",
+              "label": "Албан тушаал",
+              "required": false
+            },
+            {
+              "key": "name",
+              "kind": "text",
+              "label": "Овог, нэр",
+              "required": false
+            },
+            {
+              "key": "profession",
+              "kind": "text",
+              "label": "Мэргэжил",
+              "required": false
+            },
+            {
+              "key": "professionalLicensePhoto",
+              "kind": "file",
+              "label": "Жолооч, тогооч, хөтөч нарын мэргэжлийн үнэмлэхний зураг",
+              "required": false
+            },
+            {
+              "key": "professionalLicenseNumber",
+              "kind": "text",
+              "label": "Мэргэжлийн үнэмлэхний дугаар ордог байх",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "aANIinTatvarTologchiinTodorkhoilolt",
+          "title": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
+          "fields": [
+            {
+              "key": "taxPayerCode",
+              "kind": "text",
+              "label": "Татвар төлөгчийн код",
+              "required": true
+            },
+            {
+              "key": "taxCertificate",
+              "kind": "file",
+              "label": "Тодорхойлолт PDF/заавал/",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "aANIinNdshimtgelTololtiinTodorkhoilolt",
+          "title": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
+          "fields": [
+            {
+              "key": "socialInsuranceCode",
+              "kind": "text",
+              "label": "НДШ төлөгчийн код /заавал/",
+              "required": false
+            },
+            {
+              "key": "socialInsuranceEmployeeCount",
+              "kind": "text",
+              "label": "НДШ төлдөг ажилтны тоо нөхөх /заавал/",
+              "required": false
+            },
+            {
+              "key": "socialInsuranceCertificate",
+              "kind": "file",
+              "label": "Тодорхойлолт PDF /заавал/",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "tokhirlinGerchilgee",
+          "title": "Тохирлын гэрчилгээ",
+          "fields": [
+            {
+              "key": "conformityCertificateNumber",
+              "kind": "text",
+              "label": "Тохирлын гэрчилгээний дугаар ",
+              "required": true
+            },
+            {
+              "key": "conformityCertificate",
+              "kind": "file",
+              "label": "PDF",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "odniZereglel",
+          "title": "Одны зэрэглэл",
+          "fields": [
+            {
+              "key": "starCertificateNumber",
+              "kind": "text",
+              "label": "Одны гэрчилгээний дугаар ",
+              "required": false
+            },
+            {
+              "key": "ratingStartDate",
+              "kind": "date",
+              "label": "Зэрэглэлийн эхлэх хугацаа ",
+              "required": false
+            },
+            {
+              "key": "ratingEndDate",
+              "kind": "date",
+              "label": "Зэрэглэлийн дуусах хугацаа ",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "khuchinChadal",
+          "title": "Хүчин чадал",
+          "fields": [
+            {
+              "key": "summerCapacity",
+              "kind": "text",
+              "label": "Зун",
+              "required": false
+            },
+            {
+              "key": "autumnCapacity",
+              "kind": "text",
+              "label": "Намар",
+              "required": false
+            },
+            {
+              "key": "springCapacity",
+              "kind": "text",
+              "label": "Хавар",
+              "required": false
+            },
+            {
+              "key": "winterCapacity",
+              "kind": "text",
+              "label": "Өвөл",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "ajmkhDGishuuneerElsekhTukhaiKhuselt",
+          "title": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+          "fields": [
+            {
+              "key": "membershipRequest",
+              "kind": "file",
+              "label": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "kholbooBarinMedeelelOgokhAjiltan",
+          "title": "Холбоо барин мэдээлэл өгөх ажилтан",
+          "fields": [
+            {
+              "key": "contactPhone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": false
+            },
+            {
+              "key": "contactName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": false
+            },
+            {
+              "key": "contactPosition",
+              "kind": "text",
+              "label": "Албан тушаал",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag",
+          "title": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+          "fields": [
+            {
+              "key": "contactEmail",
+              "kind": "text",
+              "label": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг ",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "gishuuniiTatvarTolsonBarimt",
+          "title": "Гишүүний татвар төлсөн баримт",
+          "fields": [
+            {
+              "key": "feePaidDate",
+              "kind": "date",
+              "label": "Хураамж төлсөн - Он Сар Өдөр ",
+              "required": false
+            },
+            {
+              "key": "receipt",
+              "kind": "file",
+              "label": "Баримтаа PDF -ээр хавсаргах ",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "registeredBy",
+          "title": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болхыг зөвшөөрсөн",
+          "fields": [
+            {
+              "key": "registeredBy",
+              "kind": "text",
+              "label": "Бүртгэл хийлгэсэн хүн",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "branchAssociationAnswer",
+          "title": "Салбар холбоо",
+          "leading": true,
+          "fields": [
+            {
+              "key": "branchAssociationJoin",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орох эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Орно"
+                },
+                {
+                  "value": "No",
+                  "label": "Орохгүй"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineReason",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орохгүй шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationJoin",
+                "value": "No"
+              },
+              "options": [
+                {
+                  "value": "Мэдээлэл судалж байгаа",
+                  "label": "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно."
+                },
+                {
+                  "value": "Одоогоор шаардлагагүй",
+                  "label": "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй."
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineOther",
+              "kind": "textarea",
+              "label": "Бусад шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationDeclineReason",
+                "value": "Бусад",
+                "also": {
+                  "key": "branchAssociationJoin",
+                  "value": "No"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "membershipTypeId": "local_community",
+      "title": "Нутгийн иргэдэд түшиглэсэн аялал жуулчлал эрхлэгчид болон ТББ",
+      "activityCategoryKey": "activityCategory",
+      "layout": "tabs",
+      "paymentProofKey": "receipt",
+      "sections": [
+        {
+          "key": "profile",
+          "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+          "fields": [
+            {
+              "key": "profileBusinessNameEn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (англи)",
+              "required": true
+            },
+            {
+              "key": "profileBusinessNameMn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (монгол)",
+              "required": true
+            },
+            {
+              "key": "profilePhone",
+              "kind": "text",
+              "label": "Утас",
+              "required": true
+            },
+            {
+              "key": "profileEmail",
+              "kind": "text",
+              "label": "И-мэйл",
+              "required": true
+            },
+            {
+              "key": "profileWebsite",
+              "kind": "text",
+              "label": "Вэбсайт",
+              "required": false
+            },
+            {
+              "key": "profileAddress",
+              "kind": "text",
+              "label": "Хаяг",
+              "required": false
+            },
+            {
+              "key": "profileCertificateNo",
+              "kind": "text",
+              "label": "Гэрчилгээний дугаар",
+              "required": false
+            },
+            {
+              "key": "profileDomain",
+              "kind": "text",
+              "label": "Домэйн",
+              "required": false
+            },
+            {
+              "key": "profileBundleId",
+              "kind": "text",
+              "label": "Багц",
+              "required": false
+            },
+            {
+              "key": "profileBundleTitle",
+              "kind": "text",
+              "label": "Багцын гарчиг",
+              "required": false
+            },
+            {
+              "key": "profileBundleType",
+              "kind": "text",
+              "label": "Багцын төрөл",
+              "required": false
+            },
+            {
+              "key": "profileBundleName",
+              "kind": "text",
+              "label": "Багцын нэр",
+              "required": false
+            },
+            {
+              "key": "profileBundleDescription",
+              "kind": "text",
+              "label": "Багцын тайлбар",
+              "required": false
+            },
+            {
+              "key": "profileIsActive",
+              "kind": "boolean",
+              "label": "Идэвхтэй",
+              "required": false
+            },
+            {
+              "key": "profileIcon",
+              "kind": "file",
+              "label": "Лого",
+              "required": false
+            },
+            {
+              "key": "profileCoverImages",
+              "kind": "file_list",
+              "label": "Cover зураг",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "certificateAddress",
+          "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+          "fields": [
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateCity",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateDistrict",
+              "location": "district",
+              "label": "Дүүрэг / Сум"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateKhoroo",
+              "location": "khoroo",
+              "label": "Хороо / Баг"
+            }
+          ]
+        },
+        {
+          "key": "basicInformation",
+          "title": "Үндсэн мэдээлэл",
+          "fields": [
+            {
+              "key": "lastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": true
+            },
+            {
+              "key": "firstName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": true
+            },
+            {
+              "key": "citizenIdCopy",
+              "kind": "file_list",
+              "label": "Иргэний үнэмлэхний хуулбар /ар, өвөргүй/",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "ayalalJuulchlalinTukhaiKhuuliin11DZaasanButeegdekhuunUilchilgee",
+          "title": "Аялал жуулчлалын тухай хуулийн 11-д заасан бүтээгдэхүүн үйлчилгээ",
+          "fields": [
+            {
+              "key": "activityCategory",
+              "kind": "select",
+              "label": "Аялал жуулчлалын тухай хуулийн 11-д заасан бүтээгдэхүүн үйлчилгээ",
+              "required": true,
+              "options": [
+                {
+                  "value": "Гишүүддээ үйлчилдэг ТББ",
+                  "label": "Гишүүддээ үйлчилдэг ТББ"
+                },
+                {
+                  "value": "Нийтэд үйлчилдэг ТББ",
+                  "label": "Нийтэд үйлчилдэг ТББ"
+                },
+                {
+                  "value": "Аймгийн аялал жуулчлалын холбооны гишүүн байгууллага, хувь хүн",
+                  "label": "Аймгийн аялал жуулчлалын холбооны гишүүн байгууллага, хувь хүн "
+                },
+                {
+                  "value": "Нүүдэлчин соёл, ахуй, зан заншлил танилцууладаг",
+                  "label": "Нүүдэлчин соёл, ахуй, зан заншлил танилцууладаг "
+                },
+                {
+                  "value": "Зочны гэр",
+                  "label": "Зочны гэр "
+                },
+                {
+                  "value": "Ердийн хөсөг",
+                  "label": "Ердийн хөсөг "
+                },
+                {
+                  "value": "Дагалдах бүтээгдэхүүн",
+                  "label": "Дагалдах бүтээгдэхүүн "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "tbbKhorshooBuyuuKhuuliinEtgeedBolGerchilgeeniiKhuulbarArOvorgui",
+          "title": "ТББ, Хоршоо буюу хуулийн этгээд бол гэрчилгээний хуулбар /ар, өвөргүй/",
+          "fields": [
+            {
+              "key": "certificateCopy",
+              "kind": "file",
+              "label": "ТББ, Хоршоо буюу хуулийн этгээд бол гэрчилгээний хуулбар /ар, өвөргүй/",
+              "required": false
+            },
+            {
+              "key": "aimagTourismAssociation",
+              "kind": "text",
+              "label": "Аймгийн аялал жуулчлалын холбоог бичнэ үү ",
+              "required": false
+            },
+            {
+              "key": "establishedDate",
+              "kind": "date",
+              "label": "Үүсгэн байгуулагдсан огноо",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "gadniKhorongoOruulalttaiEsekh",
+          "title": "Гадны хөрөнгө оруулалттай эсэх",
+          "fields": [
+            {
+              "key": "foreignInvestment",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Гадны хөрөнгө оруулалттай эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Тийм"
+                },
+                {
+                  "value": "No",
+                  "label": "Үгүй"
+                }
+              ]
+            },
+            {
+              "key": "country",
+              "kind": "text",
+              "label": "Улс",
+              "required": false,
+              "showWhen": {
+                "key": "foreignInvestment",
+                "value": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "key": "uilAjillagaaErkhlekhKhayag",
+          "title": "Үйл ажиллагаа эрхлэх хаяг",
+          "fields": [
+            {
+              "key": "city",
+              "kind": "select",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг",
+              "legacyKey": "aimag",
+              "required": false
+            },
+            {
+              "key": "district",
+              "kind": "select",
+              "location": "district",
+              "label": "Дүүрэг / Сум",
+              "required": false
+            },
+            {
+              "key": "khoroo",
+              "kind": "select",
+              "location": "khoroo",
+              "label": "Хороо / Баг",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "tsakhimKhuudasAjtkhuuliin727DZaasan",
+          "title": "Цахим хуудас(АЖТХуулийн 7.2.7-д заасан)",
+          "fields": [
+            {
+              "key": "instagram",
+              "kind": "text",
+              "label": "Instagram",
+              "required": false
+            },
+            {
+              "key": "facebook",
+              "kind": "text",
+              "label": "Facebook",
+              "required": false
+            },
+            {
+              "key": "website",
+              "kind": "text",
+              "label": "Вэбсайт",
+              "required": false
+            },
+            {
+              "key": "wechat",
+              "kind": "text",
+              "label": "Wechat",
+              "required": false
+            },
+            {
+              "key": "other",
+              "kind": "text",
+              "label": "Бусад /линк холбох/",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "ajmkhDGishuuneerElsekhTukhaiKhuselt",
+          "title": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+          "fields": [
+            {
+              "key": "membershipRequest",
+              "kind": "file",
+              "label": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "kholbooBarinMedeelelOgokhAjiltan12KhunOruuljBolokh",
+          "title": "Холбоо барин мэдээлэл өгөх ажилтан",
+          "fields": [
+            {
+              "key": "phone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": false
+            },
+            {
+              "key": "contactName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": false
+            },
+            {
+              "key": "position",
+              "kind": "text",
+              "label": "Албан тушаал",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag",
+          "title": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг ",
+          "fields": [
+            {
+              "key": "email",
+              "kind": "text",
+              "label": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг ",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "gishuuniiTatvarTolsonBarimt",
+          "title": "Гишүүний татвар төлсөн баримт",
+          "fields": [
+            {
+              "key": "feePaidDate",
+              "kind": "date",
+              "label": "Хураамж төлсөн - Он Сар Өдөр",
+              "required": false
+            },
+            {
+              "key": "receipt",
+              "kind": "file",
+              "label": "Баримтаа PDF -ээр хавсаргах ",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson",
+          "title": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болхыг зөвшөөрсөн",
+          "fields": [
+            {
+              "key": "registeredBy",
+              "kind": "text",
+              "label": "Бүртгэл хийлгэсэн хүн",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "branchAssociationAnswer",
+          "title": "Салбар холбоо",
+          "leading": true,
+          "fields": [
+            {
+              "key": "branchAssociationJoin",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орох эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Орно"
+                },
+                {
+                  "value": "No",
+                  "label": "Орохгүй"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineReason",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орохгүй шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationJoin",
+                "value": "No"
+              },
+              "options": [
+                {
+                  "value": "Мэдээлэл судалж байгаа",
+                  "label": "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно."
+                },
+                {
+                  "value": "Одоогоор шаардлагагүй",
+                  "label": "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй."
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineOther",
+              "kind": "textarea",
+              "label": "Бусад шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationDeclineReason",
+                "value": "Бусад",
+                "also": {
+                  "key": "branchAssociationJoin",
+                  "value": "No"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "membershipTypeId": "travel_agent",
+      "title": "Тур агент",
+      "activityCategoryKey": "activityCategory",
+      "layout": "tabs",
+      "paymentProofKey": "receipt",
+      "sections": [
+        {
+          "key": "profile",
+          "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+          "fields": [
+            {
+              "key": "profileBusinessNameEn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (англи)",
+              "required": true
+            },
+            {
+              "key": "profileBusinessNameMn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (монгол)",
+              "required": true
+            },
+            {
+              "key": "profilePhone",
+              "kind": "text",
+              "label": "Утас",
+              "required": true
+            },
+            {
+              "key": "profileEmail",
+              "kind": "text",
+              "label": "И-мэйл",
+              "required": true
+            },
+            {
+              "key": "profileWebsite",
+              "kind": "text",
+              "label": "Вэбсайт",
+              "required": false
+            },
+            {
+              "key": "profileAddress",
+              "kind": "text",
+              "label": "Хаяг",
+              "required": false
+            },
+            {
+              "key": "profileCertificateNo",
+              "kind": "text",
+              "label": "Гэрчилгээний дугаар",
+              "required": false
+            },
+            {
+              "key": "profileDomain",
+              "kind": "text",
+              "label": "Домэйн",
+              "required": false
+            },
+            {
+              "key": "profileBundleId",
+              "kind": "text",
+              "label": "Багц",
+              "required": false
+            },
+            {
+              "key": "profileBundleTitle",
+              "kind": "text",
+              "label": "Багцын гарчиг",
+              "required": false
+            },
+            {
+              "key": "profileBundleType",
+              "kind": "text",
+              "label": "Багцын төрөл",
+              "required": false
+            },
+            {
+              "key": "profileBundleName",
+              "kind": "text",
+              "label": "Багцын нэр",
+              "required": false
+            },
+            {
+              "key": "profileBundleDescription",
+              "kind": "text",
+              "label": "Багцын тайлбар",
+              "required": false
+            },
+            {
+              "key": "profileIsActive",
+              "kind": "boolean",
+              "label": "Идэвхтэй",
+              "required": false
+            },
+            {
+              "key": "profileIcon",
+              "kind": "file",
+              "label": "Лого",
+              "required": false
+            },
+            {
+              "key": "profileCoverImages",
+              "kind": "file_list",
+              "label": "Cover зураг",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "certificateAddress",
+          "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+          "fields": [
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateCity",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateDistrict",
+              "location": "district",
+              "label": "Дүүрэг / Сум"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateKhoroo",
+              "location": "khoroo",
+              "label": "Хороо / Баг"
+            }
+          ]
+        },
+        {
+          "key": "activityAddress",
+          "title": "Үйл ажиллагаа эрхлэх хаяг",
+          "fields": [
+            {
+              "kind": "select",
+              "required": false,
+              "key": "city",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "key": "district",
+              "location": "district",
+              "label": "Дүүрэг / Сум"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "key": "khoroo",
+              "location": "khoroo",
+              "label": "Хороо / Баг"
+            }
+          ]
+        },
+        {
+          "key": "basicInformation",
+          "title": "Үндсэн мэдээлэл",
+          "fields": [
+            {
+              "key": "legalEntityName",
+              "kind": "text",
+              "label": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (монгол)",
+              "required": true
+            },
+            {
+              "key": "legalEntityNameEn",
+              "kind": "text",
+              "label": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (англи)",
+              "required": true
+            },
+            {
+              "key": "businessName",
+              "kind": "text",
+              "label": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (монгол)",
+              "required": true
+            },
+            {
+              "key": "businessNameEn",
+              "kind": "text",
+              "label": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (англи)",
+              "required": true
+            },
+            {
+              "key": "legalEntityType",
+              "kind": "checkbox_group",
+              "label": "Хуулийн этгээдийн төрөл",
+              "required": false,
+              "options": [
+                {
+                  "value": "Ан",
+                  "label": "Ан"
+                },
+                {
+                  "value": "Агнуур",
+                  "label": "Агнуур"
+                }
+              ]
+            },
+            {
+              "key": "legalEntityLawType",
+              "kind": "checkbox_group",
+              "label": "Хуулийн этгээдийн улсын бүртгэлийн тухай хуулийн 7.1 -д заасан төрөл ",
+              "required": false,
+              "options": [
+                {
+                  "value": "Нөхөрлөл /ашгийн төлөө/",
+                  "label": "Нөхөрлөл /ашгийн төлөө/"
+                },
+                {
+                  "value": "Компани",
+                  "label": "Компани"
+                },
+                {
+                  "value": "Холбоо /төрийн бус байгууллага/",
+                  "label": "Холбоо /төрийн бус байгууллага/"
+                },
+                {
+                  "value": "Сан",
+                  "label": "Сан"
+                },
+                {
+                  "value": "Хоршоо",
+                  "label": "Хоршоо"
+                },
+                {
+                  "value": "Шашны байгууллага",
+                  "label": "Шашны байгууллага"
+                },
+                {
+                  "value": "Төрийн байгууллага",
+                  "label": "Төрийн байгууллага"
+                },
+                {
+                  "value": "Улсын төсөвт үйлдвэрийн газар",
+                  "label": "Улсын төсөвт үйлдвэрийн газар"
+                },
+                {
+                  "value": "Аж ахуйн тооцоот үйлдвэрийн газар",
+                  "label": "Аж ахуйн тооцоот үйлдвэрийн газар"
+                },
+                {
+                  "value": "Байгалийн нөөцийн менежементийн нөхөрлөл",
+                  "label": "Байгалийн нөөцийн менежементийн нөхөрлөл"
+                }
+              ]
+            },
+            {
+              "key": "registrationCertificateCopy",
+              "kind": "file",
+              "label": "Улсын бүртгэлийн гэрчилгээний хуулбар (ар, өвөргүй)",
+              "required": false
+            },
+            {
+              "key": "registrationNumber",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн регистрийн дугаар  ",
+              "required": false
+            },
+            {
+              "key": "activityCode",
+              "kind": "text",
+              "label": "Улсын бүртгэлийн гэрчилгээн дээрх үйл ажиллагаа эрхлэх код",
+              "required": false
+            },
+            {
+              "key": "establishedDate",
+              "kind": "date",
+              "label": "Үүсгэн байгуулагдсан огноо",
+              "required": false
+            },
+            {
+              "key": "foreignInvestment",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Гадны хөрөнгө оруулалттай эсэх",
+              "required": true,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Тийм"
+                },
+                {
+                  "value": "No",
+                  "label": "Үгүй"
+                }
+              ]
+            },
+            {
+              "key": "country",
+              "kind": "text",
+              "label": "Улс",
+              "required": false,
+              "showWhen": {
+                "key": "foreignInvestment",
+                "value": "Yes"
+              }
+            },
+            {
+              "key": "shareholderCount",
+              "kind": "text",
+              "label": "Хувь эзэмшигчийн тоо",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "zakhirlinMedeelel",
+          "title": "Захирлын мэдээлэл",
+          "fields": [
+            {
+              "key": "ownerLastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": true
+            },
+            {
+              "key": "ownerName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": true
+            },
+            {
+              "key": "ownerPhone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": false
+            },
+            {
+              "key": "email",
+              "kind": "text",
+              "label": "Мэйл хаяг",
+              "required": false
+            },
+            {
+              "key": "profession",
+              "kind": "select",
+              "label": "Мэргэжил",
+              "required": true,
+              "options": [
+                {
+                  "value": "Аялал жуулчлал",
+                  "label": "Аялал жуулчлал"
+                },
+                {
+                  "value": "Зочлох үйлчилгээ",
+                  "label": "Зочлох үйлчилгээ"
+                },
+                {
+                  "value": "Бизнес удирдлага",
+                  "label": "Бизнес удирдлага"
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "ownerAgeRange",
+              "kind": "select",
+              "label": "Нас",
+              "required": true,
+              "options": [
+                {
+                  "value": "18-24",
+                  "label": "18-24"
+                },
+                {
+                  "value": "25-34",
+                  "label": "25-34"
+                },
+                {
+                  "value": "35-44",
+                  "label": "35-44"
+                },
+                {
+                  "value": "45-54",
+                  "label": "45-54"
+                },
+                {
+                  "value": "55-64",
+                  "label": "55-64"
+                },
+                {
+                  "value": "65-аас дээш",
+                  "label": "65-аас дээш"
+                }
+              ]
+            },
+            {
+              "key": "ownerGender",
+              "kind": "select",
+              "label": "Хүйс",
+              "required": true,
+              "options": [
+                {
+                  "value": "Эрэгтэй",
+                  "label": "Эрэгтэй"
+                },
+                {
+                  "value": "Эмэгтэй",
+                  "label": "Эмэгтэй"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan",
+          "title": "Байгууллагын цахим хуудас(АЖТХуулийн 7.2.7-д заасан)",
+          "fields": [
+            {
+              "key": "instagram",
+              "kind": "text",
+              "label": "Instagram",
+              "required": false
+            },
+            {
+              "key": "facebook",
+              "kind": "text",
+              "label": "Facebook",
+              "required": false
+            },
+            {
+              "key": "website",
+              "kind": "text",
+              "label": "Вэбсайт",
+              "required": false
+            },
+            {
+              "key": "wechat",
+              "kind": "text",
+              "label": "Wechat",
+              "required": false
+            },
+            {
+              "key": "other",
+              "kind": "text",
+              "label": "Бусад /линк холбох/",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "staff",
+          "title": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
+          "repeat": true,
+          "fields": [
+            {
+              "key": "employmentType",
+              "kind": "select",
+              "label": "Ажилтны төрөл",
+              "required": true,
+              "options": [
+                {
+                  "value": "Үндсэн ажилтан",
+                  "label": "Үндсэн ажилтан"
+                },
+                {
+                  "value": "Гэрээт ажилтан",
+                  "label": "Гэрээт ажилтан"
+                }
+              ]
+            },
+            {
+              "key": "position",
+              "kind": "text",
+              "label": "Албан тушаал",
+              "required": true
+            },
+            {
+              "key": "name",
+              "kind": "text",
+              "label": "Овог, нэр",
+              "required": false
+            },
+            {
+              "key": "profession",
+              "kind": "text",
+              "label": "Мэргэжил",
+              "required": false
+            },
+            {
+              "key": "professionalLicensePhoto",
+              "kind": "text",
+              "label": "Жолооч, тогооч, хөтөч нарын мэргэжлийн үнэмлэхний зураг",
+              "required": false
+            },
+            {
+              "key": "professionalLicenseNumber",
+              "kind": "text",
+              "label": "Мэргэжлийн үнэмлэхний дугаар",
+              "required": false
+            },
+            {
+              "key": "taxNumber",
+              "kind": "text",
+              "label": "Татвар төлөгчийн дугаар",
+              "required": false
+            },
+            {
+              "key": "years",
+              "kind": "select",
+              "label": "АЖ салбарт ажилласан жил",
+              "required": false,
+              "options": [
+                {
+                  "value": "1–2 жил",
+                  "label": "1–2 жил"
+                },
+                {
+                  "value": "3–5 жил",
+                  "label": "3–5 жил"
+                },
+                {
+                  "value": "6–10 жил",
+                  "label": "6–10 жил"
+                },
+                {
+                  "value": "10-с дээш",
+                  "label": "10-с дээш"
+                }
+              ]
+            },
+            {
+              "key": "phone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "aANIinTatvarTologchiinTodorkhoilolt",
+          "title": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
+          "fields": [
+            {
+              "key": "taxPayerCode",
+              "kind": "text",
+              "label": "Татвар төлөгчийн код ",
+              "required": false
+            },
+            {
+              "key": "taxCertificate",
+              "kind": "file",
+              "label": "Тодорхойлолт PDF",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "aANIinNdshimtgelTololtiinTodorkhoilolt",
+          "title": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
+          "fields": [
+            {
+              "key": "socialInsuranceCode",
+              "kind": "text",
+              "label": "НДШ төлөгчийн код",
+              "required": false
+            },
+            {
+              "key": "socialInsuranceEmployeeCount",
+              "kind": "text",
+              "label": "НДШ төлдөг ажилтны тоо нөхөх ",
+              "required": false
+            },
+            {
+              "key": "socialInsuranceCertificate",
+              "kind": "file",
+              "label": "Тодорхойлолт PDF",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "baiguullaginKhariutslaginDaatgal",
+          "title": "Байгууллагын хариуцлагын даатгал",
+          "fields": [
+            {
+              "key": "insuranceStartDate",
+              "kind": "date",
+              "label": "Гэрээний эхлэх хугацаа ",
+              "required": false
+            },
+            {
+              "key": "insuranceEndDate",
+              "kind": "date",
+              "label": "Гэрээний дуусах хугацаа ",
+              "required": false
+            },
+            {
+              "key": "insuranceCompany",
+              "kind": "text",
+              "label": "Даатгалын газрын нэр ",
+              "required": false
+            },
+            {
+              "key": "insuranceValuation",
+              "kind": "checkbox_group",
+              "label": "Байгууллагын даатгалын үнэлгээгий дүн ",
+              "required": false,
+              "options": [
+                {
+                  "value": "50 саяаас доош",
+                  "label": "50 саяаас доош "
+                },
+                {
+                  "value": "50-100 сая хүртэл",
+                  "label": "50-100 сая хүртэл "
+                },
+                {
+                  "value": "100 саяас дээш",
+                  "label": "100 саяас дээш "
+                }
+              ]
+            },
+            {
+              "key": "insuranceContract",
+              "kind": "text",
+              "label": "Хариуцлагын даатгалын гэрчилгээний хуулбар PDF",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "ajtkhuuliin811DZaasanTurOperatorinAjInUilchilgeeniiBaiguullaginButeegdekhuunUilchilgeenuud",
+          "title": "АЖТХуулийн 8.1.1-д заасан тур операторын АЖ-ын үйлчилгээний байгууллагын бүтээгдэхүүн, үйлчилгээнүүд",
+          "fields": [
+            {
+              "key": "activityCategory",
+              "kind": "checkbox_group",
+              "label": "АЖТХуулийн 8.1.1-д заасан тур операторын АЖ-ын үйлчилгээний байгууллагын бүтээгдэхүүн, үйлчилгээнүүд",
+              "required": false,
+              "options": [
+                {
+                  "value": "Олон улсын авиа компани",
+                  "label": "Олон улсын авиа компани"
+                },
+                {
+                  "value": "Дотоодын авиа компани",
+                  "label": "Дотоодын авиа компани"
+                },
+                {
+                  "value": "Олон улсын зочид буудлын захиалга",
+                  "label": "Олон улсын зочид буудлын захиалга"
+                },
+                {
+                  "value": "Дотоодын зочид буудлын захиалга",
+                  "label": "Дотоодын зочид буудлын захиалга"
+                },
+                {
+                  "value": "Тур оператор компаниудын аялал",
+                  "label": "Тур оператор компаниудын аялал"
+                },
+                {
+                  "value": "Жуулчны баазын захиалга",
+                  "label": "Жуулчны баазын захиалга"
+                },
+                {
+                  "value": "Галт тэрэг",
+                  "label": "Галт тэрэг"
+                },
+                {
+                  "value": "Автобус",
+                  "label": "Автобус"
+                },
+                {
+                  "value": "Зөвлөгөө",
+                  "label": "Зөвлөгөө"
+                },
+                {
+                  "value": "Тээвэр",
+                  "label": "Тээвэр"
+                },
+                {
+                  "value": "Дата сим",
+                  "label": "Дата сим"
+                },
+                {
+                  "value": "Даатгал",
+                  "label": "Даатгал"
+                },
+                {
+                  "value": "Дэн буудлын захиалга",
+                  "label": "Дэн буудлын захиалга"
+                },
+                {
+                  "value": "Гэст хаузын захиалга",
+                  "label": "Гэст хаузын захиалга"
+                },
+                {
+                  "value": "Нутгийн иргэдэд түшиглэсэн бүтээгдэхүүн, үйлчилгээ",
+                  "label": "Нутгийн иргэдэд түшиглэсэн бүтээгдэхүүн, үйлчилгээ"
+                },
+                {
+                  "value": "Гадаад худалдаа",
+                  "label": "Гадаад худалдаа"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ajmkhDGishuuneerElsekhTukhaiKhuselt",
+          "title": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+          "fields": [
+            {
+              "key": "membershipRequest",
+              "kind": "file",
+              "label": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "kholbooBarinMedeelelOgokhAjiltan",
+          "title": "Холбоо барин мэдээлэл өгөх ажилтан",
+          "fields": [
+            {
+              "key": "contactPhone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": false
+            },
+            {
+              "key": "contactName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": false
+            },
+            {
+              "key": "contactPosition",
+              "kind": "text",
+              "label": "Албан тушаал",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag",
+          "title": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+          "fields": [
+            {
+              "key": "contactEmail",
+              "kind": "text",
+              "label": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг ",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "gishuuniiTatvarTolsonBarimt",
+          "title": "Гишүүний татвар төлсөн баримт",
+          "fields": [
+            {
+              "key": "feePaidDate",
+              "kind": "date",
+              "label": "Хураамж төлсөн он, сар, өдөр",
+              "required": false
+            },
+            {
+              "key": "receipt",
+              "kind": "file",
+              "label": "Баримтаа PDF -ээр хавсаргах ",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson",
+          "title": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болхыг зөвшөөрсөн",
+          "fields": [
+            {
+              "key": "registeredBy",
+              "kind": "text",
+              "label": "Бүртгэл хийлгэсэн хүн",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "branchAssociationAnswer",
+          "title": "Салбар холбоо",
+          "leading": true,
+          "fields": [
+            {
+              "key": "branchAssociationJoin",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орох эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Орно"
+                },
+                {
+                  "value": "No",
+                  "label": "Орохгүй"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineReason",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орохгүй шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationJoin",
+                "value": "No"
+              },
+              "options": [
+                {
+                  "value": "Мэдээлэл судалж байгаа",
+                  "label": "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно."
+                },
+                {
+                  "value": "Одоогоор шаардлагагүй",
+                  "label": "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй."
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineOther",
+              "kind": "textarea",
+              "label": "Бусад шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationDeclineReason",
+                "value": "Бусад",
+                "also": {
+                  "key": "branchAssociationJoin",
+                  "value": "No"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "membershipTypeId": "tour_guide",
+      "title": "Жуулчны хөтөч, тайлбарлагч",
+      "paymentProofKey": "docMembershipFee",
+      "layout": "tabs",
+      "sections": [
+        {
+          "key": "basicInformation",
+          "title": "Үндсэн мэдээлэл",
+          "fields": [
+            {
+              "key": "lastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": false
+            },
+            {
+              "key": "firstName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": false
+            },
+            {
+              "key": "photo",
+              "kind": "file",
+              "label": "Зураг",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "yamarKhelDeerKhotochTailbarlagchKhiidegVe",
+          "title": "Ямар хэл дээр хөтөч-тайлбарлагч хийдэг вэ?",
+          "fields": [
+            {
+              "key": "guideLanguages",
+              "kind": "checkbox_group",
+              "label": "Ямар хэл дээр хөтөч-тайлбарлагч хийдэг вэ?",
+              "required": false,
+              "options": [
+                {
+                  "value": "Герман",
+                  "label": "Герман"
+                },
+                {
+                  "value": "Орос",
+                  "label": "Орос"
+                },
+                {
+                  "value": "Англи",
+                  "label": "Англи"
+                },
+                {
+                  "value": "Испани",
+                  "label": "Испани"
+                },
+                {
+                  "value": "Солонгос",
+                  "label": "Солонгос"
+                },
+                {
+                  "value": "Итали",
+                  "label": "Итали"
+                },
+                {
+                  "value": "Япон",
+                  "label": "Япон"
+                },
+                {
+                  "value": "Хятад",
+                  "label": "Хятад"
+                },
+                {
+                  "value": "Франц",
+                  "label": "Франц"
+                },
+                {
+                  "value": "Араб",
+                  "label": "Араб"
+                },
+                {
+                  "value": "Түрк",
+                  "label": "Түрк"
+                },
+                {
+                  "value": "Вьетнам",
+                  "label": "Вьетнам"
+                },
+                {
+                  "value": "Тайланд",
+                  "label": "Тайланд"
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "juulchniKhotochTailbarlagchidUnemlekhOlgokhSungakhTudgelzuulekhSergeekhKhuchinguiBolgokhBolonMergejliinUrChadvarinZereglelTogtookhJuramtaiTaniltssanEsekh",
+          "title": "Жуулчны хөтөч-тайлбарлагчид үнэмлэх олгох, сунгах, түдгэлзүүлэх, сэргээх, хүчингүй болгох болон мэргэжлийн ур чадварын зэрэглэл тогтоох журамтай танилцсан эсэх",
+          "fields": [
+            {
+              "key": "licenseRulesAcknowledged",
+              "kind": "checkbox_group",
+              "label": "Жуулчны хөтөч-тайлбарлагчид үнэмлэх олгох, сунгах, түдгэлзүүлэх, сэргээх, хүчингүй болгох болон мэргэжлийн ур чадварын зэрэглэл тогтоох журамтай танилцсан эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Тийм"
+                },
+                {
+                  "value": "No",
+                  "label": "Үгүй"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ajtkhuuliin101DZaasanAjInMergejliinDiplomniKhuulbarEsvelKhotochTailbarlagchiinSurgaltandKhamragdsanGerchilgeeniiKhuulbar",
+          "title": "АЖТХуулийн 10.1-д заасан АЖ-ын мэргэжлийн дипломны хуулбар эсвэл хөтөч-тайлбарлагчийн сургалтанд хамрагдсан гэрчилгээний хуулбар",
+          "fields": [
+            {
+              "key": "professionalLicenseNumber",
+              "kind": "text",
+              "label": "Мэргэжлийн үнэмлэхний дугаар ",
+              "required": false
+            },
+            {
+              "key": "professionalLicense",
+              "kind": "file",
+              "label": "Мэргэжлийн үнэмлэхний PDF",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "juulchniKhotochTailbarlagchaarAjillasanKhugatsaa",
+          "title": "Жуулчны хөтөч-тайлбарлагчаар ажилласан хугацаа",
+          "fields": [
+            {
+              "key": "guideExperience",
+              "kind": "checkbox_group",
+              "label": "Жуулчны хөтөч-тайлбарлагчаар ажилласан хугацаа",
+              "required": false,
+              "options": [
+                {
+                  "value": "Анхны жил",
+                  "label": "Анхны жил"
+                },
+                {
+                  "value": "1-3 жил",
+                  "label": "1-3 жил"
+                },
+                {
+                  "value": "4-6 жил",
+                  "label": "4-6 жил"
+                },
+                {
+                  "value": "7-9 жил",
+                  "label": "7-9 жил"
+                },
+                {
+                  "value": "10+ жил",
+                  "label": "10+ жил"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "juulchniKhotochTailbarlagchiinMergeshsenChiglel",
+          "title": "Жуулчны хөтөч-тайлбарлагчийн мэргэшсэн чиглэл",
+          "fields": [
+            {
+              "key": "specialization",
+              "kind": "checkbox_group",
+              "label": "Жуулчны хөтөч-тайлбарлагчийн мэргэшсэн чиглэл ",
+              "required": false,
+              "options": [
+                {
+                  "value": "Ерөнхий аяллын хөтөч",
+                  "label": "Ерөнхий аяллын хөтөч"
+                },
+                {
+                  "value": "Тусгай сонирхлын аяллын хөтөч",
+                  "label": "Тусгай сонирхлын аяллын хөтөч"
+                },
+                {
+                  "value": "Орон нутгийн хөтөч",
+                  "label": "Орон нутгийн хөтөч"
+                }
+              ]
+            },
+            {
+              "key": "citizenIdCopy",
+              "kind": "file",
+              "label": "Иргэний үнэмлэхний хуулбар: (ар/өвөргүй)",
+              "required": false
+            },
+            {
+              "key": "phone",
+              "kind": "text",
+              "label": "Холбоо барих утасны дугаар",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "ajliinBair",
+          "title": "Ажлын байр",
+          "fields": [
+            {
+              "key": "notSeekingJob",
+              "kind": "boolean",
+              "label": "Ажил хайхгүй байгаа",
+              "required": false
+            },
+            {
+              "key": "showOnWeb",
+              "kind": "boolean",
+              "label": "Вэб дээр харуулах",
+              "required": false,
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "key": "burtgeliinKhelber",
+          "title": "Бүртгэлийн хэлбэр",
+          "fields": [
+            {
+              "key": "guideRegistrationOption",
+              "kind": "select",
+              "label": "Аялал жуулчлалын тухай хуульд заасны дагуу Жуулчны хөтөч-тайлбарлагч нь Аялал жуулчлалын мэргэжлийн холбоо НЭЗХЭ (АЖМХ)-д бүртгүүлэх бөгөөд доорх хэлбэрээс өөрт тохирохыг сонгоно уу.",
+              "required": true,
+              "options": [
+                {
+                  "value": "Мэргэжлийн үнэмлэхний шалгалт",
+                  "label": "Сонголт 1: Мэргэжлийн үнэмлэх авах шалгалтад орох бол {fee} төгрөг, бүртгэлийн хураамж уг дүнд багтсан",
+                  "fee": {
+                    "key": "tour_guide_license_exam",
+                    "title": "үнэмлэхний шалгалт",
+                    "defaultAmount": 150000
+                  }
+                },
+                {
+                  "value": "Гишүүн хөтөч",
+                  "label": "Сонголт 2: АЖМХ-ны гишүүн хөтөч болох бол {fee} төгрөг. Мөн тодорхой сургалтад үнэ төлбөргүй, хөнгөлөлттэй хамрагдана.",
+                  "fee": {
+                    "key": "tour_guide",
+                    "title": "гишүүн хөтөч",
+                    "defaultAmount": 300000
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "tolboriinBarimt",
+          "title": "Төлбөрийн баримт",
+          "fields": [
+            {
+              "key": "docMembershipFee",
+              "kind": "file",
+              "label": "Бүртгэлийн аль нөхцөлийг сонгосон байхаас шалтгаалан тохирох хураамжийг доорх дансанд шилжүүлж баримтыг хавсаргана уу.  ",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "branchAssociationAnswer",
+          "title": "Салбар холбоо",
+          "leading": true,
+          "fields": [
+            {
+              "key": "branchAssociationJoin",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орох эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Орно"
+                },
+                {
+                  "value": "No",
+                  "label": "Орохгүй"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineReason",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орохгүй шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationJoin",
+                "value": "No"
+              },
+              "options": [
+                {
+                  "value": "Мэдээлэл судалж байгаа",
+                  "label": "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно."
+                },
+                {
+                  "value": "Одоогоор шаардлагагүй",
+                  "label": "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй."
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineOther",
+              "kind": "textarea",
+              "label": "Бусад шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationDeclineReason",
+                "value": "Бусад",
+                "also": {
+                  "key": "branchAssociationJoin",
+                  "value": "No"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "membershipTypeId": "teacher",
+      "title": "Багш, судлаачид",
+      "layout": "tabs",
+      "sections": [
+        {
+          "key": "basicInformation",
+          "title": "Үндсэн мэдээлэл",
+          "fields": [
+            {
+              "key": "lastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": false
+            },
+            {
+              "key": "firstName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": false
+            },
+            {
+              "key": "gender",
+              "kind": "checkbox_group",
+              "label": "Хүйс",
+              "required": false,
+              "options": [
+                {
+                  "value": "Male",
+                  "label": "Эрэгтэй"
+                },
+                {
+                  "value": "Female",
+                  "label": "Эмэгтэй"
+                }
+              ]
+            },
+            {
+              "key": "phoneNumber",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": false
+            },
+            {
+              "key": "email",
+              "kind": "text",
+              "label": "Имэйл хаяг ",
+              "required": false
+            },
+            {
+              "key": "profilePicture",
+              "kind": "file",
+              "label": "Пропайл зураг ",
+              "required": false
+            },
+            {
+              "key": "publicBio",
+              "kind": "textarea",
+              "label": "Сайтад нийтлэх товч танилцулга (Өөрийн танилцуулга 100 үгэнд багтаана уу.)",
+              "required": false
+            },
+            {
+              "key": "educationInstitutionType",
+              "kind": "multiselect",
+              "label": "Боловсролын байгууллагын төрөл",
+              "required": false,
+              "options": [
+                {
+                  "value": "ИС",
+                  "label": "ИС"
+                },
+                {
+                  "value": "ДС",
+                  "label": "ДС"
+                },
+                {
+                  "value": "Политехник коллеж",
+                  "label": "Политехник коллеж"
+                },
+                {
+                  "value": "Мэргэжлийн боловсролын сургууль",
+                  "label": "Мэргэжлийн боловсролын сургууль"
+                },
+                {
+                  "value": "Сургалтын төв",
+                  "label": "Сургалтын төв "
+                }
+              ]
+            },
+            {
+              "key": "currentOrganization",
+              "kind": "text",
+              "label": "Одоогийн ажиллаж буй байгууллага",
+              "required": false
+            },
+            {
+              "key": "position",
+              "kind": "text",
+              "label": "Албан тушаал",
+              "required": false
+            },
+            {
+              "key": "teachingField",
+              "kind": "textarea",
+              "label": "Заадаг хичээл / мэргэжлийн чиглэл",
+              "required": false
+            },
+            {
+              "key": "educationDegree",
+              "kind": "text",
+              "label": "Боловсролын зэрэг",
+              "required": false
+            },
+            {
+              "key": "yearsOfExperience",
+              "kind": "text",
+              "label": "Мэргэжлээрээ ажилласан жил",
+              "required": false
+            },
+            {
+              "key": "researchField",
+              "kind": "textarea",
+              "label": "Судалгааны чиглэл",
+              "required": false
+            },
+            {
+              "key": "consultingField",
+              "kind": "textarea",
+              "label": "Сургалт, зөвлөх үйлчилгээ үзүүлэх чиглэл",
+              "required": false
+            },
+            {
+              "key": "languages",
+              "kind": "multiselect",
+              "label": "Гадаад хэлний мэдлэг",
+              "required": false,
+              "options": [
+                {
+                  "value": "Герман",
+                  "label": "Герман"
+                },
+                {
+                  "value": "Орос",
+                  "label": "Орос"
+                },
+                {
+                  "value": "Англи",
+                  "label": "Англи"
+                },
+                {
+                  "value": "Испани",
+                  "label": "Испани"
+                },
+                {
+                  "value": "Солонгос",
+                  "label": "Солонгос"
+                },
+                {
+                  "value": "Итали",
+                  "label": "Итали"
+                },
+                {
+                  "value": "Япон",
+                  "label": "Япон"
+                },
+                {
+                  "value": "Хятад",
+                  "label": "Хятад"
+                },
+                {
+                  "value": "Франц",
+                  "label": "Франц"
+                },
+                {
+                  "value": "Араб",
+                  "label": "Араб"
+                },
+                {
+                  "value": "Түрк",
+                  "label": "Түрк"
+                },
+                {
+                  "value": "Вьетнам",
+                  "label": "Вьетнам"
+                },
+                {
+                  "value": "Тайланд",
+                  "label": "Тайланд"
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад .............."
+                }
+              ]
+            },
+            {
+              "key": "projects",
+              "kind": "textarea",
+              "label": "Оролцсон төсөл, хөтөлбөр",
+              "required": false
+            },
+            {
+              "key": "awards",
+              "kind": "textarea",
+              "label": "Авсан шагнал, урамшуулал",
+              "required": false
+            },
+            {
+              "key": "publications",
+              "kind": "textarea",
+              "label": "Хэвлүүлсэн судалгааны өгүүлэл, ном, гарын авлага",
+              "required": false
+            },
+            {
+              "key": "eventExperience",
+              "kind": "textarea",
+              "label": "Олон улсын болон дотоодын арга хэмжээнд оролцсон туршлага",
+              "required": false
+            },
+            {
+              "key": "educationContribution",
+              "kind": "textarea",
+              "label": "Боловсролын салбарт оруулсан хувь нэмэр",
+              "required": false
+            },
+            {
+              "key": "organizationMemberships",
+              "kind": "textarea",
+              "label": "Олон нийтийн байгууллагийн гишүүнчлэл",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "branchAssociationAnswer",
+          "title": "Салбар холбоо",
+          "leading": true,
+          "fields": [
+            {
+              "key": "branchAssociationJoin",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орох эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Орно"
+                },
+                {
+                  "value": "No",
+                  "label": "Орохгүй"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineReason",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орохгүй шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationJoin",
+                "value": "No"
+              },
+              "options": [
+                {
+                  "value": "Мэдээлэл судалж байгаа",
+                  "label": "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно."
+                },
+                {
+                  "value": "Одоогоор шаардлагагүй",
+                  "label": "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй."
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineOther",
+              "kind": "textarea",
+              "label": "Бусад шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationDeclineReason",
+                "value": "Бусад",
+                "also": {
+                  "key": "branchAssociationJoin",
+                  "value": "No"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "membershipTypeId": "tourism_service_org",
+      "title": "Аялал жуулчлалын үйлчилгээний байгууллага",
+      "description": "Гишүүний татвар: 1,200,000 ₮ / жил",
+      "paymentProofKey": "docMembershipFee",
+      "activityCategoryKey": "orgCategories",
+      "layout": "tabs",
+      "sections": [
+        {
+          "key": "profile",
+          "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+          "fields": [
+            {
+              "key": "profileBusinessNameEn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (англи)",
+              "required": true
+            },
+            {
+              "key": "profileBusinessNameMn",
+              "kind": "text",
+              "label": "Хуулийн этгээдийн нэр (монгол)",
+              "required": true
+            },
+            {
+              "key": "profilePhone",
+              "kind": "text",
+              "label": "Утас",
+              "required": true
+            },
+            {
+              "key": "profileEmail",
+              "kind": "text",
+              "label": "И-мэйл",
+              "required": true
+            },
+            {
+              "key": "profileWebsite",
+              "kind": "text",
+              "label": "Вэбсайт",
+              "required": false
+            },
+            {
+              "key": "profileAddress",
+              "kind": "text",
+              "label": "Хаяг",
+              "required": false
+            },
+            {
+              "key": "profileCertificateNo",
+              "kind": "text",
+              "label": "Гэрчилгээний дугаар",
+              "required": false
+            },
+            {
+              "key": "profileDomain",
+              "kind": "text",
+              "label": "Домэйн",
+              "required": false
+            },
+            {
+              "key": "profileBundleId",
+              "kind": "text",
+              "label": "Багц",
+              "required": false
+            },
+            {
+              "key": "profileBundleTitle",
+              "kind": "text",
+              "label": "Багцын гарчиг",
+              "required": false
+            },
+            {
+              "key": "profileBundleType",
+              "kind": "text",
+              "label": "Багцын төрөл",
+              "required": false
+            },
+            {
+              "key": "profileBundleName",
+              "kind": "text",
+              "label": "Багцын нэр",
+              "required": false
+            },
+            {
+              "key": "profileBundleDescription",
+              "kind": "text",
+              "label": "Багцын тайлбар",
+              "required": false
+            },
+            {
+              "key": "profileIsActive",
+              "kind": "boolean",
+              "label": "Идэвхтэй",
+              "required": false
+            },
+            {
+              "key": "profileIcon",
+              "kind": "file",
+              "label": "Лого",
+              "required": false
+            },
+            {
+              "key": "profileCoverImages",
+              "kind": "file_list",
+              "label": "Cover зураг",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "certificateAddress",
+          "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+          "fields": [
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateCity",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateDistrict",
+              "location": "district",
+              "label": "Дүүрэг / Сум"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "locationPrefix": "certificate",
+              "key": "certificateKhoroo",
+              "location": "khoroo",
+              "label": "Хороо / Баг"
+            }
+          ]
+        },
+        {
+          "key": "activityAddress",
+          "title": "Үйл ажиллагаа эрхлэх хаяг",
+          "fields": [
+            {
+              "kind": "select",
+              "required": false,
+              "key": "city",
+              "location": "cityOrAimag",
+              "label": "Хот / Аймаг"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "key": "district",
+              "location": "district",
+              "label": "Дүүрэг / Сум"
+            },
+            {
+              "kind": "select",
+              "required": false,
+              "key": "khoroo",
+              "location": "khoroo",
+              "label": "Хороо / Баг"
+            }
+          ]
+        },
+        {
+          "key": "orgBase",
+          "title": "Байгууллагын үндсэн мэдээлэл",
+          "fields": [
+            {
+              "key": "orgName",
+              "kind": "text",
+              "label": "Байгууллагын нэр",
+              "required": true
+            },
+            {
+              "key": "registrationNumber",
+              "kind": "text",
+              "label": "Регистрийн дугаар",
+              "required": true
+            },
+            {
+              "key": "activityStartedAt",
+              "kind": "date",
+              "label": "Үйл ажиллагаа эрхэлж эхэлсэн огноо",
+              "required": false
+            },
+            {
+              "key": "hasForeignInvestment",
+              "kind": "boolean",
+              "radio": true,
+              "label": "Гадны хөрөнгө оруулалттай эсэх",
+              "required": false
+            },
+            {
+              "key": "country",
+              "kind": "text",
+              "label": "Улс",
+              "required": false,
+              "showWhen": {
+                "key": "hasForeignInvestment",
+                "value": true
+              }
+            },
+            {
+              "key": "businessNameEn",
+              "kind": "text",
+              "label": "Бизнесийн үйл ажиллагаа эрхэлдэг нэр",
+              "required": false
+            },
+            {
+              "key": "businessAddress",
+              "kind": "textarea",
+              "label": "Үйл ажиллагаа эрхэлж буй хаяг",
+              "required": true
+            },
+            {
+              "key": "managementInfo",
+              "kind": "textarea",
+              "label": "Удирдлагын мэдээлэл",
+              "required": true
+            },
+            {
+              "key": "capacity",
+              "kind": "text",
+              "label": "Хүчин чадал (өрөө, орны тоо)",
+              "required": false
+            },
+            {
+              "key": "extraServices",
+              "kind": "textarea",
+              "label": "Нэмэлт үйлчилгээ",
+              "required": false
+            },
+            {
+              "key": "contactChannels",
+              "kind": "text",
+              "label": "Захиалга/мэдээллийн холбоос",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "orgCategories",
+          "title": "Байгууллагын төрөл",
+          "fields": [
+            {
+              "key": "orgCategories",
+              "kind": "checkbox_group",
+              "label": "Төрөл",
+              "required": true,
+              "options": [
+                {
+                  "value": "hotel",
+                  "label": "Зочид буудал (Hotel)"
+                },
+                {
+                  "value": "resort",
+                  "label": "Ресорт (Resort)"
+                },
+                {
+                  "value": "lodge",
+                  "label": "Лож (Lodge)"
+                },
+                {
+                  "value": "tourist_base",
+                  "label": "Жуулчны бааз"
+                },
+                {
+                  "value": "resort_area",
+                  "label": "Амралтын газар"
+                },
+                {
+                  "value": "inn",
+                  "label": "Дэн буудал"
+                },
+                {
+                  "value": "guest_house",
+                  "label": "Гэст хаус (Guest House)"
+                },
+                {
+                  "value": "transport",
+                  "label": "Тээвэр"
+                },
+                {
+                  "value": "food_production",
+                  "label": "Хоол үйлдвэрлэл"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "monthsOpen",
+          "title": "Ажилладаг сарууд",
+          "fields": [
+            {
+              "key": "openMonths",
+              "kind": "multiselect",
+              "label": "Сар",
+              "required": false,
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1 сар"
+                },
+                {
+                  "value": "2",
+                  "label": "2 сар"
+                },
+                {
+                  "value": "3",
+                  "label": "3 сар"
+                },
+                {
+                  "value": "4",
+                  "label": "4 сар"
+                },
+                {
+                  "value": "5",
+                  "label": "5 сар"
+                },
+                {
+                  "value": "6",
+                  "label": "6 сар"
+                },
+                {
+                  "value": "7",
+                  "label": "7 сар"
+                },
+                {
+                  "value": "8",
+                  "label": "8 сар"
+                },
+                {
+                  "value": "9",
+                  "label": "9 сар"
+                },
+                {
+                  "value": "10",
+                  "label": "10 сар"
+                },
+                {
+                  "value": "11",
+                  "label": "11 сар"
+                },
+                {
+                  "value": "12",
+                  "label": "12 сар"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ethics",
+          "title": "Аялал жуулчлалын ёс зүйн дүрэм",
+          "fields": [
+            {
+              "key": "ethicsAcknowledged",
+              "kind": "boolean",
+              "label": "Ёс зүйн дүрэмтэй танилцсан",
+              "required": true,
+              "acknowledgment": true
+            }
+          ]
+        },
+        {
+          "key": "documents",
+          "title": "Байршуулах баримт бичгүүд",
+          "fields": [
+            {
+              "key": "docRegistration",
+              "kind": "file",
+              "label": "Улсын бүртгэлийн гэрчилгээний хуулбар",
+              "required": false
+            },
+            {
+              "key": "docLogo",
+              "kind": "file",
+              "label": "Байгууллагын лого",
+              "required": false
+            },
+            {
+              "key": "docTax",
+              "kind": "file",
+              "label": "Татвар төлөгчийн тодорхойлолт",
+              "required": false
+            },
+            {
+              "key": "docSocialInsurance",
+              "kind": "file",
+              "label": "А.А.Н.Б-ын нийгмийн даатгалын шимтгэл төлөлтийн тодорхойлолт",
+              "required": false
+            },
+            {
+              "key": "docStarRating",
+              "kind": "file",
+              "label": "Одны зэрэглэл / Тохирлын гэрчилгээний хуулбар",
+              "required": false
+            },
+            {
+              "key": "docMembershipRequest",
+              "kind": "file",
+              "label": "АЖМХ-д гишүүнээр элсэх хүсэлт",
+              "required": false
+            },
+            {
+              "key": "docMembershipFee",
+              "kind": "file",
+              "label": "Гишүүний татвар төлсөн баримт",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "contact",
+          "title": "Холбоо барих мэдээлэл",
+          "fields": [
+            {
+              "key": "contactPhone",
+              "kind": "text",
+              "label": "Холбоо барих утас",
+              "required": true
+            },
+            {
+              "key": "contactEmail",
+              "kind": "text",
+              "label": "И-мэйл хаяг",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "branchAssociationAnswer",
+          "title": "Салбар холбоо",
+          "leading": true,
+          "fields": [
+            {
+              "key": "branchAssociationJoin",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орох эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Орно"
+                },
+                {
+                  "value": "No",
+                  "label": "Орохгүй"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineReason",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орохгүй шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationJoin",
+                "value": "No"
+              },
+              "options": [
+                {
+                  "value": "Мэдээлэл судалж байгаа",
+                  "label": "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно."
+                },
+                {
+                  "value": "Одоогоор шаардлагагүй",
+                  "label": "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй."
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineOther",
+              "kind": "textarea",
+              "label": "Бусад шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationDeclineReason",
+                "value": "Бусад",
+                "also": {
+                  "key": "branchAssociationJoin",
+                  "value": "No"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "membershipTypeId": "tourist_transport_driver",
+      "title": "Жуулчин тээврийн жолооч",
+      "description": "Гишүүний татвар: 300,000 ₮",
+      "paymentProofKey": "docMembershipFee",
+      "layout": "tabs",
+      "sections": [
+        {
+          "key": "personal",
+          "title": "Хувийн мэдээлэл",
+          "fields": [
+            {
+              "key": "lastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": true
+            },
+            {
+              "key": "firstName",
+              "kind": "text",
+              "label": "Нэр",
+              "required": true
+            },
+            {
+              "key": "contactPhone",
+              "kind": "text",
+              "label": "Утасны дугаар",
+              "required": true
+            },
+            {
+              "key": "bloodType",
+              "kind": "select",
+              "label": "Цусны бүлэг",
+              "required": true,
+              "options": [
+                {
+                  "value": "o",
+                  "label": "I бүлэг (O)"
+                },
+                {
+                  "value": "a",
+                  "label": "II бүлэг (A)"
+                },
+                {
+                  "value": "b",
+                  "label": "III бүлэг (B)"
+                },
+                {
+                  "value": "ab",
+                  "label": "IV бүлэг (AB)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "vehicle",
+          "title": "Тээврийн хэрэгслийн мэдээлэл",
+          "fields": [
+            {
+              "key": "vehicleMakeType",
+              "kind": "select",
+              "label": "Авто машины марк / төрөл",
+              "required": false,
+              "options": [
+                {
+                  "value": "suv",
+                  "label": "Жийп (Ланд/Лексус/Прадо гэх мэт)"
+                },
+                {
+                  "value": "van",
+                  "label": "Пургон"
+                },
+                {
+                  "value": "delica",
+                  "label": "Делика"
+                },
+                {
+                  "value": "starex",
+                  "label": "Старекс"
+                },
+                {
+                  "value": "hiace",
+                  "label": "Тоёото Хайс"
+                },
+                {
+                  "value": "alphard",
+                  "label": "Альфард"
+                },
+                {
+                  "value": "other",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "vehicleYear",
+              "kind": "text",
+              "label": "Үйлдвэрлэсэн он",
+              "required": false
+            },
+            {
+              "key": "steeringPosition",
+              "kind": "select",
+              "label": "Хүрдний байрлал",
+              "required": false,
+              "options": [
+                {
+                  "value": "right",
+                  "label": "Баруун (Right-hand drive)"
+                },
+                {
+                  "value": "left",
+                  "label": "Зүүн (Left-hand drive)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "experience",
+          "title": "Мэргэжлийн туршлага",
+          "fields": [
+            {
+              "key": "touristDrivingYears",
+              "kind": "select",
+              "label": "Жуулчин тээвэрт явсан жил",
+              "required": false,
+              "options": [
+                {
+                  "value": "1_3",
+                  "label": "1-3 жил"
+                },
+                {
+                  "value": "3_6",
+                  "label": "3-6 жил"
+                },
+                {
+                  "value": "6_9",
+                  "label": "6-9 жил"
+                },
+                {
+                  "value": "9_12",
+                  "label": "9-12 жил"
+                },
+                {
+                  "value": "12_plus",
+                  "label": "12-оос дээш"
+                }
+              ]
+            },
+            {
+              "key": "tourOperatorNames",
+              "kind": "textarea",
+              "label": "Харьяалагддаг тур оператор компанийн нэрс",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "documents",
+          "title": "Байршуулах баримт бичгүүд",
+          "fields": [
+            {
+              "key": "docPhoto",
+              "kind": "file",
+              "label": "Зураг (профайл зураг)",
+              "required": false
+            },
+            {
+              "key": "docTrainingCertificate",
+              "kind": "file",
+              "label": "Сургалтын сертификат",
+              "required": false
+            },
+            {
+              "key": "docVehicleRegistration",
+              "kind": "file",
+              "label": "Тээврийн хэрэгслийн гэрчилгээ",
+              "required": false
+            },
+            {
+              "key": "docRegularLicense",
+              "kind": "file",
+              "label": "Энгийн жолооны үнэмлэх",
+              "required": false
+            },
+            {
+              "key": "docProfessionalLicense",
+              "kind": "file",
+              "label": "Мэргэшсэн жолооны үнэмлэх",
+              "required": false
+            },
+            {
+              "key": "docOperatorStatement",
+              "kind": "file",
+              "label": "Тур оператор компанийн тодорхойлолт",
+              "required": false
+            },
+            {
+              "key": "docMembershipFee",
+              "kind": "file",
+              "label": "Гишүүний татвар төлсөн баримт",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "ajliinBair",
+          "title": "Ажлын байр",
+          "fields": [
+            {
+              "key": "notSeekingJob",
+              "kind": "boolean",
+              "label": "Ажил хайхгүй байгаа",
+              "required": false
+            },
+            {
+              "key": "showOnWeb",
+              "kind": "boolean",
+              "label": "Вэб дээр харуулах",
+              "required": false,
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "key": "branchAssociationAnswer",
+          "title": "Салбар холбоо",
+          "leading": true,
+          "fields": [
+            {
+              "key": "branchAssociationJoin",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орох эсэх",
+              "required": false,
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Орно"
+                },
+                {
+                  "value": "No",
+                  "label": "Орохгүй"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineReason",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Салбар холбоонд орохгүй шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationJoin",
+                "value": "No"
+              },
+              "options": [
+                {
+                  "value": "Мэдээлэл судалж байгаа",
+                  "label": "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно."
+                },
+                {
+                  "value": "Одоогоор шаардлагагүй",
+                  "label": "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй."
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "branchAssociationDeclineOther",
+              "kind": "textarea",
+              "label": "Бусад шалтгаан",
+              "required": false,
+              "showWhen": {
+                "key": "branchAssociationDeclineReason",
+                "value": "Бусад",
+                "also": {
+                  "key": "branchAssociationJoin",
+                  "value": "No"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "capital": "Улаанбаатар",
+  "aimags": [
+    "Архангай",
+    "Баян-Өлгий",
+    "Баянхонгор",
+    "Булган",
+    "Говь-Алтай",
+    "Говьсүмбэр",
+    "Дархан-Уул",
+    "Дорноговь",
+    "Дорнод",
+    "Дундговь",
+    "Завхан",
+    "Орхон",
+    "Сэлэнгэ",
+    "Сүхбаатар",
+    "Төв",
+    "Увс",
+    "Ховд",
+    "Хэнтий",
+    "Хөвсгөл",
+    "Өвөрхангай",
+    "Өмнөговь"
+  ],
+  "districts": {
+    "Улаанбаатар": [
+      "Багануур дүүрэг",
+      "Багахангай дүүрэг",
+      "Баянгол дүүрэг",
+      "Баянзүрх дүүрэг",
+      "Налайх дүүрэг",
+      "Сонгинохайрхан дүүрэг",
+      "Сүхбаатар дүүрэг",
+      "Хан-Уул дүүрэг",
+      "Чингэлтэй дүүрэг"
+    ],
+    "Архангай": [
+      "Батцэнгэл",
+      "Булган",
+      "Жаргалант",
+      "Их тамир",
+      "Тариат",
+      "Төвшрүүлэх",
+      "Хайрхан",
+      "Хангай",
+      "Хашаат",
+      "Хотонт",
+      "Цахир",
+      "Цэнхэр",
+      "Цэцэрлэг",
+      "Чулуут",
+      "Эрдэнэбулган",
+      "Эрдэнэмандал",
+      "Өлгийнуур",
+      "Өлзийт",
+      "Өндөр-Улаан"
+    ],
+    "Баян-Өлгий": [
+      "Алтай",
+      "Алтанцөгц",
+      "Баяннуур",
+      "Бугат",
+      "Булган",
+      "Буянт",
+      "Дэлүүн",
+      "Ногооннуур",
+      "Сагсай",
+      "Толбо",
+      "Улаанхус",
+      "Цэнгэл",
+      "Өлгий"
+    ],
+    "Баянхонгор": [
+      "Баацагаан",
+      "Баян-Овоо",
+      "Баян-Өндөр",
+      "Баянбулаг",
+      "Баянговь",
+      "Баянлиг",
+      "Баянхонгор",
+      "Баянцагаан",
+      "Богд",
+      "Бууцагаан",
+      "Бөмбөгөр",
+      "Галуут",
+      "Гурванбулаг",
+      "Жаргалант",
+      "Жинст",
+      "Заг",
+      "Хүрээмарал",
+      "Шинэжинст",
+      "Эрдэнэцогт",
+      "Өлзийт"
+    ],
+    "Булган": [
+      "Баян-Агт",
+      "Баяннуур",
+      "Бугат",
+      "Булган",
+      "Бүрэгхангай",
+      "Гурванбулаг",
+      "Дашинчилэн",
+      "Могод",
+      "Орхон",
+      "Рашаант",
+      "Сайхан",
+      "Сэлэнгэ",
+      "Тэшиг",
+      "Хангал",
+      "Хишиг-Өндөр",
+      "Хутаг-Өндөр"
+    ],
+    "Говь-Алтай": [
+      "Алтай",
+      "Баян-Уул",
+      "Бигэр",
+      "Бугат",
+      "Дарви",
+      "Дэлгэр",
+      "Есөнбулаг",
+      "Жаргалан",
+      "Тайшир",
+      "Тонхил",
+      "Төгрөг",
+      "Халиун",
+      "Хөхморьт",
+      "Цогт",
+      "Цээл",
+      "Чандмань",
+      "Шарга",
+      "Эрдэнэ"
+    ],
+    "Говьсүмбэр": ["Баянтал", "Сүмбэр", "Шивээговь"],
+    "Дархан-Уул": ["Дархан", "Орхон", "Хонгор", "Шарын гол"],
+    "Дорноговь": [
+      "Айраг",
+      "Алтанширээ",
+      "Даланжаргалан",
+      "Дэлгэрэх",
+      "Замын-Үүд",
+      "Иххэт",
+      "Мандах",
+      "Сайншанд",
+      "Сайхандулаан",
+      "Улаанбадрах",
+      "Хатанбулаг",
+      "Хөвсгөл",
+      "Эрдэнэ",
+      "Өргөн"
+    ],
+    "Дорнод": [
+      "Баян-Уул",
+      "Баяндун",
+      "Баянтүмэн",
+      "Булган",
+      "Гурванзагал",
+      "Дашбалбар",
+      "Матад",
+      "Сэргэлэн",
+      "Халхгол",
+      "Хэрлэн",
+      "Хөлөнбуйр",
+      "Цагаан-Овоо",
+      "Чойбалсан",
+      "Чулуунхороот"
+    ],
+    "Дундговь": [
+      "Адаацаг",
+      "Баянжаргалан",
+      "Говьугтаал",
+      "Гурвансайхан",
+      "Дэлгэрхангай",
+      "Дэлгэрцогт",
+      "Дэрэн",
+      "Луус",
+      "Сайнцагаан",
+      "Сайхан-Овоо",
+      "Хулд",
+      "Цагаандэлгэр",
+      "Эрдэнэдалай",
+      "Өлзийт",
+      "Өндөршил"
+    ],
+    "Завхан": [
+      "Алдархаан",
+      "Асгат",
+      "Баянтэс",
+      "Баянхайрхан",
+      "Дөрвөлжин",
+      "Завханмандал",
+      "Идэр",
+      "Их-Уул",
+      "Нөмрөг",
+      "Отгон",
+      "Сантмаргац",
+      "Сонгино",
+      "Тосонцэнгэл",
+      "Тэлмэн",
+      "Тэс",
+      "Түдэвтэй",
+      "Улиастай",
+      "Ургамал",
+      "Цагаанхайрхан",
+      "Цагаанчулуут",
+      "Цэцэн-Уул",
+      "Шилүүстэй",
+      "Эрдэнэхайрхан",
+      "Яруу"
+    ],
+    "Орхон": ["Баян-Өндөр", "Жаргалант"],
+    "Сэлэнгэ": [
+      "Алтанбулаг",
+      "Баруунбүрэн",
+      "Баянгол",
+      "Ерөө",
+      "Жавхлант",
+      "Зүүнбүрэн",
+      "Мандал",
+      "Орхон",
+      "Орхонтуул",
+      "Сайхан",
+      "Сант",
+      "Сүхбаатар",
+      "Түшиг",
+      "Хушаат",
+      "Хүдэр",
+      "Цагааннуур",
+      "Шаамар"
+    ],
+    "Сүхбаатар": [
+      "Асгат",
+      "Баруун-Урт",
+      "Баяндэлгэр",
+      "Дарьганга",
+      "Мөнххаан",
+      "Наран",
+      "Онгон",
+      "Сүхбаатар",
+      "Түвшинширээ",
+      "Түмэнцогт",
+      "Уулбаян",
+      "Халзан",
+      "Эрдэнэцагаан"
+    ],
+    "Төв": [
+      "Алтанбулаг",
+      "Аргалант",
+      "Архуст",
+      "Батсүмбэр",
+      "Баян",
+      "Баян-Өнжүүл",
+      "Баяндэлгэр",
+      "Баянжаргалан",
+      "Баянхангай",
+      "Баянцагаан",
+      "Баянцогт",
+      "Баянчандмань",
+      "Борнуур",
+      "Бүрэн",
+      "Дэлгэрхаан",
+      "Жаргалант",
+      "Заамар",
+      "Зуунмод",
+      "Лүн",
+      "Мөнгөнморьт",
+      "Сэргэлэн",
+      "Сүмбэр",
+      "Угтаалцайдам",
+      "Цээл",
+      "Эрдэнэ",
+      "Эрдэнэсант",
+      "Өндөрширээт"
+    ],
+    "Увс": [
+      "Баруунтуруун",
+      "Бөхмөрөн",
+      "Давст",
+      "Завхан",
+      "Зүүнговь",
+      "Зүүнхангай",
+      "Малчин",
+      "Наранбулаг",
+      "Сагил",
+      "Тариалан",
+      "Тэс",
+      "Түргэн",
+      "Улаангом",
+      "Ховд",
+      "Хяргас",
+      "Цагаанхайрхан",
+      "Өлгий",
+      "Өмнөговь",
+      "Өндөрхангай"
+    ],
+    "Ховд": [
+      "Алтай",
+      "Булган",
+      "Буянт",
+      "Дарви",
+      "Дуут",
+      "Дөргөн",
+      "Жаргалант",
+      "Зэрэг",
+      "Манхан",
+      "Мянгад",
+      "Мөнххайрхан",
+      "Мөст",
+      "Ховд",
+      "Цэцэг",
+      "Чандмань",
+      "Эрдэнэбүрэн",
+      "Үенч"
+    ],
+    "Хэнтий": [
+      "Батноров",
+      "Батширээт",
+      "Баян-Адарга",
+      "Баян-Овоо",
+      "Баян-хутаг",
+      "Баянмөнх",
+      "Биндэр",
+      "Бор-Өндөр",
+      "Галшир",
+      "Дадал",
+      "Дархан",
+      "Дэлгэрхаан",
+      "Жаргалтхаан",
+      "Мөрөн",
+      "Норовлин",
+      "Хэрлэн",
+      "Цэнхэрмандал",
+      "Өмнөдэлгэр"
+    ],
+    "Хөвсгөл": [
+      "Алаг-Эрдэнэ",
+      "Арбулаг",
+      "Баянзүрх",
+      "Бүрэнтогтох",
+      "Галт",
+      "Жаргалант",
+      "Их-Уул",
+      "Мөрөн",
+      "Рашаант",
+      "Рэнчинлхүмбэ",
+      "Тариалан",
+      "Тосонцэнгэл",
+      "Түнэл",
+      "Төмөрбулаг",
+      "Улаан-Уул",
+      "Ханх",
+      "Хатгал",
+      "Цагаан-Уул",
+      "Цагаан-Үүр",
+      "Цагааннуур",
+      "Цэцэрлэг",
+      "Чадмань-Өндөр",
+      "Шинэ-Идэр",
+      "Эрдэнэбулган"
+    ],
+    "Өвөрхангай": [
+      "Арвайхээр",
+      "Баруунбаян-Улаан",
+      "Бат-Өлзий",
+      "Баян-Өндөр",
+      "Баянгол",
+      "Богд",
+      "Бүрд",
+      "Гучин-Ус",
+      "Есөнзүйл",
+      "Зүүнбаян-Улаан",
+      "Нарийнтээл",
+      "Сант",
+      "Тарагт",
+      "Төгрөг",
+      "Уянга",
+      "Хайрхандулаан",
+      "Хархорин",
+      "Хужирт",
+      "Өлзийт"
+    ],
+    "Өмнөговь": [
+      "Баян-Овоо",
+      "Баяндалай",
+      "Булган",
+      "Гурвантэс",
+      "Даланзадгад",
+      "Мандал-Овоо",
+      "Манлай",
+      "Номгон",
+      "Ноён",
+      "Сэврэй",
+      "Ханбогд",
+      "Ханхонгор",
+      "Хүрмэн",
+      "Цогт-Овоо",
+      "Цогтцэций"
+    ]
+  }
+}

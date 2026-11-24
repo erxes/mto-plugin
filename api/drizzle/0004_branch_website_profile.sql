@@ -1,0 +1,1 @@
+ALTER TABLE "mto_branches" ADD COLUMN "website_profile" jsonb;

@@ -1,0 +1,2951 @@
+{
+  "layouts": {
+    "tour_operator": [
+      {
+        "key": "profile",
+        "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+        "groups": [
+          {
+            "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "section": "profile",
+            "keys": []
+          },
+          {
+            "title": "Цахим хуудас",
+            "keys": ["website", "facebook", "instagram", "wechat", "other"]
+          }
+        ]
+      },
+      {
+        "key": "organization",
+        "title": "Байгууллага",
+        "groups": [
+          {
+            "title": "Нэр",
+            "keys": ["legalEntityName", "legalEntityNameEn", "businessName", "businessNameEn"]
+          },
+          {
+            "title": "Улсын бүртгэл",
+            "keys": [
+              "legalEntityType",
+              "registrationNumber",
+              "activityCode",
+              "establishedDate",
+              "registrationCertificateCopy"
+            ]
+          },
+          {
+            "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "keys": ["certificateCity", "certificateDistrict", "certificateKhoroo"]
+          },
+          {
+            "title": "Үйл ажиллагаа эрхлэх хаяг",
+            "keys": ["city", "district", "khoroo"]
+          },
+          {
+            "title": "Хөрөнгө оруулалт",
+            "keys": ["foreignInvestment", "country", "shareholderCount"]
+          },
+          {
+            "title": "Захирал",
+            "keys": [
+              "ownerLastName",
+              "ownerName",
+              "ownerPhone",
+              "email",
+              "profession",
+              "ownerAgeRange",
+              "ownerGender"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "contact",
+        "title": "Холбоо барих",
+        "groups": [
+          {
+            "title": "Холбоо барих ажилтан",
+            "keys": ["contactName", "contactPosition", "contactPhone"]
+          }
+        ]
+      },
+      {
+        "key": "activity",
+        "title": "Үйл ажиллагаа",
+        "groups": [
+          {
+            "title": "Үйл ажиллагааны ангилал",
+            "keys": ["activityCategory", "productTypes"]
+          }
+        ]
+      },
+      {
+        "key": "staff",
+        "title": "Ажилчид",
+        "groups": [
+          {
+            "title": "Ажилчид",
+            "section": "staff",
+            "keys": []
+          }
+        ]
+      },
+      {
+        "key": "documents",
+        "title": "Баримт бичиг",
+        "groups": [
+          {
+            "title": "Татварын тодорхойлолт",
+            "keys": ["taxPayerCode", "taxCertificate"]
+          },
+          {
+            "title": "НДШ-ийн тодорхойлолт",
+            "keys": [
+              "socialInsuranceCode",
+              "socialInsuranceEmployeeCount",
+              "socialInsuranceCertificate"
+            ]
+          },
+          {
+            "title": "Хариуцлагын даатгал",
+            "keys": [
+              "liabilityInsurance",
+              "insuranceContractPeriod",
+              "insuranceValuation",
+              "insuranceContract"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "membership",
+        "title": "Гишүүнчлэл",
+        "groups": [
+          {
+            "title": "Гишүүнээр элсэх хүсэлт",
+            "keys": ["membershipRequest"]
+          },
+          {
+            "title": "Гишүүний хураамж",
+            "keys": ["feePaidDate", "receipt"]
+          },
+          {
+            "title": "Баталгаажуулалт",
+            "keys": ["registeredBy"]
+          }
+        ]
+      }
+    ],
+    "tourist_camp": [
+      {
+        "key": "profile",
+        "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+        "groups": [
+          {
+            "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "section": "profile",
+            "keys": []
+          },
+          {
+            "title": "Цахим хуудас",
+            "keys": ["website", "facebook", "instagram", "wechat", "other"]
+          }
+        ]
+      },
+      {
+        "key": "organization",
+        "title": "Байгууллага",
+        "groups": [
+          {
+            "title": "Нэр",
+            "keys": ["legalEntityName", "legalEntityNameEn", "businessName", "businessNameEn"]
+          },
+          {
+            "title": "Улсын бүртгэл",
+            "keys": [
+              "registrationNumber",
+              "activityCode",
+              "establishedDate",
+              "registrationCertificateCopy"
+            ]
+          },
+          {
+            "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "keys": ["certificateCity", "certificateDistrict", "certificateKhoroo"]
+          },
+          {
+            "title": "Үйл ажиллагаа эрхлэх хаяг",
+            "keys": ["city", "district", "khoroo"]
+          },
+          {
+            "title": "Хөрөнгө оруулалт",
+            "keys": ["foreignInvestment", "country", "shareholderCount"]
+          },
+          {
+            "title": "Захирал",
+            "keys": [
+              "ownerLastName",
+              "ownerName",
+              "ownerPhone",
+              "email",
+              "profession",
+              "ownerAgeRange",
+              "ownerGender"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "contact",
+        "title": "Холбоо барих",
+        "groups": [
+          {
+            "title": "Холбоо барих ажилтан",
+            "keys": ["contactName", "contactPosition", "contactPhone"]
+          }
+        ]
+      },
+      {
+        "key": "activity",
+        "title": "Үйл ажиллагаа",
+        "groups": [
+          {
+            "title": "Хүчин чадал",
+            "keys": ["summerCapacity", "autumnCapacity", "springCapacity", "winterCapacity"]
+          }
+        ]
+      },
+      {
+        "key": "staff",
+        "title": "Ажилчид",
+        "groups": [
+          {
+            "title": "Ажилчид",
+            "section": "staff",
+            "keys": []
+          }
+        ]
+      },
+      {
+        "key": "documents",
+        "title": "Баримт бичиг",
+        "groups": [
+          {
+            "title": "Татварын тодорхойлолт",
+            "keys": ["taxPayerCode", "taxCertificate"]
+          },
+          {
+            "title": "НДШ-ийн тодорхойлолт",
+            "keys": [
+              "socialInsuranceCode",
+              "socialInsuranceEmployeeCount",
+              "socialInsuranceCertificate"
+            ]
+          },
+          {
+            "title": "Тохирлын гэрчилгээ",
+            "keys": ["conformityCertificateNumber", "conformityCertificate"]
+          },
+          {
+            "title": "Одны зэрэглэл",
+            "keys": ["starCertificateNumber", "ratingStartDate", "ratingEndDate", "starCertificate"]
+          }
+        ]
+      },
+      {
+        "key": "membership",
+        "title": "Гишүүнчлэл",
+        "groups": [
+          {
+            "title": "Гишүүнээр элсэх хүсэлт",
+            "keys": ["membershipRequest", "contactEmail"]
+          },
+          {
+            "title": "Гишүүний хураамж",
+            "keys": ["feePaidDate", "receipt"]
+          },
+          {
+            "title": "Баталгаажуулалт",
+            "keys": ["registeredBy"]
+          }
+        ]
+      }
+    ],
+    "hotel": [
+      {
+        "key": "profile",
+        "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+        "groups": [
+          {
+            "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "section": "profile",
+            "keys": []
+          },
+          {
+            "title": "Цахим хуудас",
+            "keys": ["website", "facebook", "instagram", "wechat", "other"]
+          }
+        ]
+      },
+      {
+        "key": "organization",
+        "title": "Байгууллага",
+        "groups": [
+          {
+            "title": "Нэр",
+            "keys": ["legalEntityName", "legalEntityNameEn", "businessName", "businessNameEn"]
+          },
+          {
+            "title": "Улсын бүртгэл",
+            "keys": [
+              "registrationNumber",
+              "activityCode",
+              "establishedDate",
+              "registrationCertificateCopy"
+            ]
+          },
+          {
+            "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "keys": ["certificateCity", "certificateDistrict", "certificateKhoroo"]
+          },
+          {
+            "title": "Үйл ажиллагаа эрхлэх хаяг",
+            "keys": ["city", "district", "khoroo"]
+          },
+          {
+            "title": "Хөрөнгө оруулалт",
+            "keys": ["foreignInvestment", "country", "shareholderCount"]
+          },
+          {
+            "title": "Захирал",
+            "keys": [
+              "ownerLastName",
+              "ownerName",
+              "ownerPhone",
+              "email",
+              "profession",
+              "ownerAgeRange",
+              "ownerGender"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "contact",
+        "title": "Холбоо барих",
+        "groups": [
+          {
+            "title": "Холбоо барих ажилтан",
+            "keys": ["contactName", "contactPosition", "contactPhone"]
+          }
+        ]
+      },
+      {
+        "key": "activity",
+        "title": "Үйл ажиллагаа",
+        "groups": [
+          {
+            "title": "Хүчин чадал",
+            "keys": ["summerCapacity", "autumnCapacity", "springCapacity", "winterCapacity"]
+          }
+        ]
+      },
+      {
+        "key": "staff",
+        "title": "Ажилчид",
+        "groups": [
+          {
+            "title": "Ажилчид",
+            "section": "staff",
+            "keys": []
+          }
+        ]
+      },
+      {
+        "key": "documents",
+        "title": "Баримт бичиг",
+        "groups": [
+          {
+            "title": "Татварын тодорхойлолт",
+            "keys": ["taxPayerCode", "taxCertificate"]
+          },
+          {
+            "title": "НДШ-ийн тодорхойлолт",
+            "keys": [
+              "socialInsuranceCode",
+              "socialInsuranceEmployeeCount",
+              "socialInsuranceCertificate"
+            ]
+          },
+          {
+            "title": "Тохирлын гэрчилгээ",
+            "keys": ["conformityCertificateNumber", "conformityCertificate"]
+          },
+          {
+            "title": "Одны зэрэглэл",
+            "keys": ["starCertificateNumber", "ratingStartDate", "ratingEndDate"]
+          }
+        ]
+      },
+      {
+        "key": "membership",
+        "title": "Гишүүнчлэл",
+        "groups": [
+          {
+            "title": "Гишүүнээр элсэх хүсэлт",
+            "keys": ["membershipRequest", "contactEmail"]
+          },
+          {
+            "title": "Гишүүний хураамж",
+            "keys": ["feePaidDate", "receipt"]
+          },
+          {
+            "title": "Баталгаажуулалт",
+            "keys": ["registeredBy"]
+          }
+        ]
+      }
+    ],
+    "local_community": [
+      {
+        "key": "profile",
+        "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+        "groups": [
+          {
+            "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "section": "profile",
+            "keys": []
+          },
+          {
+            "title": "Цахим хуудас",
+            "keys": ["website", "facebook", "instagram", "wechat", "other"]
+          }
+        ]
+      },
+      {
+        "key": "organization",
+        "title": "Байгууллага",
+        "groups": [
+          {
+            "title": "Хариуцсан иргэн",
+            "keys": ["lastName", "firstName", "citizenIdCopy"]
+          },
+          {
+            "title": "ТББ, хоршооны бүртгэл",
+            "keys": ["establishedDate", "aimagTourismAssociation", "certificateCopy"]
+          },
+          {
+            "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "keys": ["certificateCity", "certificateDistrict", "certificateKhoroo"]
+          },
+          {
+            "title": "Үйл ажиллагаа эрхлэх хаяг",
+            "keys": ["city", "district", "khoroo"]
+          },
+          {
+            "title": "Хөрөнгө оруулалт",
+            "keys": ["foreignInvestment", "country"]
+          }
+        ]
+      },
+      {
+        "key": "contact",
+        "title": "Холбоо барих",
+        "groups": [
+          {
+            "title": "Холбоо барих ажилтан",
+            "keys": ["contactName", "position", "phone"]
+          }
+        ]
+      },
+      {
+        "key": "activity",
+        "title": "Үйл ажиллагаа",
+        "groups": [
+          {
+            "title": "Бүтээгдэхүүн, үйлчилгээ",
+            "keys": ["activityCategory"]
+          }
+        ]
+      },
+      {
+        "key": "membership",
+        "title": "Гишүүнчлэл",
+        "groups": [
+          {
+            "title": "Гишүүнээр элсэх хүсэлт",
+            "keys": ["membershipRequest", "email"]
+          },
+          {
+            "title": "Гишүүний хураамж",
+            "keys": ["feePaidDate", "receipt"]
+          },
+          {
+            "title": "Баталгаажуулалт",
+            "keys": ["registeredBy"]
+          }
+        ]
+      }
+    ],
+    "travel_agent": [
+      {
+        "key": "profile",
+        "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+        "groups": [
+          {
+            "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "section": "profile",
+            "keys": []
+          },
+          {
+            "title": "Цахим хуудас",
+            "keys": ["website", "facebook", "instagram", "wechat", "other"]
+          }
+        ]
+      },
+      {
+        "key": "organization",
+        "title": "Байгууллага",
+        "groups": [
+          {
+            "title": "Нэр",
+            "keys": ["legalEntityName", "legalEntityNameEn", "businessName", "businessNameEn"]
+          },
+          {
+            "title": "Улсын бүртгэл",
+            "keys": [
+              "legalEntityType",
+              "legalEntityLawType",
+              "registrationNumber",
+              "activityCode",
+              "establishedDate",
+              "registrationCertificateCopy"
+            ]
+          },
+          {
+            "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "keys": ["certificateCity", "certificateDistrict", "certificateKhoroo"]
+          },
+          {
+            "title": "Үйл ажиллагаа эрхлэх хаяг",
+            "keys": ["city", "district", "khoroo"]
+          },
+          {
+            "title": "Хөрөнгө оруулалт",
+            "keys": ["foreignInvestment", "country", "shareholderCount"]
+          },
+          {
+            "title": "Захирал",
+            "keys": [
+              "ownerLastName",
+              "ownerName",
+              "ownerPhone",
+              "email",
+              "profession",
+              "ownerAgeRange",
+              "ownerGender"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "contact",
+        "title": "Холбоо барих",
+        "groups": [
+          {
+            "title": "Холбоо барих ажилтан",
+            "keys": ["contactName", "contactPosition", "contactPhone"]
+          }
+        ]
+      },
+      {
+        "key": "activity",
+        "title": "Үйл ажиллагаа",
+        "groups": [
+          {
+            "title": "Үйл ажиллагааны ангилал",
+            "keys": ["activityCategory"]
+          }
+        ]
+      },
+      {
+        "key": "staff",
+        "title": "Ажилчид",
+        "groups": [
+          {
+            "title": "Ажилчид",
+            "section": "staff",
+            "keys": []
+          }
+        ]
+      },
+      {
+        "key": "documents",
+        "title": "Баримт бичиг",
+        "groups": [
+          {
+            "title": "Татварын тодорхойлолт",
+            "keys": ["taxPayerCode", "taxCertificate"]
+          },
+          {
+            "title": "НДШ-ийн тодорхойлолт",
+            "keys": [
+              "socialInsuranceCode",
+              "socialInsuranceEmployeeCount",
+              "socialInsuranceCertificate"
+            ]
+          },
+          {
+            "title": "Хариуцлагын даатгал",
+            "keys": [
+              "insuranceCompany",
+              "insuranceStartDate",
+              "insuranceEndDate",
+              "insuranceValuation",
+              "insuranceContract"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "membership",
+        "title": "Гишүүнчлэл",
+        "groups": [
+          {
+            "title": "Гишүүнээр элсэх хүсэлт",
+            "keys": ["membershipRequest", "contactEmail"]
+          },
+          {
+            "title": "Гишүүний хураамж",
+            "keys": ["feePaidDate", "receipt"]
+          },
+          {
+            "title": "Баталгаажуулалт",
+            "keys": ["registeredBy"]
+          }
+        ]
+      }
+    ],
+    "tour_guide": [
+      {
+        "key": "personal",
+        "title": "Хувийн мэдээлэл",
+        "groups": [
+          {
+            "title": "Хувийн мэдээлэл",
+            "keys": ["lastName", "firstName", "phone", "photo", "citizenIdCopy"]
+          }
+        ]
+      },
+      {
+        "key": "professional",
+        "title": "Мэргэжил",
+        "groups": [
+          {
+            "title": "Мэргэжлийн үнэмлэх",
+            "keys": ["professionalLicenseNumber", "professionalLicense"]
+          },
+          {
+            "title": "Хэлний мэдлэг",
+            "keys": ["guideLanguages"]
+          },
+          {
+            "title": "Ажилласан хугацаа",
+            "keys": ["guideExperience"]
+          },
+          {
+            "title": "Мэргэшсэн чиглэл",
+            "keys": ["specialization"]
+          },
+          {
+            "title": "Ажлын байр",
+            "keys": ["notSeekingJob", "showOnWeb"]
+          }
+        ]
+      },
+      {
+        "key": "membership",
+        "title": "Гишүүнчлэл",
+        "groups": [
+          {
+            "title": "Бүртгэлийн хэлбэр",
+            "keys": ["guideRegistrationOption"]
+          },
+          {
+            "title": "Дүрэм, журам",
+            "keys": ["licenseRulesAcknowledged"]
+          },
+          {
+            "title": "Төлбөрийн баримт",
+            "keys": ["docMembershipFee"]
+          }
+        ]
+      }
+    ],
+    "teacher": [
+      {
+        "key": "personal",
+        "title": "Хувийн мэдээлэл",
+        "groups": [
+          {
+            "title": "Хувийн мэдээлэл",
+            "keys": ["lastName", "firstName", "gender", "profilePicture"]
+          },
+          {
+            "title": "Холбоо барих",
+            "keys": ["phoneNumber", "email"]
+          },
+          {
+            "title": "Танилцуулга",
+            "keys": ["publicBio"]
+          }
+        ]
+      },
+      {
+        "key": "career",
+        "title": "Ажил, боловсрол",
+        "groups": [
+          {
+            "title": "Ажил",
+            "keys": ["currentOrganization", "position", "yearsOfExperience"]
+          },
+          {
+            "title": "Боловсрол",
+            "keys": ["educationDegree", "educationInstitutionType", "teachingField"]
+          },
+          {
+            "title": "Хэлний мэдлэг",
+            "keys": ["languages"]
+          }
+        ]
+      },
+      {
+        "key": "expertise",
+        "title": "Мэргэшил, туршлага",
+        "groups": [
+          {
+            "title": "Судалгаа, зөвлөх үйлчилгээ",
+            "keys": ["researchField", "consultingField"]
+          },
+          {
+            "title": "Төсөл, арга хэмжээ",
+            "keys": ["projects", "eventExperience"]
+          },
+          {
+            "title": "Бүтээл, шагнал",
+            "keys": ["publications", "awards"]
+          },
+          {
+            "title": "Нийгмийн оролцоо",
+            "keys": ["educationContribution", "organizationMemberships"]
+          }
+        ]
+      }
+    ],
+    "tourism_service_org": [
+      {
+        "key": "profile",
+        "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+        "groups": [
+          {
+            "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "section": "profile",
+            "keys": []
+          }
+        ]
+      },
+      {
+        "key": "organization",
+        "title": "Байгууллага",
+        "groups": [
+          {
+            "title": "Нэр",
+            "keys": ["orgName", "businessNameEn"]
+          },
+          {
+            "title": "Улсын бүртгэл",
+            "keys": ["registrationNumber", "activityStartedAt", "hasForeignInvestment", "country"]
+          },
+          {
+            "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "keys": ["certificateCity", "certificateDistrict", "certificateKhoroo"]
+          },
+          {
+            "title": "Үйл ажиллагаа эрхлэх хаяг",
+            "keys": ["city", "district", "khoroo"]
+          },
+          {
+            "title": "Удирдлага",
+            "keys": ["managementInfo"]
+          }
+        ]
+      },
+      {
+        "key": "contact",
+        "title": "Холбоо барих",
+        "groups": [
+          {
+            "title": "Хаяг",
+            "keys": ["businessAddress"]
+          },
+          {
+            "title": "Холбоо барих",
+            "keys": ["contactPhone", "contactEmail", "contactChannels"]
+          }
+        ]
+      },
+      {
+        "key": "activity",
+        "title": "Үйл ажиллагаа",
+        "groups": [
+          {
+            "title": "Байгууллагын төрөл",
+            "keys": ["orgCategories"]
+          },
+          {
+            "title": "Ажилладаг сарууд",
+            "keys": ["openMonths"]
+          },
+          {
+            "title": "Хүчин чадал, үйлчилгээ",
+            "keys": ["capacity", "extraServices"]
+          }
+        ]
+      },
+      {
+        "key": "documents",
+        "title": "Баримт бичиг",
+        "groups": [
+          {
+            "title": "Баримт бичиг",
+            "keys": ["docRegistration", "docLogo", "docTax", "docSocialInsurance", "docStarRating"]
+          }
+        ]
+      },
+      {
+        "key": "membership",
+        "title": "Гишүүнчлэл",
+        "groups": [
+          {
+            "title": "Гишүүнээр элсэх",
+            "keys": ["docMembershipRequest", "docMembershipFee"]
+          },
+          {
+            "title": "Ёс зүйн дүрэм",
+            "keys": ["ethicsAcknowledged"]
+          }
+        ]
+      }
+    ],
+    "tourist_transport_driver": [
+      {
+        "key": "personal",
+        "title": "Жолооч",
+        "groups": [
+          {
+            "title": "Хувийн мэдээлэл",
+            "keys": ["lastName", "firstName", "contactPhone", "bloodType", "docPhoto"]
+          },
+          {
+            "title": "Тээврийн хэрэгсэл",
+            "keys": ["vehicleMakeType", "vehicleYear", "steeringPosition", "docVehicleRegistration"]
+          },
+          {
+            "title": "Туршлага",
+            "keys": ["touristDrivingYears", "tourOperatorNames"]
+          },
+          {
+            "title": "Ажлын байр",
+            "keys": ["notSeekingJob", "showOnWeb"]
+          }
+        ]
+      },
+      {
+        "key": "documents",
+        "title": "Баримт бичиг",
+        "groups": [
+          {
+            "title": "Үнэмлэх, гэрчилгээ",
+            "keys": [
+              "docRegularLicense",
+              "docProfessionalLicense",
+              "docTrainingCertificate",
+              "docOperatorStatement"
+            ]
+          },
+          {
+            "title": "Төлбөрийн баримт",
+            "keys": ["docMembershipFee"]
+          }
+        ]
+      }
+    ]
+  },
+  "copy": {
+    "en": {
+      "forms": {
+        "tour_operator": {
+          "title": "Tour operator",
+          "sections": {
+            "certificateAddress": "Address on the state registration certificate",
+            "basicInformation": "Basic information",
+            "zakhirlinMedeelel": "Director information",
+            "uilAjillagaaErkhlekhKhayag": "Business address",
+            "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Organization website (per Law on Tourism, article 7.2.7)",
+            "staff": "Employee information (used only for tourism sector statistics)",
+            "aANIinTatvarTologchiinTodorkhoilolt": "Business entity taxpayer certificate",
+            "aANIinNdshimtgelTololtiinTodorkhoilolt": "Business entity social insurance contribution certificate",
+            "baiguullaginKhariutslaginDaatgalGerchilgeeGereeTatajOruulakh": "Organization liability insurance",
+            "activityCategory": "Classification per Law on Tourism, article 12",
+            "kholbooBarinMedeelelOgokhAjiltan": "Contact person (up to 1-2 people)",
+            "feePaidDate": "Membership fee payment receipt",
+            "branchAssociationAnswer": "Branch association"
+          },
+          "fields": {
+            "certificateCity": "City / Province",
+            "certificateDistrict": "District / Soum",
+            "certificateKhoroo": "Khoroo / Bag",
+            "legalEntityName": "Legal entity name on the state registration certificate (Mongolian)",
+            "legalEntityNameEn": "Legal entity name on the state registration certificate (English)",
+            "businessName": "Trade name used for business operations (Mongolian)",
+            "businessNameEn": "Trade name used for business operations (English)",
+            "legalEntityType": "Legal entity type",
+            "registrationCertificateCopy": "Copy of state registration certificate (front and back)",
+            "registrationNumber": "Legal entity registration number",
+            "activityCode": "Activity code on the state registration certificate (tourism activity code)",
+            "establishedDate": "Date of establishment",
+            "foreignInvestment": "Has foreign investment",
+            "country": "Country",
+            "shareholderCount": "Number of shareholders",
+            "ownerLastName": "Family name",
+            "ownerName": "First name",
+            "ownerPhone": "Phone number",
+            "email": "Email address",
+            "profession": "Profession",
+            "ownerAgeRange": "Age",
+            "ownerGender": "Gender",
+            "city": "City / Province",
+            "district": "District / Soum",
+            "khoroo": "Khoroo / Bag",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Website",
+            "wechat": "Wechat",
+            "other": "Other (attach link)",
+            "employmentType": "Employee type",
+            "position": "Position",
+            "name": "Full name",
+            "taxNumber": "Taxpayer number",
+            "years": "Years in the tourism sector",
+            "phone": "Phone number",
+            "taxPayerCode": "Taxpayer code",
+            "taxCertificate": "Certificate PDF",
+            "socialInsuranceCode": "Social insurance payer code",
+            "socialInsuranceEmployeeCount": "Number of employees paying social insurance",
+            "socialInsuranceCertificate": "Certificate PDF",
+            "insuranceContractPeriod": "Contract start and end dates",
+            "liabilityInsurance": "Organization liability insurance",
+            "insuranceValuation": "Organization insurance coverage amount",
+            "insuranceContract": "Copy of liability insurance certificate PDF",
+            "activityCategory": "Classification per Law on Tourism, article 12",
+            "productTypes": "Product types per Law on Tourism, article 12.2.2",
+            "membershipRequest": "Request to join the Tourism Professional Association as a member",
+            "contactPhone": "Phone number",
+            "contactName": "First name",
+            "contactPosition": "Position",
+            "feePaidDate": "Membership fee payment date",
+            "receipt": "Attach receipt as PDF",
+            "registeredBy": "I confirm that I have filled out the above questionnaire accurately and agree to become a member",
+            "branchAssociationJoin": "Join a branch association",
+            "branchAssociationDeclineReason": "Reason for not joining a branch association",
+            "branchAssociationDeclineOther": "Other reason"
+          },
+          "options": {
+            "legalEntityType": ["Game", "Hunting"],
+            "foreignInvestment": ["Yes", "No"],
+            "profession": ["Tourism", "Hospitality", "Business administration", "Other"],
+            "ownerAgeRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65 and over"],
+            "ownerGender": ["Male", "Female"],
+            "employmentType": ["Full-time employee", "Contract employee"],
+            "years": ["1–2 years", "3–5 years", "6–10 years", "More than 10"],
+            "liabilityInsurance": [
+              "Mig Insurance",
+              "Bodi Insurance",
+              "Nomin Insurance",
+              "Ard Insurance",
+              "Mongol Insurance",
+              "Khaan Insurance",
+              "Munkh Insurance",
+              "Practical Insurance",
+              "Mandal Insurance",
+              "Agula Insurance",
+              "Other"
+            ],
+            "insuranceValuation": ["Under 50 million", "50-100 million", "Over 100 million"],
+            "activityCategory": [
+              "2.1.1 Tourism services from Mongolia to other countries",
+              "12.1.2 Tourism services from other countries to Mongolia",
+              "12.1.3 International tourism services, providing both of the above services"
+            ],
+            "productTypes": [
+              "Leisure and recreation",
+              "Adventure",
+              "Cultural",
+              "Eco",
+              "Health",
+              "Business",
+              "Religious",
+              "Sports",
+              "Culinary",
+              "Educational",
+              "Border area",
+              "Special needs",
+              "Volunteer",
+              "Special interest"
+            ],
+            "branchAssociationJoin": ["Will join", "Will not join"],
+            "branchAssociationDeclineReason": [
+              "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
+              "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
+              "Other"
+            ]
+          },
+          "tabs": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "organization": "Organization",
+            "contact": "Contact",
+            "activity": "Operations",
+            "staff": "Employees",
+            "documents": "Documents",
+            "membership": "Membership"
+          },
+          "groups": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "website": "Website",
+            "legalEntityName": "First name",
+            "legalEntityType": "State registration",
+            "certificateCity": "Address on the state registration certificate",
+            "city": "Business address",
+            "foreignInvestment": "Investment",
+            "ownerLastName": "Director",
+            "contactName": "Contact person",
+            "activityCategory": "Activity classification",
+            "staff": "Employees",
+            "taxPayerCode": "Tax certificate",
+            "socialInsuranceCode": "Social insurance certificate",
+            "liabilityInsurance": "Liability insurance",
+            "membershipRequest": "Membership request",
+            "feePaidDate": "Membership fee",
+            "registeredBy": "Confirmation"
+          }
+        },
+        "tourist_camp": {
+          "title": "Resort and tourist camp",
+          "sections": {
+            "certificateAddress": "Address on the state registration certificate",
+            "basicInformation": "Basic information",
+            "zakhirlinMedeelel": "Director information",
+            "uilAjillagaaErkhlekhKhayag": "Business address",
+            "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Organization website (per Law on Tourism, article 7.2.7)",
+            "staff": "Employee information (used only for tourism sector statistics)",
+            "aANIinTatvarTologchiinTodorkhoilolt": "Business entity taxpayer certificate",
+            "aANIinNdshimtgelTololtiinTodorkhoilolt": "Business entity social insurance contribution certificate",
+            "tokhirlinGerchilgee": "Certificate of conformity",
+            "odniZereglel": "Star rating",
+            "khuchinChadal": "Capacity",
+            "membership": "Membership",
+            "kholbooBarinMedeelelOgokhAjiltan12KhunOruuljBolokh": "Contact person",
+            "gishuuniiTatvarTolsonBarimt": "Membership fee payment receipt",
+            "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "I confirm that I have filled out the above questionnaire accurately and agree to become a member",
+            "branchAssociationAnswer": "Branch association"
+          },
+          "fields": {
+            "certificateCity": "City / Province",
+            "certificateDistrict": "District / Soum",
+            "certificateKhoroo": "Khoroo / Bag",
+            "legalEntityName": "Legal entity name on the state registration certificate (Mongolian)",
+            "legalEntityNameEn": "Legal entity name on the state registration certificate (English)",
+            "businessName": "Trade name used for business operations (Mongolian)",
+            "businessNameEn": "Trade name used for business operations (English)",
+            "registrationCertificateCopy": "Copy of state registration certificate (front and back)",
+            "registrationNumber": "Legal entity registration number",
+            "activityCode": "Activity code on the state registration certificate",
+            "establishedDate": "Date of establishment",
+            "foreignInvestment": "Has foreign investment",
+            "country": "Country",
+            "shareholderCount": "Number of shareholders",
+            "ownerLastName": "Family name",
+            "ownerName": "First name",
+            "ownerPhone": "Phone number",
+            "email": "Email address",
+            "profession": "Profession",
+            "ownerAgeRange": "Age",
+            "ownerGender": "Gender",
+            "city": "City / Province",
+            "district": "District / Soum",
+            "khoroo": "Khoroo / Bag",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Website",
+            "wechat": "Wechat",
+            "other": "Other (attach link)",
+            "employmentType": "Employee type",
+            "position": "Position",
+            "name": "Full name",
+            "professionalLicensePhoto": "Professional ID card photo",
+            "professionalLicenseNumber": "Professional ID card number",
+            "taxNumber": "Taxpayer number",
+            "years": "Years in the tourism sector",
+            "phone": "Phone number",
+            "taxPayerCode": "Taxpayer code",
+            "taxCertificate": "Certificate PDF",
+            "socialInsuranceCode": "Social insurance payer code",
+            "socialInsuranceEmployeeCount": "Number of employees paying social insurance",
+            "socialInsuranceCertificate": "Certificate PDF",
+            "conformityCertificateNumber": "Certificate of conformity number",
+            "conformityCertificate": "PDF",
+            "starCertificateNumber": "Star rating certificate number",
+            "ratingStartDate": "Rating start date",
+            "ratingEndDate": "Rating end date",
+            "starCertificate": "PDF",
+            "summerCapacity": "Summer",
+            "autumnCapacity": "Autumn",
+            "springCapacity": "Spring",
+            "winterCapacity": "Winter",
+            "membershipRequest": "Request to join the Tourism Professional Association as a member",
+            "contactPhone": "Phone number",
+            "contactName": "First name",
+            "contactPosition": "Position",
+            "contactEmail": "Email for receiving Tourism Professional Association information",
+            "feePaidDate": "Fee payment date",
+            "receipt": "Attach receipt as PDF",
+            "registeredBy": "Registered by",
+            "branchAssociationJoin": "Join a branch association",
+            "branchAssociationDeclineReason": "Reason for not joining a branch association",
+            "branchAssociationDeclineOther": "Other reason"
+          },
+          "options": {
+            "foreignInvestment": ["Yes", "No"],
+            "profession": ["Tourism", "Hospitality", "Business administration", "Other"],
+            "ownerAgeRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65 and over"],
+            "ownerGender": ["Male", "Female"],
+            "employmentType": ["Full-time employee", "Contract employee"],
+            "years": ["1–2 years", "3–5 years", "6–10 years", "More than 10"],
+            "branchAssociationJoin": ["Will join", "Will not join"],
+            "branchAssociationDeclineReason": [
+              "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
+              "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
+              "Other"
+            ]
+          },
+          "tabs": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "organization": "Organization",
+            "contact": "Contact",
+            "activity": "Operations",
+            "staff": "Employees",
+            "documents": "Documents",
+            "membership": "Membership"
+          },
+          "groups": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "website": "Website",
+            "legalEntityName": "First name",
+            "registrationNumber": "State registration",
+            "certificateCity": "Address on the state registration certificate",
+            "city": "Business address",
+            "foreignInvestment": "Investment",
+            "ownerLastName": "Director",
+            "contactName": "Contact person",
+            "summerCapacity": "Capacity",
+            "staff": "Employees",
+            "taxPayerCode": "Tax certificate",
+            "socialInsuranceCode": "Social insurance certificate",
+            "conformityCertificateNumber": "Certificate of conformity",
+            "starCertificateNumber": "Star rating",
+            "membershipRequest": "Membership request",
+            "feePaidDate": "Membership fee",
+            "registeredBy": "Confirmation"
+          }
+        },
+        "hotel": {
+          "title": "Hotel",
+          "sections": {
+            "certificateAddress": "Address on the state registration certificate",
+            "basicInformation": "Basic information",
+            "foreignInvestment": "Has foreign investment",
+            "zakhirlinMedeelel": "Director information",
+            "uilAjillagaaErkhlekhKhayag": "Business address",
+            "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Organization website (per Law on Tourism, article 7.2.7)",
+            "staff": "Employee information (used only for tourism sector statistics)",
+            "aANIinTatvarTologchiinTodorkhoilolt": "Business entity taxpayer certificate",
+            "aANIinNdshimtgelTololtiinTodorkhoilolt": "Business entity social insurance contribution certificate",
+            "tokhirlinGerchilgee": "Certificate of conformity",
+            "odniZereglel": "Star rating",
+            "khuchinChadal": "Capacity",
+            "ajmkhDGishuuneerElsekhTukhaiKhuselt": "Request to join the Tourism Professional Association as a member",
+            "kholbooBarinMedeelelOgokhAjiltan": "Contact person",
+            "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag": "Email for receiving Tourism Professional Association information",
+            "gishuuniiTatvarTolsonBarimt": "Membership fee payment receipt",
+            "registeredBy": "I confirm that I have filled out the above questionnaire accurately and agree to become a member",
+            "branchAssociationAnswer": "Branch association"
+          },
+          "fields": {
+            "certificateCity": "City / Province",
+            "certificateDistrict": "District / Soum",
+            "certificateKhoroo": "Khoroo / Bag",
+            "legalEntityName": "Legal entity name on the state registration certificate (Mongolian)",
+            "legalEntityNameEn": "Legal entity name on the state registration certificate (English)",
+            "businessName": "Trade name used for business operations (Mongolian)",
+            "businessNameEn": "Trade name used for business operations (English)",
+            "registrationCertificateCopy": "Copy of state registration certificate (front and back)",
+            "registrationNumber": "Legal entity registration number",
+            "activityCode": "Activity code on the state registration certificate",
+            "establishedDate": "Date of establishment",
+            "foreignInvestment": "Has foreign investment",
+            "country": "Country name",
+            "shareholderCount": "Number of shareholders",
+            "ownerLastName": "Family name",
+            "ownerName": "First name",
+            "ownerPhone": "Phone number",
+            "email": "Email address",
+            "profession": "Profession",
+            "ownerAgeRange": "Age",
+            "ownerGender": "Gender",
+            "city": "City / Province",
+            "district": "District / Soum",
+            "khoroo": "Khoroo / Bag",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Website",
+            "wechat": "Wechat",
+            "other": "Other (attach link)",
+            "employmentType": "Employee type",
+            "position": "Position",
+            "name": "Full name",
+            "professionalLicensePhoto": "Professional ID card photos of drivers, cooks and guides",
+            "professionalLicenseNumber": "Must include professional ID card number",
+            "taxPayerCode": "Taxpayer code",
+            "taxCertificate": "Certificate PDF",
+            "socialInsuranceCode": "Social insurance payer code",
+            "socialInsuranceEmployeeCount": "Number of employees paying social insurance",
+            "socialInsuranceCertificate": "Certificate PDF",
+            "conformityCertificateNumber": "Certificate of conformity number",
+            "conformityCertificate": "PDF",
+            "starCertificateNumber": "Star rating certificate number",
+            "ratingStartDate": "Rating start date",
+            "ratingEndDate": "Rating end date",
+            "summerCapacity": "Summer",
+            "autumnCapacity": "Autumn",
+            "springCapacity": "Spring",
+            "winterCapacity": "Winter",
+            "membershipRequest": "Request to join the Tourism Professional Association as a member",
+            "contactPhone": "Phone number",
+            "contactName": "First name",
+            "contactPosition": "Position",
+            "contactEmail": "Email for receiving Tourism Professional Association information",
+            "feePaidDate": "Fee payment date",
+            "receipt": "Attach receipt as PDF",
+            "registeredBy": "Registered by",
+            "branchAssociationJoin": "Join a branch association",
+            "branchAssociationDeclineReason": "Reason for not joining a branch association",
+            "branchAssociationDeclineOther": "Other reason"
+          },
+          "options": {
+            "foreignInvestment": ["Yes", "No"],
+            "profession": ["Tourism", "Hospitality", "Business administration", "Other"],
+            "ownerAgeRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65 and over"],
+            "ownerGender": ["Male", "Female"],
+            "employmentType": ["Full-time employee", "Contract employee"],
+            "branchAssociationJoin": ["Will join", "Will not join"],
+            "branchAssociationDeclineReason": [
+              "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
+              "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
+              "Other"
+            ]
+          },
+          "tabs": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "organization": "Organization",
+            "contact": "Contact",
+            "activity": "Operations",
+            "staff": "Employees",
+            "documents": "Documents",
+            "membership": "Membership"
+          },
+          "groups": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "website": "Website",
+            "legalEntityName": "First name",
+            "registrationNumber": "State registration",
+            "certificateCity": "Address on the state registration certificate",
+            "city": "Business address",
+            "foreignInvestment": "Investment",
+            "ownerLastName": "Director",
+            "contactName": "Contact person",
+            "summerCapacity": "Capacity",
+            "staff": "Employees",
+            "taxPayerCode": "Tax certificate",
+            "socialInsuranceCode": "Social insurance certificate",
+            "conformityCertificateNumber": "Certificate of conformity",
+            "starCertificateNumber": "Star rating",
+            "membershipRequest": "Membership request",
+            "feePaidDate": "Membership fee",
+            "registeredBy": "Confirmation"
+          }
+        },
+        "local_community": {
+          "title": "Community-based tourism operators and NGOs",
+          "sections": {
+            "certificateAddress": "Address on the state registration certificate",
+            "basicInformation": "Basic information",
+            "ayalalJuulchlalinTukhaiKhuuliin11DZaasanButeegdekhuunUilchilgee": "Products and services per Law on Tourism, article 11",
+            "tbbKhorshooBuyuuKhuuliinEtgeedBolGerchilgeeniiKhuulbarArOvorgui": "For NGOs, cooperatives or legal entities, copy of certificate (front and back)",
+            "gadniKhorongoOruulalttaiEsekh": "Has foreign investment",
+            "uilAjillagaaErkhlekhKhayag": "Business address",
+            "tsakhimKhuudasAjtkhuuliin727DZaasan": "Website (per Law on Tourism, article 7.2.7)",
+            "ajmkhDGishuuneerElsekhTukhaiKhuselt": "Request to join the Tourism Professional Association as a member",
+            "kholbooBarinMedeelelOgokhAjiltan12KhunOruuljBolokh": "Contact person",
+            "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag": "Email for receiving Tourism Professional Association information",
+            "gishuuniiTatvarTolsonBarimt": "Membership fee payment receipt",
+            "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "I confirm that I have filled out the above questionnaire accurately and agree to become a member",
+            "branchAssociationAnswer": "Branch association"
+          },
+          "fields": {
+            "certificateCity": "City / Province",
+            "certificateDistrict": "District / Soum",
+            "certificateKhoroo": "Khoroo / Bag",
+            "lastName": "Family name",
+            "firstName": "First name",
+            "citizenIdCopy": "Copy of national ID card (front and back)",
+            "activityCategory": "Products and services per Law on Tourism, article 11",
+            "certificateCopy": "For NGOs, cooperatives or legal entities, copy of certificate (front and back)",
+            "aimagTourismAssociation": "Please specify the provincial tourism association",
+            "establishedDate": "Date of establishment",
+            "foreignInvestment": "Has foreign investment",
+            "country": "Country",
+            "city": "City / Province",
+            "district": "District / Soum",
+            "khoroo": "Khoroo / Bag",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Website",
+            "wechat": "Wechat",
+            "other": "Other (attach link)",
+            "membershipRequest": "Request to join the Tourism Professional Association as a member",
+            "phone": "Phone number",
+            "contactName": "First name",
+            "position": "Position",
+            "email": "Email for receiving Tourism Professional Association information",
+            "feePaidDate": "Fee payment date",
+            "receipt": "Attach receipt as PDF",
+            "registeredBy": "Registered by",
+            "branchAssociationJoin": "Join a branch association",
+            "branchAssociationDeclineReason": "Reason for not joining a branch association",
+            "branchAssociationDeclineOther": "Other reason"
+          },
+          "options": {
+            "activityCategory": [
+              "Member-serving NGO",
+              "Public-serving NGO",
+              "Member organization or individual of a provincial tourism association",
+              "Introduces nomadic culture, lifestyle and customs",
+              "Guest ger",
+              "Traditional caravan",
+              "Ancillary products"
+            ],
+            "foreignInvestment": ["Yes", "No"],
+            "branchAssociationJoin": ["Will join", "Will not join"],
+            "branchAssociationDeclineReason": [
+              "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
+              "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
+              "Other"
+            ]
+          },
+          "tabs": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "organization": "Organization",
+            "contact": "Contact",
+            "activity": "Operations",
+            "membership": "Membership"
+          },
+          "groups": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "website": "Website",
+            "lastName": "Responsible citizen",
+            "establishedDate": "NGO and cooperative registration",
+            "certificateCity": "Address on the state registration certificate",
+            "city": "Business address",
+            "foreignInvestment": "Investment",
+            "contactName": "Contact person",
+            "activityCategory": "Products and services",
+            "membershipRequest": "Membership request",
+            "feePaidDate": "Membership fee",
+            "registeredBy": "Confirmation"
+          }
+        },
+        "travel_agent": {
+          "title": "Tour agent",
+          "sections": {
+            "certificateAddress": "Address on the state registration certificate",
+            "activityAddress": "Business address",
+            "basicInformation": "Basic information",
+            "zakhirlinMedeelel": "Director information",
+            "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Organization website (per Law on Tourism, article 7.2.7)",
+            "staff": "Employee information (used only for tourism sector statistics)",
+            "aANIinTatvarTologchiinTodorkhoilolt": "Business entity taxpayer certificate",
+            "aANIinNdshimtgelTololtiinTodorkhoilolt": "Business entity social insurance contribution certificate",
+            "baiguullaginKhariutslaginDaatgal": "Organization liability insurance",
+            "ajtkhuuliin811DZaasanTurOperatorinAjInUilchilgeeniiBaiguullaginButeegdekhuunUilchilgeenuud": "Tourism service products and services of a tour operator per Law on Tourism, article 8.1.1",
+            "ajmkhDGishuuneerElsekhTukhaiKhuselt": "Request to join the Tourism Professional Association as a member",
+            "kholbooBarinMedeelelOgokhAjiltan": "Contact person",
+            "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag": "Email for receiving Tourism Professional Association information",
+            "gishuuniiTatvarTolsonBarimt": "Membership fee payment receipt",
+            "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "I confirm that I have filled out the above questionnaire accurately and agree to become a member",
+            "branchAssociationAnswer": "Branch association"
+          },
+          "fields": {
+            "certificateCity": "City / Province",
+            "certificateDistrict": "District / Soum",
+            "certificateKhoroo": "Khoroo / Bag",
+            "city": "City / Province",
+            "district": "District / Soum",
+            "khoroo": "Khoroo / Bag",
+            "legalEntityName": "Legal entity name on the state registration certificate (Mongolian)",
+            "legalEntityNameEn": "Legal entity name on the state registration certificate (English)",
+            "businessName": "Trade name used for business operations (Mongolian)",
+            "businessNameEn": "Trade name used for business operations (English)",
+            "legalEntityType": "Legal entity type",
+            "legalEntityLawType": "Type per Law on State Registration of Legal Entities, article 7.1",
+            "registrationCertificateCopy": "Copy of state registration certificate (front and back)",
+            "registrationNumber": "Legal entity registration number",
+            "activityCode": "Activity code on the state registration certificate",
+            "establishedDate": "Date of establishment",
+            "foreignInvestment": "Has foreign investment",
+            "country": "Country",
+            "shareholderCount": "Number of shareholders",
+            "ownerLastName": "Family name",
+            "ownerName": "First name",
+            "ownerPhone": "Phone number",
+            "email": "Email address",
+            "profession": "Profession",
+            "ownerAgeRange": "Age",
+            "ownerGender": "Gender",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Website",
+            "wechat": "Wechat",
+            "other": "Other (attach link)",
+            "employmentType": "Employee type",
+            "position": "Position",
+            "name": "Full name",
+            "professionalLicensePhoto": "Professional ID card photos of drivers, cooks and guides",
+            "professionalLicenseNumber": "Professional ID card number",
+            "taxNumber": "Taxpayer number",
+            "years": "Years in the tourism sector",
+            "phone": "Phone number",
+            "taxPayerCode": "Taxpayer code",
+            "taxCertificate": "Certificate PDF",
+            "socialInsuranceCode": "Social insurance payer code",
+            "socialInsuranceEmployeeCount": "Number of employees paying social insurance",
+            "socialInsuranceCertificate": "Certificate PDF",
+            "insuranceStartDate": "Contract start date",
+            "insuranceEndDate": "Contract end date",
+            "insuranceCompany": "Insurance company name",
+            "insuranceValuation": "Organization insurance coverage amount",
+            "insuranceContract": "Copy of liability insurance certificate PDF",
+            "activityCategory": "Tourism service products and services of a tour operator per Law on Tourism, article 8.1.1",
+            "membershipRequest": "Request to join the Tourism Professional Association as a member",
+            "contactPhone": "Phone number",
+            "contactName": "First name",
+            "contactPosition": "Position",
+            "contactEmail": "Email for receiving Tourism Professional Association information",
+            "feePaidDate": "Fee payment date",
+            "receipt": "Attach receipt as PDF",
+            "registeredBy": "Registered by",
+            "branchAssociationJoin": "Join a branch association",
+            "branchAssociationDeclineReason": "Reason for not joining a branch association",
+            "branchAssociationDeclineOther": "Other reason"
+          },
+          "options": {
+            "legalEntityType": ["Game", "Hunting"],
+            "legalEntityLawType": [
+              "Partnership (for-profit)",
+              "Company",
+              "Association (non-governmental organization)",
+              "Foundation",
+              "Cooperative",
+              "Religious organization",
+              "Government organization",
+              "State-budgeted enterprise",
+              "Self-financed enterprise",
+              "Natural resource management partnership"
+            ],
+            "foreignInvestment": ["Yes", "No"],
+            "profession": ["Tourism", "Hospitality", "Business administration", "Other"],
+            "ownerAgeRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65 and over"],
+            "ownerGender": ["Male", "Female"],
+            "employmentType": ["Full-time employee", "Contract employee"],
+            "years": ["1–2 years", "3–5 years", "6–10 years", "More than 10"],
+            "insuranceValuation": ["Under 50 million", "50-100 million", "Over 100 million"],
+            "activityCategory": [
+              "International airline",
+              "Domestic airline",
+              "International hotel booking",
+              "Domestic hotel booking",
+              "Tour operator tours",
+              "Tourist camp booking",
+              "Train",
+              "Bus",
+              "Consulting",
+              "Transportation",
+              "Data SIM",
+              "Insurance",
+              "Inn booking",
+              "Guest house booking",
+              "Community-based products and services",
+              "Foreign trade"
+            ],
+            "branchAssociationJoin": ["Will join", "Will not join"],
+            "branchAssociationDeclineReason": [
+              "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
+              "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
+              "Other"
+            ]
+          },
+          "tabs": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "organization": "Organization",
+            "contact": "Contact",
+            "activity": "Operations",
+            "staff": "Employees",
+            "documents": "Documents",
+            "membership": "Membership"
+          },
+          "groups": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "website": "Website",
+            "legalEntityName": "First name",
+            "legalEntityType": "State registration",
+            "certificateCity": "Address on the state registration certificate",
+            "city": "Business address",
+            "foreignInvestment": "Investment",
+            "ownerLastName": "Director",
+            "contactName": "Contact person",
+            "activityCategory": "Activity classification",
+            "staff": "Employees",
+            "taxPayerCode": "Tax certificate",
+            "socialInsuranceCode": "Social insurance certificate",
+            "insuranceCompany": "Liability insurance",
+            "membershipRequest": "Membership request",
+            "feePaidDate": "Membership fee",
+            "registeredBy": "Confirmation"
+          }
+        },
+        "tour_guide": {
+          "title": "Tourist guide and interpreter",
+          "sections": {
+            "basicInformation": "Basic information",
+            "yamarKhelDeerKhotochTailbarlagchKhiidegVe": "In which languages do you work as a guide-interpreter?",
+            "juulchniKhotochTailbarlagchidUnemlekhOlgokhSungakhTudgelzuulekhSergeekhKhuchinguiBolgokhBolonMergejliinUrChadvarinZereglelTogtookhJuramtaiTaniltssanEsekh": "Familiar with the regulation on issuing, renewing, suspending, restoring and revoking tour guide-interpreter licenses and setting professional skill levels",
+            "ajtkhuuliin101DZaasanAjInMergejliinDiplomniKhuulbarEsvelKhotochTailbarlagchiinSurgaltandKhamragdsanGerchilgeeniiKhuulbar": "Copy of tourism professional diploma per Law on Tourism, article 10.1, or copy of guide-interpreter training certificate",
+            "juulchniKhotochTailbarlagchaarAjillasanKhugatsaa": "Experience as a tour guide-interpreter",
+            "juulchniKhotochTailbarlagchiinMergeshsenChiglel": "Tour guide-interpreter specialization",
+            "ajliinBair": "Workplace",
+            "burtgeliinKhelber": "Registration type",
+            "tolboriinBarimt": "Payment receipt",
+            "branchAssociationAnswer": "Branch association"
+          },
+          "fields": {
+            "lastName": "Family name",
+            "firstName": "First name",
+            "photo": "Photo",
+            "guideLanguages": "In which languages do you work as a guide-interpreter?",
+            "licenseRulesAcknowledged": "Familiar with the regulation on issuing, renewing, suspending, restoring and revoking tour guide-interpreter licenses and setting professional skill levels",
+            "professionalLicenseNumber": "Professional ID card number",
+            "professionalLicense": "Professional ID card PDF",
+            "guideExperience": "Experience as a tour guide-interpreter",
+            "specialization": "Tour guide-interpreter specialization",
+            "citizenIdCopy": "Copy of national ID card (front/back)",
+            "phone": "Contact phone number",
+            "notSeekingJob": "Not looking for work",
+            "showOnWeb": "Show on website",
+            "guideRegistrationOption": "In accordance with the Law on Tourism, tour guide-interpreters must register with the Tourism Professional Association NGO (TPA). Please select the option that suits you below.",
+            "docMembershipFee": "Depending on the registration option you selected, please transfer the corresponding fee to the account below and attach the receipt.",
+            "branchAssociationJoin": "Join a branch association",
+            "branchAssociationDeclineReason": "Reason for not joining a branch association",
+            "branchAssociationDeclineOther": "Other reason"
+          },
+          "options": {
+            "guideLanguages": [
+              "German",
+              "Russian",
+              "English",
+              "Spanish",
+              "Korean",
+              "Italian",
+              "Japanese",
+              "Chinese",
+              "French",
+              "Arabic",
+              "Turkish",
+              "Vietnamese",
+              "Thai",
+              "Other"
+            ],
+            "licenseRulesAcknowledged": ["Yes", "No"],
+            "guideExperience": ["First year", "1-3 years", "4-6 years", "7-9 years", "10+ years"],
+            "specialization": ["General tour guide", "Special interest tour guide", "Local guide"],
+            "guideRegistrationOption": [
+              "Option 1: To take the professional license exam, {fee} MNT; the registration fee is included in this amount",
+              "Option 2: To become a TPA member guide, {fee} MNT. You will also be able to attend certain trainings free of charge or at a discount."
+            ],
+            "branchAssociationJoin": ["Will join", "Will not join"],
+            "branchAssociationDeclineReason": [
+              "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
+              "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
+              "Other"
+            ]
+          },
+          "tabs": {
+            "personal": "Personal information",
+            "professional": "Profession",
+            "membership": "Membership"
+          },
+          "groups": {
+            "lastName": "Personal information",
+            "professionalLicenseNumber": "Professional ID card",
+            "guideLanguages": "Language skills",
+            "guideExperience": "Work experience",
+            "specialization": "Specialization",
+            "notSeekingJob": "Workplace",
+            "guideRegistrationOption": "Registration type",
+            "licenseRulesAcknowledged": "Rules and regulations",
+            "docMembershipFee": "Payment receipt"
+          }
+        },
+        "teacher": {
+          "title": "Teachers and researchers",
+          "sections": {
+            "basicInformation": "Basic information",
+            "branchAssociationAnswer": "Branch association"
+          },
+          "fields": {
+            "lastName": "Family name",
+            "firstName": "First name",
+            "gender": "Gender",
+            "phoneNumber": "Phone number",
+            "email": "Email address",
+            "profilePicture": "Profile photo",
+            "publicBio": "Short bio to publish on the site (please keep it within 100 words)",
+            "educationInstitutionType": "Educational institution type",
+            "currentOrganization": "Current organization",
+            "position": "Position",
+            "teachingField": "Subjects taught / field of expertise",
+            "educationDegree": "Academic degree",
+            "yearsOfExperience": "Years of professional experience",
+            "researchField": "Research area",
+            "consultingField": "Training and consulting areas",
+            "languages": "Foreign language skills",
+            "projects": "Projects and programs participated in",
+            "awards": "Awards and honors received",
+            "publications": "Published research articles, books and manuals",
+            "eventExperience": "Experience participating in international and domestic events",
+            "educationContribution": "Contribution to the education sector",
+            "organizationMemberships": "Membership in public organizations",
+            "branchAssociationJoin": "Join a branch association",
+            "branchAssociationDeclineReason": "Reason for not joining a branch association",
+            "branchAssociationDeclineOther": "Other reason"
+          },
+          "options": {
+            "gender": ["Male", "Female"],
+            "educationInstitutionType": [
+              "University",
+              "College",
+              "Polytechnic college",
+              "Vocational school",
+              "Training center"
+            ],
+            "languages": [
+              "German",
+              "Russian",
+              "English",
+              "Spanish",
+              "Korean",
+              "Italian",
+              "Japanese",
+              "Chinese",
+              "French",
+              "Arabic",
+              "Turkish",
+              "Vietnamese",
+              "Thai",
+              "Other"
+            ],
+            "branchAssociationJoin": ["Will join", "Will not join"],
+            "branchAssociationDeclineReason": [
+              "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
+              "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
+              "Other"
+            ]
+          },
+          "tabs": {
+            "personal": "Personal information",
+            "career": "Work and education",
+            "expertise": "Expertise and experience"
+          },
+          "groups": {
+            "lastName": "Personal information",
+            "phoneNumber": "Contact",
+            "publicBio": "Introduction",
+            "currentOrganization": "Work",
+            "educationDegree": "Education",
+            "languages": "Language skills",
+            "researchField": "Research and consulting",
+            "projects": "Projects and events",
+            "publications": "Publications and awards",
+            "educationContribution": "Community involvement"
+          }
+        },
+        "tourism_service_org": {
+          "title": "Tourism service organization",
+          "sections": {
+            "certificateAddress": "Address on the state registration certificate",
+            "activityAddress": "Business address",
+            "orgBase": "Organization basic information",
+            "orgCategories": "Organization type",
+            "monthsOpen": "Operating months",
+            "ethics": "Tourism code of ethics",
+            "documents": "Documents to upload",
+            "contact": "Contact information",
+            "branchAssociationAnswer": "Branch association"
+          },
+          "fields": {
+            "certificateCity": "City / Province",
+            "certificateDistrict": "District / Soum",
+            "certificateKhoroo": "Khoroo / Bag",
+            "city": "City / Province",
+            "district": "District / Soum",
+            "khoroo": "Khoroo / Bag",
+            "orgName": "Organization name",
+            "registrationNumber": "Registration number",
+            "activityStartedAt": "Date operations started",
+            "hasForeignInvestment": "Has foreign investment",
+            "country": "Country",
+            "businessNameEn": "Trade name used for business operations",
+            "businessAddress": "Business address",
+            "managementInfo": "Management information",
+            "capacity": "Capacity (number of rooms and beds)",
+            "extraServices": "Additional services",
+            "contactChannels": "Booking / information link",
+            "orgCategories": "Type",
+            "openMonths": "Month",
+            "ethicsAcknowledged": "I have read the code of ethics",
+            "docRegistration": "Copy of state registration certificate",
+            "docLogo": "Organization logo",
+            "docTax": "Taxpayer certificate",
+            "docSocialInsurance": "Business entity social insurance contribution certificate",
+            "docStarRating": "Star rating / Copy of certificate of conformity",
+            "docMembershipRequest": "Request to join the Tourism Professional Association as a member",
+            "docMembershipFee": "Membership fee payment receipt",
+            "contactPhone": "Contact phone",
+            "contactEmail": "Email address",
+            "branchAssociationJoin": "Join a branch association",
+            "branchAssociationDeclineReason": "Reason for not joining a branch association",
+            "branchAssociationDeclineOther": "Other reason"
+          },
+          "options": {
+            "orgCategories": [
+              "Hotel",
+              "Resort",
+              "Lodge",
+              "Tourist camp",
+              "Recreation area",
+              "Inn",
+              "Guest house",
+              "Transportation",
+              "Food production"
+            ],
+            "openMonths": [
+              "January",
+              "February",
+              "March",
+              "April",
+              "May",
+              "June",
+              "July",
+              "August",
+              "September",
+              "October",
+              "November",
+              "December"
+            ],
+            "branchAssociationJoin": ["Will join", "Will not join"],
+            "branchAssociationDeclineReason": [
+              "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
+              "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
+              "Other"
+            ]
+          },
+          "tabs": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "organization": "Organization",
+            "contact": "Contact",
+            "activity": "Operations",
+            "documents": "Documents",
+            "membership": "Membership"
+          },
+          "groups": {
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "website": "Website",
+            "orgName": "First name",
+            "registrationNumber": "State registration",
+            "certificateCity": "Address on the state registration certificate",
+            "city": "Business address",
+            "managementInfo": "Management",
+            "businessAddress": "Address",
+            "contactPhone": "Contact",
+            "orgCategories": "Organization type",
+            "openMonths": "Operating months",
+            "capacity": "Capacity and services",
+            "docRegistration": "Documents",
+            "docMembershipRequest": "Join as a member",
+            "ethicsAcknowledged": "Code of ethics"
+          },
+          "description": "Membership fee: 1,200,000 ₮ / year"
+        },
+        "tourist_transport_driver": {
+          "title": "Tourist transport driver",
+          "sections": {
+            "personal": "Personal information",
+            "vehicle": "Vehicle information",
+            "experience": "Professional experience",
+            "documents": "Documents to upload",
+            "ajliinBair": "Workplace",
+            "branchAssociationAnswer": "Branch association"
+          },
+          "fields": {
+            "lastName": "Family name",
+            "firstName": "First name",
+            "contactPhone": "Phone number",
+            "bloodType": "Blood type",
+            "vehicleMakeType": "Vehicle make / type",
+            "vehicleYear": "Year of manufacture",
+            "steeringPosition": "Steering position",
+            "touristDrivingYears": "Years of tourist transport experience",
+            "tourOperatorNames": "Affiliated tour operator companies",
+            "docPhoto": "Photo (profile photo)",
+            "docTrainingCertificate": "Training certificate",
+            "docVehicleRegistration": "Vehicle registration certificate",
+            "docRegularLicense": "Standard driver's license",
+            "docProfessionalLicense": "Professional driver's license",
+            "docOperatorStatement": "Tour operator company reference letter",
+            "docMembershipFee": "Membership fee payment receipt",
+            "notSeekingJob": "Not looking for work",
+            "showOnWeb": "Show on website",
+            "branchAssociationJoin": "Join a branch association",
+            "branchAssociationDeclineReason": "Reason for not joining a branch association",
+            "branchAssociationDeclineOther": "Other reason"
+          },
+          "options": {
+            "bloodType": ["Type I (O)", "Type II (A)", "Type III (B)", "Type IV (AB)"],
+            "vehicleMakeType": [
+              "SUV (Land Cruiser/Lexus/Prado, etc.)",
+              "Purgon (UAZ van)",
+              "Delica",
+              "Starex",
+              "Toyota Hiace",
+              "Alphard",
+              "Other"
+            ],
+            "steeringPosition": ["Right (Right-hand drive)", "Left (Left-hand drive)"],
+            "touristDrivingYears": [
+              "1-3 years",
+              "3-6 years",
+              "6-9 years",
+              "9-12 years",
+              "More than 12"
+            ],
+            "branchAssociationJoin": ["Will join", "Will not join"],
+            "branchAssociationDeclineReason": [
+              "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
+              "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
+              "Other"
+            ]
+          },
+          "tabs": {
+            "personal": "Driver",
+            "documents": "Documents"
+          },
+          "groups": {
+            "lastName": "Personal information",
+            "vehicleMakeType": "Vehicle",
+            "touristDrivingYears": "Experience",
+            "notSeekingJob": "Workplace",
+            "docRegularLicense": "IDs and certificates",
+            "docMembershipFee": "Payment receipt"
+          },
+          "description": "Membership fee: 300,000 ₮"
+        },
+        "otherTab": "Other"
+      },
+      "profile": {
+        "active": "Active",
+        "addCover": "Add cover image",
+        "address": "Address",
+        "addressPlaceholder": "Street, city",
+        "basicTitle": "Basic information",
+        "businessNameEn": "Legal entity name (English) *",
+        "businessNameEnPlaceholder": "English name",
+        "businessNameMn": "Legal entity name (Mongolian) *",
+        "businessNameMnPlaceholder": "Mongolian name",
+        "certificateNo": "Certificate number",
+        "certificateNoSlaveNote": "Only MTO can edit the certificate number.",
+        "contactTitle": "Contact",
+        "cover": "Cover image",
+        "domain": "Domain: {{domain}}",
+        "email": "Email *",
+        "imagesTitle": "Logo and images",
+        "logo": "Logo",
+        "phone": "Phone *",
+        "phonePlaceholder": "Phone number",
+        "plan": "Plan: {{plan}}",
+        "replaceLogo": "Replace logo",
+        "uploadLogo": "Upload logo",
+        "website": "Website"
+      }
+    },
+    "mn": {
+      "forms": {
+        "tour_operator": {
+          "title": "Тур оператор",
+          "sections": {
+            "certificateAddress": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "basicInformation": "Үндсэн мэдээлэл",
+            "zakhirlinMedeelel": "Захирлын мэдээлэл",
+            "uilAjillagaaErkhlekhKhayag": "Үйл ажиллагаа эрхлэх хаяг",
+            "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Байгууллагын цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
+            "staff": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
+            "aANIinTatvarTologchiinTodorkhoilolt": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
+            "aANIinNdshimtgelTololtiinTodorkhoilolt": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
+            "baiguullaginKhariutslaginDaatgalGerchilgeeGereeTatajOruulakh": "Байгууллагын хариуцлагын даатгал",
+            "activityCategory": "АЖТХуулийн 12-т заасан ангилал",
+            "kholbooBarinMedeelelOgokhAjiltan": "Холбоо барин мэдээлэл өгөх ажилтан ( 1 - 2 хүн оруулж болох)",
+            "feePaidDate": "Гишүүний татвар төлсөн баримт",
+            "branchAssociationAnswer": "Салбар холбоо"
+          },
+          "fields": {
+            "certificateCity": "Хот / Аймаг",
+            "certificateDistrict": "Дүүрэг / Сум",
+            "certificateKhoroo": "Хороо / Баг",
+            "legalEntityName": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (монгол)",
+            "legalEntityNameEn": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (англи)",
+            "businessName": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (монгол)",
+            "businessNameEn": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (англи)",
+            "legalEntityType": "Хуулийн этгээдийн төрөл",
+            "registrationCertificateCopy": "Улсын бүртгэлийн гэрчилгээний хуулбар (ар, өвөргүй)",
+            "registrationNumber": "Хуулийн этгээдийн регистрийн дугаар",
+            "activityCode": "Улсын бүртгэлийн гэрчилгээн дээрх үйл ажиллагаа эрхлэх код (аялал жуулчлалын чиглэлийн код)",
+            "establishedDate": "Үүсгэн байгуулагдсан огноо",
+            "foreignInvestment": "Гадны хөрөнгө оруулалттай эсэх",
+            "country": "Улс",
+            "shareholderCount": "Хувь эзэмшигчийн тоо",
+            "ownerLastName": "Овог",
+            "ownerName": "Нэр",
+            "ownerPhone": "Утасны дугаар",
+            "email": "Мэйл хаяг",
+            "profession": "Мэргэжил",
+            "ownerAgeRange": "Нас",
+            "ownerGender": "Хүйс",
+            "city": "Хот / Аймаг",
+            "district": "Дүүрэг / Сум",
+            "khoroo": "Хороо / Баг",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Вэбсайт",
+            "wechat": "Wechat",
+            "other": "Бусад (линк холбох)",
+            "employmentType": "Ажилтны төрөл",
+            "position": "Албан тушаал",
+            "name": "Овог, нэр",
+            "taxNumber": "Татвар төлөгчийн дугаар",
+            "years": "АЖ салбарт ажилласан жил",
+            "phone": "Утасны дугаар",
+            "taxPayerCode": "Татвар төлөгчийн код",
+            "taxCertificate": "Тодорхойлолт PDF",
+            "socialInsuranceCode": "НДШ төлөгчийн код",
+            "socialInsuranceEmployeeCount": "НДШ төлдөг ажилтны тоо",
+            "socialInsuranceCertificate": "Тодорхойлолт PDF",
+            "insuranceContractPeriod": "Гэрээний хугацаа эхлэх болон дуусах хугацаа",
+            "liabilityInsurance": "Байгууллагын хариуцлагын даатгал",
+            "insuranceValuation": "Байгууллагын даатгалын үнэлгээгий дүн",
+            "insuranceContract": "Хариуцлагын даатгалын гэрчилгээний хуулбар PDF",
+            "activityCategory": "АЖТХуулийн 12-т заасан ангилал",
+            "productTypes": "АЖТХуулийн 12.2.2-т заасан бүтээгдэхүүний нэр төрөл",
+            "membershipRequest": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+            "contactPhone": "Утасны дугаар",
+            "contactName": "Нэр",
+            "contactPosition": "Албан тушаал",
+            "feePaidDate": "Гишүүний хураамж төлсөн огноо",
+            "receipt": "Баримтаа PDF -ээр хавсаргах",
+            "registeredBy": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн",
+            "branchAssociationJoin": "Салбар холбоонд орох эсэх",
+            "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
+            "branchAssociationDeclineOther": "Бусад шалтгаан"
+          },
+          "options": {
+            "legalEntityType": ["Ан", "Агнуур"],
+            "foreignInvestment": ["Тийм", "Үгүй"],
+            "profession": ["Аялал жуулчлал", "Зочлох үйлчилгээ", "Бизнес удирдлага", "Бусад"],
+            "ownerAgeRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65-аас дээш"],
+            "ownerGender": ["Эрэгтэй", "Эмэгтэй"],
+            "employmentType": ["Үндсэн ажилтан", "Гэрээт ажилтан"],
+            "years": ["1–2 жил", "3–5 жил", "6–10 жил", "10-с дээш"],
+            "liabilityInsurance": [
+              "Миг даатгал ",
+              "Бодь даатгал ",
+              "Номин даатгал",
+              "Ард даатгал ",
+              "Монгол даатгал ",
+              "Хаан даатгал ",
+              "Мөнх даатгал ",
+              "Практикал даатгал ",
+              "Мандал даатгал ",
+              "Агула даатгал ",
+              "Бусад "
+            ],
+            "insuranceValuation": ["50 саяаас доош ", "50-100 сая хүртэл ", "100 саяас дээш "],
+            "activityCategory": [
+              "2.1.1 Монгол Улсаас бусад улс руу хийх АЖ-ийн үйлчилгээ",
+              "12.1.2 Бусад улсаас Монгол Улс руу хийх АЖ-ийн үйлчилгээ",
+              "12.1.3 Олон улсын аялал жуулчлалын үйлчилгээ, Дээрх 2 үйлчилгээг хамт эрхлэх "
+            ],
+            "productTypes": [
+              "Амралт зугаалгын",
+              "Адал явдалт ",
+              "Соёлын ",
+              "Эко",
+              "Эрүүл мэндийн",
+              "Бизнесийн",
+              "Шашны зан үйлийн",
+              "Спортын",
+              "Хоолны",
+              "Боловсролын",
+              "Хил орчмын",
+              "Тусгай хэрэгцээт",
+              "Сайн дурын",
+              "Тусгай сонирхлын"
+            ],
+            "branchAssociationJoin": ["Орно", "Орохгүй"],
+            "branchAssociationDeclineReason": [
+              "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
+              "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
+              "Бусад"
+            ]
+          },
+          "tabs": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "organization": "Байгууллага",
+            "contact": "Холбоо барих",
+            "activity": "Үйл ажиллагаа",
+            "staff": "Ажилчид",
+            "documents": "Баримт бичиг",
+            "membership": "Гишүүнчлэл"
+          },
+          "groups": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "website": "Цахим хуудас",
+            "legalEntityName": "Нэр",
+            "legalEntityType": "Улсын бүртгэл",
+            "certificateCity": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "city": "Үйл ажиллагаа эрхлэх хаяг",
+            "foreignInvestment": "Хөрөнгө оруулалт",
+            "ownerLastName": "Захирал",
+            "contactName": "Холбоо барих ажилтан",
+            "activityCategory": "Үйл ажиллагааны ангилал",
+            "staff": "Ажилчид",
+            "taxPayerCode": "Татварын тодорхойлолт",
+            "socialInsuranceCode": "НДШ-ийн тодорхойлолт",
+            "liabilityInsurance": "Хариуцлагын даатгал",
+            "membershipRequest": "Гишүүнээр элсэх хүсэлт",
+            "feePaidDate": "Гишүүний хураамж",
+            "registeredBy": "Баталгаажуулалт"
+          }
+        },
+        "tourist_camp": {
+          "title": "Ресорт, жуулчны бааз",
+          "sections": {
+            "certificateAddress": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "basicInformation": "Үндсэн мэдээлэл",
+            "zakhirlinMedeelel": "Захирлын мэдээлэл",
+            "uilAjillagaaErkhlekhKhayag": "Үйл ажиллагаа эрхлэх хаяг",
+            "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Байгууллагын цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
+            "staff": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
+            "aANIinTatvarTologchiinTodorkhoilolt": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
+            "aANIinNdshimtgelTololtiinTodorkhoilolt": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
+            "tokhirlinGerchilgee": "Тохирлын гэрчилгээ",
+            "odniZereglel": "Одны зэрэглэл",
+            "khuchinChadal": "Хүчин чадал",
+            "membership": "Гишүүнчлэл",
+            "kholbooBarinMedeelelOgokhAjiltan12KhunOruuljBolokh": "Холбоо барин мэдээлэл өгөх ажилтан",
+            "gishuuniiTatvarTolsonBarimt": "Гишүүний татвар төлсөн баримт",
+            "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болхыг зөвшөөрсөн",
+            "branchAssociationAnswer": "Салбар холбоо"
+          },
+          "fields": {
+            "certificateCity": "Хот / Аймаг",
+            "certificateDistrict": "Дүүрэг / Сум",
+            "certificateKhoroo": "Хороо / Баг",
+            "legalEntityName": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (монгол)",
+            "legalEntityNameEn": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (англи)",
+            "businessName": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (монгол)",
+            "businessNameEn": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (англи)",
+            "registrationCertificateCopy": "Улсын бүртгэлийн гэрчилгээний хуулбар (ар, өвөргүй)",
+            "registrationNumber": "Хуулийн этгээдийн регистрийн дугаар",
+            "activityCode": "Улсын бүртгэлийн гэрчилгээн дээрх үйл ажиллагаа эрхлэх код",
+            "establishedDate": "Үүсгэн байгуулагдсан огноо",
+            "foreignInvestment": "Гадны хөрөнгө оруулалттай эсэх",
+            "country": "Улс",
+            "shareholderCount": "Хувь эзэмшигчийн тоо",
+            "ownerLastName": "Овог",
+            "ownerName": "Нэр",
+            "ownerPhone": "Утасны дугаар",
+            "email": "Имэйл хаяг",
+            "profession": "Мэргэжил",
+            "ownerAgeRange": "Нас",
+            "ownerGender": "Хүйс",
+            "city": "Хот / Аймаг",
+            "district": "Дүүрэг / Сум",
+            "khoroo": "Хороо / Баг",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Вэбсайт",
+            "wechat": "Wechat",
+            "other": "Бусад (линк холбох)",
+            "employmentType": "Ажилтны төрөл",
+            "position": "Албан тушаал",
+            "name": "Овог, нэр",
+            "professionalLicensePhoto": "Мэргэжлийн үнэмлэхний зураг",
+            "professionalLicenseNumber": "Мэргэжлийн үнэмлэхний дугаар",
+            "taxNumber": "Татвар төлөгчийн дугаар",
+            "years": "АЖ салбарт ажилласан жил",
+            "phone": "Утасны дугаар",
+            "taxPayerCode": "Татвар төлөгчийн код",
+            "taxCertificate": "Тодорхойлолт PDF",
+            "socialInsuranceCode": "НДШ төлөгчийн код",
+            "socialInsuranceEmployeeCount": "НДШ төлдөг ажилтны тоо",
+            "socialInsuranceCertificate": "Тодорхойлолт PDF",
+            "conformityCertificateNumber": "Тохирлын гэрчилгээний дугаар",
+            "conformityCertificate": "PDF",
+            "starCertificateNumber": "Одны гэрчилгээний дугаар",
+            "ratingStartDate": "Зэрэглэлийн эхлэх хугацаа",
+            "ratingEndDate": "Зэрэглэлийн дуусах хугацаа",
+            "starCertificate": "PDF",
+            "summerCapacity": "Зун",
+            "autumnCapacity": "Намар",
+            "springCapacity": "Хавар",
+            "winterCapacity": "Өвөл",
+            "membershipRequest": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+            "contactPhone": "Утасны дугаар",
+            "contactName": "Нэр",
+            "contactPosition": "Албан тушаал",
+            "contactEmail": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+            "feePaidDate": "Хураамж төлсөн он сар өдөр",
+            "receipt": "Баримтаа PDF -ээр хавсаргах",
+            "registeredBy": "Бүртгэл хийлгэсэн хүн",
+            "branchAssociationJoin": "Салбар холбоонд орох эсэх",
+            "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
+            "branchAssociationDeclineOther": "Бусад шалтгаан"
+          },
+          "options": {
+            "foreignInvestment": ["Тийм", "Үгүй"],
+            "profession": ["Аялал жуулчлал", "Зочлох үйлчилгээ", "Бизнес удирдлага", "Бусад"],
+            "ownerAgeRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65-аас дээш"],
+            "ownerGender": ["Эрэгтэй", "Эмэгтэй"],
+            "employmentType": ["Үндсэн ажилтан", "Гэрээт ажилтан"],
+            "years": ["1–2 жил", "3–5 жил", "6–10 жил", "10-с дээш"],
+            "branchAssociationJoin": ["Орно", "Орохгүй"],
+            "branchAssociationDeclineReason": [
+              "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
+              "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
+              "Бусад"
+            ]
+          },
+          "tabs": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "organization": "Байгууллага",
+            "contact": "Холбоо барих",
+            "activity": "Үйл ажиллагаа",
+            "staff": "Ажилчид",
+            "documents": "Баримт бичиг",
+            "membership": "Гишүүнчлэл"
+          },
+          "groups": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "website": "Цахим хуудас",
+            "legalEntityName": "Нэр",
+            "registrationNumber": "Улсын бүртгэл",
+            "certificateCity": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "city": "Үйл ажиллагаа эрхлэх хаяг",
+            "foreignInvestment": "Хөрөнгө оруулалт",
+            "ownerLastName": "Захирал",
+            "contactName": "Холбоо барих ажилтан",
+            "summerCapacity": "Хүчин чадал",
+            "staff": "Ажилчид",
+            "taxPayerCode": "Татварын тодорхойлолт",
+            "socialInsuranceCode": "НДШ-ийн тодорхойлолт",
+            "conformityCertificateNumber": "Тохирлын гэрчилгээ",
+            "starCertificateNumber": "Одны зэрэглэл",
+            "membershipRequest": "Гишүүнээр элсэх хүсэлт",
+            "feePaidDate": "Гишүүний хураамж",
+            "registeredBy": "Баталгаажуулалт"
+          }
+        },
+        "hotel": {
+          "title": "Зочид буудал",
+          "sections": {
+            "certificateAddress": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "basicInformation": "Үндсэн мэдээлэл",
+            "foreignInvestment": "Гадны хөрөнгө оруулалттай эсэх",
+            "zakhirlinMedeelel": "Захирлын мэдээлэл",
+            "uilAjillagaaErkhlekhKhayag": "Үйл ажиллагаа эрхлэх хаяг",
+            "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Байгууллагын цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
+            "staff": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
+            "aANIinTatvarTologchiinTodorkhoilolt": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
+            "aANIinNdshimtgelTololtiinTodorkhoilolt": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
+            "tokhirlinGerchilgee": "Тохирлын гэрчилгээ",
+            "odniZereglel": "Одны зэрэглэл",
+            "khuchinChadal": "Хүчин чадал",
+            "ajmkhDGishuuneerElsekhTukhaiKhuselt": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+            "kholbooBarinMedeelelOgokhAjiltan": "Холбоо барин мэдээлэл өгөх ажилтан",
+            "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+            "gishuuniiTatvarTolsonBarimt": "Гишүүний татвар төлсөн баримт",
+            "registeredBy": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болхыг зөвшөөрсөн",
+            "branchAssociationAnswer": "Салбар холбоо"
+          },
+          "fields": {
+            "certificateCity": "Хот / Аймаг",
+            "certificateDistrict": "Дүүрэг / Сум",
+            "certificateKhoroo": "Хороо / Баг",
+            "legalEntityName": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (монгол)",
+            "legalEntityNameEn": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (англи)",
+            "businessName": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (монгол)",
+            "businessNameEn": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (англи)",
+            "registrationCertificateCopy": "Улсын бүртгэлийн гэрчилгээний хуулбар (ар, өвөргүй)",
+            "registrationNumber": "Хуулийн этгээдийн регистрийн дугаар",
+            "activityCode": "Улсын бүртгэлийн гэрчилгээн дээрх үйл ажиллагаа эрхлэх код",
+            "establishedDate": "Үүсгэн байгуулагдсан огноо",
+            "foreignInvestment": "Гадны хөрөнгө оруулалттай эсэх",
+            "country": "Улсын нэр",
+            "shareholderCount": "Хувь эзэмшигчийн тоо",
+            "ownerLastName": "Овог",
+            "ownerName": "Нэр",
+            "ownerPhone": "Утасны дугаар",
+            "email": "Мэйл хаяг",
+            "profession": "Мэргэжил",
+            "ownerAgeRange": "Нас",
+            "ownerGender": "Хүйс",
+            "city": "Хот / Аймаг",
+            "district": "Дүүрэг / Сум",
+            "khoroo": "Хороо / Баг",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Вэбсайт",
+            "wechat": "Wechat",
+            "other": "Бусад (линк холбох)",
+            "employmentType": "Ажилтны төрөл",
+            "position": "Албан тушаал",
+            "name": "Овог, нэр",
+            "professionalLicensePhoto": "Жолооч, тогооч, хөтөч нарын мэргэжлийн үнэмлэхний зураг",
+            "professionalLicenseNumber": "Мэргэжлийн үнэмлэхний дугаар ордог байх",
+            "taxPayerCode": "Татвар төлөгчийн код",
+            "taxCertificate": "Тодорхойлолт PDF",
+            "socialInsuranceCode": "НДШ төлөгчийн код",
+            "socialInsuranceEmployeeCount": "НДШ төлдөг ажилтны тоо",
+            "socialInsuranceCertificate": "Тодорхойлолт PDF",
+            "conformityCertificateNumber": "Тохирлын гэрчилгээний дугаар",
+            "conformityCertificate": "PDF",
+            "starCertificateNumber": "Одны гэрчилгээний дугаар",
+            "ratingStartDate": "Зэрэглэлийн эхлэх хугацаа",
+            "ratingEndDate": "Зэрэглэлийн дуусах хугацаа",
+            "summerCapacity": "Зун",
+            "autumnCapacity": "Намар",
+            "springCapacity": "Хавар",
+            "winterCapacity": "Өвөл",
+            "membershipRequest": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+            "contactPhone": "Утасны дугаар",
+            "contactName": "Нэр",
+            "contactPosition": "Албан тушаал",
+            "contactEmail": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+            "feePaidDate": "Хураамж төлсөн - Он Сар Өдөр",
+            "receipt": "Баримтаа PDF -ээр хавсаргах",
+            "registeredBy": "Бүртгэл хийлгэсэн хүн",
+            "branchAssociationJoin": "Салбар холбоонд орох эсэх",
+            "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
+            "branchAssociationDeclineOther": "Бусад шалтгаан"
+          },
+          "options": {
+            "foreignInvestment": ["Тийм", "Үгүй"],
+            "profession": ["Аялал жуулчлал", "Зочлох үйлчилгээ", "Бизнес удирдлага", "Бусад"],
+            "ownerAgeRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65-аас дээш"],
+            "ownerGender": ["Эрэгтэй", "Эмэгтэй"],
+            "employmentType": ["Үндсэн ажилтан", "Гэрээт ажилтан"],
+            "branchAssociationJoin": ["Орно", "Орохгүй"],
+            "branchAssociationDeclineReason": [
+              "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
+              "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
+              "Бусад"
+            ]
+          },
+          "tabs": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "organization": "Байгууллага",
+            "contact": "Холбоо барих",
+            "activity": "Үйл ажиллагаа",
+            "staff": "Ажилчид",
+            "documents": "Баримт бичиг",
+            "membership": "Гишүүнчлэл"
+          },
+          "groups": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "website": "Цахим хуудас",
+            "legalEntityName": "Нэр",
+            "registrationNumber": "Улсын бүртгэл",
+            "certificateCity": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "city": "Үйл ажиллагаа эрхлэх хаяг",
+            "foreignInvestment": "Хөрөнгө оруулалт",
+            "ownerLastName": "Захирал",
+            "contactName": "Холбоо барих ажилтан",
+            "summerCapacity": "Хүчин чадал",
+            "staff": "Ажилчид",
+            "taxPayerCode": "Татварын тодорхойлолт",
+            "socialInsuranceCode": "НДШ-ийн тодорхойлолт",
+            "conformityCertificateNumber": "Тохирлын гэрчилгээ",
+            "starCertificateNumber": "Одны зэрэглэл",
+            "membershipRequest": "Гишүүнээр элсэх хүсэлт",
+            "feePaidDate": "Гишүүний хураамж",
+            "registeredBy": "Баталгаажуулалт"
+          }
+        },
+        "local_community": {
+          "title": "Нутгийн иргэдэд түшиглэсэн аялал жуулчлал эрхлэгчид болон ТББ",
+          "sections": {
+            "certificateAddress": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "basicInformation": "Үндсэн мэдээлэл",
+            "ayalalJuulchlalinTukhaiKhuuliin11DZaasanButeegdekhuunUilchilgee": "Аялал жуулчлалын тухай хуулийн 11-д заасан бүтээгдэхүүн үйлчилгээ",
+            "tbbKhorshooBuyuuKhuuliinEtgeedBolGerchilgeeniiKhuulbarArOvorgui": "ТББ, Хоршоо буюу хуулийн этгээд бол гэрчилгээний хуулбар (ар, өвөргүй)",
+            "gadniKhorongoOruulalttaiEsekh": "Гадны хөрөнгө оруулалттай эсэх",
+            "uilAjillagaaErkhlekhKhayag": "Үйл ажиллагаа эрхлэх хаяг",
+            "tsakhimKhuudasAjtkhuuliin727DZaasan": "Цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
+            "ajmkhDGishuuneerElsekhTukhaiKhuselt": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+            "kholbooBarinMedeelelOgokhAjiltan12KhunOruuljBolokh": "Холбоо барин мэдээлэл өгөх ажилтан",
+            "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+            "gishuuniiTatvarTolsonBarimt": "Гишүүний татвар төлсөн баримт",
+            "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болхыг зөвшөөрсөн",
+            "branchAssociationAnswer": "Салбар холбоо"
+          },
+          "fields": {
+            "certificateCity": "Хот / Аймаг",
+            "certificateDistrict": "Дүүрэг / Сум",
+            "certificateKhoroo": "Хороо / Баг",
+            "lastName": "Овог",
+            "firstName": "Нэр",
+            "citizenIdCopy": "Иргэний үнэмлэхний хуулбар (ар, өвөргүй)",
+            "activityCategory": "Аялал жуулчлалын тухай хуулийн 11-д заасан бүтээгдэхүүн үйлчилгээ",
+            "certificateCopy": "ТББ, Хоршоо буюу хуулийн этгээд бол гэрчилгээний хуулбар (ар, өвөргүй)",
+            "aimagTourismAssociation": "Аймгийн аялал жуулчлалын холбоог бичнэ үү",
+            "establishedDate": "Үүсгэн байгуулагдсан огноо",
+            "foreignInvestment": "Гадны хөрөнгө оруулалттай эсэх",
+            "country": "Улс",
+            "city": "Хот / Аймаг",
+            "district": "Дүүрэг / Сум",
+            "khoroo": "Хороо / Баг",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Вэбсайт",
+            "wechat": "Wechat",
+            "other": "Бусад (линк холбох)",
+            "membershipRequest": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+            "phone": "Утасны дугаар",
+            "contactName": "Нэр",
+            "position": "Албан тушаал",
+            "email": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+            "feePaidDate": "Хураамж төлсөн - Он Сар Өдөр",
+            "receipt": "Баримтаа PDF -ээр хавсаргах",
+            "registeredBy": "Бүртгэл хийлгэсэн хүн",
+            "branchAssociationJoin": "Салбар холбоонд орох эсэх",
+            "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
+            "branchAssociationDeclineOther": "Бусад шалтгаан"
+          },
+          "options": {
+            "activityCategory": [
+              "Гишүүддээ үйлчилдэг ТББ",
+              "Нийтэд үйлчилдэг ТББ",
+              "Аймгийн аялал жуулчлалын холбооны гишүүн байгууллага, хувь хүн ",
+              "Нүүдэлчин соёл, ахуй, зан заншлил танилцууладаг ",
+              "Зочны гэр ",
+              "Ердийн хөсөг ",
+              "Дагалдах бүтээгдэхүүн "
+            ],
+            "foreignInvestment": ["Тийм", "Үгүй"],
+            "branchAssociationJoin": ["Орно", "Орохгүй"],
+            "branchAssociationDeclineReason": [
+              "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
+              "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
+              "Бусад"
+            ]
+          },
+          "tabs": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "organization": "Байгууллага",
+            "contact": "Холбоо барих",
+            "activity": "Үйл ажиллагаа",
+            "membership": "Гишүүнчлэл"
+          },
+          "groups": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "website": "Цахим хуудас",
+            "lastName": "Хариуцсан иргэн",
+            "establishedDate": "ТББ, хоршооны бүртгэл",
+            "certificateCity": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "city": "Үйл ажиллагаа эрхлэх хаяг",
+            "foreignInvestment": "Хөрөнгө оруулалт",
+            "contactName": "Холбоо барих ажилтан",
+            "activityCategory": "Бүтээгдэхүүн, үйлчилгээ",
+            "membershipRequest": "Гишүүнээр элсэх хүсэлт",
+            "feePaidDate": "Гишүүний хураамж",
+            "registeredBy": "Баталгаажуулалт"
+          }
+        },
+        "travel_agent": {
+          "title": "Тур агент",
+          "sections": {
+            "certificateAddress": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "activityAddress": "Үйл ажиллагаа эрхлэх хаяг",
+            "basicInformation": "Үндсэн мэдээлэл",
+            "zakhirlinMedeelel": "Захирлын мэдээлэл",
+            "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Байгууллагын цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
+            "staff": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
+            "aANIinTatvarTologchiinTodorkhoilolt": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
+            "aANIinNdshimtgelTololtiinTodorkhoilolt": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
+            "baiguullaginKhariutslaginDaatgal": "Байгууллагын хариуцлагын даатгал",
+            "ajtkhuuliin811DZaasanTurOperatorinAjInUilchilgeeniiBaiguullaginButeegdekhuunUilchilgeenuud": "АЖТХуулийн 8.1.1-д заасан тур операторын АЖ-ын үйлчилгээний байгууллагын бүтээгдэхүүн, үйлчилгээнүүд",
+            "ajmkhDGishuuneerElsekhTukhaiKhuselt": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+            "kholbooBarinMedeelelOgokhAjiltan": "Холбоо барин мэдээлэл өгөх ажилтан",
+            "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+            "gishuuniiTatvarTolsonBarimt": "Гишүүний татвар төлсөн баримт",
+            "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болхыг зөвшөөрсөн",
+            "branchAssociationAnswer": "Салбар холбоо"
+          },
+          "fields": {
+            "certificateCity": "Хот / Аймаг",
+            "certificateDistrict": "Дүүрэг / Сум",
+            "certificateKhoroo": "Хороо / Баг",
+            "city": "Хот / Аймаг",
+            "district": "Дүүрэг / Сум",
+            "khoroo": "Хороо / Баг",
+            "legalEntityName": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (монгол)",
+            "legalEntityNameEn": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (англи)",
+            "businessName": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (монгол)",
+            "businessNameEn": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (англи)",
+            "legalEntityType": "Хуулийн этгээдийн төрөл",
+            "legalEntityLawType": "Хуулийн этгээдийн улсын бүртгэлийн тухай хуулийн 7.1 -д заасан төрөл",
+            "registrationCertificateCopy": "Улсын бүртгэлийн гэрчилгээний хуулбар (ар, өвөргүй)",
+            "registrationNumber": "Хуулийн этгээдийн регистрийн дугаар",
+            "activityCode": "Улсын бүртгэлийн гэрчилгээн дээрх үйл ажиллагаа эрхлэх код",
+            "establishedDate": "Үүсгэн байгуулагдсан огноо",
+            "foreignInvestment": "Гадны хөрөнгө оруулалттай эсэх",
+            "country": "Улс",
+            "shareholderCount": "Хувь эзэмшигчийн тоо",
+            "ownerLastName": "Овог",
+            "ownerName": "Нэр",
+            "ownerPhone": "Утасны дугаар",
+            "email": "Мэйл хаяг",
+            "profession": "Мэргэжил",
+            "ownerAgeRange": "Нас",
+            "ownerGender": "Хүйс",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Вэбсайт",
+            "wechat": "Wechat",
+            "other": "Бусад (линк холбох)",
+            "employmentType": "Ажилтны төрөл",
+            "position": "Албан тушаал",
+            "name": "Овог, нэр",
+            "professionalLicensePhoto": "Жолооч, тогооч, хөтөч нарын мэргэжлийн үнэмлэхний зураг",
+            "professionalLicenseNumber": "Мэргэжлийн үнэмлэхний дугаар",
+            "taxNumber": "Татвар төлөгчийн дугаар",
+            "years": "АЖ салбарт ажилласан жил",
+            "phone": "Утасны дугаар",
+            "taxPayerCode": "Татвар төлөгчийн код",
+            "taxCertificate": "Тодорхойлолт PDF",
+            "socialInsuranceCode": "НДШ төлөгчийн код",
+            "socialInsuranceEmployeeCount": "НДШ төлдөг ажилтны тоо",
+            "socialInsuranceCertificate": "Тодорхойлолт PDF",
+            "insuranceStartDate": "Гэрээний эхлэх хугацаа",
+            "insuranceEndDate": "Гэрээний дуусах хугацаа",
+            "insuranceCompany": "Даатгалын газрын нэр",
+            "insuranceValuation": "Байгууллагын даатгалын үнэлгээгий дүн",
+            "insuranceContract": "Хариуцлагын даатгалын гэрчилгээний хуулбар PDF",
+            "activityCategory": "АЖТХуулийн 8.1.1-д заасан тур операторын АЖ-ын үйлчилгээний байгууллагын бүтээгдэхүүн, үйлчилгээнүүд",
+            "membershipRequest": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+            "contactPhone": "Утасны дугаар",
+            "contactName": "Нэр",
+            "contactPosition": "Албан тушаал",
+            "contactEmail": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+            "feePaidDate": "Хураамж төлсөн он, сар, өдөр",
+            "receipt": "Баримтаа PDF -ээр хавсаргах",
+            "registeredBy": "Бүртгэл хийлгэсэн хүн",
+            "branchAssociationJoin": "Салбар холбоонд орох эсэх",
+            "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
+            "branchAssociationDeclineOther": "Бусад шалтгаан"
+          },
+          "options": {
+            "legalEntityType": ["Ан", "Агнуур"],
+            "legalEntityLawType": [
+              "Нөхөрлөл /ашгийн төлөө/",
+              "Компани",
+              "Холбоо /төрийн бус байгууллага/",
+              "Сан",
+              "Хоршоо",
+              "Шашны байгууллага",
+              "Төрийн байгууллага",
+              "Улсын төсөвт үйлдвэрийн газар",
+              "Аж ахуйн тооцоот үйлдвэрийн газар",
+              "Байгалийн нөөцийн менежементийн нөхөрлөл"
+            ],
+            "foreignInvestment": ["Тийм", "Үгүй"],
+            "profession": ["Аялал жуулчлал", "Зочлох үйлчилгээ", "Бизнес удирдлага", "Бусад"],
+            "ownerAgeRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65-аас дээш"],
+            "ownerGender": ["Эрэгтэй", "Эмэгтэй"],
+            "employmentType": ["Үндсэн ажилтан", "Гэрээт ажилтан"],
+            "years": ["1–2 жил", "3–5 жил", "6–10 жил", "10-с дээш"],
+            "insuranceValuation": ["50 саяаас доош ", "50-100 сая хүртэл ", "100 саяас дээш "],
+            "activityCategory": [
+              "Олон улсын авиа компани",
+              "Дотоодын авиа компани",
+              "Олон улсын зочид буудлын захиалга",
+              "Дотоодын зочид буудлын захиалга",
+              "Тур оператор компаниудын аялал",
+              "Жуулчны баазын захиалга",
+              "Галт тэрэг",
+              "Автобус",
+              "Зөвлөгөө",
+              "Тээвэр",
+              "Дата сим",
+              "Даатгал",
+              "Дэн буудлын захиалга",
+              "Гэст хаузын захиалга",
+              "Нутгийн иргэдэд түшиглэсэн бүтээгдэхүүн, үйлчилгээ",
+              "Гадаад худалдаа"
+            ],
+            "branchAssociationJoin": ["Орно", "Орохгүй"],
+            "branchAssociationDeclineReason": [
+              "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
+              "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
+              "Бусад"
+            ]
+          },
+          "tabs": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "organization": "Байгууллага",
+            "contact": "Холбоо барих",
+            "activity": "Үйл ажиллагаа",
+            "staff": "Ажилчид",
+            "documents": "Баримт бичиг",
+            "membership": "Гишүүнчлэл"
+          },
+          "groups": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "website": "Цахим хуудас",
+            "legalEntityName": "Нэр",
+            "legalEntityType": "Улсын бүртгэл",
+            "certificateCity": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "city": "Үйл ажиллагаа эрхлэх хаяг",
+            "foreignInvestment": "Хөрөнгө оруулалт",
+            "ownerLastName": "Захирал",
+            "contactName": "Холбоо барих ажилтан",
+            "activityCategory": "Үйл ажиллагааны ангилал",
+            "staff": "Ажилчид",
+            "taxPayerCode": "Татварын тодорхойлолт",
+            "socialInsuranceCode": "НДШ-ийн тодорхойлолт",
+            "insuranceCompany": "Хариуцлагын даатгал",
+            "membershipRequest": "Гишүүнээр элсэх хүсэлт",
+            "feePaidDate": "Гишүүний хураамж",
+            "registeredBy": "Баталгаажуулалт"
+          }
+        },
+        "tour_guide": {
+          "title": "Жуулчны хөтөч, тайлбарлагч",
+          "sections": {
+            "basicInformation": "Үндсэн мэдээлэл",
+            "yamarKhelDeerKhotochTailbarlagchKhiidegVe": "Ямар хэл дээр хөтөч-тайлбарлагч хийдэг вэ?",
+            "juulchniKhotochTailbarlagchidUnemlekhOlgokhSungakhTudgelzuulekhSergeekhKhuchinguiBolgokhBolonMergejliinUrChadvarinZereglelTogtookhJuramtaiTaniltssanEsekh": "Жуулчны хөтөч-тайлбарлагчид үнэмлэх олгох, сунгах, түдгэлзүүлэх, сэргээх, хүчингүй болгох болон мэргэжлийн ур чадварын зэрэглэл тогтоох журамтай танилцсан эсэх",
+            "ajtkhuuliin101DZaasanAjInMergejliinDiplomniKhuulbarEsvelKhotochTailbarlagchiinSurgaltandKhamragdsanGerchilgeeniiKhuulbar": "АЖТХуулийн 10.1-д заасан АЖ-ын мэргэжлийн дипломны хуулбар эсвэл хөтөч-тайлбарлагчийн сургалтанд хамрагдсан гэрчилгээний хуулбар",
+            "juulchniKhotochTailbarlagchaarAjillasanKhugatsaa": "Жуулчны хөтөч-тайлбарлагчаар ажилласан хугацаа",
+            "juulchniKhotochTailbarlagchiinMergeshsenChiglel": "Жуулчны хөтөч-тайлбарлагчийн мэргэшсэн чиглэл",
+            "ajliinBair": "Ажлын байр",
+            "burtgeliinKhelber": "Бүртгэлийн хэлбэр",
+            "tolboriinBarimt": "Төлбөрийн баримт",
+            "branchAssociationAnswer": "Салбар холбоо"
+          },
+          "fields": {
+            "lastName": "Овог",
+            "firstName": "Нэр",
+            "photo": "Зураг",
+            "guideLanguages": "Ямар хэл дээр хөтөч-тайлбарлагч хийдэг вэ?",
+            "licenseRulesAcknowledged": "Жуулчны хөтөч-тайлбарлагчид үнэмлэх олгох, сунгах, түдгэлзүүлэх, сэргээх, хүчингүй болгох болон мэргэжлийн ур чадварын зэрэглэл тогтоох журамтай танилцсан эсэх",
+            "professionalLicenseNumber": "Мэргэжлийн үнэмлэхний дугаар",
+            "professionalLicense": "Мэргэжлийн үнэмлэхний PDF",
+            "guideExperience": "Жуулчны хөтөч-тайлбарлагчаар ажилласан хугацаа",
+            "specialization": "Жуулчны хөтөч-тайлбарлагчийн мэргэшсэн чиглэл",
+            "citizenIdCopy": "Иргэний үнэмлэхний хуулбар: (ар/өвөргүй)",
+            "phone": "Холбоо барих утасны дугаар",
+            "notSeekingJob": "Ажил хайхгүй байгаа",
+            "showOnWeb": "Вэб дээр харуулах",
+            "guideRegistrationOption": "Аялал жуулчлалын тухай хуульд заасны дагуу Жуулчны хөтөч-тайлбарлагч нь Аялал жуулчлалын мэргэжлийн холбоо НЭЗХЭ (АЖМХ)-д бүртгүүлэх бөгөөд доорх хэлбэрээс өөрт тохирохыг сонгоно уу.",
+            "docMembershipFee": "Бүртгэлийн аль нөхцөлийг сонгосон байхаас шалтгаалан тохирох хураамжийг доорх дансанд шилжүүлж баримтыг хавсаргана уу.",
+            "branchAssociationJoin": "Салбар холбоонд орох эсэх",
+            "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
+            "branchAssociationDeclineOther": "Бусад шалтгаан"
+          },
+          "options": {
+            "guideLanguages": [
+              "Герман",
+              "Орос",
+              "Англи",
+              "Испани",
+              "Солонгос",
+              "Итали",
+              "Япон",
+              "Хятад",
+              "Франц",
+              "Араб",
+              "Түрк",
+              "Вьетнам",
+              "Тайланд",
+              "Бусад"
+            ],
+            "licenseRulesAcknowledged": ["Тийм", "Үгүй"],
+            "guideExperience": ["Анхны жил", "1-3 жил", "4-6 жил", "7-9 жил", "10+ жил"],
+            "specialization": [
+              "Ерөнхий аяллын хөтөч",
+              "Тусгай сонирхлын аяллын хөтөч",
+              "Орон нутгийн хөтөч"
+            ],
+            "guideRegistrationOption": [
+              "Сонголт 1: Мэргэжлийн үнэмлэх авах шалгалтад орох бол {fee} төгрөг, бүртгэлийн хураамж уг дүнд багтсан",
+              "Сонголт 2: АЖМХ-ны гишүүн хөтөч болох бол {fee} төгрөг. Мөн тодорхой сургалтад үнэ төлбөргүй, хөнгөлөлттэй хамрагдана."
+            ],
+            "branchAssociationJoin": ["Орно", "Орохгүй"],
+            "branchAssociationDeclineReason": [
+              "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
+              "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
+              "Бусад"
+            ]
+          },
+          "tabs": {
+            "personal": "Хувийн мэдээлэл",
+            "professional": "Мэргэжил",
+            "membership": "Гишүүнчлэл"
+          },
+          "groups": {
+            "lastName": "Хувийн мэдээлэл",
+            "professionalLicenseNumber": "Мэргэжлийн үнэмлэх",
+            "guideLanguages": "Хэлний мэдлэг",
+            "guideExperience": "Ажилласан хугацаа",
+            "specialization": "Мэргэшсэн чиглэл",
+            "notSeekingJob": "Ажлын байр",
+            "guideRegistrationOption": "Бүртгэлийн хэлбэр",
+            "licenseRulesAcknowledged": "Дүрэм, журам",
+            "docMembershipFee": "Төлбөрийн баримт"
+          }
+        },
+        "teacher": {
+          "title": "Багш, судлаачид",
+          "sections": {
+            "basicInformation": "Үндсэн мэдээлэл",
+            "branchAssociationAnswer": "Салбар холбоо"
+          },
+          "fields": {
+            "lastName": "Овог",
+            "firstName": "Нэр",
+            "gender": "Хүйс",
+            "phoneNumber": "Утасны дугаар",
+            "email": "Имэйл хаяг",
+            "profilePicture": "Пропайл зураг",
+            "publicBio": "Сайтад нийтлэх товч танилцулга (Өөрийн танилцуулга 100 үгэнд багтаана уу.)",
+            "educationInstitutionType": "Боловсролын байгууллагын төрөл",
+            "currentOrganization": "Одоогийн ажиллаж буй байгууллага",
+            "position": "Албан тушаал",
+            "teachingField": "Заадаг хичээл / мэргэжлийн чиглэл",
+            "educationDegree": "Боловсролын зэрэг",
+            "yearsOfExperience": "Мэргэжлээрээ ажилласан жил",
+            "researchField": "Судалгааны чиглэл",
+            "consultingField": "Сургалт, зөвлөх үйлчилгээ үзүүлэх чиглэл",
+            "languages": "Гадаад хэлний мэдлэг",
+            "projects": "Оролцсон төсөл, хөтөлбөр",
+            "awards": "Авсан шагнал, урамшуулал",
+            "publications": "Хэвлүүлсэн судалгааны өгүүлэл, ном, гарын авлага",
+            "eventExperience": "Олон улсын болон дотоодын арга хэмжээнд оролцсон туршлага",
+            "educationContribution": "Боловсролын салбарт оруулсан хувь нэмэр",
+            "organizationMemberships": "Олон нийтийн байгууллагийн гишүүнчлэл",
+            "branchAssociationJoin": "Салбар холбоонд орох эсэх",
+            "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
+            "branchAssociationDeclineOther": "Бусад шалтгаан"
+          },
+          "options": {
+            "gender": ["Эрэгтэй", "Эмэгтэй"],
+            "educationInstitutionType": [
+              "ИС",
+              "ДС",
+              "Политехник коллеж",
+              "Мэргэжлийн боловсролын сургууль",
+              "Сургалтын төв "
+            ],
+            "languages": [
+              "Герман",
+              "Орос",
+              "Англи",
+              "Испани",
+              "Солонгос",
+              "Итали",
+              "Япон",
+              "Хятад",
+              "Франц",
+              "Араб",
+              "Түрк",
+              "Вьетнам",
+              "Тайланд",
+              "Бусад .............."
+            ],
+            "branchAssociationJoin": ["Орно", "Орохгүй"],
+            "branchAssociationDeclineReason": [
+              "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
+              "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
+              "Бусад"
+            ]
+          },
+          "tabs": {
+            "personal": "Хувийн мэдээлэл",
+            "career": "Ажил, боловсрол",
+            "expertise": "Мэргэшил, туршлага"
+          },
+          "groups": {
+            "lastName": "Хувийн мэдээлэл",
+            "phoneNumber": "Холбоо барих",
+            "publicBio": "Танилцуулга",
+            "currentOrganization": "Ажил",
+            "educationDegree": "Боловсрол",
+            "languages": "Хэлний мэдлэг",
+            "researchField": "Судалгаа, зөвлөх үйлчилгээ",
+            "projects": "Төсөл, арга хэмжээ",
+            "publications": "Бүтээл, шагнал",
+            "educationContribution": "Нийгмийн оролцоо"
+          }
+        },
+        "tourism_service_org": {
+          "title": "Аялал жуулчлалын үйлчилгээний байгууллага",
+          "sections": {
+            "certificateAddress": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "activityAddress": "Үйл ажиллагаа эрхлэх хаяг",
+            "orgBase": "Байгууллагын үндсэн мэдээлэл",
+            "orgCategories": "Байгууллагын төрөл",
+            "monthsOpen": "Ажилладаг сарууд",
+            "ethics": "Аялал жуулчлалын ёс зүйн дүрэм",
+            "documents": "Байршуулах баримт бичгүүд",
+            "contact": "Холбоо барих мэдээлэл",
+            "branchAssociationAnswer": "Салбар холбоо"
+          },
+          "fields": {
+            "certificateCity": "Хот / Аймаг",
+            "certificateDistrict": "Дүүрэг / Сум",
+            "certificateKhoroo": "Хороо / Баг",
+            "city": "Хот / Аймаг",
+            "district": "Дүүрэг / Сум",
+            "khoroo": "Хороо / Баг",
+            "orgName": "Байгууллагын нэр",
+            "registrationNumber": "Регистрийн дугаар",
+            "activityStartedAt": "Үйл ажиллагаа эрхэлж эхэлсэн огноо",
+            "hasForeignInvestment": "Гадны хөрөнгө оруулалттай эсэх",
+            "country": "Улс",
+            "businessNameEn": "Бизнесийн үйл ажиллагаа эрхэлдэг нэр",
+            "businessAddress": "Үйл ажиллагаа эрхэлж буй хаяг",
+            "managementInfo": "Удирдлагын мэдээлэл",
+            "capacity": "Хүчин чадал (өрөө, орны тоо)",
+            "extraServices": "Нэмэлт үйлчилгээ",
+            "contactChannels": "Захиалга/мэдээллийн холбоос",
+            "orgCategories": "Төрөл",
+            "openMonths": "Сар",
+            "ethicsAcknowledged": "Ёс зүйн дүрэмтэй танилцсан",
+            "docRegistration": "Улсын бүртгэлийн гэрчилгээний хуулбар",
+            "docLogo": "Байгууллагын лого",
+            "docTax": "Татвар төлөгчийн тодорхойлолт",
+            "docSocialInsurance": "А.А.Н.Б-ын нийгмийн даатгалын шимтгэл төлөлтийн тодорхойлолт",
+            "docStarRating": "Одны зэрэглэл / Тохирлын гэрчилгээний хуулбар",
+            "docMembershipRequest": "АЖМХ-д гишүүнээр элсэх хүсэлт",
+            "docMembershipFee": "Гишүүний татвар төлсөн баримт",
+            "contactPhone": "Холбоо барих утас",
+            "contactEmail": "И-мэйл хаяг",
+            "branchAssociationJoin": "Салбар холбоонд орох эсэх",
+            "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
+            "branchAssociationDeclineOther": "Бусад шалтгаан"
+          },
+          "options": {
+            "orgCategories": [
+              "Зочид буудал (Hotel)",
+              "Ресорт (Resort)",
+              "Лож (Lodge)",
+              "Жуулчны бааз",
+              "Амралтын газар",
+              "Дэн буудал",
+              "Гэст хаус (Guest House)",
+              "Тээвэр",
+              "Хоол үйлдвэрлэл"
+            ],
+            "openMonths": [
+              "1 сар",
+              "2 сар",
+              "3 сар",
+              "4 сар",
+              "5 сар",
+              "6 сар",
+              "7 сар",
+              "8 сар",
+              "9 сар",
+              "10 сар",
+              "11 сар",
+              "12 сар"
+            ],
+            "branchAssociationJoin": ["Орно", "Орохгүй"],
+            "branchAssociationDeclineReason": [
+              "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
+              "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
+              "Бусад"
+            ]
+          },
+          "tabs": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "organization": "Байгууллага",
+            "contact": "Холбоо барих",
+            "activity": "Үйл ажиллагаа",
+            "documents": "Баримт бичиг",
+            "membership": "Гишүүнчлэл"
+          },
+          "groups": {
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "website": "Цахим хуудас",
+            "orgName": "Нэр",
+            "registrationNumber": "Улсын бүртгэл",
+            "certificateCity": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+            "city": "Үйл ажиллагаа эрхлэх хаяг",
+            "managementInfo": "Удирдлага",
+            "businessAddress": "Хаяг",
+            "contactPhone": "Холбоо барих",
+            "orgCategories": "Байгууллагын төрөл",
+            "openMonths": "Ажилладаг сарууд",
+            "capacity": "Хүчин чадал, үйлчилгээ",
+            "docRegistration": "Баримт бичиг",
+            "docMembershipRequest": "Гишүүнээр элсэх",
+            "ethicsAcknowledged": "Ёс зүйн дүрэм"
+          },
+          "description": "Гишүүний татвар: 1,200,000 ₮ / жил"
+        },
+        "tourist_transport_driver": {
+          "title": "Жуулчин тээврийн жолооч",
+          "sections": {
+            "personal": "Хувийн мэдээлэл",
+            "vehicle": "Тээврийн хэрэгслийн мэдээлэл",
+            "experience": "Мэргэжлийн туршлага",
+            "documents": "Байршуулах баримт бичгүүд",
+            "ajliinBair": "Ажлын байр",
+            "branchAssociationAnswer": "Салбар холбоо"
+          },
+          "fields": {
+            "lastName": "Овог",
+            "firstName": "Нэр",
+            "contactPhone": "Утасны дугаар",
+            "bloodType": "Цусны бүлэг",
+            "vehicleMakeType": "Авто машины марк / төрөл",
+            "vehicleYear": "Үйлдвэрлэсэн он",
+            "steeringPosition": "Хүрдний байрлал",
+            "touristDrivingYears": "Жуулчин тээвэрт явсан жил",
+            "tourOperatorNames": "Харьяалагддаг тур оператор компанийн нэрс",
+            "docPhoto": "Зураг (профайл зураг)",
+            "docTrainingCertificate": "Сургалтын сертификат",
+            "docVehicleRegistration": "Тээврийн хэрэгслийн гэрчилгээ",
+            "docRegularLicense": "Энгийн жолооны үнэмлэх",
+            "docProfessionalLicense": "Мэргэшсэн жолооны үнэмлэх",
+            "docOperatorStatement": "Тур оператор компанийн тодорхойлолт",
+            "docMembershipFee": "Гишүүний татвар төлсөн баримт",
+            "notSeekingJob": "Ажил хайхгүй байгаа",
+            "showOnWeb": "Вэб дээр харуулах",
+            "branchAssociationJoin": "Салбар холбоонд орох эсэх",
+            "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
+            "branchAssociationDeclineOther": "Бусад шалтгаан"
+          },
+          "options": {
+            "bloodType": ["I бүлэг (O)", "II бүлэг (A)", "III бүлэг (B)", "IV бүлэг (AB)"],
+            "vehicleMakeType": [
+              "Жийп (Ланд/Лексус/Прадо гэх мэт)",
+              "Пургон",
+              "Делика",
+              "Старекс",
+              "Тоёото Хайс",
+              "Альфард",
+              "Бусад"
+            ],
+            "steeringPosition": ["Баруун (Right-hand drive)", "Зүүн (Left-hand drive)"],
+            "touristDrivingYears": ["1-3 жил", "3-6 жил", "6-9 жил", "9-12 жил", "12-оос дээш"],
+            "branchAssociationJoin": ["Орно", "Орохгүй"],
+            "branchAssociationDeclineReason": [
+              "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
+              "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
+              "Бусад"
+            ]
+          },
+          "tabs": {
+            "personal": "Жолооч",
+            "documents": "Баримт бичиг"
+          },
+          "groups": {
+            "lastName": "Хувийн мэдээлэл",
+            "vehicleMakeType": "Тээврийн хэрэгсэл",
+            "touristDrivingYears": "Туршлага",
+            "notSeekingJob": "Ажлын байр",
+            "docRegularLicense": "Үнэмлэх, гэрчилгээ",
+            "docMembershipFee": "Төлбөрийн баримт"
+          },
+          "description": "Гишүүний татвар: 300,000 ₮"
+        },
+        "otherTab": "Бусад"
+      },
+      "profile": {
+        "active": "Идэвхтэй",
+        "addCover": "Cover зураг нэмэх",
+        "address": "Хаяг",
+        "addressPlaceholder": "Гудамж, хот",
+        "basicTitle": "Үндсэн мэдээлэл",
+        "businessNameEn": "Хуулийн этгээдийн нэр (англи) *",
+        "businessNameEnPlaceholder": "Англи нэр",
+        "businessNameMn": "Хуулийн этгээдийн нэр (монгол) *",
+        "businessNameMnPlaceholder": "Монгол нэр",
+        "certificateNo": "Гэрчилгээний дугаар",
+        "certificateNoSlaveNote": "Гэрчилгээний дугаарыг зөвхөн MTO засна.",
+        "contactTitle": "Холбоо барих",
+        "cover": "Cover зураг",
+        "domain": "Домэйн: {{domain}}",
+        "email": "И-мэйл *",
+        "imagesTitle": "Лого, зураг",
+        "logo": "Лого",
+        "phone": "Утас *",
+        "phonePlaceholder": "Утасны дугаар",
+        "plan": "Багц: {{plan}}",
+        "replaceLogo": "Лого солих",
+        "uploadLogo": "Лого оруулах",
+        "website": "Вэбсайт"
+      }
+    }
+  }
+}

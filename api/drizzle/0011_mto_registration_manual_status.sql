@@ -1,0 +1,1 @@
+ALTER TABLE "mto_registration_reviews" ADD COLUMN "manual_status" text;
