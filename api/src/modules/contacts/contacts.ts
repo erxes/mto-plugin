@@ -44,9 +44,17 @@ const REGISTRATION_FILTER_FIELDS = {
 
 const ContactId = z.object({ contactId: z.string() });
 
+const plural = { company: 'companies', customer: 'customers' } satisfies Record<
+  ContactType,
+  string
+>;
+
 const list = (contactType: ContactType) =>
   reads(contactPermissions[contactType].view)
-    .route({ method: 'GET' })
+    .route({
+      method: 'GET',
+      summary: `List the member ${plural[contactType]}, newest first, searchable by name, email or phone`,
+    })
     .input(
       z.object({
         membershipTypeId: membershipTypeIdOf(contactType).optional(),
@@ -113,13 +121,17 @@ const list = (contactType: ContactType) =>
 
 const get = (contactType: ContactType) =>
   reads(contactPermissions[contactType].view)
-    .route({ method: 'GET' })
+    .route({
+      method: 'GET',
+      summary: `Read one member ${contactType} with its membership type and branch`,
+    })
     .input(ContactId)
     .output(Contact)
     .handler(({ input, context: { tx } }) => findContact(tx, contactType, input.contactId));
 
 const update = (contactType: ContactType) =>
   writes(contactPermissions[contactType].manage)
+    .route({ summary: `Change a member ${contactType}'s membership type or branch` })
     .input(
       ContactId.extend({
         membershipTypeId: membershipTypeIdOf(contactType).optional(),
@@ -181,6 +193,9 @@ const update = (contactType: ContactType) =>
 
 const remove = (contactType: ContactType) =>
   writes(contactPermissions[contactType].manage)
+    .route({
+      summary: `Remove a member ${contactType} and archive its registrations, keeping the erxes core ${contactType}`,
+    })
     .input(ContactId)
     .output(ContactId)
     .handler(async ({ input, context: { tx, member } }) => {

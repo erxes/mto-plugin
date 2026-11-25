@@ -1,5 +1,6 @@
 import type { PluginManifest } from '@erxes/core-contract';
 import { activityManifest } from '#/activity.ts';
+import { ASSISTANT_SKILLS } from '#/assistant.ts';
 import { config } from '#/config.ts';
 import { PERMISSIONS } from '#/core.ts';
 import { manifestJobs } from '#/jobs.ts';
@@ -129,4 +130,5 @@ export const manifest = {
   ...activityManifest,
   subscriptions: ['core.company.*', 'core.customer.*', 'core.payment.paid'],
   jobs: manifestJobs,
+  assistant: { skills: ASSISTANT_SKILLS },
 } satisfies PluginManifest;

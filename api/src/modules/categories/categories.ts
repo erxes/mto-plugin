@@ -102,7 +102,10 @@ const assertParent = async (tx: Tx, parentId: string, id?: string) => {
 };
 
 const list = reads(PERMISSIONS.categories.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary: 'List the event categories, newest first, searchable by English or Mongolian name',
+  })
   .input(
     z.object({
       search: z.string().trim().max(200).optional(),
@@ -146,7 +149,10 @@ const options = reads([
   PERMISSIONS.events.view,
   PERMISSIONS.events.branchManage,
 ])
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary: 'List up to 100 categories for a picker, by English name, optionally only top-level',
+  })
   .input(
     z.object({
       search: z.string().trim().max(200).optional(),
@@ -190,7 +196,10 @@ const options = reads([
   );
 
 const access = reads(PERMISSIONS.categories.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary: 'Tell whether the member can create, change and delete categories',
+  })
   .input(z.object({}))
   .output(z.object({ canManage: z.boolean() }))
   .handler(({ context: { member } }) => ({
@@ -198,12 +207,13 @@ const access = reads(PERMISSIONS.categories.view)
   }));
 
 const get = reads(PERMISSIONS.categories.view)
-  .route({ method: 'GET' })
+  .route({ method: 'GET', summary: "Read one category with its parent's names" })
   .input(Id)
   .output(Category)
   .handler(({ input, context: { tx } }) => getCategory(tx, input.id));
 
 const create = writes(PERMISSIONS.categories.manage)
+  .route({ summary: 'Create a category, optionally under a top-level parent' })
   .input(CategoryInput)
   .output(Category)
   .handler(async ({ input, context: { tx, member } }) => {
@@ -227,6 +237,7 @@ const create = writes(PERMISSIONS.categories.manage)
   });
 
 const update = writes(PERMISSIONS.categories.manage)
+  .route({ summary: "Change a category's names, logo, parent or active state" })
   .input(CategoryInput.partial().extend(Id.shape))
   .output(Category)
   .handler(async ({ input: { id, ...input }, context: { tx, member } }) => {
@@ -253,6 +264,7 @@ const update = writes(PERMISSIONS.categories.manage)
   });
 
 const remove = writes(PERMISSIONS.categories.manage)
+  .route({ summary: 'Delete a category for good, once it has no child categories and no events' })
   .input(Id)
   .output(Id)
   .handler(async ({ input: { id }, context: { tx, member } }) => {

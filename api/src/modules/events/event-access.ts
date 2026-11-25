@@ -6,6 +6,8 @@ import type { Tx } from '#/db/client.ts';
 import { branches } from '#/modules/branches/schema.ts';
 import { events } from './schema.ts';
 
+export const eventWritePermissions = [PERMISSIONS.events.manage, PERMISSIONS.events.branchManage];
+
 const assignments = (tx: Tx, userId: string) =>
   tx
     .select({ id: branches.id, name: branches.name })

@@ -84,7 +84,10 @@ const assertSalaryRange = (min: number | null | undefined, max: number | null | 
 };
 
 const list = reads(PERMISSIONS.jobOffers.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary: 'List job offers, newest first, by title, company or location',
+  })
   .input(
     z.object({
       search: z.string().trim().max(200).optional(),
@@ -135,7 +138,7 @@ const list = reads(PERMISSIONS.jobOffers.view)
   });
 
 const get = reads(PERMISSIONS.jobOffers.view)
-  .route({ method: 'GET' })
+  .route({ method: 'GET', summary: 'Get one job offer by id' })
   .input(z.object({ id: z.string() }))
   .output(JobOffer)
   .handler(async ({ input, context: { tx } }) => {
@@ -147,6 +150,10 @@ const get = reads(PERMISSIONS.jobOffers.view)
   });
 
 const create = writes(PERMISSIONS.jobOffers.manage)
+  .route({
+    summary:
+      'Create a job offer, salary in MNT unless another currency is given and deadline as YYYY-MM-DD; a missing slug comes from the title',
+  })
   .input(Fields)
   .output(JobOffer)
   .handler(async ({ input, context: { tx, member } }) => {
@@ -178,6 +185,10 @@ const create = writes(PERMISSIONS.jobOffers.manage)
   });
 
 const update = writes(PERMISSIONS.jobOffers.manage)
+  .route({
+    summary:
+      'Change the given fields of a job offer, with deadline as YYYY-MM-DD; publishing it for the first time sets its publish date',
+  })
   .input(Fields.partial().extend({ id: z.string() }))
   .output(JobOffer)
   .handler(async ({ input: { id, ...fields }, context: { tx, member } }) => {
@@ -223,6 +234,7 @@ const update = writes(PERMISSIONS.jobOffers.manage)
   });
 
 const remove = writes(PERMISSIONS.jobOffers.manage)
+  .route({ summary: 'Delete one job offer or up to 500 at once, for good; this cannot be undone' })
   .input(
     z.union([z.object({ id: z.string() }), z.object({ ids: z.array(z.string()).min(1).max(500) })]),
   )

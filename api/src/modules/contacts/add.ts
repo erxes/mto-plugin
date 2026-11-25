@@ -79,6 +79,9 @@ const coreCompany = async (orgId: string, { name, email, phone }: NewContact) =>
 
 export const addContact = (contactType: ContactType) =>
   callsCore(contactPermissions[contactType].manage)
+    .route({
+      summary: `Add a member ${contactType}, creating its erxes core ${contactType} or reusing a matching one`,
+    })
     .input(NewContact.extend({ membershipTypeId: membershipTypeIdOf(contactType) }))
     .output(Contact)
     .handler(async ({ input, context: { member, inOrg } }) => {

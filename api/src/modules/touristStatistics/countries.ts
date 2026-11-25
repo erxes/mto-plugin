@@ -27,7 +27,10 @@ const filterFields = {
 } satisfies FilterFields;
 
 const listCountries = reads(PERMISSIONS.touristStatistics.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary: 'List the countries tourist arrivals are counted for, in display order, by name',
+  })
   .input(listInput)
   .output(
     z.object({
@@ -63,7 +66,10 @@ const listCountries = reads(PERMISSIONS.touristStatistics.view)
   });
 
 const countryOptions = reads(PERMISSIONS.touristStatistics.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary: 'List every country as id, name and active flag, in display order, for pickers',
+  })
   .input(z.object({}))
   .output(z.array(countryOption))
   .handler(({ context: { tx } }) =>
@@ -74,7 +80,7 @@ const countryOptions = reads(PERMISSIONS.touristStatistics.view)
   );
 
 const getCountry = reads(PERMISSIONS.touristStatistics.view)
-  .route({ method: 'GET' })
+  .route({ method: 'GET', summary: 'Get one country by id' })
   .input(recordInput)
   .output(countrySchema)
   .handler(async ({ input, context: { tx } }) => {
@@ -90,6 +96,7 @@ const getCountry = reads(PERMISSIONS.touristStatistics.view)
   });
 
 const createCountry = writes(PERMISSIONS.touristStatistics.manage)
+  .route({ summary: 'Add a country with a unique name, optional code and display order' })
   .input(countryFields)
   .output(countrySchema)
   .handler(async ({ input, context: { tx, member } }) => {
@@ -113,6 +120,7 @@ const createCountry = writes(PERMISSIONS.touristStatistics.manage)
   });
 
 const updateCountry = writes(PERMISSIONS.touristStatistics.manage)
+  .route({ summary: "Change a country's name, code, display order or active flag" })
   .input(countryFields.partial().extend(recordInput.shape))
   .output(countrySchema)
   .handler(async ({ input: { id, ...fields }, context: { tx, member } }) => {
@@ -137,6 +145,9 @@ const updateCountry = writes(PERMISSIONS.touristStatistics.manage)
   });
 
 const removeCountries = writes(PERMISSIONS.touristStatistics.manage)
+  .route({
+    summary: 'Delete countries by id, for good; a country with arrival counts cannot be removed',
+  })
   .input(removeInput)
   .output(removeOutput)
   .handler(async ({ input, context: { tx, member } }) => {
