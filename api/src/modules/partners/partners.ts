@@ -33,7 +33,7 @@ const FILTER_FIELDS = {
 } satisfies FilterFields;
 
 const list = reads(PERMISSIONS.partners.view)
-  .route({ method: 'GET' })
+  .route({ method: 'GET', summary: 'List partners, newest first, by name' })
   .input(
     z.object({
       search: z.string().trim().max(200).optional(),
@@ -76,7 +76,7 @@ const list = reads(PERMISSIONS.partners.view)
   });
 
 const get = reads(PERMISSIONS.partners.view)
-  .route({ method: 'GET' })
+  .route({ method: 'GET', summary: 'Get one partner by id' })
   .input(z.object({ id: z.string() }))
   .output(Partner)
   .handler(async ({ input, context: { tx } }) => {
@@ -88,6 +88,7 @@ const get = reads(PERMISSIONS.partners.view)
   });
 
 const create = writes(PERMISSIONS.partners.manage)
+  .route({ summary: 'Add a partner with its name, type and logo URL or inline PNG' })
   .input(Fields)
   .output(Partner)
   .handler(async ({ input, context: { tx, member } }) => {
@@ -110,6 +111,7 @@ const create = writes(PERMISSIONS.partners.manage)
   });
 
 const update = writes(PERMISSIONS.partners.manage)
+  .route({ summary: "Change a partner's name, type or logo" })
   .input(
     Fields.partial()
       .extend({ id: z.string() })
@@ -140,6 +142,7 @@ const update = writes(PERMISSIONS.partners.manage)
   });
 
 const remove = writes(PERMISSIONS.partners.manage)
+  .route({ summary: 'Delete one partner or up to 500 at once, for good; this cannot be undone' })
   .input(
     z.union([z.object({ id: z.string() }), z.object({ ids: z.array(z.string()).min(1).max(500) })]),
   )

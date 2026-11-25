@@ -29,7 +29,10 @@ const filterFields = {
 } satisfies FilterFields;
 
 const listArrivals = reads(PERMISSIONS.touristStatistics.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary: 'List daily tourist arrival counts per country, newest date first, by country name',
+  })
   .input(listInput)
   .output(
     z.object({
@@ -65,7 +68,7 @@ const listArrivals = reads(PERMISSIONS.touristStatistics.view)
   });
 
 const getArrival = reads(PERMISSIONS.touristStatistics.view)
-  .route({ method: 'GET' })
+  .route({ method: 'GET', summary: 'Get one arrival count by id, with its country name' })
   .input(recordInput)
   .output(arrivalDetails)
   .handler(async ({ input, context: { tx } }) => {
@@ -81,6 +84,10 @@ const getArrival = reads(PERMISSIONS.touristStatistics.view)
   });
 
 const createArrival = writes(PERMISSIONS.touristStatistics.manage)
+  .route({
+    summary:
+      'Record how many tourists from a country arrived on a date (YYYY-MM-DD), one count per country and date',
+  })
   .input(arrivalFields)
   .output(arrivalSchema)
   .handler(async ({ input, context: { tx, member } }) => {
@@ -104,6 +111,7 @@ const createArrival = writes(PERMISSIONS.touristStatistics.manage)
   });
 
 const updateArrival = writes(PERMISSIONS.touristStatistics.manage)
+  .route({ summary: "Change an arrival count's date (YYYY-MM-DD), country or number of tourists" })
   .input(arrivalFields.partial().extend(recordInput.shape))
   .output(arrivalSchema)
   .handler(async ({ input: { id, ...fields }, context: { tx, member } }) => {
@@ -128,6 +136,7 @@ const updateArrival = writes(PERMISSIONS.touristStatistics.manage)
   });
 
 const removeArrivals = writes(PERMISSIONS.touristStatistics.manage)
+  .route({ summary: 'Delete arrival counts by id, for good; this cannot be undone' })
   .input(removeInput)
   .output(removeOutput)
   .handler(async ({ input, context: { tx, member } }) => {

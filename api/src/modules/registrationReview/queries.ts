@@ -123,7 +123,11 @@ const filterFields = {
 } satisfies FilterFields;
 
 const list = reads(PERMISSIONS.registrations.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary:
+      'List registrations, newest first, searched by name, email, phone or registration number, with a total count',
+  })
   .input(
     z.object({
       search: z.string().trim().max(200).optional(),
@@ -209,7 +213,11 @@ const detailColumns = {
 };
 
 const get = reads(PERMISSIONS.registrations.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary:
+      'Read one registration with its answers, approvals, fees in whole MNT, payment and renewal state',
+  })
   .input(z.object({ id: z.string() }))
   .output(
     RegistrationRow.extend({
@@ -250,7 +258,10 @@ const get = reads(PERMISSIONS.registrations.view)
   });
 
 const summary = reads(PERMISSIONS.registrations.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary: 'Count the registrations that are not archived, by membership type and status',
+  })
   .input(z.object({ linkedOnly: z.boolean().optional() }))
   .output(z.array(z.object({ membershipTypeId: z.string(), status: Status, total: z.number() })))
   .handler(({ input, context: { tx } }) => {
@@ -281,7 +292,10 @@ const summary = reads(PERMISSIONS.registrations.view)
   });
 
 const attachment = readsCore(PERMISSIONS.registrations.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary: 'Get the file name and download link of a document attached to a registration',
+  })
   .input(z.object({ id: z.string(), fileId: z.string() }))
   .output(z.object({ name: z.string(), url: z.url() }))
   .handler(async ({ input, context: { member, inOrg } }) => {

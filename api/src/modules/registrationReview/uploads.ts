@@ -175,6 +175,10 @@ const previewFor = async (orgId: string, id: string) => {
 };
 
 const uploadAttachment = callsCore(PERMISSIONS.registrations.manage)
+  .route({
+    summary:
+      'Upload a document or image of up to 5 MB for a new or submitted application, kept for 2 hours until the application is saved',
+  })
   .input(
     z.strictObject({
       target: UploadTarget,
@@ -240,6 +244,7 @@ const discardExpired = async (orgId: string, row: { id: string; fileId: string |
 };
 
 const discardUpload = callsCore(PERMISSIONS.registrations.manage)
+  .route({ summary: 'Delete a file the member uploaded for an application and has not saved yet' })
   .input(z.strictObject({ fileId: z.string().min(1).max(64) }))
   .output(z.object({ ok: z.literal(true) }))
   .handler(async ({ input, context: { member, inOrg } }) => {

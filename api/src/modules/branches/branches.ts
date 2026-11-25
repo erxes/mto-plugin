@@ -112,7 +112,7 @@ const nameTaken =
  * `search` are what the list's filter bar holds (erxes-ui's `useListFilterParams()`).
  */
 const list = reads(PERMISSIONS.branches.view)
-  .route({ method: 'GET' })
+  .route({ method: 'GET', summary: 'List the branches, newest first, searchable by name' })
   .input(
     z.object({
       search: z.string().trim().max(200).optional(),
@@ -192,12 +192,19 @@ const findBranch = async (tx: Tx, id: string) => {
 
 /** One branch, for its panel in core's side panel and its own page. */
 const get = reads(PERMISSIONS.branches.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary: 'Read one branch with its contacts, managers and website profile',
+  })
   .input(z.object({ id: z.string() }))
   .output(Branch)
   .handler(({ input, context: { tx } }) => findBranch(tx, input.id));
 
 const create = writes(PERMISSIONS.branches.manage)
+  .route({
+    summary:
+      'Create a branch with a unique name, its category, rights and allowed membership types',
+  })
   .errors(branchErrors)
   .input(BranchDetails.extend({ name: Name, category: Category, rights: Rights }))
   .output(Branch)
@@ -221,6 +228,9 @@ const create = writes(PERMISSIONS.branches.manage)
   });
 
 const update = writes(PERMISSIONS.branches.manage)
+  .route({
+    summary: 'Change a branch, keeping any field left out except the name, which is required',
+  })
   .errors(branchErrors)
   .input(
     BranchDetails.extend({
@@ -273,6 +283,7 @@ const update = writes(PERMISSIONS.branches.manage)
   });
 
 const remove = writes(PERMISSIONS.branches.manage)
+  .route({ summary: 'Delete a branch for good, unless an event is linked to it' })
   .input(z.object({ id: z.string() }))
   .output(z.object({ id: z.string() }))
   .handler(async ({ input, context: { tx, member } }) => {

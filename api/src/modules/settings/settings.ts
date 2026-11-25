@@ -41,7 +41,11 @@ const save = async (tx: Tx, orgId: string, patch: SettingsPatch) => {
 };
 
 const get = reads(PERMISSIONS.settings.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary:
+      'Read the organization ID, executive directors and registration fees in whole MNT, and what the member may edit',
+  })
   .input(z.object({}))
   .output(Settings)
   .handler(async ({ context: { tx, member } }) => {
@@ -59,6 +63,7 @@ const get = reads(PERMISSIONS.settings.view)
   });
 
 const saveInstanceId = writes(PERMISSIONS.settings.manage)
+  .route({ summary: 'Set the organization ID, which SaaS mode does not allow' })
   .input(z.strictObject({ instanceId: z.string().trim().max(200) }))
   .output(SettingsFields.pick({ instanceId: true }))
   .handler(async ({ input, context: { tx, member } }) => {
@@ -72,6 +77,9 @@ const saveInstanceId = writes(PERMISSIONS.settings.manage)
   });
 
 const saveCeoUsers = callsCore(PERMISSIONS.settings.manage)
+  .route({
+    summary: 'Replace the executive directors with these active team members, owner only',
+  })
   .input(
     z.strictObject({
       ceoUserIds: z
@@ -116,6 +124,9 @@ const saveCeoUsers = callsCore(PERMISSIONS.settings.manage)
   });
 
 const saveRegistrationFees = writes(PERMISSIONS.settings.manage)
+  .route({
+    summary: 'Change registration fees in whole MNT, keeping the fees left out as they are',
+  })
   .input(
     z
       .strictObject({

@@ -14,19 +14,14 @@ const Status = z.enum(EVENT_STATUSES);
 const Visibility = z.enum(EVENT_VISIBILITIES);
 const Title = z.string().trim().min(1).max(200);
 
-const DateTime = z.union([
-  z.date(),
-  z.iso.datetime({ offset: true }).transform((value) => new Date(value)),
-]);
-
 export const EventInput = z.object({
   titleEn: Title,
   titleMn: Title,
   descriptionEn: z.string().trim().max(20000).optional(),
   descriptionMn: z.string().trim().max(20000).optional(),
   image: z.string().trim().max(2048).optional(),
-  startDate: DateTime,
-  endDate: DateTime,
+  startDate: z.date(),
+  endDate: z.date(),
   location: z.string().trim().max(500).optional(),
   categoryIds: z.array(z.string().trim().min(1)).min(1).max(100),
   status: Status.optional(),

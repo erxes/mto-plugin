@@ -11,6 +11,7 @@ import {
   eventAccess,
   eventReadScope,
   eventWriteBranches,
+  eventWritePermissions,
   eventWriteScope,
 } from './event-access.ts';
 import {
@@ -25,14 +26,18 @@ import {
   lockEvent,
   selectEvents,
 } from './event-data.ts';
+import { eventReviewProcedures } from './event-review.ts';
 import { enforceStatus, sameCategories, statusAfterEdit } from './event-status.ts';
 import { events } from './schema.ts';
 
 const readPermissions = [PERMISSIONS.events.view, PERMISSIONS.events.branchManage];
-const writePermissions = [PERMISSIONS.events.manage, PERMISSIONS.events.branchManage];
 
 const list = reads(readPermissions)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary:
+      'List the events you can see, newest start first, by English or Mongolian title or location',
+  })
   .input(
     z.object({
       search: z.string().trim().max(200).optional(),
@@ -79,7 +84,11 @@ const list = reads(readPermissions)
   });
 
 const access = reads(readPermissions)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary:
+      'Show whether the member can manage, review or see all events, and which branches they manage',
+  })
   .input(z.object({}))
   .output(
     z.object({
@@ -93,14 +102,18 @@ const access = reads(readPermissions)
   .handler(({ context: { tx, member } }) => eventAccess(tx, member));
 
 const get = reads(readPermissions)
-  .route({ method: 'GET' })
+  .route({ method: 'GET', summary: 'Get one event by id, with its categories and branch' })
   .input(EventId)
   .output(Event)
   .handler(({ input, context: { tx, member } }) =>
     loadEvent(tx, input.id, eventReadScope(tx, member)),
   );
 
-const create = writes(writePermissions)
+const create = writes(eventWritePermissions)
+  .route({
+    summary:
+      'Create an event as a draft by default, with start and end as ISO date-times with offset and at least one category',
+  })
   .input(EventInput)
   .output(Event)
   .handler(async ({ input: { categoryIds, ...fields }, context: { tx, member } }) => {
@@ -142,7 +155,11 @@ const create = writes(writePermissions)
 
 const RevisedEvent = EventInput.partial().extend(EventId.shape);
 
-const update = writes(writePermissions)
+const update = writes(eventWritePermissions)
+  .route({
+    summary:
+      'Change the given fields of an event; start and end are ISO date-times with offset, and editing a published or rejected event without review rights sends it back for review',
+  })
   .input(RevisedEvent)
   .output(Event)
   .handler(async ({ input: { id, categoryIds, ...fields }, context: { tx, member } }) => {
@@ -207,7 +224,8 @@ const update = writes(writePermissions)
     return loadEvent(tx, id);
   });
 
-const remove = writes(writePermissions)
+const remove = writes(eventWritePermissions)
+  .route({ summary: 'Delete an event for good; this cannot be undone' })
   .input(EventId)
   .output(EventId)
   .handler(async ({ input: { id }, context: { tx, member } }) => {
@@ -230,96 +248,6 @@ const remove = writes(writePermissions)
     return { id };
   });
 
-const submit = writes(writePermissions)
-  .input(EventId)
-  .output(Event)
-  .handler(async ({ input: { id }, context: { tx, member } }) => {
-    const branchIds = await eventWriteBranches(tx, member);
-    const event = await lockEvent(tx, id, eventWriteScope(branchIds));
-
-    if (event.status !== 'draft' && event.status !== 'rejected') {
-      throw new ORPCError('CONFLICT', {
-        message: 'Only draft or rejected events can be submitted',
-      });
-    }
-
-    await tx
-      .update(events)
-      .set({ status: 'pending', rejectionReason: '' })
-      .where(eq(events.id, id));
-    await recordActivity(tx, member.userId, {
-      record: 'event',
-      recordId: id,
-      name: event.titleEn,
-      action: 'submitted',
-      summary: 'Event submitted for review',
-    });
-
-    return loadEvent(tx, id);
-  });
-
-const approve = writes(PERMISSIONS.events.review)
-  .input(EventId)
-  .output(Event)
-  .handler(async ({ input: { id }, context: { tx, member } }) => {
-    const event = await lockEvent(tx, id);
-
-    if (event.status === 'published') {
-      throw new ORPCError('CONFLICT', { message: 'This event is already published' });
-    }
-
-    await tx
-      .update(events)
-      .set({
-        status: 'published',
-        rejectionReason: '',
-        reviewedBy: member.userId,
-        reviewedAt: new Date(),
-      })
-      .where(eq(events.id, id));
-    await recordActivity(tx, member.userId, {
-      record: 'event',
-      recordId: id,
-      name: event.titleEn,
-      action: 'published',
-      summary: 'Event published',
-    });
-
-    return loadEvent(tx, id);
-  });
-
-const reject = writes(PERMISSIONS.events.review)
-  .input(EventId.extend({ reason: z.string().trim().min(1).max(1000) }))
-  .output(Event)
-  .handler(async ({ input: { id, reason }, context: { tx, member } }) => {
-    const event = await lockEvent(tx, id);
-
-    if (event.status !== 'pending') {
-      throw new ORPCError('CONFLICT', {
-        message: 'Only events waiting for review can be rejected',
-      });
-    }
-
-    await tx
-      .update(events)
-      .set({
-        status: 'rejected',
-        rejectionReason: reason,
-        reviewedBy: member.userId,
-        reviewedAt: new Date(),
-      })
-      .where(eq(events.id, id));
-    await recordActivity(tx, member.userId, {
-      record: 'event',
-      recordId: id,
-      name: event.titleEn,
-      action: 'rejected',
-      summary: 'Event rejected',
-    });
-
-    return loadEvent(tx, id);
-  });
-
 export const eventProcedures = {
   list,
   access,
@@ -327,7 +255,5 @@ export const eventProcedures = {
   create,
   update,
   remove,
-  submit,
-  approve,
-  reject,
+  ...eventReviewProcedures,
 };

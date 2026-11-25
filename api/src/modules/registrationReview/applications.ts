@@ -60,6 +60,10 @@ const unavailable = () =>
   new ORPCError('NOT_FOUND', { message: 'Registration application not found' });
 
 const create = manage
+  .route({
+    summary:
+      'Submit a registration application for an MTO contact on their behalf, and set its branches',
+  })
   .input(AnswerInput.extend({ contactType: z.enum(CONTACT_TYPES), contactId: identifier }))
   .output(result)
   .handler(async ({ input, context: { tx, member } }) => {
@@ -127,6 +131,9 @@ const create = manage
   });
 
 const updateAnswers = manage
+  .route({
+    summary: 'Edit the answers and branches of a submitted application that awaits admin approval',
+  })
   .input(AnswerInput.extend({ id: identifier }))
   .output(result)
   .handler(async ({ input: { id, answers, branchIds: selected }, context: { tx, member } }) => {
@@ -198,6 +205,9 @@ const updateAnswers = manage
   });
 
 const updateProfile = manage
+  .route({
+    summary: "Edit the public profile fields of an admin-approved organization's application",
+  })
   .input(z.strictObject({ id: identifier, profile: RegistrationAnswers }))
   .output(result)
   .handler(async ({ input: { id, profile }, context: { tx, member } }) => {
@@ -251,7 +261,10 @@ const updateProfile = manage
   });
 
 const branchOptions = reads(PERMISSIONS.registrations.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary: 'List the branches that accept a membership type, plus any given branch ids, by name',
+  })
   .input(
     z.object({
       membershipTypeId: z.enum(contacts.membershipTypeId.enumValues),

@@ -145,7 +145,11 @@ export const summarizeArrivals = async (tx: Tx, input: z.infer<typeof SummaryInp
 };
 
 export const summary = reads(PERMISSIONS.touristStatistics.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary:
+      'Summarize tourist arrivals for a year and month (latest month with data by default): totals, change against last year in percent, and top countries',
+  })
   .input(SummaryInput)
   .output(Statistic)
   .handler(({ input, context: { tx } }) => summarizeArrivals(tx, input));

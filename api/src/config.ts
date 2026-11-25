@@ -1,4 +1,4 @@
-import { AppOrigin } from '@erxes/core-contract';
+import { WebOrigin } from '@erxes/core-contract';
 import { z } from 'zod';
 
 /** The plugin's name in core: tables, permissions, events and the UI remote all start with it. */
@@ -15,7 +15,7 @@ const Env = z.object({
   CUSTOMER_APP_ORIGINS: z
     .string()
     .transform((value) => value.split(','))
-    .pipe(z.array(AppOrigin).min(1).max(20))
+    .pipe(z.array(WebOrigin).min(1).max(20))
     .optional(),
   /** This plugin's secret from core's `CORE_PLUGIN_KEYS`. */
   PLUGIN_SECRET: z.string().min(32),

@@ -173,7 +173,11 @@ export const openQueuedInvoice = async (
 };
 
 const issueInvoice = callsCore(PERMISSIONS.registrations.manage)
-  .route({ method: 'POST', summary: 'Issue or retry a registration invoice' })
+  .route({
+    method: 'POST',
+    summary:
+      'Issue the joining or renewal invoice of a registration in MNT, or return the open one, replacing it when it expired, failed or was cancelled',
+  })
   .input(z.strictObject({ id: z.string().trim().min(1).max(100), kind: Kind }))
   .output(InvoiceDetails)
   .handler(async ({ input: { id, kind }, context: { inOrg, member } }) => {

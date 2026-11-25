@@ -11,52 +11,15 @@ import {
   registrationFeeFor,
 } from '#/modules/settings/fees.ts';
 import { mtoSettings } from '#/modules/settings/schema.ts';
-import { reads, writes } from '#/orpc.ts';
+import { reads } from '#/orpc.ts';
 import { queueRegistrationInvoice } from './invoiceJobs.ts';
 import { RegistrationStaffStatus } from './listFields.ts';
-import {
-  joiningAmount,
-  renewalIsDue,
-  validThroughJoiningYear,
-  validThroughRenewalYear,
-} from './membershipTerm.ts';
-import { registrationReviews as reviews } from './schema.ts';
+import { joiningAmount, validThroughJoiningYear } from './membershipTerm.ts';
+import { loadApplication, loadReview, manage, registrationId, saveReview } from './reviewRecord.ts';
+import type { registrationReviews as reviews } from './schema.ts';
 import { resetDecisions, staffStatusPatch } from './staffStatus.ts';
 
-const registrationId = z.object({ id: z.string().trim().min(1) });
-const confirmation = registrationId.extend({ reference: z.string().trim().min(1).max(500) });
-const manage = writes(PERMISSIONS.registrations.manage);
-
 const findSettings = async (tx: Tx) => (await tx.select().from(mtoSettings).limit(1))[0];
-
-const loadApplication = async (tx: Tx, id: string) => {
-  const [application] = await tx
-    .select()
-    .from(applications)
-    .where(eq(applications.id, id))
-    .for('update');
-
-  if (!application || application.archivedAt) {
-    throw new ORPCError('NOT_FOUND', { message: 'Registration not found' });
-  }
-
-  return application;
-};
-
-const loadReview = async (tx: Tx, id: string) => {
-  const application = await loadApplication(tx, id);
-
-  if (application.status !== 'submitted') {
-    throw new ORPCError('CONFLICT', { message: 'A draft application is not ready for review' });
-  }
-
-  await tx.insert(reviews).values({ id, orgId: application.orgId }).onConflictDoNothing();
-  const [review] = await tx.select().from(reviews).where(eq(reviews.id, id));
-
-  if (!review) throw new ORPCError('NOT_FOUND', { message: 'Registration review not found' });
-
-  return { application, review };
-};
 
 const assertDecision = async (tx: Tx, review: typeof reviews.$inferSelect, userId: string) => {
   if (review.rejectedAt || review.ceoApprovedAt || review.holdStatus || review.manualStatus) {
@@ -73,27 +36,12 @@ const assertDecision = async (tx: Tx, review: typeof reviews.$inferSelect, userI
   return 'ceo';
 };
 
-const saveReview = async (
-  tx: Tx,
-  id: string,
-  userId: string,
-  patch: Partial<typeof reviews.$inferInsert>,
-  summary: string,
-) => {
-  await tx.update(reviews).set(patch).where(eq(reviews.id, id));
-  await recordActivity(tx, userId, {
-    record: 'registration',
-    recordId: id,
-    name: id,
-    action: 'updated',
-    summary,
-  });
-
-  return { id };
-};
-
 const access = reads(PERMISSIONS.registrations.view)
-  .route({ method: 'GET' })
+  .route({
+    method: 'GET',
+    summary:
+      'Show whether I can manage registrations or give final approval, and the registration fees in whole MNT',
+  })
   .input(z.object({}))
   .output(
     z.object({
@@ -115,6 +63,10 @@ const access = reads(PERMISSIONS.registrations.view)
   });
 
 const approve = manage
+  .route({
+    summary:
+      'Approve a registration: the first approval sets the joining fee and queues its invoice, the final one by an executive director starts the membership',
+  })
   .input(registrationId)
   .output(registrationId)
   .handler(async ({ input: { id }, context: { tx, member } }) => {
@@ -169,6 +121,7 @@ const approve = manage
   });
 
 const reject = manage
+  .route({ summary: 'Reject a registration that awaits a decision, with a reason' })
   .input(registrationId.extend({ reason: z.string().trim().min(1).max(2000) }))
   .output(registrationId)
   .handler(async ({ input: { id, reason }, context: { tx, member } }) => {
@@ -189,6 +142,9 @@ const reject = manage
   });
 
 const reopen = manage
+  .route({
+    summary: 'Reopen a rejected registration and clear all its approvals, holds and status',
+  })
   .input(registrationId)
   .output(registrationId)
   .handler(async ({ input: { id }, context: { tx, member } }) => {
@@ -201,6 +157,10 @@ const reopen = manage
   });
 
 const setHold = manage
+  .route({
+    summary:
+      'Put a registration on hold as materials ended or suspended, or lift the hold with null',
+  })
   .input(registrationId.extend({ holdStatus: z.enum(['materials_ended', 'suspended']).nullable() }))
   .output(registrationId)
   .handler(async ({ input: { id, holdStatus }, context: { tx, member } }) => {
@@ -218,6 +178,10 @@ const setHold = manage
   });
 
 const setStatus = manage
+  .route({
+    summary:
+      'Set the staff status of a registration; pending clears all approvals, and any other status clears a rejection',
+  })
   .input(registrationId.extend({ status: RegistrationStaffStatus }))
   .output(registrationId)
   .handler(async ({ input: { id, status }, context: { tx, member } }) => {
@@ -230,6 +194,10 @@ const setStatus = manage
   });
 
 const archive = manage
+  .route({
+    summary:
+      'Archive a registration and unlink it from its contact, so the contact can apply again',
+  })
   .input(registrationId)
   .output(registrationId)
   .handler(async ({ input: { id }, context: { tx, member } }) => {
@@ -254,88 +222,6 @@ const archive = manage
     return { id };
   });
 
-const verifyManualPayment = manage
-  .input(confirmation)
-  .output(registrationId)
-  .handler(async ({ input: { id, reference }, context: { tx, member } }) => {
-    const { review } = await loadReview(tx, id);
-
-    if (review.paymentStatus === 'manual_verified' && reference === review.paymentReference)
-      return { id };
-
-    if (
-      !review.adminApprovedAt ||
-      !review.joiningFee ||
-      review.joiningInvoiceKey ||
-      review.paymentStatus !== 'unpaid' ||
-      review.rejectedAt ||
-      review.holdStatus
-    ) {
-      throw new ORPCError('CONFLICT', { message: 'No outstanding joining fee to verify' });
-    }
-
-    const now = new Date();
-
-    const membershipValidUntil =
-      review.membershipValidUntil && review.membershipValidUntil < now
-        ? validThroughJoiningYear(now)
-        : review.membershipValidUntil;
-
-    return saveReview(
-      tx,
-      id,
-      member.userId,
-      {
-        paymentStatus: 'manual_verified',
-        paymentReference: reference,
-        paidAt: now,
-        membershipValidUntil,
-      },
-      'Joining payment verified',
-    );
-  });
-
-const verifyManualRenewal = manage
-  .input(confirmation)
-  .output(registrationId)
-  .handler(async ({ input: { id, reference }, context: { tx, member } }) => {
-    const { application, review } = await loadReview(tx, id);
-
-    if (review.renewalReference === reference) return { id };
-
-    const now = new Date();
-
-    if (
-      !review.ceoApprovedAt ||
-      !review.membershipValidUntil ||
-      review.holdStatus ||
-      (review.renewalInvoiceKey &&
-        (!review.renewalInvoiceId || review.renewalReference !== review.renewalInvoiceId)) ||
-      review.paymentStatus === 'unpaid' ||
-      !renewalIsDue(review.membershipValidUntil, now)
-    ) {
-      throw new ORPCError('CONFLICT', { message: 'This registration does not have a renewal due' });
-    }
-
-    const fee = await registrationFeeFor(tx, application);
-
-    if (fee.oneTime) throw new ORPCError('CONFLICT', { message: 'One-time fees do not renew' });
-
-    return saveReview(
-      tx,
-      id,
-      member.userId,
-      {
-        renewalFee: fee.amount,
-        renewalReference: reference,
-        renewedAt: now,
-        membershipValidUntil: validThroughRenewalYear(review.membershipValidUntil, now),
-        ...(review.manualStatus === 'expired' && { manualStatus: null }),
-      },
-      'Membership renewal verified',
-    );
-  });
-
 export const registrationReviewDecisions = {
   access,
   approve,
@@ -344,6 +230,4 @@ export const registrationReviewDecisions = {
   setHold,
   setStatus,
   archive,
-  verifyManualPayment,
-  verifyManualRenewal,
 };
