@@ -6,16 +6,10 @@ import {
   IconMapPin,
   IconTag,
 } from '@tabler/icons-react';
-import {
-  ListFilter,
-  PageContainer,
-  type TListFilterField,
-  useListFilterParams,
-  useOpenRecord,
-  ViewBar,
-} from 'erxes-ui';
+import { PageContainer, type TListFilterField, useListFilterParams, useOpenRecord } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
+import { ListFilterBar } from '~/components/ListFilterBar.tsx';
 import { ListTable } from '~/components/ListTable.tsx';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { useJobOfferColumns } from './JobOfferColumns.tsx';
@@ -85,14 +79,11 @@ export const JobOffersPage = () => {
             : undefined
         }
       />
-      <ViewBar recordType={JOB_OFFER_TYPE} allLabel={t('all-job-offers', 'All job offers')}>
-        <ListFilter
-          id="mto-job-offers"
-          recordType={JOB_OFFER_TYPE}
-          fields={fields}
-          totalCount={list.data?.pages[0]?.totalCount}
-        />
-      </ViewBar>
+      <ListFilterBar
+        id="mto-job-offers"
+        fields={fields}
+        totalCount={list.data?.pages[0]?.totalCount}
+      />
       <ListTable
         id="job-offers"
         stickyColumns={['more', 'checkbox', 'title']}

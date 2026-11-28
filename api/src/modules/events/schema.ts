@@ -52,10 +52,6 @@ export const events = table(
       foreignColumns: [branches.orgId, branches.id],
     }),
     check('mto_events_dates_check', sql`${t.endDate} >= ${t.startDate}`),
-    check(
-      'mto_events_visibility_branch_check',
-      sql`${t.visibility} <> 'branch_members' or ${t.branchAssociationId} is not null`,
-    ),
     index('mto_events_org_start_idx').on(t.orgId, t.startDate.desc(), t.id.desc()),
     index('mto_events_org_branch_idx').on(t.orgId, t.branchAssociationId),
   ],
@@ -81,5 +77,51 @@ export const eventCategories = table(
       foreignColumns: [categories.orgId, categories.id],
     }),
     index('mto_event_categories_org_category_idx').on(t.orgId, t.categoryId),
+  ],
+);
+
+export const eventBranches = table(
+  'event_branches',
+  {
+    orgId: text().notNull(),
+    eventId: text().notNull(),
+    branchId: text().notNull(),
+    collaboratingAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ name: 'mto_event_branches_pkey', columns: [t.orgId, t.eventId, t.branchId] }),
+    foreignKey({
+      name: 'mto_event_branches_org_event_fk',
+      columns: [t.orgId, t.eventId],
+      foreignColumns: [events.orgId, events.id],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'mto_event_branches_org_branch_fk',
+      columns: [t.orgId, t.branchId],
+      foreignColumns: [branches.orgId, branches.id],
+    }).onDelete('cascade'),
+    index('mto_event_branches_org_branch_idx').on(t.orgId, t.branchId),
+  ],
+);
+
+export const eventCollaborations = table(
+  'event_collaborations',
+  {
+    orgId: text().notNull(),
+    eventId: text().notNull(),
+    registrationId: text().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'mto_event_collaborations_pkey',
+      columns: [t.orgId, t.eventId, t.registrationId],
+    }),
+    foreignKey({
+      name: 'mto_event_collaborations_org_event_fk',
+      columns: [t.orgId, t.eventId],
+      foreignColumns: [events.orgId, events.id],
+    }).onDelete('cascade'),
+    index('mto_event_collaborations_org_registration_idx').on(t.orgId, t.registrationId),
   ],
 );

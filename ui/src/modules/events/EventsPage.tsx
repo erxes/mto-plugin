@@ -4,26 +4,23 @@ import {
   IconCategory,
   IconEye,
   IconLetterCase,
+  IconLock,
   IconMapPin,
   IconProgressCheck,
   IconSitemap,
 } from '@tabler/icons-react';
-import {
-  ListFilter,
-  PageContainer,
-  type TListFilterField,
-  useListFilterParams,
-  useOpenRecord,
-  ViewBar,
-} from 'erxes-ui';
+import { PageContainer, type TListFilterField, useListFilterParams, useOpenRecord } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
 import { useBranchOptions } from '@/branches/useBranches.ts';
 import { categoryLabel, useCategoryOptions } from '@/categories/useCategories.ts';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
+import { ListFilterBar } from '~/components/ListFilterBar.tsx';
 import { ListTable } from '~/components/ListTable.tsx';
 import { useEventColumns } from './EventColumns.tsx';
+import { EventCommandBar } from './EventCommandBar.tsx';
 import {
   EVENT_TYPE,
+  type Event,
   type EventAccess,
   useEventAccess,
   useEventLabels,
@@ -98,7 +95,9 @@ const useFilterFields = (access?: EventAccess): TListFilterField[] => {
       label: t('visibility', 'Visibility'),
       type: 'select',
       icon: IconEye,
-      options: Object.entries(labels.visibility).map(([value, label]) => ({ value, label })),
+      options: Object.entries(labels.visibility)
+        .filter(([value]) => value !== 'branch_members')
+        .map(([value, label]) => ({ value, label })),
     },
     {
       path: 'subject.startDate',
@@ -110,45 +109,57 @@ const useFilterFields = (access?: EventAccess): TListFilterField[] => {
   ];
 };
 
-export const EventsPage = () => {
+export const EventsPage = ({ visibility }: { visibility?: Event['visibility'] }) => {
   const { t } = useTranslation('mto');
   const { openNew } = useOpenRecord();
   const access = useEventAccess();
   const filters = useListFilterParams();
-  const { data, isPending, error, hasNextPage, fetchNextPage } = useEvents(filters);
+  const { data, isPending, error, hasNextPage, fetchNextPage } = useEvents(filters, visibility);
   const rows = data?.pages.flatMap((page) => page.items) ?? [];
-  const columns = useEventColumns();
-  const fields = useFilterFields(access.data);
+  const canManage = Boolean(access.data?.canManage);
+  const columns = useEventColumns(canManage);
+
+  const fields = useFilterFields(access.data).filter(
+    ({ path }) => !visibility || path !== 'subject.visibility',
+  );
+
+  const list = visibility
+    ? { id: 'private-events', label: t('private-events', 'Private events'), icon: IconLock }
+    : { id: 'events', label: t('events', 'Events'), icon: IconCalendarEvent };
 
   return (
     <PageContainer>
       <ContentPageHeader
-        items={[{ to: '/mto/events', label: t('events', 'Events'), icon: IconCalendarEvent }]}
+        items={[{ to: `/mto/${list.id}`, label: list.label, icon: list.icon }]}
         add={
-          access.data?.canManage
-            ? { label: t('add-event', 'Add event'), onClick: () => openNew(EVENT_TYPE) }
+          canManage
+            ? {
+                label: t('add-event', 'Add event'),
+                onClick: () => openNew(EVENT_TYPE, { visibility }),
+              }
             : undefined
         }
       />
-      <ViewBar recordType={EVENT_TYPE} allLabel={t('all-events', 'All events')}>
-        <ListFilter
-          id="mto-events"
-          recordType={EVENT_TYPE}
-          fields={fields}
-          totalCount={data?.pages[0]?.totalCount}
-        />
-      </ViewBar>
+      <ListFilterBar
+        id={`mto-${list.id}`}
+        fields={fields}
+        totalCount={data?.pages[0]?.totalCount}
+      />
       <ListTable
-        id="events"
+        id={list.id}
         columns={columns}
         rows={rows}
-        stickyColumns={['more', 'title']}
+        stickyColumns={canManage ? ['more', 'checkbox', 'title'] : ['more', 'title']}
         error={error}
         loading={isPending}
         hasNextPage={hasNextPage}
         onFetchMore={() => void fetchNextPage({ cancelRefetch: false })}
         empty={t('no-events', 'No events yet')}
-      />
+      >
+        {canManage && <EventCommandBar />}
+      </ListTable>
     </PageContainer>
   );
 };
+
+export const PrivateEventsPage = () => <EventsPage visibility="branch_members" />;

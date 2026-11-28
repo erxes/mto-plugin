@@ -11,6 +11,7 @@ export type Settings = InferClientOutputs<Client>['settings']['get'];
 export type SettingsValues = {
   instanceId: string;
   ceoUserIds: string[];
+  websitePortalId: string;
   registrationFees: Record<string, number>;
 };
 
@@ -22,6 +23,7 @@ export const useSettingsForm = (settings: Settings) => {
     defaultValues: {
       instanceId: settings.instanceId,
       ceoUserIds: settings.ceoUserIds,
+      websitePortalId: settings.websitePortalId ?? '',
       registrationFees: Object.fromEntries(
         settings.registrationFees.map(({ feeKey, amount }) => [feeKey, amount]),
       ),
@@ -42,6 +44,13 @@ export const useSettingsForm = (settings: Settings) => {
   const saveCeoUsers = useMutation(
     orpc.settings.saveCeoUsers.mutationOptions({
       onSuccess: ({ ceoUserIds }) => resetField('ceoUserIds', { defaultValue: ceoUserIds }),
+    }),
+  );
+
+  const saveWebsitePortal = useMutation(
+    orpc.settings.saveWebsitePortal.mutationOptions({
+      onSuccess: ({ websitePortalId }) =>
+        resetField('websitePortalId', { defaultValue: websitePortalId ?? '' }),
     }),
   );
 
@@ -70,6 +79,10 @@ export const useSettingsForm = (settings: Settings) => {
 
     if (settings.canEditCeoUsers && dirtyFields.ceoUserIds) {
       saves.push(saveCeoUsers.mutateAsync({ ceoUserIds: values.ceoUserIds }));
+    }
+
+    if (dirtyFields.websitePortalId && values.websitePortalId) {
+      saves.push(saveWebsitePortal.mutateAsync({ portalId: values.websitePortalId }));
     }
 
     const registrationFees = settings.registrationFees.flatMap(({ feeKey }) => {

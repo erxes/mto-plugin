@@ -1,6 +1,5 @@
 import {
   IconCalendar,
-  IconEye,
   IconLetterCase,
   IconMapPin,
   IconProgressCheck,
@@ -12,6 +11,7 @@ import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useBranchOptions } from '@/branches/useBranches.ts';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
+import { EventVisibilityField } from './EventVisibilityField.tsx';
 import { type Event, type EventAccess, useEventLabels } from './useEvents.ts';
 
 export const NO_BRANCH = '_none';
@@ -199,16 +199,22 @@ export const EventScheduleFields = ({
 
 export const EventPublicationFields = ({
   event,
+  visibility,
   access,
   active,
   setActive,
-  visibilityError,
+  branchIds,
+  setBranchIds,
+  branchesError,
 }: {
   event?: Event;
+  visibility?: Event['visibility'];
   access: EventAccess;
   active: boolean;
   setActive: (value: boolean) => void;
-  visibilityError?: string;
+  branchIds: string[];
+  setBranchIds: (value: string[]) => void;
+  branchesError?: string;
 }) => {
   const { t } = useTranslation('mto');
   const labels = useEventLabels();
@@ -220,45 +226,38 @@ export const EventPublicationFields = ({
   return (
     <>
       <EventBranchField event={event} access={access} />
+      <EventVisibilityField
+        event={event}
+        initial={visibility}
+        branches={access.audienceBranches}
+        branchIds={branchIds}
+        setBranchIds={setBranchIds}
+        branchesError={branchesError}
+      />
       <PanelFormRow
-        label={t('visibility', 'Visibility')}
-        htmlFor={`${id}-visibility`}
-        icon={IconEye}
-        error={visibilityError}
+        label={t('status', 'Status')}
+        htmlFor={canReview ? `${id}-status` : undefined}
+        icon={IconProgressCheck}
       >
-        <Select name="visibility" defaultValue={event?.visibility ?? 'public'}>
-          <Select.Trigger id={`${id}-visibility`} variant="bordered">
-            <Select.Value />
-          </Select.Trigger>
-          <Select.Content>
-            {Object.entries(labels.visibility).map(([key, label]) => (
-              <Select.Item key={key} value={key}>
-                {label}
-              </Select.Item>
-            ))}
-          </Select.Content>
-        </Select>
-      </PanelFormRow>
-      <PanelFormRow label={t('status', 'Status')} htmlFor={`${id}-status`} icon={IconProgressCheck}>
-        <Select name="status" value={status} onValueChange={setSelectedStatus}>
-          <Select.Trigger id={`${id}-status`} variant="bordered">
-            <Select.Value />
-          </Select.Trigger>
-          <Select.Content>
-            <Select.Item value="draft">{labels.status.draft}</Select.Item>
-            <Select.Item value="pending">{labels.status.pending}</Select.Item>
-            {(canReview || event?.status === 'published') && (
-              <Select.Item value="published" disabled={!canReview}>
-                {labels.status.published}
-              </Select.Item>
-            )}
-            {event?.status === 'rejected' && (
-              <Select.Item value="rejected" disabled>
-                {labels.status.rejected}
-              </Select.Item>
-            )}
-          </Select.Content>
-        </Select>
+        {canReview ? (
+          <Select name="status" value={status} onValueChange={setSelectedStatus}>
+            <Select.Trigger id={`${id}-status`} variant="bordered">
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Content>
+              <Select.Item value="draft">{labels.status.draft}</Select.Item>
+              <Select.Item value="pending">{labels.status.pending}</Select.Item>
+              <Select.Item value="published">{labels.status.published}</Select.Item>
+              {event?.status === 'rejected' && (
+                <Select.Item value="rejected" disabled>
+                  {labels.status.rejected}
+                </Select.Item>
+              )}
+            </Select.Content>
+          </Select>
+        ) : (
+          <span>{labels.status[status]}</span>
+        )}
       </PanelFormRow>
       <PanelFormRow label={t('active', 'Active')} htmlFor={`${id}-active`} icon={IconProgressCheck}>
         <Switch id={`${id}-active`} checked={active} onCheckedChange={setActive} />

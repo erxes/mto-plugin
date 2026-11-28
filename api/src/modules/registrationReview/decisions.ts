@@ -21,7 +21,7 @@ import {
   validThroughRenewalYear,
 } from './membershipTerm.ts';
 import { registrationReviews as reviews } from './schema.ts';
-import { resetDecisions, staffStatusPatch } from './staffStatus.ts';
+import { clearedRejection, staffStatusPatch } from './staffStatus.ts';
 
 const registrationId = z.object({ id: z.string().trim().min(1) });
 const confirmation = registrationId.extend({ reference: z.string().trim().min(1).max(500) });
@@ -124,38 +124,16 @@ const approve = manage
     const now = new Date();
 
     if (stage === 'admin') {
-      const result = await saveReview(
+      return saveReview(
         tx,
         id,
         member.userId,
-        {
-          adminApprovedAt: now,
-          adminApprovedBy: member.userId,
-          joiningFee:
-            (review.paidAt ?? review.joiningInvoiceKey)
-              ? review.joiningFee
-              : joiningAmount(fee.amount, fee.proratedByQuarter, now),
-        },
+        { adminApprovedAt: now, adminApprovedBy: member.userId },
         'Registration approved by admin',
       );
-
-      if (
-        application.customerId &&
-        application.contactId &&
-        review.paymentStatus === 'unpaid' &&
-        !review.joiningInvoiceId
-      ) {
-        await queueRegistrationInvoice(tx, member.orgId, {
-          id,
-          kind: 'joining',
-          period: now.toISOString(),
-        });
-      }
-
-      return result;
     }
 
-    return saveReview(
+    const result = await saveReview(
       tx,
       id,
       member.userId,
@@ -163,9 +141,28 @@ const approve = manage
         ceoApprovedAt: now,
         ceoApprovedBy: member.userId,
         membershipValidUntil: fee.oneTime ? null : validThroughJoiningYear(now),
+        joiningFee:
+          (review.paidAt ?? review.joiningInvoiceKey)
+            ? review.joiningFee
+            : joiningAmount(fee.amount, fee.proratedByQuarter, now),
       },
       'Registration approved by executive director',
     );
+
+    if (
+      application.customerId &&
+      application.contactId &&
+      review.paymentStatus === 'unpaid' &&
+      !review.joiningInvoiceId
+    ) {
+      await queueRegistrationInvoice(tx, member.orgId, {
+        id,
+        kind: 'joining',
+        period: now.toISOString(),
+      });
+    }
+
+    return result;
   });
 
 const reject = manage
@@ -197,7 +194,7 @@ const reopen = manage
     if (!review.rejectedAt)
       throw new ORPCError('CONFLICT', { message: 'Registration is not rejected' });
 
-    return saveReview(tx, id, member.userId, resetDecisions, 'Registration reopened');
+    return saveReview(tx, id, member.userId, clearedRejection, 'Registration reopened');
   });
 
 const setHold = manage
@@ -229,31 +226,6 @@ const setStatus = manage
     return saveReview(tx, id, member.userId, patch, 'Registration status changed');
   });
 
-const archive = manage
-  .input(registrationId)
-  .output(registrationId)
-  .handler(async ({ input: { id }, context: { tx, member } }) => {
-    const application = await loadApplication(tx, id);
-    await tx
-      .update(applications)
-      .set({
-        archivedAt: new Date(),
-        archivedContactId: application.contactId,
-        contactId: null,
-      })
-      .where(eq(applications.id, id));
-
-    await recordActivity(tx, member.userId, {
-      record: 'registration',
-      recordId: id,
-      name: id,
-      action: 'updated',
-      summary: 'Registration archived',
-    });
-
-    return { id };
-  });
-
 const verifyManualPayment = manage
   .input(confirmation)
   .output(registrationId)
@@ -264,7 +236,7 @@ const verifyManualPayment = manage
       return { id };
 
     if (
-      !review.adminApprovedAt ||
+      !review.ceoApprovedAt ||
       !review.joiningFee ||
       review.joiningInvoiceKey ||
       review.paymentStatus !== 'unpaid' ||
@@ -343,7 +315,6 @@ export const registrationReviewDecisions = {
   reopen,
   setHold,
   setStatus,
-  archive,
   verifyManualPayment,
   verifyManualRenewal,
 };

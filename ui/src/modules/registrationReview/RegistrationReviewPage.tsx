@@ -1,6 +1,6 @@
 import { IconProgress, IconTag } from '@tabler/icons-react';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { Filter, ListFilter, PageContainer, ViewBar } from 'erxes-ui';
+import { Filter, PageContainer } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useSearchParams } from 'react-router-dom';
 import {
@@ -8,6 +8,7 @@ import {
   useRegistrationTypeLabels,
 } from '@/contacts/useContacts.ts';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
+import { ListFilterBar } from '~/components/ListFilterBar.tsx';
 import { ListTable } from '~/components/ListTable.tsx';
 import { orpc } from '~/orpc.ts';
 import { RegistrationBulkArchive } from './RegistrationBulkArchive.tsx';
@@ -21,7 +22,7 @@ import {
   registrationQueuePath,
   useRegistrationQueueFilters,
 } from './queueLinks.ts';
-import { APPLICATION_TYPE, useStaffStatusLabels } from './types.ts';
+import { useStaffStatusLabels } from './types.ts';
 import { useRegistrationFields } from './useRegistrationFields.ts';
 
 export { RegistrationOverview };
@@ -50,17 +51,17 @@ type QueueFilters = ReturnType<typeof useRegistrationQueueFilters>;
 
 const RegistrationTableBar = ({
   id,
-  rootTitle,
   title,
   archived,
   totalCount,
+  overallCount,
   filters,
 }: {
   id: string;
-  rootTitle: string;
   title: string;
   archived: boolean;
   totalCount: number;
+  overallCount?: number;
   filters: QueueFilters;
 }) => {
   const { t } = useTranslation('mto');
@@ -69,9 +70,13 @@ const RegistrationTableBar = ({
   const fields = useRegistrationFields(!membershipTypeId);
 
   return (
-    <ViewBar recordType={APPLICATION_TYPE} allLabel={rootTitle}>
-      {(membershipTypeId || staffStatus) && (
-        <Filter.Bar className="mr-2 hidden sm:flex">
+    <ListFilterBar
+      id={id}
+      fields={fields}
+      totalCount={totalCount}
+      overallCount={overallCount}
+      chips={
+        <>
           {membershipTypeId && (
             <RegistrationQueueFilter
               queryKey="membershipTypeId"
@@ -88,12 +93,11 @@ const RegistrationTableBar = ({
               Icon={IconProgress}
             />
           )}
-        </Filter.Bar>
-      )}
-      <ListFilter id={id} recordType={APPLICATION_TYPE} totalCount={totalCount} fields={fields}>
-        <RegistrationExport archived={archived} filters={filters} />
-      </ListFilter>
-    </ViewBar>
+        </>
+      }
+    >
+      <RegistrationExport archived={archived} filters={filters} />
+    </ListFilterBar>
   );
 };
 
@@ -155,10 +159,10 @@ const RegistrationTable = ({ archived, filters }: { archived: boolean; filters: 
       />
       <RegistrationTableBar
         id={id}
-        rootTitle={rootTitle}
         title={title}
         archived={archived}
         totalCount={list.data?.pages[0]?.totalCount ?? 0}
+        overallCount={list.data?.pages[0]?.overallCount}
         filters={filters}
       />
       <ListTable

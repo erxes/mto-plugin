@@ -25,6 +25,7 @@ const submittedVisibility = (visibility: FormDataEntryValue | null): Event['visi
 
 type EventFormProps = {
   event?: Event;
+  visibility?: Event['visibility'];
   access: EventAccess;
   onSaved: TRecordDraftProps['onCreated'];
   onCancel: TRecordDraftProps['onCancel'];
@@ -61,11 +62,14 @@ const fieldsFromForm = (data: FormData, event?: Event) => {
 const useEventForm = (event: Event | undefined, onSaved: EventFormProps['onSaved']) => {
   const queryClient = useQueryClient();
   const [categoryIds, setCategoryIds] = useState(event?.categoryIds ?? []);
+
+  const [branchIds, setBranchIds] = useState(
+    () => event?.privateBranches.map(({ id }) => id) ?? [],
+  );
+
   const [isActive, setIsActive] = useState(event?.isActive ?? true);
 
-  const [invalidField, setInvalidField] = useState<'categories' | 'date' | 'visibility' | null>(
-    null,
-  );
+  const [invalidField, setInvalidField] = useState<'categories' | 'date' | 'branches' | null>(null);
 
   const image = useLogoUpload(event?.image);
 
@@ -88,11 +92,19 @@ const useEventForm = (event: Event | undefined, onSaved: EventFormProps['onSaved
 
     if (fields.endDate < fields.startDate) return setInvalidField('date');
 
-    if (fields.visibility === 'branch_members' && !fields.branchAssociationId)
-      return setInvalidField('visibility');
+    const branchEvent = fields.visibility === 'branch_members';
+
+    if (branchEvent && !branchIds.length) return setInvalidField('branches');
 
     setInvalidField(null);
-    const payload = { ...fields, categoryIds, isActive, image: image.value };
+
+    const payload = {
+      ...fields,
+      categoryIds,
+      branchIds: branchEvent ? branchIds : undefined,
+      isActive,
+      image: image.value,
+    };
 
     if (event) update.mutate({ id: event.id, ...payload });
     else create.mutate(payload);
@@ -102,6 +114,8 @@ const useEventForm = (event: Event | undefined, onSaved: EventFormProps['onSaved
     save,
     categoryIds,
     setCategoryIds,
+    branchIds,
+    setBranchIds,
     isActive,
     setIsActive,
     invalidField,
@@ -111,7 +125,7 @@ const useEventForm = (event: Event | undefined, onSaved: EventFormProps['onSaved
   };
 };
 
-export const EventForm = ({ event, access, onSaved, onCancel }: EventFormProps) => {
+export const EventForm = ({ event, visibility, access, onSaved, onCancel }: EventFormProps) => {
   const { t } = useTranslation('mto');
   const id = useId();
 
@@ -119,6 +133,8 @@ export const EventForm = ({ event, access, onSaved, onCancel }: EventFormProps) 
     save,
     categoryIds,
     setCategoryIds,
+    branchIds,
+    setBranchIds,
     isActive,
     setIsActive,
     invalidField,
@@ -165,12 +181,15 @@ export const EventForm = ({ event, access, onSaved, onCancel }: EventFormProps) 
         </PanelFormRow>
         <EventPublicationFields
           event={event}
+          visibility={visibility}
           access={access}
           active={isActive}
           setActive={setIsActive}
-          visibilityError={
-            invalidField === 'visibility'
-              ? t('event-branch-required', 'Select a branch association for this visibility')
+          branchIds={branchIds}
+          setBranchIds={setBranchIds}
+          branchesError={
+            invalidField === 'branches'
+              ? t('event-private-branches-required', 'Select at least one branch association')
               : undefined
           }
         />

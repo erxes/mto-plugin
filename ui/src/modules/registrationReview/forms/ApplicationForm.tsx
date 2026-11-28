@@ -26,6 +26,7 @@ import {
   updateProfileAnswers,
   type RegistrationSection,
 } from './sections.ts';
+import { useRegistrationForms } from './useRegistrationForms.ts';
 
 const membershipTypes = Object.values(REGISTRATION_MEMBERSHIP_TYPE_IDS).flat();
 
@@ -33,8 +34,15 @@ const choseBranch = ({ branchAssociationJoin }: Answers, value: 'Yes' | 'No') =>
   branchAssociationJoin === value || answerList(branchAssociationJoin).includes(value);
 
 const useApplicationDraft = (initial: Answers, branches: string[]) => {
-  const [baseline] = useState(() => ({ answers: initial, branchIds: branches }));
+  const [baseline, setBaseline] = useState(() => ({ answers: initial, branchIds: branches }));
   const [draft, setDraft] = useState(baseline);
+
+  if (draft === baseline && (baseline.answers !== initial || baseline.branchIds !== branches)) {
+    const fresh = { answers: initial, branchIds: branches };
+
+    setBaseline(fresh);
+    setDraft(fresh);
+  }
 
   const onAnswers: EditAnswers = (update) => {
     setDraft((previous) => {
@@ -97,7 +105,7 @@ const ApplicationSections = ({
             media={media}
             branchPicker={
               item.key === 'general' &&
-              (mode === 'answers' ? joining : initialBranches.length > 0) && (
+              ((mode === 'answers' && joining) || initialBranches.length > 0) && (
                 <ApplicationBranchPicker
                   membershipTypeId={membershipType}
                   initial={initialBranches}
@@ -153,12 +161,25 @@ const submitAnswers = (
   props.onSubmit?.(answers, changed ? selected : undefined);
 };
 
+const invalidSections = (
+  sections: RegistrationSection[],
+  mode: RegistrationMode,
+  answers: Answers,
+  previous?: Answers,
+) =>
+  sections
+    .filter(
+      ({ key, groups }) => canEditSection(mode, key) && sectionInvalid(groups, answers, previous),
+    )
+    .map(({ key }) => key);
+
 export const ApplicationForm = (props: FormProps) => {
   const { t, i18n } = useTranslation('mto');
   const { initial, initialBranches, membershipTypeId, section, onSection, mode } = props;
   const draft = useApplicationDraft(initial, initialBranches);
   const [validate, setValidate] = useState(false);
   const media = useRegistrationMedia(props.uploadTarget, props.id);
+  const forms = useRegistrationForms();
   const definition = formForMembership(membershipTypeId);
   const membershipType = membershipTypes.find((type) => type === membershipTypeId);
 
@@ -175,13 +196,10 @@ export const ApplicationForm = (props: FormProps) => {
     definition.sections,
     i18n.language,
     t('application.general', 'General'),
+    forms.data?.registrationForms[membershipType],
   );
 
-  const errors = sections
-    .filter(
-      ({ key, groups }) => canEditSection(mode, key) && sectionInvalid(groups, answers, previous),
-    )
-    .map(({ key }) => key);
+  const errors = invalidSections(sections, mode, answers, previous);
 
   const busy = (props.saving ?? false) || media.pending;
 

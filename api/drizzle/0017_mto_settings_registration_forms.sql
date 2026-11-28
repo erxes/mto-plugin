@@ -1,0 +1,1 @@
+ALTER TABLE "mto_settings" ADD COLUMN "registration_forms" jsonb DEFAULT '{}'::jsonb NOT NULL;

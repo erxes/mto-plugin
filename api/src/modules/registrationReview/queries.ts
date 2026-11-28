@@ -1,10 +1,5 @@
 import { passCoreError } from '@erxes/plugin-sdk';
-import {
-  compileFilter,
-  escapeLike,
-  type FilterFields,
-  FilterParam,
-} from '@erxes/plugin-sdk/filter';
+import { escapeLike, type FilterFields, FilterParam } from '@erxes/plugin-sdk/filter';
 import { ORPCError } from '@orpc/server';
 import { and, count, desc, eq, ilike, isNotNull, isNull, or, sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
@@ -24,24 +19,21 @@ import {
   profileDomain,
   registrationAnswer as answer,
   registrationDisplayName as displayName,
+  registrationEmail as email,
+  registrationEmails,
   registrationNames,
   RegistrationPaymentStatus,
+  registrationPhone as phone,
+  registrationPhones,
   registrationReviewLink,
   registrationStaffStatus as staffStatus,
   RegistrationStaffStatus,
   registrationStatus as status,
   RegistrationStatus as Status,
 } from './listFields.ts';
+import { compileRegistrationFilter } from './listFilter.ts';
 import { renewalIsDue } from './membershipTerm.ts';
 import { registrationReviews as reviews } from './schema.ts';
-
-const email = sql<
-  string | null
->`coalesce(${answer('profileEmail')}, nullif(${contacts.email}, ''), ${answer('email')}, ${answer('contactEmail')})`;
-
-const phone = sql<
-  string | null
->`coalesce(${answer('profilePhone')}, nullif(${contacts.phone}, ''), ${answer('phone')}, ${answer('phoneNumber')}, ${answer('contactPhone')}, ${answer('ownerPhone')})`;
 
 const registrationNumber = answer('registrationNumber');
 
@@ -55,6 +47,7 @@ const RegistrationRow = z.object({
   contactType: z.enum(['company', 'customer']),
   membershipTypeId: z.string(),
   displayName: z.string(),
+  businessName: z.string().nullable(),
   status: Status,
   staffStatus: RegistrationStaffStatus.nullable(),
   createdAt: z.date(),
@@ -81,6 +74,7 @@ const selection = {
   contactType: applications.contactType,
   membershipTypeId: applications.membershipTypeId,
   displayName,
+  businessName: answer('businessName'),
   status,
   staffStatus,
   createdAt: applications.createdAt,
@@ -111,8 +105,8 @@ const filterFields = {
   'subject.staffStatus': { type: 'select', expr: staffStatus },
   'subject.paymentStatus': { type: 'select', expr: paymentStatus },
   'subject.registrationNumber': { type: 'text', expr: registrationNumber },
-  'subject.email': { type: 'text', expr: email },
-  'subject.phone': { type: 'text', expr: phone },
+  'subject.email': { type: 'text', expr: registrationEmails },
+  'subject.phone': { type: 'text', expr: registrationPhones },
   'subject.activityCategory': { type: 'text', expr: activityCategory },
   'subject.profileBundleTitle': { type: 'text', expr: profileBundleTitle },
   'subject.profileDomain': { type: 'text', expr: profileDomain },
@@ -140,26 +134,31 @@ const list = reads(PERMISSIONS.registrations.view)
       items: z.array(RegistrationRow),
       nextCursor: z.string().nullable(),
       totalCount: z.number(),
+      overallCount: z.number(),
     }),
   )
   .handler(async ({ input, context: { tx, member } }) => {
     const search = input.search ? `%${escapeLike(input.search)}%` : undefined;
 
-    const condition = and(
+    const scope = and(
       input.archived ? isNotNull(applications.archivedAt) : isNull(applications.archivedAt),
       input.membershipTypeId
         ? eq(applications.membershipTypeId, input.membershipTypeId)
         : undefined,
+    );
+
+    const condition = and(
+      scope,
       input.staffStatus ? eq(staffStatus, input.staffStatus) : undefined,
       search
         ? or(
             ilike(registrationNames, search),
-            ilike(email, search),
-            ilike(phone, search),
+            ilike(registrationEmails, search),
+            ilike(registrationPhones, search),
             ilike(registrationNumber, search),
           )
         : undefined,
-      compileFilter(filterFields, input.filter, { me: member.userId }),
+      compileRegistrationFilter(filterFields, input.filter, { me: member.userId }),
     );
 
     const after = input.cursor
@@ -179,17 +178,21 @@ const list = reads(PERMISSIONS.registrations.view)
       .leftJoin(contacts, contactApplicationLink)
       .where(condition);
 
+    const [overall] = await tx.select({ value: count() }).from(applications).where(scope);
+
     const items = rows.slice(0, input.limit);
 
     return {
       items,
       nextCursor: rows.length > input.limit ? (items.at(-1)?.id ?? null) : null,
       totalCount: total?.value ?? 0,
+      overallCount: overall?.value ?? 0,
     };
   });
 
 const detailColumns = {
   ...selection,
+  customerId: applications.customerId,
   answers: applications.answers,
   branchIds: applications.branchIds,
   fileIds: applications.fileIds,
@@ -197,9 +200,14 @@ const detailColumns = {
   adminApprovedBy: reviews.adminApprovedBy,
   ceoApprovedAt: reviews.ceoApprovedAt,
   ceoApprovedBy: reviews.ceoApprovedBy,
+  rejectedAt: reviews.rejectedAt,
+  rejectedBy: reviews.rejectedBy,
   rejectionReason: reviews.rejectionReason,
   holdStatus: reviews.holdStatus,
   paymentReference: reviews.paymentReference,
+  updatedAt: sql<Date>`greatest(${applications.updatedAt}, ${reviews.updatedAt})`.mapWith(
+    applications.updatedAt,
+  ),
   joiningInvoicePending: sql<boolean>`coalesce(${reviews.joiningInvoiceKey} is not null and ${reviews.paymentStatus} = 'unpaid', false)`,
   renewalInvoicePending: sql<boolean>`${reviews.renewalInvoiceKey} is not null and
     (${reviews.renewalInvoiceId} is null or ${reviews.renewalReference} is distinct from ${reviews.renewalInvoiceId})`,
@@ -213,6 +221,7 @@ const get = reads(PERMISSIONS.registrations.view)
   .input(z.object({ id: z.string() }))
   .output(
     RegistrationRow.extend({
+      customerId: z.string().nullable(),
       answers: z.record(z.string(), z.unknown()).nullable(),
       branchIds: z.array(z.string()),
       fileIds: z.array(z.string()),
@@ -220,9 +229,12 @@ const get = reads(PERMISSIONS.registrations.view)
       adminApprovedBy: z.string().nullable(),
       ceoApprovedAt: z.date().nullable(),
       ceoApprovedBy: z.string().nullable(),
+      rejectedAt: z.date().nullable(),
+      rejectedBy: z.string().nullable(),
       rejectionReason: z.string().nullable(),
       holdStatus: z.enum(['materials_ended', 'suspended']).nullable(),
       paymentReference: z.string().nullable(),
+      updatedAt: z.date(),
       joiningInvoicePending: z.boolean(),
       renewalInvoicePending: z.boolean(),
       renewalFee: z.number().nullable(),

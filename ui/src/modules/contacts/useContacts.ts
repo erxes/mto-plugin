@@ -75,7 +75,6 @@ export const useContactText = (contactType: ContactType) => {
         title: t('companies', 'Companies'),
         one: t('company', 'Company'),
         add: t('add-company', 'Add company'),
-        all: t('all-companies', 'All companies'),
         empty: t('no-companies', 'No companies yet'),
         note: t(
           'add-company-note',
@@ -86,7 +85,6 @@ export const useContactText = (contactType: ContactType) => {
         title: t('customers', 'Customers'),
         one: t('customer', 'Customer'),
         add: t('add-customer', 'Add customer'),
-        all: t('all-customers', 'All customers'),
         empty: t('no-customers', 'No customers yet'),
         note: t(
           'add-customer-note',
@@ -114,12 +112,18 @@ export const useRegistrationTypeLabels = () => {
 export const useContacts = (
   contactType: ContactType,
   membershipTypeId?: RegistrationMembershipTypeId,
+  linkedOnly?: boolean,
 ) => {
   const filters = useListFilterParams();
 
   return useInfiniteQuery(
     contactProcedures(contactType).list.infiniteOptions({
-      input: (cursor: string | undefined) => ({ cursor, membershipTypeId, ...filters }),
+      input: (cursor: string | undefined) => ({
+        cursor,
+        membershipTypeId,
+        linkedOnly,
+        ...filters,
+      }),
       initialPageParam: undefined,
       getNextPageParam: (page) => page.nextCursor ?? undefined,
     }),

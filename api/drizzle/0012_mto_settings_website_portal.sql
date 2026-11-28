@@ -1,0 +1,1 @@
+ALTER TABLE "mto_settings" ADD COLUMN "website_portal_id" text;

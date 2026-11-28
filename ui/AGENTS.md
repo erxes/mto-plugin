@@ -45,7 +45,12 @@ and renders `./mto` (the `Mto` export) under `/mto/*`.
   under them, for a picker of the plugin's own records.
 - Pages look and behave like core's: follow the `ui-patterns` skill.
 - `/mto/settings` contains instance ID, executive director selection and
-  registration fees. Organization registrations are available on the typed
+  registration fees. `/mto/settings/forms/:type` (`src/modules/settings/forms`) lists a
+  registration form's questions by tab and group, as core's Properties: staff rename,
+  require, hide and add questions, drag a tab's groups by their handles and order a
+  group's questions in its Layout sheet. The staff editor applies the saved changes in
+  `registrationSections`; General, the public profile and repeat rows stay fixed.
+  Organization registrations are available on the typed
   Companies lists, and individual registrations on the typed Customers lists.
   Staff with registration access can open a linked application from a contact
   row or start a form prefilled from that contact. The overview links to those
@@ -54,28 +59,39 @@ and renders `./mto` (the `Mto` export) under `/mto/*`.
   decision, payment, hold, and attachment controls. Staff can edit answers before
   admin approval and maintain the organization's public profile after approval.
   Answer groups use erxes-ui `InfoCard` with labels above the controls.
+  A question's `showWhen` or `hideWhen` in
+  `src/modules/registrationReview/forms/catalogue.json` decides whether it is asked,
+  and a group with no question to show is left out. An organization's public profile
+  is the last section.
   The erxes-ui section tabs use a numbered desktop rail and scroll horizontally on
   phones. The registration sheet stays outside Core's responsive layout so its
   draft and selected section survive viewport changes.
   Typed registration lists keep their own column settings. Name and Date show
-  the linked registration's display name and creation time. Bundle Name and
-  Domain are organization columns. Bulk archive acts on the linked applications.
+  the linked registration's display name and creation time. Organization lists
+  call Name "Legal entity name" and follow the MTO order: legal entity name, brand
+  name, status, payment, date, valid until, email, phone, then Bundle Name and
+  Domain. Bulk archive acts on the linked applications.
   `/mto/registrations?membershipTypeId=…` opens the typed registration list.
   The Status cell offers Active, Expired, Missing materials, Pending and
   Suspended for members who can manage registrations. The Payment cell shows
   the recorded result. Approval and payment actions are in the General section.
-- Lists have core's bar (`src/modules/branches/BranchesPage.tsx`): erxes-ui's `ViewBar` with
-  `ListFilter`, given the list's fields and, for `member` fields, `members={memberQueries}`
-  (a `tags` query for `tags` fields, `contacts={contactSearchQueries}` for `customer` and
-  `company` fields). It draws the bar itself, in erxes or on its own. Its conditions and search live in the
-  address; `useListFilterParams()` hands them to the list's query, and the API
+  `/mto/membership-statistics` reports members, payments and branches by year; a
+  branch record's Membership tab shows that branch's figures from the same API.
+- `/mto/private-events` lists the branch members events, which `/mto/events` leaves out. A
+  private event's panel lists its collaborating members, and each opens that member's
+  application. Only event reviewers get the Status control in the event form and list.
+- Lists have the old erxes toolbar, as on mto.erxes.io (`src/components/ListFilterBar.tsx`):
+  a labelled Filter button, the filters as chips, "N records found" (led by the unfiltered
+  total when the list passes `overallCount`, as registrations do), and the list's own
+  controls (an export) at the right. It takes the list's fields (`text`, `number`, `date`,
+  `boolean`, `select`, and `member` with `members={memberQueries}`) and keeps erxes-ui's
+  `ListFilter` address: the rules in `advanced`, the search in `searchValue`.
+  `useListFilterParams()` hands them to the list's query, and the API
   applies them with `@erxes/plugin-sdk/filter`'s `compileFilter`, core's own compiler, on a map
   of the same paths to columns (`FILTER_FIELDS` in `api/src/modules/branches/branches.ts`). No search boxes, toggle
   tabs or pickers in a row above the table. Another display (board, cards, a chart) is an
   entry in erxes-ui's `DisplayMenu`, the list's own as a `TListDisplayOption`, read back with
-  `useListDisplay`. Give both the record type
-  (`recordType={BRANCH_TYPE}`): in erxes the bar then shows the member's saved
-  views as tabs, and the filter offers to save one, as on core's customers.
+  `useListDisplay`. Lists have no saved views.
 - Records open in core's side panel, like a customer: core draws the panel and
   `CONFIG.recordTypes` (`src/config.tsx`) fills its slots, the branch's `Title`,
   `Detail` and `New` (`src/modules/branches/BranchPanel.tsx`). `useOpenRecord()`

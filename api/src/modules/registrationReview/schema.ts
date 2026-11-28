@@ -30,6 +30,10 @@ export const registrationReviews = table(
     renewalInvoiceKey: text(),
     renewalReference: text(),
     renewedAt: timestamp({ withTimezone: true }),
+    updatedAt: timestamp({ withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
   },
   (review) => [index('mto_registration_reviews_org_idx').on(review.orgId, review.id)],
 );

@@ -24,10 +24,13 @@ export const canManageEvent = (access: EventAccess | undefined, event: Event) =>
 
 export const EVENT_TYPE = `${PLUGIN}:event`;
 
-export const useEvents = (filters: ReturnType<typeof useListFilterParams>) =>
+export const useEvents = (
+  filters: ReturnType<typeof useListFilterParams>,
+  visibility?: Event['visibility'],
+) =>
   useInfiniteQuery(
     orpc.events.list.infiniteOptions({
-      input: (cursor: string | undefined) => ({ cursor, ...filters }),
+      input: (cursor: string | undefined) => ({ cursor, ...filters, visibility }),
       initialPageParam: undefined,
       getNextPageParam: (page) => page.nextCursor ?? undefined,
     }),
@@ -64,10 +67,12 @@ export const useRemoveEvent = () => {
 
   const remove = useMutation(
     orpc.events.remove.mutationOptions({
-      onSuccess: async ({ id }) => {
-        if (panel?.record.contentType === EVENT_TYPE && panel.record.contentId === id)
-          panel.dismiss();
-        else dismiss({ contentType: EVENT_TYPE, contentId: id });
+      onSuccess: async ({ ids }) => {
+        for (const id of ids) {
+          if (panel?.record.contentType === EVENT_TYPE && panel.record.contentId === id)
+            panel.dismiss();
+          else dismiss({ contentType: EVENT_TYPE, contentId: id });
+        }
 
         await client.invalidateQueries({ queryKey: orpc.events.key() });
       },

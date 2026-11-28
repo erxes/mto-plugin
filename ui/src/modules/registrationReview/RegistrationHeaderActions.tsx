@@ -5,7 +5,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { orpc } from '~/orpc.ts';
 import { RegistrationPaymentBadge } from './RegistrationPaymentCell.tsx';
-import { RegistrationStatusOptions } from './RegistrationStatusCell.tsx';
+import {
+  RegistrationStatusDot,
+  RegistrationStatusOptions,
+  StaffStatusBadge,
+} from './RegistrationStatusCell.tsx';
 import {
   type StaffRegistrationStatus,
   registrationStatusVariant,
@@ -35,6 +39,7 @@ const HeaderStatusPicker = ({ id, status }: { id: string; status: StaffRegistrat
         render={<Button type="button" size="sm" variant="outline" disabled={change.isPending} />}
         aria-label={t('application.change-registration-status', 'Change registration status')}
       >
+        <RegistrationStatusDot status={status} />
         {labels[status]}
         <IconChevronDown aria-hidden="true" />
       </Popover.Trigger>
@@ -47,7 +52,6 @@ const HeaderStatusPicker = ({ id, status }: { id: string; status: StaffRegistrat
 
 export const RegistrationHeaderActions = ({ contentId }: TRecordSlotProps) => {
   const labels = useStatusLabels();
-  const staffLabels = useStaffStatusLabels();
   const { data } = useQuery(orpc.registrations.get.queryOptions({ input: { id: contentId } }));
   const access = useQuery(orpc.registrations.access.queryOptions({ input: {} }));
 
@@ -60,10 +64,10 @@ export const RegistrationHeaderActions = ({ contentId }: TRecordSlotProps) => {
       <RegistrationPaymentBadge payment={paymentStatus} />
       {access.data?.canManage && staffStatus ? (
         <HeaderStatusPicker id={contentId} status={staffStatus} />
+      ) : staffStatus ? (
+        <StaffStatusBadge status={staffStatus} />
       ) : (
-        <Badge variant={registrationStatusVariant(staffStatus ?? status)}>
-          {staffStatus ? staffLabels[staffStatus] : labels[status]}
-        </Badge>
+        <Badge variant={registrationStatusVariant(status)}>{labels[status]}</Badge>
       )}
     </div>
   );

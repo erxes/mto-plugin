@@ -1,40 +1,63 @@
 import { OpenAPIHandler } from '@orpc/openapi/node';
 import { onError, ORPCError, os } from '@orpc/server';
 import { BodyLimitPlugin } from '@orpc/server/node';
-import express from 'express';
+import express, { type Request } from 'express';
 import { z } from 'zod';
 import { logger } from '#/logger.ts';
-import { verifyMtoAccountSession } from '#/modules/customer-account/accounts.ts';
 import { customerEventImage, customerEvents } from '#/modules/website/events.ts';
+import {
+  customerEventCollaboration,
+  customerPrivateEvents,
+} from '#/modules/website/privateEvents.ts';
+import { websiteCallOf } from '#/modules/website/portal.ts';
 import { Registration, StartRegistration, SubmitRegistration } from './contracts.ts';
 import { CustomerReview, getCustomerReview } from './customerReview.ts';
-import { MAX_FILE_BYTES, uploadRegistrationFile } from './files.ts';
+import { MAX_FILE_BYTES, registrationFileNames, uploadRegistrationFile } from './files.ts';
 import { getRegistration, type RegistrationCustomer, startRegistration } from './registrations.ts';
 import { submitRegistration } from './submit.ts';
 
 const customerProcedure = os.$context<{ customer: RegistrationCustomer }>();
 const registration = z.object({ registration: Registration });
 
+const customerOf = async (req: Request): Promise<RegistrationCustomer> => {
+  const { orgId, customerId } = await websiteCallOf(req);
+
+  if (!customerId) throw new ORPCError('UNAUTHORIZED', { message: 'Sign in to continue' });
+
+  return { orgId, customerId };
+};
+
 export const registrationRouter = {
   events: customerEvents,
   eventImage: customerEventImage,
+  privateEvents: customerPrivateEvents,
+  eventCollaboration: customerEventCollaboration,
   get: customerProcedure
-    .route({ method: 'GET', path: '/registration', summary: 'Read my MTO registration' })
+    .route({ method: 'GET', path: '/me/registration', summary: 'Read my MTO registration' })
     .output(z.object({ registration: Registration.nullable() }))
-    .handler(({ context }) => getRegistration(context.customer)),
+    .handler(async ({ context }) => {
+      const owned = (await getRegistration(context.customer)).registration;
+
+      return {
+        registration: owned && {
+          ...owned,
+          fileNames: await registrationFileNames(context.customer.orgId, owned.fileIds),
+        },
+      };
+    }),
   review: customerProcedure
-    .route({ method: 'GET', path: '/registration/review', summary: 'Read my membership review' })
+    .route({ method: 'GET', path: '/me/registration/review', summary: 'Read my membership review' })
     .output(z.object({ review: CustomerReview.nullable() }))
     .handler(({ context }) => getCustomerReview(context.customer)),
   start: customerProcedure
-    .route({ method: 'POST', path: '/registration', summary: 'Start my MTO registration' })
+    .route({ method: 'POST', path: '/me/registration', summary: 'Start my MTO registration' })
     .input(StartRegistration)
     .output(registration)
     .handler(({ context, input }) => startRegistration(context.customer, input)),
   submit: customerProcedure
     .route({
       method: 'PATCH',
-      path: '/registration',
+      path: '/me/registration',
       summary: 'Submit my MTO registration',
       description: 'Submits a draft, or sends a rejected registration back for review.',
     })
@@ -60,11 +83,7 @@ export const registrationApi = () => {
     express.raw({ type: () => true, limit: MAX_FILE_BYTES, inflate: false }),
     async (req, res) => {
       try {
-        const customer = await verifyMtoAccountSession(req.headers.authorization);
-
-        if (!customer) {
-          throw new ORPCError('UNAUTHORIZED', { message: 'Sign in to MTO to continue' });
-        }
+        const customer = await customerOf(req);
 
         const upload = await uploadRegistrationFile(
           customer,
@@ -83,29 +102,18 @@ export const registrationApi = () => {
   );
 
   router.use(async (req, res, next) => {
-    if (
-      req.path !== '/registration' &&
-      req.path !== '/registration/review' &&
-      req.path !== '/events' &&
-      !/^\/events\/[^/]+\/image$/.test(req.path)
-    ) {
-      next();
+    const customer = await customerOf(req).catch((error: unknown) => {
+      if (!(error instanceof ORPCError)) throw error;
 
-      return;
-    }
+      res.status(error.status).json({ code: String(error.code), message: error.message });
+    });
 
-    const customer = await verifyMtoAccountSession(req.headers.authorization);
-
-    if (!customer) {
-      res.status(401).json({ code: 'UNAUTHORIZED', message: 'Sign in to MTO to continue' });
-
-      return;
-    }
+    if (!customer) return;
 
     res.set('Cache-Control', 'no-store');
 
     const { matched } = await handler.handle(req, res, {
-      prefix: '/api/customer',
+      prefix: '/api/portal/v1',
       context: { customer },
     });
 

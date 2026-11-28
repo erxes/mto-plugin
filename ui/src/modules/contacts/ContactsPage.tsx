@@ -1,7 +1,7 @@
 import { memberQueries } from '@erxes/core-contract/client';
 import { useQuery } from '@tanstack/react-query';
 import { IconBuilding, IconCategory, IconSitemap, IconUser, IconUsers } from '@tabler/icons-react';
-import { ListFilter, PageContainer, type TListFilterField, useOpenRecord, ViewBar } from 'erxes-ui';
+import { PageContainer, type TListFilterField, useOpenRecord } from 'erxes-ui';
 import type { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useBranchOptions } from '@/branches/useBranches.ts';
@@ -9,6 +9,7 @@ import { RegistrationBulkArchive } from '@/registrationReview/RegistrationBulkAr
 import { useRegistrationEditor } from '@/registrationReview/RegistrationEditor.tsx';
 import { ContactRegistrationExport } from '@/registrationReview/RegistrationExport.tsx';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
+import { ListFilterBar } from '~/components/ListFilterBar.tsx';
 import { ListTable } from '~/components/ListTable.tsx';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { orpc } from '~/orpc.ts';
@@ -120,7 +121,6 @@ const registrationIdsByContact = (rows: ContactRow[]) =>
 
 export const ContactsPage = ({ contactType, membershipTypeId }: ContactsProps) => {
   const words = useContactText(contactType);
-  const labels = useRegistrationTypeLabels();
   const { setSelected } = useRegistrationEditor();
   const can = useMtoCan();
   const canView = can('registration.view');
@@ -149,12 +149,11 @@ export const ContactsPage = ({ contactType, membershipTypeId }: ContactsProps) =
   const { data, isPending, error, hasNextPage, fetchNextPage } = useContacts(
     contactType,
     membershipTypeId,
+    showApplicationDetails,
   );
 
   const rows =
     data?.pages.flatMap((page) => page.items.map((row) => ({ ...row, id: row.contactId }))) ?? [];
-
-  const recordType = CONTACT_RECORD_TYPES[contactType];
 
   const id = membershipTypeId ?? contactType;
   const tableId = showApplicationDetails ? `registrations-${id}` : id;
@@ -163,25 +162,19 @@ export const ContactsPage = ({ contactType, membershipTypeId }: ContactsProps) =
   return (
     <PageContainer>
       <ContactsHeader contactType={contactType} membershipTypeId={membershipTypeId} />
-      <ViewBar
-        recordType={recordType}
-        allLabel={membershipTypeId ? labels[membershipTypeId] : words.all}
+      <ListFilterBar
+        id={`mto-${id}`}
+        fields={fields}
+        members={memberQueries}
+        totalCount={data?.pages[0]?.totalCount}
       >
-        <ListFilter
-          id={`mto-${id}`}
-          recordType={recordType}
-          fields={fields}
-          members={memberQueries}
-          totalCount={data?.pages[0]?.totalCount}
-        >
-          {canView && (
-            <ContactRegistrationExport
-              contactType={contactType}
-              membershipTypeId={membershipTypeId}
-            />
-          )}
-        </ListFilter>
-      </ViewBar>
+        {canView && (
+          <ContactRegistrationExport
+            contactType={contactType}
+            membershipTypeId={membershipTypeId}
+          />
+        )}
+      </ListFilterBar>
       <ListTable
         key={tableId}
         id={tableId}

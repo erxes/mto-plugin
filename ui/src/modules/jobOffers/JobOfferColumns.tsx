@@ -3,6 +3,7 @@ import {
   IconBuilding,
   IconCalendar,
   IconCash,
+  IconCheck,
   IconCircleCheck,
   IconEdit,
   IconMapPin,
@@ -12,17 +13,18 @@ import {
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Badge,
+  Command,
   DropdownMenu,
-  oneOf,
+  PopoverScoped,
   RecordTable,
   RecordTableInlineCell,
-  Select,
   type RecordTableColumnDef,
   toast,
   useConfirm,
   useFormat,
   useOpenRecord,
 } from 'erxes-ui';
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { RecordLinkCell } from '~/components/RecordLinkCell.tsx';
@@ -53,7 +55,11 @@ const JobOfferActions = ({ offer }: { offer: JobOffer }) => {
 
   const remove = useMutation(
     orpc.jobOffers.remove.mutationOptions({
-      onSuccess: () => queryClient.invalidateQueries({ queryKey: orpc.jobOffers.key() }),
+      onSuccess: () => {
+        toast({ variant: 'success', title: t('deleted', 'Deleted') });
+
+        return queryClient.invalidateQueries({ queryKey: orpc.jobOffers.key() });
+      },
       onError: (error) =>
         toast({
           title: t('delete-failed', 'Could not delete'),
@@ -132,6 +138,8 @@ const StatusCell = ({ offer, canManage }: { offer: JobOffer; canManage: boolean 
   const { t } = useTranslation('mto');
   const labels = useJobOfferLabels();
   const queryClient = useQueryClient();
+  const badgeId = useId();
+  const [open, setOpen] = useState(false);
 
   const update = useMutation(
     orpc.jobOffers.update.mutationOptions({
@@ -149,6 +157,7 @@ const StatusCell = ({ offer, canManage }: { offer: JobOffer; canManage: boolean 
 
   const badge = (
     <Badge
+      id={badgeId}
       variant={closed ? 'destructive' : offer.status === 'published' ? 'success' : 'secondary'}
     >
       {closed ? labels.closed : labels.status[offer.status]}
@@ -157,27 +166,42 @@ const StatusCell = ({ offer, canManage }: { offer: JobOffer; canManage: boolean 
 
   if (!canManage) return <RecordTableInlineCell>{badge}</RecordTableInlineCell>;
 
-  return (
-    <Select
-      value={offer.status}
-      disabled={update.isPending}
-      onValueChange={(value) => {
-        const status = oneOf(JOB_STATUSES, value);
+  const select = (status: JobOffer['status']) => {
+    setOpen(false);
 
-        if (status && status !== offer.status) update.mutate({ id: offer.id, status });
-      }}
-    >
-      <Select.Trigger aria-label={t('job-status', 'Status')} variant="flush">
+    if (status !== offer.status) update.mutate({ id: offer.id, status });
+  };
+
+  return (
+    <PopoverScoped scope={`mto.job-offer.status.${offer.id}`} open={open} onOpenChange={setOpen}>
+      <RecordTableInlineCell.Trigger
+        aria-label={t('job-status', 'Status')}
+        aria-labelledby={undefined}
+        aria-describedby={badgeId}
+        disabled={update.isPending}
+      >
         {badge}
-      </Select.Trigger>
-      <Select.Content>
-        {JOB_STATUSES.map((status) => (
-          <Select.Item key={status} value={status}>
-            {labels.status[status]}
-          </Select.Item>
-        ))}
-      </Select.Content>
-    </Select>
+      </RecordTableInlineCell.Trigger>
+      <RecordTableInlineCell.Content>
+        <Command shouldFilter={false}>
+          <Command.List>
+            {JOB_STATUSES.map((status) => (
+              <Command.Item
+                key={status}
+                value={status}
+                disabled={status === offer.status}
+                onSelect={() => select(status)}
+              >
+                <span>{labels.status[status]}</span>
+                {status === offer.status && (
+                  <IconCheck className="ml-auto size-4" aria-hidden="true" />
+                )}
+              </Command.Item>
+            ))}
+          </Command.List>
+        </Command>
+      </RecordTableInlineCell.Content>
+    </PopoverScoped>
   );
 };
 

@@ -1,19 +1,5 @@
 import { ORPCError } from '@orpc/server';
-import {
-  and,
-  asc,
-  count,
-  desc,
-  eq,
-  gt,
-  gte,
-  ilike,
-  inArray,
-  isNotNull,
-  isNull,
-  or,
-  sql,
-} from 'drizzle-orm';
+import { and, asc, count, desc, eq, gt, ilike, inArray, isNull, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { type Tx, withOrg } from '#/db/client.ts';
 import {
@@ -24,6 +10,7 @@ import {
   registrationReviews as reviews,
   websiteRegistrations as applications,
 } from '#/db/schema.ts';
+import { registrationStaffStatus } from '#/modules/registrationReview/listFields.ts';
 import { publicBranchProfiles } from './branch-media.ts';
 import {
   pageInput,
@@ -105,13 +92,8 @@ const eligible = and(
   inArray(membershipTypeId, REGISTRATION_MEMBERSHIP_TYPE_IDS.company),
   eq(applications.status, 'submitted'),
   isNull(applications.archivedAt),
-  isNull(reviews.holdStatus),
   isNull(reviews.rejectedAt),
-  sql`${reviews.manualStatus} is distinct from 'expired'`,
-  isNotNull(reviews.adminApprovedAt),
-  isNotNull(reviews.ceoApprovedAt),
-  inArray(reviews.paymentStatus, ['paid', 'manual_verified']),
-  gte(reviews.membershipValidUntil, sql`now()`),
+  eq(registrationStaffStatus, 'active'),
   sql`coalesce(${applications.answers} ->> 'profileIsActive', 'true') <> 'false'`,
 );
 

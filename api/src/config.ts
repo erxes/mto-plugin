@@ -1,4 +1,3 @@
-import { AppOrigin } from '@erxes/core-contract';
 import { z } from 'zod';
 
 /** The plugin's name in core: tables, permissions, events and the UI remote all start with it. */
@@ -12,11 +11,6 @@ const Env = z.object({
   /** Core's address, without `/core/v1`. */
   CORE_URL: z.url(),
   CORE_PUBLIC_URL: z.url().optional(),
-  CUSTOMER_APP_ORIGINS: z
-    .string()
-    .transform((value) => value.split(','))
-    .pipe(z.array(AppOrigin).min(1).max(20))
-    .optional(),
   /** This plugin's secret from core's `CORE_PLUGIN_KEYS`. */
   PLUGIN_SECRET: z.string().min(32),
   /** Where core and browsers reach this API. */
@@ -38,7 +32,6 @@ export const config = {
   dataUrl: env.DATA_URL,
   coreUrl: env.CORE_URL,
   corePublicUrl: (env.CORE_PUBLIC_URL ?? env.CORE_URL).replace(/\/+$/, ''),
-  customerAppOrigins: env.CUSTOMER_APP_ORIGINS,
   pluginSecret: env.PLUGIN_SECRET,
   publicUrl: env.PUBLIC_URL.replace(/\/+$/, ''),
   uiEntryUrl: env.UI_ENTRY_URL ?? `${env.PUBLIC_URL.replace(/\/+$/, '')}/ui/remoteEntry.js`,

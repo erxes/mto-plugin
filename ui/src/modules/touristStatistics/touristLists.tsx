@@ -190,7 +190,6 @@ export const TouristCountriesPage = () => {
       path={COUNTRIES_PATH}
       icon={IconWorld}
       add={t('countries.add', 'Add country')}
-      all={t('countries.all', 'All countries')}
       empty={t('countries.emptyTitle', 'No countries found')}
       fields={[
         { path: 'subject.name', label: t('columns.name', 'Name'), type: 'text', icon: IconTag },
@@ -233,7 +232,6 @@ export const TouristCountsPage = () => {
       path={COUNTS_PATH}
       icon={IconUsers}
       add={t('arrivals.add', 'Add count')}
-      all={t('arrivals.all', 'All counts')}
       empty={t('arrivals.emptyTitle', 'No tourist counts found')}
       fields={[
         {

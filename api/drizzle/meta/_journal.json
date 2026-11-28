@@ -85,6 +85,48 @@
       "when": 1795430467984,
       "tag": "0011_mto_registration_manual_status",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795507871604,
+      "tag": "0012_mto_settings_website_portal",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795517187150,
+      "tag": "0013_mto_registration_updated_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795760325327,
+      "tag": "0014_mto_event_branches",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795767007024,
+      "tag": "0015_mto_event_branch_members",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795780068164,
+      "tag": "0016_mto_event_collaborations",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795788949038,
+      "tag": "0017_mto_settings_registration_forms",
+      "breakpoints": true
     }
   ]
 }

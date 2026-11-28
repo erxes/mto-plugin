@@ -1,0 +1,53 @@
+import { z } from 'zod';
+
+const text = z.string().trim().max(300);
+const key = z.string().min(1).max(200);
+const Label = z.strictObject({ mn: text.min(1), en: text });
+const Condition = z.strictObject({ key, value: z.union([text, z.boolean()]) });
+
+const FieldChange = z.strictObject({
+  label: Label.partial().optional(),
+  required: z.boolean().optional(),
+  hidden: z.boolean().optional(),
+});
+
+const Option = z.strictObject({ value: text.min(1), label: Label });
+
+const CustomField = z
+  .strictObject({
+    key: z.string().regex(/^custom_[a-f0-9]{8}$/),
+    kind: z.enum(['text', 'textarea', 'date', 'select', 'checkbox_group', 'file', 'file_list']),
+    label: Label,
+    required: z.boolean(),
+    options: z.array(Option).min(1).max(50).optional(),
+    showWhen: Condition.optional(),
+    hideWhen: Condition.optional(),
+    group: key,
+  })
+  .refine(({ kind, options }) => (kind === 'select' || kind === 'checkbox_group') === !!options, {
+    path: ['options'],
+    message: 'Only a choice question has options',
+  })
+  .refine(
+    ({ options = [] }) => new Set(options.map(({ value }) => value)).size === options.length,
+    { path: ['options'], message: 'Each option needs its own value' },
+  );
+
+export const RegistrationForm = z
+  .strictObject({
+    fields: z.record(key, FieldChange),
+    custom: z.array(CustomField).max(50),
+    order: z.record(key, z.array(key).max(250)),
+    groupOrder: z.record(key, z.array(key).max(250)).optional(),
+  })
+  .refine(
+    ({ fields, order, groupOrder = {} }) =>
+      [fields, order, groupOrder].every((changes) => Object.keys(changes).length <= 250),
+    { message: 'The form has too many changes' },
+  )
+  .refine(({ custom }) => new Set(custom.map((field) => field.key)).size === custom.length, {
+    path: ['custom'],
+    message: 'Each question needs its own key',
+  });
+
+export type RegistrationFormValue = z.infer<typeof RegistrationForm>;

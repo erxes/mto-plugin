@@ -1,8 +1,6 @@
-import { verifyPublicCall } from '@erxes/plugin-sdk';
 import { OpenAPIHandler } from '@orpc/openapi/node';
 import { onError, ORPCError } from '@orpc/server';
 import express from 'express';
-import { config, PLUGIN } from '#/config.ts';
 import { logger } from '#/logger.ts';
 import { asset } from './assets.ts';
 import { cms, cmsAsset } from './cms.ts';
@@ -10,8 +8,10 @@ import { branches, categories, partners } from './directory.ts';
 import { events } from './events.ts';
 import { job, jobs } from './jobs.ts';
 import { member, memberPicture, members } from './members.ts';
+import { websiteCallOf } from './portal.ts';
 import { registrationCounts } from './registrationCounts.ts';
 import { registrationFees } from './registrationFees.ts';
+import { registrationForms } from './registrationForms.ts';
 import { statistics } from './statistics.ts';
 
 export const websiteRouter = {
@@ -27,6 +27,7 @@ export const websiteRouter = {
   memberPicture,
   registrationCounts,
   registrationFees,
+  registrationForms,
   cms,
   cmsAsset,
   asset,
@@ -43,24 +44,19 @@ export const websiteApi = () => {
     ],
   });
 
-  router.use(express.raw({ type: () => true, limit: '1mb' }), async (req, res, next) => {
+  router.use(async (req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
 
-    const body = Buffer.isBuffer(req.body) ? new Uint8Array(req.body) : '';
+    const call = await websiteCallOf(req).catch((error: unknown) => {
+      if (!(error instanceof ORPCError)) throw error;
 
-    const call = await verifyPublicCall(req.headers.authorization, body, {
-      coreUrl: config.coreUrl,
-      plugin: PLUGIN,
-    }).catch(() => null);
+      res.status(error.status).json({ code: String(error.code), message: error.message });
+    });
 
-    if (!call) {
-      res.sendStatus(401);
-
-      return;
-    }
+    if (!call) return;
 
     const { matched } = await handler.handle(req, res, {
-      prefix: '/api/public/website',
+      prefix: '/api/portal/v1',
       context: { orgId: call.orgId },
     });
 

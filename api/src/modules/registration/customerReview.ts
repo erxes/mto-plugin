@@ -67,7 +67,7 @@ const statusOf = (review: Review | undefined, now: Date): z.infer<typeof Status>
 };
 
 const availableAttempt = async (tx: Tx, application: Application, review: Review, now: Date) => {
-  if (review.holdStatus || review.rejectedAt || !review.adminApprovedAt) return null;
+  if (review.holdStatus || review.rejectedAt || !review.ceoApprovedAt) return null;
 
   if (review.paymentStatus === 'unpaid') {
     return readAttempt(tx, application.id, 'joining');
@@ -75,7 +75,7 @@ const availableAttempt = async (tx: Tx, application: Application, review: Review
 
   const expires = review.membershipValidUntil;
 
-  if (!review.ceoApprovedAt || !expires || !renewalIsDue(expires, now)) return null;
+  if (!expires || !renewalIsDue(expires, now)) return null;
 
   const attempt = await readAttempt(tx, application.id, 'renewal');
   const period = `${registrationInvoiceReference}:renewal:${expires.getTime()}:`;

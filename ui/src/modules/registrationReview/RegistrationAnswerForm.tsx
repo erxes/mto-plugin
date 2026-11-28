@@ -1,6 +1,6 @@
 import { IconUser } from '@tabler/icons-react';
 import { skipToken, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { PanelField, PanelSection, Spinner, type TRecordDraftProps } from 'erxes-ui';
+import { PanelField, Spinner, toast, type TRecordDraftProps } from 'erxes-ui';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
@@ -19,6 +19,7 @@ import { formForMembership, type Answers } from './forms/model.ts';
 import { ApplicationForm, ApplicationFooter } from './forms/ApplicationForm.tsx';
 import type { Application } from './types.ts';
 
+const emptyAnswers: Answers = {};
 const emptyBranches: string[] = [];
 const { company, customer } = REGISTRATION_MEMBERSHIP_TYPE_IDS;
 const membershipTypes = [...company, ...customer];
@@ -49,6 +50,12 @@ const initialAnswers = (contact: Contact): Answers => {
     ),
   );
 };
+
+const draftOf = (applicant: Contact) => ({
+  applicant,
+  answers: initialAnswers(applicant),
+  branchIds: applicant.branchId ? [applicant.branchId] : emptyBranches,
+});
 
 export const RegistrationNew = ({ defaults, onCreated, onCancel }: TRecordDraftProps) => {
   const { t } = useTranslation('mto');
@@ -129,11 +136,9 @@ const ExistingApplicant = ({ contact }: { contact: Contact }) => {
   const { t } = useTranslation('mto');
 
   return (
-    <PanelSection title={t('application.general', 'General')}>
-      <PanelField label={t('application.applicant', 'Applicant')} icon={IconUser}>
-        {contact.name}
-      </PanelField>
-    </PanelSection>
+    <PanelField label={t('application.applicant', 'Applicant')} icon={IconUser}>
+      {contact.name}
+    </PanelField>
   );
 };
 
@@ -156,7 +161,7 @@ const RegistrationDraft = ({
     () => fixedType ?? (preferred && customer.includes(preferred) ? 'customer' : 'company'),
   );
 
-  const [applicant, setApplicant] = useState<Contact | null>(initialApplicant ?? null);
+  const [draft, setDraft] = useState(() => (initialApplicant ? draftOf(initialApplicant) : null));
   const [section, setSection] = useState('general');
 
   const create = useCreateApplication(onCreated);
@@ -165,7 +170,7 @@ const RegistrationDraft = ({
     if (create.isPending) return;
 
     create.reset();
-    setApplicant(contact);
+    setDraft(draftOf(contact));
     setSection('general');
   };
 
@@ -174,7 +179,7 @@ const RegistrationDraft = ({
 
     create.reset();
     setContactType(type);
-    setApplicant(null);
+    setDraft(null);
   };
 
   const picker = initialApplicant ? (
@@ -184,14 +189,14 @@ const RegistrationDraft = ({
       contactType={contactType}
       fixedContactType={Boolean(fixedType || preferred)}
       membershipTypeId={preferred}
-      selected={applicant}
+      selected={draft?.applicant ?? null}
       onApplicant={selectApplicant}
       onRegistration={onCreated}
       onContactType={changeContactType}
     />
   );
 
-  if (!applicant)
+  if (!draft)
     return (
       <ApplicantStage
         contactType={contactType}
@@ -202,12 +207,14 @@ const RegistrationDraft = ({
       />
     );
 
+  const { applicant } = draft;
+
   return (
     <ApplicationForm
       key={applicant.contactId}
       membershipTypeId={applicant.membershipTypeId}
-      initial={initialAnswers(applicant)}
-      initialBranches={applicant.branchId ? [applicant.branchId] : emptyBranches}
+      initial={draft.answers}
+      initialBranches={draft.branchIds}
       section={section}
       onSection={setSection}
       mode="answers"
@@ -225,7 +232,7 @@ const RegistrationDraft = ({
         })
       }
       onClose={onCancel}
-      saveLabel={t('application.submit', 'Submit application')}
+      saveLabel={t('application.submit', 'Submit')}
       error={create.error}
       saving={create.isPending}
       general={picker}
@@ -246,18 +253,16 @@ const ApplicantStage = ({
   onSelected: (contact: Contact) => void;
   onClose: () => void;
 }) => {
-  const { t } = useTranslation('mto');
-
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <PanelSection title={t('application.general', 'General')}>
+      <div className="flex min-w-0 flex-col gap-1 border-b px-3 py-2">
         {picker}
         <NewApplicantContact
           contactType={contactType}
           membershipTypeId={preferred}
           onCreated={onSelected}
         />
-      </PanelSection>
+      </div>
       <ApplicationFooter busy={false} onClose={onClose} />
     </div>
   );
@@ -285,6 +290,7 @@ export const RegistrationAnswers = ({
   const mode = canEdit ? 'answers' : canEditProfile ? 'profile' : 'view';
 
   const complete = async () => {
+    toast({ title: t('saved', 'Saved') });
     await invalidateRegistrationQueries(cache);
     setRevision((current) => current + 1);
   };
@@ -305,7 +311,7 @@ export const RegistrationAnswers = ({
       membershipTypeId={application.membershipTypeId}
       id={application.id}
       existing
-      initial={application.answers ?? {}}
+      initial={application.answers ?? emptyAnswers}
       initialBranches={application.branchIds}
       section={section}
       onSection={setSection}

@@ -5,6 +5,7 @@ import {
   Skeleton,
   Spinner,
   textOf,
+  toast,
   type TRecordDraftProps,
   type TRecordSlotProps,
 } from 'erxes-ui';
@@ -71,6 +72,7 @@ const JobOfferForm = ({
   const saved = (row: JobOffer) => {
     queryClient.setQueryData(orpc.jobOffers.get.queryKey({ input: { id: row.id } }), row);
     void queryClient.invalidateQueries({ queryKey: orpc.jobOffers.key() });
+    toast({ title: t('saved', 'Saved') });
     onSaved(row.id);
   };
 

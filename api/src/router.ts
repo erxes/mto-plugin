@@ -4,6 +4,7 @@ import { categoryProcedures } from '#/modules/categories/categories.ts';
 import { contactProcedures } from '#/modules/contacts/contacts.ts';
 import { eventProcedures } from '#/modules/events/events.ts';
 import { jobOfferProcedures } from '#/modules/jobOffers/jobOffers.ts';
+import { membershipStatisticProcedures } from '#/modules/membershipStatistics/membershipStatistics.ts';
 import { partnerProcedures } from '#/modules/partners/partners.ts';
 import { registrationReviewProcedures } from '#/modules/registrationReview/registrationReview.ts';
 import { settingsProcedures } from '#/modules/settings/settings.ts';
@@ -14,6 +15,7 @@ export const router = {
   companies: contactProcedures('company'),
   customers: contactProcedures('customer'),
   registrations: registrationReviewProcedures,
+  membershipStatistics: membershipStatisticProcedures,
   branches: branchProcedures,
   categories: categoryProcedures,
   events: eventProcedures,

@@ -1,8 +1,9 @@
 import { Button, Form } from 'erxes-ui';
 import type { ReactNode } from 'react';
+import type { Control } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { CeoField, FeeFields, InstanceField } from './SettingsFields.tsx';
-import { type Settings, useSettingsForm } from './useSettingsForm.ts';
+import { CeoField, FeeFields, InstanceField, WebsitePortalField } from './SettingsFields.tsx';
+import { type Settings, type SettingsValues, useSettingsForm } from './useSettingsForm.ts';
 
 const SettingsCard = ({
   title,
@@ -21,6 +22,28 @@ const SettingsCard = ({
     {children}
   </section>
 );
+
+const WebsitePortalCard = ({
+  control,
+  disabled,
+}: {
+  control: Control<SettingsValues>;
+  disabled: boolean;
+}) => {
+  const { t } = useTranslation('mto');
+
+  return (
+    <SettingsCard
+      title={t('settings.website.title', 'Website')}
+      description={t(
+        'settings.website.description',
+        'Applicants sign up and sign in on this portal. The website calls MTO with a key of the same portal.',
+      )}
+    >
+      <WebsitePortalField control={control} disabled={disabled} />
+    </SettingsCard>
+  );
+};
 
 export const SettingsForm = ({ settings }: { settings: Settings }) => {
   const { t } = useTranslation('mto');
@@ -61,6 +84,7 @@ export const SettingsForm = ({ settings }: { settings: Settings }) => {
           )}
           <CeoField control={control} disabled={!settings.canEditCeoUsers || isSubmitting} />
         </SettingsCard>
+        <WebsitePortalCard control={control} disabled={!settings.canEditSettings || isSubmitting} />
         <SettingsCard
           title={t('settings.fees.title', 'Registration fees')}
           description={t(

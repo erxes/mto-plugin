@@ -5,14 +5,16 @@ import {
   FilterParam,
 } from '@erxes/plugin-sdk/filter';
 import { ORPCError } from '@orpc/server';
-import { and, desc, eq, ilike, ne, or, sql } from 'drizzle-orm';
+import { and, desc, eq, ilike, isNotNull, ne, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { recordActivity } from '#/activity.ts';
 import { PERMISSIONS } from '#/core.ts';
-import { contacts } from '#/db/schema.ts';
+import { contacts, websiteRegistrations as applications } from '#/db/schema.ts';
 import { assertBranchEligibility } from '#/modules/branches/branches.ts';
 import {
+  registrationEmails,
   registrationNames,
+  registrationPhones,
   registrationStaffStatus,
 } from '#/modules/registrationReview/listFields.ts';
 import { type ContactType, isContact, removeContacts } from '#/modules/sync/copies.ts';
@@ -50,6 +52,7 @@ const list = (contactType: ContactType) =>
     .input(
       z.object({
         membershipTypeId: membershipTypeIdOf(contactType).optional(),
+        linkedOnly: z.boolean().optional(),
         search: z.string().trim().max(200).optional(),
         filter: FilterParam.optional(),
         cursor: z.string().optional(),
@@ -84,12 +87,13 @@ const list = (contactType: ContactType) =>
       const condition = and(
         eq(contacts.contactType, contactType),
         input.membershipTypeId ? eq(contacts.membershipTypeId, input.membershipTypeId) : undefined,
+        input.linkedOnly && canViewRegistrations ? isNotNull(applications.id) : undefined,
         search
           ? or(
               ilike(contacts.name, search),
               canViewRegistrations ? ilike(registrationNames, search) : undefined,
-              ilike(contacts.email, search),
-              ilike(contacts.phone, search),
+              ilike(registrationEmails, search),
+              ilike(registrationPhones, search),
             )
           : undefined,
         compileFilter(filterFields, input.filter, { me: member.userId }),

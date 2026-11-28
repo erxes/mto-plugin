@@ -1,4 +1,3 @@
-import { CORE_API_PREFIX } from '@erxes/core-contract';
 import { bearerOf, verifyCoreJob, verifyPluginCall, verifyPluginSession } from '@erxes/plugin-sdk';
 import { pluginOpenApi } from '@erxes/plugin-sdk/openapi';
 import { OpenAPIHandler } from '@orpc/openapi/node';
@@ -11,7 +10,6 @@ import { config, PLUGIN } from '#/config.ts';
 import { manifest } from '#/manifest.ts';
 import { runJob } from '#/jobs.ts';
 import { logger } from '#/logger.ts';
-import { customerAccountApi } from '#/modules/customer-account/http.ts';
 import { MAX_FILE_BYTES } from '#/modules/registration/files.ts';
 import { registrationApi, registrationRouter } from '#/modules/registration/http.ts';
 import { eventsRouter } from '#/modules/sync/events.ts';
@@ -49,33 +47,19 @@ const memberDoc = pluginOpenApi(router, {
   prefix: '/v1',
 });
 
-const websiteServer = `${config.corePublicUrl}${CORE_API_PREFIX}/plugins/${PLUGIN}/public/{orgId}`;
-
-const websiteDoc = pluginOpenApi(websiteRouter, {
-  plugin: PLUGIN,
-  audience: 'website',
-  title: `${manifest.title} website API`,
-  version: manifest.version,
-  description:
-    'Read published tourism content through core for an organisation with MTO installed.',
-  server: websiteServer,
-  prefix: '/website',
-}).then((doc) => ({
-  ...doc,
-  components: { ...doc.components, securitySchemes: {} },
-  security: [],
-  servers: [{ url: websiteServer, variables: { orgId: { default: 'your-organisation-id' } } }],
-}));
-
-const customerDoc = pluginOpenApi(registrationRouter, {
-  plugin: PLUGIN,
-  audience: 'customer',
-  title: `${manifest.title} registration API`,
-  version: manifest.version,
-  description: 'Read, start and submit your tourism registration.',
-  server: `${config.publicUrl}/api`,
-  prefix: '/customer',
-});
+const portalDoc = pluginOpenApi(
+  { ...websiteRouter, me: registrationRouter },
+  {
+    plugin: PLUGIN,
+    audience: 'portal',
+    title: `${manifest.title} portal API`,
+    version: manifest.version,
+    description:
+      'Read published tourism content, and read, start and submit your tourism registration.',
+    server: `${config.publicUrl}/api`,
+    prefix: '/portal/v1',
+  },
+);
 
 /**
  * Who is calling: the member behind a request from the plugin UI (a session token), or another
@@ -103,9 +87,8 @@ export const createApp = (log = logger) => {
   // The plugin UI calls this API from web, at whatever address the organisation
   // uses (acme.app.erxes.io, its own domain). Any origin may: access is the
   // Bearer session token core issues, never a cookie, so CORS guards nothing here.
-  // Routes for websites (an API key, customer tokens) set their own CORS.
   app.use(
-    ['/api/rpc', '/api/v1', '/api/openapi', '/ui'],
+    ['/api/rpc', '/api/v1', '/api/openapi', '/api/portal/v1', '/ui'],
     cors({ origin: true, credentials: false, maxAge: 600 }),
   );
 
@@ -117,15 +100,11 @@ export const createApp = (log = logger) => {
     res.json(await memberDoc);
   });
 
-  app.get('/api/openapi/website.json', async (_req, res) => {
-    res.json(await websiteDoc);
+  app.get('/api/openapi/portal.json', async (_req, res) => {
+    res.json(await portalDoc);
   });
-  app.use('/api/public/website', websiteApi());
-  app.get('/api/openapi/customer.json', async (_req, res) => {
-    res.json(await customerDoc);
-  });
-  app.use('/api/customer/account', customerAccountApi());
-  app.use('/api/customer', registrationApi());
+  app.use('/api/portal/v1/me', registrationApi());
+  app.use('/api/portal/v1', websiteApi());
 
   // A 5-minute session token core issued for this member and plugin: erxes-ui's pluginFetch
   // adds it, and a script gets one from core with an API key. Another plugin's

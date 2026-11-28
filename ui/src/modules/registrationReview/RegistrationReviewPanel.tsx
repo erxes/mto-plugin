@@ -1,35 +1,18 @@
-import {
-  IconCalendar,
-  IconClipboardCheck,
-  IconCurrencyTugrik,
-  IconFile,
-  IconListDetails,
-} from '@tabler/icons-react';
 import { useQuery } from '@tanstack/react-query';
-import {
-  Badge,
-  Button,
-  PanelField,
-  PanelSection,
-  Spinner,
-  useFormat,
-  useOpenRecord,
-} from 'erxes-ui';
-import { useState } from 'react';
+import { Badge, InfoCard, Spinner, useFormat, useOpenRecord } from 'erxes-ui';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useRegistrationTypeLabels } from '@/contacts/useContacts.ts';
 import { orpc } from '~/orpc.ts';
+import {
+  RegistrationApprovalCard,
+  registrationApprovalStage,
+} from './RegistrationApprovalCard.tsx';
 import { RegistrationPaymentBadge } from './RegistrationPaymentCell.tsx';
 import { RegistrationAnswers } from './RegistrationAnswerForm.tsx';
-import { RegistrationArchive, ReviewActions } from './ReviewActions.tsx';
-import {
-  APPLICATION_TYPE,
-  type Application,
-  registrationStatusVariant,
-  useStaffStatusLabels,
-  useStatusLabels,
-} from './types.ts';
+import { RegistrationArchive, RegistrationPaymentActions } from './ReviewActions.tsx';
+import { APPLICATION_TYPE, type Application } from './types.ts';
 
 const useApplication = (id: string) =>
   useQuery(orpc.registrations.get.queryOptions({ input: { id } }));
@@ -41,104 +24,149 @@ export const RegistrationTitle = ({ contentId }: { contentId: string }) => {
   return <span>{data?.displayName || t('application.title', 'Membership application')}</span>;
 };
 
-const Attachment = ({ id, fileId }: { id: string; fileId: string }) => {
-  const { t } = useTranslation('mto');
-  const [requested, setRequested] = useState(false);
+const DetailRow = ({ label, children }: { label: string; children: ReactNode }) => (
+  <div className="flex items-start justify-between gap-4 text-sm">
+    <dt className="shrink-0 text-muted-foreground">{label}</dt>
+    <dd className="min-w-0 text-right font-medium break-words">{children}</dd>
+  </div>
+);
 
-  const { data, isFetching, error } = useQuery(
-    orpc.registrations.attachment.queryOptions({ input: { id, fileId }, enabled: requested }),
-  );
+const PaymentRecord = ({
+  paidLabel,
+  paidAt,
+  referenceLabel,
+  reference,
+}: {
+  paidLabel: string;
+  paidAt: Date | null;
+  referenceLabel: string;
+  reference: string | null;
+}) => {
+  const { date } = useFormat();
 
   return (
-    <PanelField label={t('application.attachment', 'Attachment')} icon={IconFile}>
-      {data ? (
-        <a href={data.url} target="_blank" rel="noreferrer" className="underline">
-          {data.name}
-        </a>
-      ) : (
-        <Button
-          size="sm"
-          variant="outline"
-          disabled={isFetching}
-          onClick={() => setRequested(true)}
-        >
-          {t('application.load-attachment', 'Load attachment')}
-        </Button>
-      )}
-      {error && (
-        <span role="alert" className="text-sm text-destructive-text">
-          {error.message}
-        </span>
-      )}
-    </PanelField>
+    <>
+      {paidAt && <DetailRow label={paidLabel}>{date(paidAt, 'yyyy-MM-dd HH:mm')}</DetailRow>}
+      {reference && <DetailRow label={referenceLabel}>{reference}</DetailRow>}
+    </>
   );
 };
 
-const ApplicationSummary = ({ application }: { application: Application }) => {
+const ApplicationPayment = ({
+  application,
+  canManage,
+}: {
+  application: Application;
+  canManage: boolean;
+}) => {
   const { t } = useTranslation('mto');
-  const { dateTime, currency } = useFormat();
+  const { date, number } = useFormat();
+  const { joiningFee, membershipValidUntil, renewalFee } = application;
+
+  const approveNote =
+    registrationApprovalStage(application) === 'admin' && application.paymentStatus === 'unpaid'
+      ? application.customerId
+        ? t(
+            'application.approve-creates-invoice',
+            'Executive director approval creates an online invoice.',
+          )
+        : t(
+            'application.no-user-manual-payment',
+            'No user is linked, so no online invoice is created; verify the payment manually.',
+          )
+      : undefined;
+
+  return (
+    <InfoCard title={t('application.payment', 'Payment')}>
+      <InfoCard.Content>
+        <dl className="flex flex-col gap-3">
+          <DetailRow label={t('status', 'Status')}>
+            <RegistrationPaymentBadge payment={application.paymentStatus} />
+          </DetailRow>
+          <DetailRow label={t('application.membership-fee', 'Membership fee')}>
+            {joiningFee ? `${number(joiningFee)} ₮` : '—'}
+          </DetailRow>
+          <PaymentRecord
+            paidLabel={t('application.paid-at', 'Paid on')}
+            paidAt={application.paidAt}
+            referenceLabel={t('application.payment-reference', 'Payment reference')}
+            reference={application.paymentReference}
+          />
+          {membershipValidUntil && (
+            <DetailRow label={t('application.valid-until', 'Valid until')}>
+              <span className="inline-flex items-center gap-2">
+                {date(membershipValidUntil, 'yyyy-MM-dd')}
+                {application.status === 'expired' && (
+                  <Badge variant="warning">{t('application.expired', 'Expired')}</Badge>
+                )}
+              </span>
+            </DetailRow>
+          )}
+          {renewalFee ? (
+            <DetailRow label={t('application.renewal-fee', 'Renewal fee')}>
+              {`${number(renewalFee)} ₮`}
+            </DetailRow>
+          ) : null}
+          <PaymentRecord
+            paidLabel={t('application.renewed-at', 'Renewed on')}
+            paidAt={application.renewedAt}
+            referenceLabel={t('application.renewal-reference', 'Renewal reference')}
+            reference={application.renewalReference}
+          />
+        </dl>
+        {approveNote && <p className="text-xs text-muted-foreground">{approveNote}</p>}
+        {canManage && <RegistrationPaymentActions application={application} />}
+      </InfoCard.Content>
+    </InfoCard>
+  );
+};
+
+const ApplicationSummary = ({
+  application,
+  canManage,
+}: {
+  application: Application;
+  canManage: boolean;
+}) => {
+  const { t } = useTranslation('mto');
+  const { date } = useFormat();
   const labels = useRegistrationTypeLabels();
-  const statuses = useStatusLabels();
-  const staffStatuses = useStaffStatusLabels();
-  const { staffStatus, status } = application;
+  const { archivedAt } = application;
+  const dateTime = (value: Date) => date(value, 'yyyy-MM-dd HH:mm');
 
   const membership = Object.entries(labels).find(
     ([id]) => id === application.membershipTypeId,
   )?.[1];
 
   return (
-    <PanelSection title={t('application.title', 'Membership application')}>
-      <PanelField label={t('registration-type', 'Registration type')} icon={IconListDetails}>
-        {membership ?? application.membershipTypeId}
-      </PanelField>
-      <PanelField label={t('status', 'Status')} icon={IconClipboardCheck}>
-        <Badge variant={registrationStatusVariant(staffStatus ?? status)}>
-          {staffStatus ? staffStatuses[staffStatus] : statuses[status]}
-        </Badge>
-      </PanelField>
-      <PanelField
-        label={t('application.payment-status', 'Payment status')}
-        icon={IconCurrencyTugrik}
-      >
-        <RegistrationPaymentBadge payment={application.paymentStatus} />
-      </PanelField>
-      {application.joiningFee !== null && (
-        <PanelField label={t('application.joining-fee', 'Joining fee')} icon={IconCurrencyTugrik}>
-          {currency(application.joiningFee, 'MNT')}
-        </PanelField>
-      )}
-      {application.adminApprovedAt && (
-        <PanelField
-          label={t('application.admin-approved', 'Admin approved')}
-          icon={IconClipboardCheck}
-        >
-          {dateTime(application.adminApprovedAt)}
-        </PanelField>
-      )}
-      {application.ceoApprovedAt && (
-        <PanelField
-          label={t('application.ceo-approved', 'Executive director approved')}
-          icon={IconClipboardCheck}
-        >
-          {dateTime(application.ceoApprovedAt)}
-        </PanelField>
-      )}
-      {application.paidAt && (
-        <PanelField label={t('application.paid', 'Paid')} icon={IconCurrencyTugrik}>
-          {dateTime(application.paidAt)}
-        </PanelField>
-      )}
-      {application.membershipValidUntil && (
-        <PanelField label={t('application.valid-through', 'Valid through')} icon={IconCalendar}>
-          {dateTime(application.membershipValidUntil)}
-        </PanelField>
-      )}
-      {application.rejectionReason && (
-        <PanelField label={t('rejection-reason', 'Rejection reason')} icon={IconListDetails}>
-          {application.rejectionReason}
-        </PanelField>
-      )}
-    </PanelSection>
+    <div className="grid gap-4 @lg:grid-cols-2">
+      <InfoCard title={t('application.information', 'Registration information')}>
+        <InfoCard.Content>
+          <dl className="flex flex-col gap-3">
+            <DetailRow label={t('application.type', 'Type')}>
+              {membership ?? application.membershipTypeId}
+            </DetailRow>
+            {application.registrationNumber && (
+              <DetailRow label={t('application.registration-number', 'Registration number')}>
+                {application.registrationNumber}
+              </DetailRow>
+            )}
+            <DetailRow label={t('application.submitted', 'Submitted')}>
+              {dateTime(application.createdAt)}
+            </DetailRow>
+            <DetailRow label={t('application.modified', 'Last modified')}>
+              {dateTime(application.updatedAt)}
+            </DetailRow>
+            {archivedAt && (
+              <DetailRow label={t('application.archived', 'Archived')}>
+                {dateTime(archivedAt)}
+              </DetailRow>
+            )}
+          </dl>
+        </InfoCard.Content>
+      </InfoCard>
+      <ApplicationPayment application={application} canManage={canManage} />
+    </div>
   );
 };
 
@@ -149,7 +177,6 @@ export const RegistrationDetail = ({
   contentId: string;
   onDismiss?: () => void;
 }) => {
-  const { t } = useTranslation('mto');
   const { data, error, isPending } = useApplication(contentId);
   const access = useQuery(orpc.registrations.access.queryOptions({ input: {} }));
   const { dismiss } = useOpenRecord();
@@ -201,23 +228,14 @@ export const RegistrationDetail = ({
       canEdit={canEditAnswers}
       canEditProfile={canEditProfile}
       onClose={onClose}
-      archive={
-        access.data?.canManage && !data.archivedAt ? (
-          <RegistrationArchive application={data} />
-        ) : undefined
-      }
+      archive={access.data?.canManage ? <RegistrationArchive application={data} /> : undefined}
     >
-      <ApplicationSummary application={data} />
-      {access.data?.canManage && (
-        <ReviewActions key={contentId} application={data} isCeo={access.data.isCeo} />
-      )}
-      {data.fileIds.length > 0 && (
-        <PanelSection title={t('application.attachments', 'Attachments')}>
-          {data.fileIds.map((id) => (
-            <Attachment key={id} id={contentId} fileId={id} />
-          ))}
-        </PanelSection>
-      )}
+      <RegistrationApprovalCard
+        application={data}
+        canManage={Boolean(access.data?.canManage)}
+        isCeo={Boolean(access.data?.isCeo)}
+      />
+      <ApplicationSummary application={data} canManage={Boolean(access.data?.canManage)} />
     </RegistrationAnswers>
   );
 };

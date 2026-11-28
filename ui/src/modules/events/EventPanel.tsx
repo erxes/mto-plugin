@@ -4,6 +4,7 @@ import {
   IconDots,
   IconEye,
   IconLetterCase,
+  IconLock,
   IconMapPin,
   IconPhoto,
   IconProgressCheck,
@@ -25,6 +26,9 @@ import {
 } from 'erxes-ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { APPLICATION_TYPE } from '@/registrationReview/types.ts';
+import { RecordLinkCell } from '~/components/RecordLinkCell.tsx';
+import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { EventForm } from './EventForm.tsx';
 import { EventReview } from './EventReview.tsx';
 import {
@@ -36,14 +40,19 @@ import {
   useRemoveEvent,
 } from './useEvents.ts';
 
-export const EventNew = ({ onCreated, onCancel }: TRecordDraftProps) => {
+export const EventNew = ({ defaults, onCreated, onCancel }: TRecordDraftProps) => {
   const { t } = useTranslation('mto');
   const access = useEventAccess();
 
   if (access.isPending) return <Spinner area="lg" />;
 
   return access.data?.canManage ? (
-    <EventForm onSaved={onCreated} onCancel={onCancel} access={access.data} />
+    <EventForm
+      onSaved={onCreated}
+      onCancel={onCancel}
+      access={access.data}
+      visibility={defaults.visibility === 'branch_members' ? defaults.visibility : undefined}
+    />
   ) : (
     <p role="alert" className="p-3 text-xs text-destructive">
       {access.error?.message ??
@@ -108,6 +117,14 @@ const EventFields = ({ event }: { event: Event }) => {
       <PanelField label={t('visibility', 'Visibility')} icon={IconEye}>
         {labels.visibility[event.visibility]}
       </PanelField>
+      {event.visibility === 'branch_members' && (
+        <PanelField
+          label={t('event-private-branches', 'Visible to branch associations')}
+          icon={IconLock}
+        >
+          {event.privateBranches.map((branch) => branch.name).join(', ')}
+        </PanelField>
+      )}
       <PanelField label={t('status', 'Status')} icon={IconProgressCheck}>
         {labels.status[event.status]}
       </PanelField>
@@ -115,6 +132,35 @@ const EventFields = ({ event }: { event: Event }) => {
         {event.isActive ? t('active', 'Active') : t('inactive', 'Inactive')}
       </PanelField>
     </>
+  );
+};
+
+const EventCollaborators = ({ event }: { event: Event }) => {
+  const { t } = useTranslation('mto');
+  const canOpen = useMtoCan()('registration.view');
+
+  return (
+    <PanelSection title={t('event-collaborating-members', 'Collaborating members')}>
+      {event.collaboratingMembers.length ? (
+        <div className="flex flex-col">
+          {event.collaboratingMembers.map((member) =>
+            canOpen ? (
+              <RecordLinkCell key={member.id} contentType={APPLICATION_TYPE} id={member.id}>
+                {member.name || t('application.title', 'Membership application')}
+              </RecordLinkCell>
+            ) : (
+              <span key={member.id} className="px-2 text-sm">
+                {member.name}
+              </span>
+            ),
+          )}
+        </div>
+      ) : (
+        <p className="px-2 text-sm text-muted-foreground">
+          {t('event-no-collaborating-members', 'No member collaborates on this event yet.')}
+        </p>
+      )}
+    </PanelSection>
   );
 };
 
@@ -139,6 +185,7 @@ export const EventDetail = ({ contentId }: TRecordSlotProps) => {
 
   return (
     <>
+      {row.visibility === 'branch_members' && <EventCollaborators event={row} />}
       <PanelSection title={t('event', 'Event')}>
         {access.data && canManage ? (
           <EventForm

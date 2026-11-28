@@ -126,7 +126,7 @@ export const uploadRegistrationFile = async (
     throw error;
   });
 
-  return { key: file.url };
+  return { key: file.url, name: file.name };
 };
 
 export const removeRegistrationFile = async (orgId: string, id: string) => {
@@ -191,6 +191,21 @@ const registrationFileId = (key: unknown) => {
   const id = decode(key.slice(filePrefix.length, -'/download'.length));
 
   return id.length > 0 && id.length <= 64 && registrationFileKey(id) === key ? id : null;
+};
+
+export const registrationFileNames = async (orgId: string, ids: string[]) => {
+  const files = core.forOrg(orgId).files;
+
+  const named = await Promise.all(
+    ids.map((id) =>
+      files
+        .get({ id }, { signal: AbortSignal.timeout(5_000) })
+        .then((file) => [registrationFileKey(id), file.name] as const)
+        .catch(() => null),
+    ),
+  );
+
+  return Object.fromEntries(named.filter((entry) => entry !== null));
 };
 
 export const registrationAnswerFileIds = (answers: Record<string, unknown>) => {

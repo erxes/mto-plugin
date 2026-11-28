@@ -12,6 +12,7 @@ export const JobOfferCommandBar = () => {
   const remove = useMutation(
     orpc.jobOffers.remove.mutationOptions({
       onSuccess: async () => {
+        toast({ variant: 'success', title: t('deleted', 'Deleted') });
         await queryClient.invalidateQueries({ queryKey: orpc.jobOffers.key() });
       },
       onError: (error) =>

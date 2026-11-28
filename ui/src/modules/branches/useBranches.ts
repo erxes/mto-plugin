@@ -66,7 +66,11 @@ export const useRemoveBranch = () => {
 
   return useMutation(
     orpc.branches.remove.mutationOptions({
-      onSuccess: () => queryClient.invalidateQueries({ queryKey: orpc.key() }),
+      onSuccess: () => {
+        toast({ variant: 'success', title: t('deleted', 'Deleted') });
+
+        return queryClient.invalidateQueries({ queryKey: orpc.key() });
+      },
       onError: (error) => {
         toast({
           variant: 'destructive',

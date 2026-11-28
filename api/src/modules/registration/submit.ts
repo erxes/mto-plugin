@@ -85,12 +85,24 @@ export const submitRegistration = (
         .where(eq(registrationReviews.id, row.id));
     }
 
+    const summary = resubmit
+      ? 'Registration resubmitted after rejection'
+      : 'Registration submitted';
+
     await recordActivity(tx, null, {
       record: row.contactType,
       recordId: row.contactId,
       name: contact.name,
       action: 'updated',
-      summary: resubmit ? 'Registration resubmitted after rejection' : 'Registration submitted',
+      summary,
+    });
+
+    await recordActivity(tx, null, {
+      record: 'registration',
+      recordId: row.id,
+      name: contact.name,
+      action: resubmit ? 'updated' : 'created',
+      summary,
     });
 
     return { registration };

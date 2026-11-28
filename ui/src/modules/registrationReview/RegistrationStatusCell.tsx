@@ -24,8 +24,52 @@ const statusDot = {
   expired: 'bg-warning',
   materials_ended: 'bg-muted-foreground',
   pending: 'bg-destructive',
-  suspended: 'bg-background border border-foreground',
+  suspended: 'bg-foreground',
 } satisfies Record<StaffRegistrationStatus, string>;
+
+export const RegistrationStatusDot = ({ status }: { status: StaffRegistrationStatus }) => (
+  <span className={`size-2 shrink-0 rounded-full ${statusDot[status]}`} aria-hidden="true" />
+);
+
+export const StaffStatusBadge = ({ status }: { status: StaffRegistrationStatus }) => {
+  const labels = useStaffStatusLabels();
+
+  return (
+    <Badge variant={registrationStatusVariant(status)}>
+      <RegistrationStatusDot status={status} />
+      {labels[status]}
+    </Badge>
+  );
+};
+
+const useWaitingSteps = (): Partial<Record<ApplicationRow['status'], string>> => {
+  const { t } = useTranslation('mto');
+
+  return {
+    admin_pending: t('application.approval.admin', 'Admin'),
+    ceo_pending: t('application.approval.ceo', 'Chief executive'),
+    payment_pending: t('application.payment', 'Payment'),
+    rejected: t('event-rejected', 'Rejected'),
+  };
+};
+
+const StaffStatus = ({
+  status,
+  stage,
+}: {
+  status: StaffRegistrationStatus;
+  stage: ApplicationRow['status'] | null;
+}) => {
+  const steps = useWaitingSteps();
+  const step = status === 'pending' && stage ? steps[stage] : undefined;
+
+  return (
+    <>
+      <StaffStatusBadge status={status} />
+      {step && <span className="truncate text-xs text-muted-foreground">{step}</span>}
+    </>
+  );
+};
 
 export const RegistrationStatusOptions = ({
   current,
@@ -46,10 +90,7 @@ export const RegistrationStatusOptions = ({
             disabled={status === current}
             onSelect={() => onChange(status)}
           >
-            <span
-              className={`size-2 shrink-0 rounded-full ${statusDot[status]}`}
-              aria-hidden="true"
-            />
+            <RegistrationStatusDot status={status} />
             <span>{labels[status]}</span>
             {status === current && <IconCheck className="ml-auto size-4" aria-hidden="true" />}
           </Command.Item>
@@ -59,10 +100,17 @@ export const RegistrationStatusOptions = ({
   );
 };
 
-const EditableStatus = ({ id, status }: { id: string; status: StaffRegistrationStatus }) => {
+const EditableStatus = ({
+  id,
+  status,
+  stage,
+}: {
+  id: string;
+  status: StaffRegistrationStatus;
+  stage: ApplicationRow['status'] | null;
+}) => {
   const { t } = useTranslation('mto');
-  const labels = useStaffStatusLabels();
-  const badgeId = useId();
+  const valueId = useId();
   const [open, setOpen] = useState(false);
   const change = useRegistrationStatusChange(id);
 
@@ -76,12 +124,12 @@ const EditableStatus = ({ id, status }: { id: string; status: StaffRegistrationS
       <RecordTableInlineCell.Trigger
         aria-label={t('application.change-registration-status', 'Change registration status')}
         aria-labelledby={undefined}
-        aria-describedby={badgeId}
+        aria-describedby={valueId}
         disabled={change.isPending}
       >
-        <Badge id={badgeId} variant={registrationStatusVariant(status)}>
-          {labels[status]}
-        </Badge>
+        <span id={valueId} className="flex min-w-0 items-center gap-2">
+          <StaffStatus status={status} stage={stage} />
+        </span>
       </RecordTableInlineCell.Trigger>
       <RecordTableInlineCell.Content>
         <RegistrationStatusOptions current={status} onChange={select} />
@@ -103,18 +151,21 @@ export const RegistrationStatusCell = ({
 }) => {
   const { t } = useTranslation('mto');
   const labels = useStatusLabels();
-  const staffLabels = useStaffStatusLabels();
 
-  if (id && staffStatus && canManage) return <EditableStatus id={id} status={staffStatus} />;
+  if (id && staffStatus && canManage)
+    return <EditableStatus id={id} status={staffStatus} stage={status} />;
 
-  const current = staffStatus ?? status;
+  if (staffStatus)
+    return (
+      <RecordTableInlineCell>
+        <StaffStatus status={staffStatus} stage={status} />
+      </RecordTableInlineCell>
+    );
 
   return (
     <RecordTableInlineCell>
-      {current ? (
-        <Badge variant={registrationStatusVariant(current)}>
-          {staffStatus ? staffLabels[staffStatus] : status && labels[status]}
-        </Badge>
+      {status ? (
+        <Badge variant={registrationStatusVariant(status)}>{labels[status]}</Badge>
       ) : (
         <span className="text-muted-foreground">{t('application.not-started', 'Not started')}</span>
       )}

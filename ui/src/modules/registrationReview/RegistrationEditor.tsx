@@ -118,6 +118,7 @@ export const RegistrationEditor = ({
   membershipTypeId?: RegistrationMembershipTypeId;
 }) => {
   const { t } = useTranslation('mto');
+  const labels = useRegistrationTypeLabels();
   const { selected, applicantId, setSelected } = useRegistrationEditor();
   const guard = useRef<RegistrationDismiss>(null);
   const close = () => setSelected(null);
@@ -153,7 +154,11 @@ export const RegistrationEditor = ({
         <Sheet.View className="right-0 min-h-0 max-sm:inset-y-0 max-sm:left-0 sm:w-full xl:right-2 xl:w-3/4">
           <Sheet.Header>
             {draft ? (
-              <Sheet.Title>{t('application.add-registration', 'Add registration')}</Sheet.Title>
+              <Sheet.Title>
+                {membershipTypeId
+                  ? labels[membershipTypeId]
+                  : t('application.add-registration', 'Add registration')}
+              </Sheet.Title>
             ) : (
               <RecordEditorHeader id={selected} request={request} />
             )}

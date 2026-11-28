@@ -104,7 +104,7 @@ const assertPayable = (
   }
 
   if (
-    kind === 'joining' ? !(review.adminApprovedAt && review.joiningFee) : !needsRenewal(review, now)
+    kind === 'joining' ? !(review.ceoApprovedAt && review.joiningFee) : !needsRenewal(review, now)
   ) {
     throw new ORPCError('CONFLICT', {
       message: 'This registration does not have an invoiceable fee',

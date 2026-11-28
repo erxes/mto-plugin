@@ -1,7 +1,5 @@
 import { IconPlus, IconSitemap } from '@tabler/icons-react';
-import { Button, Kbd, PageHeader, usePageHotkey } from 'erxes-ui';
-import type { ComponentProps } from 'react';
-import { AppBreadcrumb } from './AppBreadcrumb.tsx';
+import { AppBreadcrumb, Button, type Crumb, Kbd, PageHeader, usePageHotkey } from 'erxes-ui';
 
 interface AddAction {
   label: string;
@@ -20,13 +18,7 @@ const AddRecordButton = ({ label, onClick }: AddAction) => {
   );
 };
 
-export const ContentPageHeader = ({
-  items,
-  add,
-}: {
-  items: ComponentProps<typeof AppBreadcrumb>['items'];
-  add?: AddAction;
-}) => (
+export const ContentPageHeader = ({ items, add }: { items: Crumb[]; add?: AddAction }) => (
   <PageHeader>
     <PageHeader.Start variant="flush">
       <AppBreadcrumb items={[{ label: 'MTO', to: '/mto', icon: IconSitemap }, ...items]} />

@@ -17,7 +17,9 @@ import {
   profileBundleTitle,
   profileDomain,
   registrationDisplayName,
+  registrationEmail,
   RegistrationPaymentStatus,
+  registrationPhone,
   registrationReviewLink,
   registrationStaffStatus,
   RegistrationStaffStatus,
@@ -35,6 +37,8 @@ export const Contact = createSelectSchema(contacts)
 export const ContactListRow = Contact.extend({
   applicationId: z.string().nullable(),
   applicationDisplayName: z.string().nullable(),
+  applicationEmail: z.string().nullable(),
+  applicationPhone: z.string().nullable(),
   applicationCreatedAt: z.date().nullable(),
   applicationStatus: RegistrationStatus.nullable(),
   applicationStaffStatus: RegistrationStaffStatus.nullable(),
@@ -85,6 +89,12 @@ export const selectContactList = (tx: Tx, canViewRegistrations: boolean) =>
       branchName: branches.name,
       applicationId: applications.id,
       applicationDisplayName,
+      applicationEmail: sql<
+        string | null
+      >`case when ${applications.id} is not null then ${registrationEmail} end`,
+      applicationPhone: sql<
+        string | null
+      >`case when ${applications.id} is not null then ${registrationPhone} end`,
       applicationCreatedAt: applications.createdAt,
       applicationStatus: contactApplicationStatus,
       applicationStaffStatus: registrationStaffStatus,

@@ -1,4 +1,4 @@
-import { IconBuilding, IconSitemap, IconUsers } from '@tabler/icons-react';
+import { IconBuilding, IconChartPie, IconSitemap, IconUsers } from '@tabler/icons-react';
 import type { IUIConfig } from 'erxes-ui';
 import { lazy } from 'react';
 import { getI18n } from 'react-i18next';
@@ -31,6 +31,10 @@ const branchPanel = () => import('@/branches/BranchPanel.tsx');
 const BranchTitle = lazy(async () => ({ default: (await branchPanel()).BranchTitle }));
 const BranchDetail = lazy(async () => ({ default: (await branchPanel()).BranchDetail }));
 const BranchNew = lazy(async () => ({ default: (await branchPanel()).BranchNew }));
+
+const BranchMembershipTab = lazy(async () => ({
+  default: (await import('@/membershipStatistics/branchPanel.tsx')).BranchMembershipTab,
+}));
 
 const detailPath = (list: string) => (id: string) => `/${PLUGIN}/${list}/${encodeURIComponent(id)}`;
 
@@ -74,6 +78,14 @@ export const CONFIG: IUIConfig = {
       Title: BranchTitle,
       Detail: BranchDetail,
       New: BranchNew,
+      tabs: [
+        {
+          value: 'membership',
+          label: 'Membership',
+          icon: IconChartPie,
+          component: BranchMembershipTab,
+        },
+      ],
     },
     categoryRecord,
     eventRecord,

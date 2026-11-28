@@ -34,12 +34,9 @@ export const manifest = {
     url: `${config.publicUrl}/api`,
     docs: [
       { audience: 'member', path: '/openapi/member.json' },
-      { audience: 'customer', path: '/openapi/customer.json' },
-      { audience: 'website', path: '/openapi/website.json' },
+      { audience: 'portal', path: '/openapi/portal.json' },
     ],
   },
-  publicPaths: ['/website'],
-  ...(config.customerAppOrigins && { customerApp: { origins: config.customerAppOrigins } }),
   scopes: [
     'customers:read',
     'customers:write',
@@ -48,6 +45,7 @@ export const manifest = {
     'users:read',
     'payments:read',
     'payments:write',
+    'portals:write',
   ],
   permissions: [
     { action: PERMISSIONS.companies.view, label: 'View companies', group: 'MTO' },

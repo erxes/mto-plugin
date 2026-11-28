@@ -16,45 +16,50 @@ Node 26 runs the TypeScript directly; imports carry `.ts` and `#/` is `src/`.
   `context.member` (`PluginMember`: `orgId`, `userId`, `can()`, `canChange()`).
   A plugin call's `userId` is `plugin:<name>` and its permissions are the reads
   the owner approved, so `reads(...)` serves it unchanged.
-- The public website reads `/core/v1/plugins/mto/public/<orgId>/website/*`.
-  Core passes the organisation in a token checked by `verifyPublicCall`.
+- The website is a core portal, chosen in MTO settings (`websitePortalId`). It
+  reads `/api/portal/v1/*` with the portal's token in `X-Portal-Token`;
+  `src/modules/website/portal.ts` checks it with `verifyPortalRequest` and
+  refuses any other portal.
   `src/modules/website` queries that organisation through `withOrg`, selects
   public fields, and signs only images already attached to those records.
-  The website can refresh an image through `/website/assets/{kind}/{id}` under
-  the same Core public path. `/website/branches` accepts a membership type
-  filter for registration forms. `/website/registration-fees` exposes the
+  The website can refresh an image through `/assets/{kind}/{id}`.
+  `/branches` accepts a membership type
+  filter for registration forms. `/registration-fees` exposes the
   tenant's public fee keys and amounts in whole MNT.
-  `/website/registration-counts` returns the total number of MTO-linked
+  `/registration-forms` exposes the saved changes to each registration form,
+  by membership type ID.
+  `/registration-counts` returns the total number of MTO-linked
   registrations and counts by membership type ID.
-  `/website/members` and `/website/member/{membershipTypeId}/{id}` expose
-  allowlisted profiles for active organization memberships with both
-  approvals, settled payment, a current term, and an enabled profile.
-  `/website/member-image/{id}/{slot}` resolves only explicitly selected public
+  `/members` and `/member/{membershipTypeId}/{id}` expose
+  allowlisted profiles for organization memberships with an enabled profile
+  whose staff status is Active: set by staff, as on mto.erxes.io, or both
+  approvals, settled payment and a current term.
+  `/member-image/{id}/{slot}` resolves only explicitly selected public
   profile images for an eligible membership. Core media must belong to that
   application and be a supported raster image.
   Branch rows expose a nullable `websiteProfile` with public branding, dates,
   social links, and document reference URLs. Existing branch IDs and membership
   links are independent of the website profile. The public branch endpoint
   resolves attached Core raster images and PDFs within the branch organisation.
-  `/website/cms/{kind}` lists published CMS snapshots by section (`main` or
+  `/cms/{kind}` lists published CMS snapshots by section (`main` or
   `faq`) and kind (`categories`, `posts`, or `field-groups`). The public
   website can filter by source ID or slug. Imports run locally.
-  `/website/cms-assets/{section}/{postId}/{fileId}` resolves a Core download
+  `/cms-assets/{section}/{postId}/{fileId}` resolves a Core download
   URL only when the published post lists the file as a migrated attachment.
   Approve `files:read` for Core uploads. If browsers reach Core at a different
   address from the plugin, set `CORE_PUBLIC_URL` to its browser-facing address.
-- The public site calls `/api/customer/registration` with the signed-in MTO
-  account's opaque bearer. Routes under `/api/customer/account` issue and revoke
-  those sessions. Signup and password reset require a fresh verified Core
-  customer session. MTO stores password and session hashes. Each account has
+- Applicants sign up and sign in on that portal through core
+  (`/core/v1/portal/auth/*`, a code sent by email). The website calls
+  `/api/portal/v1/me/registration` with the portal token and the customer's
+  access token (`Authorization: Bearer`). Each customer has
   one registration. A successful start adds the Core company or customer to
   the matching MTO staff list. Company retries match the registration ID in
   Core's source details. `PATCH` records the answers and up to three branches,
   with the first branch on the staff record.
-  `POST /api/customer/registration/files` accepts file bytes for the account's
+  `POST /api/portal/v1/me/registration/files` accepts file bytes for the customer's
   draft, with `Content-Type` and a URI-encoded `x-mto-filename` header. Core
   stores those private files through `files:write`. Signed-in event listing and
-  image access use the same account session. Members need an approved, paid
+  image access (`/me/events`) use the same tokens. Members need an approved, paid
   application with a valid term. Branch events also require the matching branch.
 - The staff `registrations` procedures handle admin and executive director
   decisions, joining fees, payment, renewal, hold, and archive. Staff can submit
@@ -63,8 +68,11 @@ Node 26 runs the TypeScript directly; imports carry `.ts` and `#/` is `src/`.
   maintain the organization’s public profile through the separate profile
   procedure. Staff uploads are staged against the caller and target. A valid save
   claims them, and the cleanup job removes expired unclaimed files. Automatic joining and
-  annual renewal invoices use Core payment jobs for website accounts. Core payment
-  events settle matching invoices in the organization's review transaction.
+  annual renewal invoices use Core payment jobs for website accounts. The joining fee,
+  its invoice and manual payment verification open only after the executive
+  director's final approval, not after the admin's. One executive director can give
+  both approvals. Core payment events settle matching invoices in the organization's
+  review transaction.
   Contact removal and merge archive affected applications before detaching
   their Core links. Only owners can assign executive directors in MTO settings.
   Registration access returns the configured fee keys and amounts for section controls.
@@ -78,9 +86,31 @@ Node 26 runs the TypeScript directly; imports carry `.ts` and `#/` is `src/`.
   Expired also suspends eligibility for member listings and events until a
   successful renewal or another staff status change. The registration lists
   expose and filter the five choices separately from workflow status.
+- `settings.saveRegistrationForm` (`mto.settings.manage`) keeps the changes to one
+  registration form in `mto_settings.registration_forms`, a document per membership type
+  (`src/modules/settings/forms.ts`): label, required and hidden changes to built-in
+  questions, added questions (`custom_<8 hex>` keys), question order by group (`order`) and
+  group order by tab (`groupOrder`). `settings.registrationForms` reads them for
+  `mto.settings.view` or `mto.registration.view`. Answers are not checked against them.
+- `membershipStatistics` (`mto.registration.view`) counts a current member (staff status
+  Active, as on the public member list) once overall and
+  once per branch (`branch_ids`, else the contact's branch), by year in Asia/Ulaanbaatar.
 - Branch editors can assign team members and configure accepted membership
   types. `mto.event.branch_manage` scopes event access to assigned branches.
-  Publishing and rejection require `mto.event.review`.
+  Only `mto.event.review` sets an event's status. Another editor's new event waits for
+  review, and that editor can submit a draft or rejected event again. Event access gives
+  editors the association names and IDs for audience selection without `mto.branch.view`.
+- Branch members events (`visibility: 'branch_members'`) name at least one branch
+  (`branchIds`, stored in `mto_event_branches`), independently of their owning branch.
+  Eligible member companies see events for any of their selected branches in `/me/events`.
+  A branch account is a signed-in customer whose primary email matches the branch email.
+  Selected branch accounts and eligible members of the selected branches see these events
+  at `/me/private-events` and set or clear collaboration with
+  `POST /me/private-events/{id}/collaboration`. A branch account's collaboration is its
+  branch's (`mto_event_branches.collaborating_at`); a member's is its own row in
+  `mto_event_collaborations`. Staff read them from the event's `privateBranches` and
+  `collaboratingMembers`. `events.list` leaves these events out unless its `visibility`
+  asks for them. Public calendars exclude them.
 - To read another plugin's API, name it in the manifest's `pluginReads`
   (`{ plugin, permissions, reason }`, the owner approves it) and call
   `core.fetchPlugin(orgId, plugin, '/v1/...')`, outside `context.tx`.

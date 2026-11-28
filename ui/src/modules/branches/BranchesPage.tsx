@@ -9,7 +9,6 @@ import {
 import {
   Badge,
   DropdownMenu,
-  ListFilter,
   PageContainer,
   RecordTable,
   type RecordTableColumnDef,
@@ -17,11 +16,11 @@ import {
   type TListFilterField,
   useConfirm,
   useOpenRecord,
-  ViewBar,
 } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
 import { ContentRowMenu } from '~/components/ContentRowMenu.tsx';
+import { ListFilterBar } from '~/components/ListFilterBar.tsx';
 import { ListTable } from '~/components/ListTable.tsx';
 import { RecordLinkCell } from '~/components/RecordLinkCell.tsx';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
@@ -193,14 +192,7 @@ export const BranchesPage = () => {
             : undefined
         }
       />
-      <ViewBar recordType={BRANCH_TYPE} allLabel={t('all-branches', 'All branches')}>
-        <ListFilter
-          id="mto-branches"
-          recordType={BRANCH_TYPE}
-          fields={fields}
-          totalCount={data?.pages[0]?.totalCount}
-        />
-      </ViewBar>
+      <ListFilterBar id="mto-branches" fields={fields} totalCount={data?.pages[0]?.totalCount} />
       <ListTable
         id="branches"
         columns={columns}

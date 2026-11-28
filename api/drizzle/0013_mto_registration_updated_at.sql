@@ -1,0 +1,2 @@
+ALTER TABLE "mto_registration_reviews" ADD COLUMN "updated_at" timestamp with time zone DEFAULT now() NOT NULL;--> statement-breakpoint
+ALTER TABLE "mto_website_registrations" ADD COLUMN "updated_at" timestamp with time zone DEFAULT now() NOT NULL;

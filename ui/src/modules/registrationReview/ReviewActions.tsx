@@ -1,6 +1,6 @@
-import { IconArchive } from '@tabler/icons-react';
+import { IconArchive, IconArchiveOff, IconCheck, IconX } from '@tabler/icons-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Button, Input, PanelSection, Textarea, useConfirm } from 'erxes-ui';
+import { Button, Input, Popover, Textarea, useConfirm } from 'erxes-ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { orpc } from '~/orpc.ts';
@@ -10,7 +10,7 @@ import type { Application } from './types.ts';
 
 type Action = () => Promise<{ id: string }>;
 
-const useReviewMutation = () => {
+export const useReviewMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -19,25 +19,30 @@ const useReviewMutation = () => {
   });
 };
 
-type Change = ReturnType<typeof useReviewMutation>;
+export type Change = ReturnType<typeof useReviewMutation>;
 
-const DecisionForm = ({
-  id,
-  paymentStatus,
+const RejectRegistration = ({
+  application,
   change,
 }: {
-  id: string;
-  paymentStatus: Application['paymentStatus'];
+  application: Application;
   change: Change;
 }) => {
   const { t } = useTranslation('mto');
   const { confirm } = useConfirm();
+  const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
 
-  const apply = () => change.mutate(() => orpc.registrations.reject.call({ id, reason }));
+  const apply = () =>
+    change.mutate(() => orpc.registrations.reject.call({ id: application.id, reason }), {
+      onSuccess: () => {
+        setOpen(false);
+        setReason('');
+      },
+    });
 
   const reject = () => {
-    if (paymentStatus === 'unpaid') {
+    if (application.paymentStatus === 'unpaid') {
       apply();
 
       return;
@@ -52,32 +57,98 @@ const DecisionForm = ({
   };
 
   return (
-    <div className="grid gap-2">
-      <Textarea
-        aria-label={t('rejection-reason', 'Rejection reason')}
-        placeholder={t('rejection-reason', 'Rejection reason')}
-        value={reason}
-        onChange={(event) => setReason(event.target.value)}
+    <Popover open={open} onOpenChange={setOpen}>
+      <Popover.Trigger
+        render={
+          <Button
+            type="button"
+            variant="outline"
+            tone="destructive"
+            size="sm"
+            disabled={change.isPending}
+          >
+            <IconX />
+            {t('application.reject', 'Reject')}
+          </Button>
+        }
       />
-      <div className="flex flex-wrap gap-2">
-        <Button
-          type="button"
-          size="sm"
-          disabled={change.isPending}
-          onClick={() => change.mutate(() => orpc.registrations.approve.call({ id }))}
+      <Popover.Content align="start">
+        <form
+          className="flex flex-col gap-2"
+          onSubmit={(submission) => {
+            submission.preventDefault();
+            submission.stopPropagation();
+
+            if (reason.trim() && !change.isPending) reject();
+          }}
         >
-          {t('application.approve', 'Approve registration')}
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          disabled={change.isPending || !reason.trim()}
-          onClick={reject}
-        >
-          {t('application.reject', 'Reject')}
-        </Button>
-      </div>
+          <Textarea
+            aria-label={t('rejection-reason', 'Rejection reason')}
+            placeholder={t('rejection-reason', 'Rejection reason')}
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            required
+            maxLength={2000}
+          />
+          <Button
+            type="submit"
+            variant="destructive"
+            size="sm"
+            disabled={!reason.trim() || change.isPending}
+          >
+            {t('application.reject', 'Reject')}
+          </Button>
+        </form>
+      </Popover.Content>
+    </Popover>
+  );
+};
+
+export const DecisionForm = ({
+  application,
+  ceo,
+  canAct,
+  canManage,
+  change,
+}: {
+  application: Application;
+  ceo: boolean;
+  canAct: boolean;
+  canManage: boolean;
+  change: Change;
+}) => {
+  const { t } = useTranslation('mto');
+  const { confirm } = useConfirm();
+
+  if (!canAct)
+    return canManage ? (
+      <p className="text-xs text-muted-foreground">
+        {t('application.approval.waiting-on-ceo', "Waiting for the chief executive's approval.")}
+      </p>
+    ) : null;
+
+  const label = ceo
+    ? t('application.approval.confirm', 'Confirm')
+    : t('application.approve', 'Approve');
+
+  const approve = () =>
+    void confirm({
+      message: ceo
+        ? t('application.approval.confirm-ceo', 'Give final confirmation to this registration?')
+        : t(
+            'application.approval.confirm-admin',
+            'Approve this registration and send it to the chief executive?',
+          ),
+      options: { okLabel: label },
+    }).then(() => change.mutate(() => orpc.registrations.approve.call({ id: application.id })));
+
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button type="button" size="sm" disabled={change.isPending} onClick={approve}>
+        <IconCheck />
+        {label}
+      </Button>
+      <RejectRegistration application={application} change={change} />
     </div>
   );
 };
@@ -137,26 +208,38 @@ export const useRegistrationArchive = (id: string) => {
       message: t('application.archive-confirm', 'Move this application to the archive?'),
     }).then(() => change.mutate(() => orpc.registrations.archive.call({ id })));
 
-  return { archive, error: change.error, pending: change.isPending };
+  const restore = () =>
+    void confirm({
+      message: t('application.restore-confirm', 'Restore this application from the archive?'),
+    }).then(() => change.mutate(() => orpc.registrations.restore.call({ id })));
+
+  return { archive, restore, error: change.error, pending: change.isPending };
 };
 
 export const RegistrationArchive = ({ application }: { application: Application }) => {
   const { t } = useTranslation('mto');
-  const { archive, error, pending } = useRegistrationArchive(application.id);
+  const { archive, restore, error, pending } = useRegistrationArchive(application.id);
 
   return (
     <div className="flex items-center gap-2">
-      <Button
-        type="button"
-        size="sm"
-        variant="ghost"
-        tone="destructive"
-        disabled={pending}
-        onClick={archive}
-      >
-        <IconArchive />
-        {t('application.archive', 'Archive')}
-      </Button>
+      {application.archivedAt ? (
+        <Button type="button" size="sm" variant="ghost" disabled={pending} onClick={restore}>
+          <IconArchiveOff />
+          {t('application.restore', 'Restore')}
+        </Button>
+      ) : (
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          tone="destructive"
+          disabled={pending}
+          onClick={archive}
+        >
+          <IconArchive />
+          {t('application.archive', 'Archive')}
+        </Button>
+      )}
       {error && (
         <span className="text-sm text-destructive-text" role="alert">
           {error.message}
@@ -166,19 +249,14 @@ export const RegistrationArchive = ({ application }: { application: Application 
   );
 };
 
-const RegistrationPaymentActions = ({
-  application,
-  change,
-}: {
-  application: Application;
-  change: Change;
-}) => {
+export const RegistrationPaymentActions = ({ application }: { application: Application }) => {
+  const change = useReviewMutation();
   const { id, status } = application;
 
   const canSettle =
-    !!application.adminApprovedAt &&
+    !!application.ceoApprovedAt &&
     application.paymentStatus === 'unpaid' &&
-    (status === 'ceo_pending' || status === 'payment_pending');
+    status === 'payment_pending';
 
   const canRenew = application.renewalDue && (status === 'active' || status === 'expired');
 
@@ -192,53 +270,20 @@ const RegistrationPaymentActions = ({
 
   return (
     <>
-      <PaymentInvoice key={kind} id={id} joining={canSettle} pending={invoicePending} />
-      {!invoicePending && (
-        <ManualPaymentForm key={kind} id={id} joining={canSettle} change={change} />
-      )}
-    </>
-  );
-};
-
-export const ReviewActions = ({
-  application,
-  isCeo,
-}: {
-  application: Application;
-  isCeo: boolean;
-}) => {
-  const { t } = useTranslation('mto');
-  const change = useReviewMutation();
-  const { id, status } = application;
-
-  const canDecide =
-    application.staffStatus === 'pending' &&
-    (status === 'admin_pending' || (status === 'ceo_pending' && isCeo));
-
-  if (status === 'archived') return null;
-
-  return (
-    <PanelSection title={t('application.review', 'Review')}>
       {change.error && (
         <p role="alert" className="text-sm text-destructive-text">
           {change.error.message}
         </p>
       )}
-      {canDecide && (
-        <DecisionForm id={id} paymentStatus={application.paymentStatus} change={change} />
+      <PaymentInvoice
+        key={`${kind}-invoice`}
+        id={id}
+        joining={canSettle}
+        pending={invoicePending}
+      />
+      {!invoicePending && (
+        <ManualPaymentForm key={`${kind}-manual`} id={id} joining={canSettle} change={change} />
       )}
-      {status === 'rejected' && (
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={change.isPending}
-          onClick={() => change.mutate(() => orpc.registrations.reopen.call({ id }))}
-        >
-          {t('application.reopen', 'Reopen')}
-        </Button>
-      )}
-      <RegistrationPaymentActions key={id} application={application} change={change} />
-    </PanelSection>
+    </>
   );
 };

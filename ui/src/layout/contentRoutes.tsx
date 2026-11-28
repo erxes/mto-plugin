@@ -21,12 +21,22 @@ const JobOffersPage = lazy(async () => ({
   default: (await import('@/jobOffers/index.tsx')).JobOffersPage,
 }));
 
+const eventPages = () => import('@/events/EventsPage.tsx');
+
 const EventsPage = lazy(async () => ({
-  default: (await import('@/events/EventsPage.tsx')).EventsPage,
+  default: (await eventPages()).EventsPage,
+}));
+
+const PrivateEventsPage = lazy(async () => ({
+  default: (await eventPages()).PrivateEventsPage,
 }));
 
 const CategoriesPage = lazy(async () => ({
   default: (await import('@/categories/CategoriesPage.tsx')).CategoriesPage,
+}));
+
+const MembershipStatisticsPage = lazy(async () => ({
+  default: (await import('@/membershipStatistics/membershipSummary.tsx')).MembershipStatisticsPage,
 }));
 
 const statisticsPages = () => import('@/touristStatistics/pages.tsx');
@@ -53,6 +63,12 @@ export const contentRoutes = [
     permission: 'job_offer.view',
   },
   {
+    path: 'membership-statistics',
+    Page: MembershipStatisticsPage,
+    contentType: null,
+    permission: 'registration.view',
+  },
+  {
     path: 'tourist-statistics',
     Page: TouristStatisticsPage,
     contentType: null,
@@ -74,6 +90,12 @@ export const contentRoutes = [
     path: 'events',
     Page: EventsPage,
     contentType: EVENT_TYPE,
+    permission: ['event.view', 'event.branch_manage'],
+  },
+  {
+    path: 'private-events',
+    Page: PrivateEventsPage,
+    contentType: null,
     permission: ['event.view', 'event.branch_manage'],
   },
   {

@@ -1,7 +1,9 @@
-import { memberQueries } from '@erxes/core-contract/client';
-import { Badge, Form, Input, MemberInline, SelectMember } from 'erxes-ui';
+import { orpc as core, memberQueries } from '@erxes/core-contract/client';
+import { useQuery } from '@tanstack/react-query';
+import { Badge, Form, Input, MemberInline, Select, SelectMember } from 'erxes-ui';
 import type { Control } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { useRegistrationTypeLabels } from '@/contacts/useContacts.ts';
 import type { Settings, SettingsValues } from './useSettingsForm.ts';
 
@@ -91,6 +93,57 @@ export const CeoField = ({
         </Form.Item>
       )}
     />
+  );
+};
+
+export const WebsitePortalField = ({
+  control,
+  disabled,
+}: {
+  control: Control<SettingsValues>;
+  disabled: boolean;
+}) => {
+  const { t } = useTranslation('mto');
+  const portals = useQuery(core.portals.list.queryOptions());
+
+  return (
+    <>
+      <Form.Field
+        control={control}
+        name="websitePortalId"
+        render={({ field }) => (
+          <Form.Item>
+            <Form.Label>{t('settings.website.portal', 'Portal')}</Form.Label>
+            <Select value={field.value} disabled={disabled} onValueChange={field.onChange}>
+              <Form.Control>
+                <Select.Trigger variant="bordered">
+                  <Select.Value
+                    placeholder={t('settings.website.placeholder', 'Choose a portal')}
+                  />
+                </Select.Trigger>
+              </Form.Control>
+              <Select.Content>
+                {portals.data?.data.map(({ id, name }) => (
+                  <Select.Item key={id} value={id}>
+                    {name}
+                  </Select.Item>
+                ))}
+              </Select.Content>
+            </Select>
+            {portals.isError && <p className="text-sm text-destructive">{portals.error.message}</p>}
+            <Form.Message />
+          </Form.Item>
+        )}
+      />
+      <div className="flex flex-wrap gap-4">
+        <Link to="/settings/portals" className="w-fit text-sm font-medium underline">
+          {t('settings.website.portals', 'Open portal settings')}
+        </Link>
+        <Link to="/settings/api-keys?tab=portal" className="w-fit text-sm font-medium underline">
+          {t('settings.website.keys', 'Open portal keys')}
+        </Link>
+      </div>
+    </>
   );
 };
 

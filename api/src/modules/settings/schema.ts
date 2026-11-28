@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import { jsonb, text, unique } from 'drizzle-orm/pg-core';
 import { table } from '#/db/table.ts';
+import type { RegistrationFormValue } from './forms.ts';
 
 export const mtoSettings = table(
   'settings',
@@ -15,6 +16,11 @@ export const mtoSettings = table(
       .default(sql`'{}'::text[]`),
     registrationFees: jsonb()
       .$type<Record<string, number>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    websitePortalId: text(),
+    registrationForms: jsonb()
+      .$type<Record<string, RegistrationFormValue>>()
       .notNull()
       .default(sql`'{}'::jsonb`),
   },

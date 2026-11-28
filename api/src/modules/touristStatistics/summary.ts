@@ -149,3 +149,77 @@ export const summary = reads(PERMISSIONS.touristStatistics.view)
   .input(SummaryInput)
   .output(Statistic)
   .handler(({ input, context: { tx } }) => summarizeArrivals(tx, input));
+
+const RangeInput = z
+  .object({ from: z.iso.date(), to: z.iso.date() })
+  .refine(({ from, to }) => from <= to, {
+    message: 'The start date must be on or before the end date',
+    path: ['to'],
+  });
+
+const RangeStatistic = z.object({
+  from: z.string(),
+  to: z.string(),
+  unit: z.enum(['year', 'month']),
+  total: z.number(),
+  periods: z.array(statisticPoint),
+  byCountry: z.array(statisticPoint),
+});
+
+const yearOf = (day: string) => Number(day.slice(0, 4));
+const monthOf = (day: string) => Number(day.slice(5, 7));
+
+const monthSpan = (from: string, to: string) =>
+  (yearOf(to) - yearOf(from)) * 12 + monthOf(to) - monthOf(from) + 1;
+
+const periodLabel = (year: number, month: number | null) =>
+  month === null ? String(year) : `${year}-${String(month).padStart(2, '0')}`;
+
+const rangeLabels = (from: string, to: string, unit: 'year' | 'month') => {
+  if (unit === 'year')
+    return Array.from({ length: yearOf(to) - yearOf(from) + 1 }, (_, index) =>
+      periodLabel(yearOf(from) + index, null),
+    );
+
+  return Array.from({ length: monthSpan(from, to) }, (_, index) => {
+    const month = monthOf(from) - 1 + index;
+
+    return periodLabel(yearOf(from) + Math.floor(month / 12), (month % 12) + 1);
+  });
+};
+
+export const rangeSummary = reads(PERMISSIONS.touristStatistics.view)
+  .route({ method: 'GET' })
+  .input(RangeInput)
+  .output(RangeStatistic)
+  .handler(async ({ input: { from, to }, context: { tx } }) => {
+    const unit = monthSpan(from, to) > 24 ? 'year' : 'month';
+    const period = sql`${touristArrivals.date} >= ${from} and ${touristArrivals.date} <= ${to}`;
+
+    const rows = await tx
+      .select({ year: arrivalYear, month: arrivalMonth, count })
+      .from(touristArrivals)
+      .where(period)
+      .groupBy(arrivalYear, arrivalMonth);
+
+    const totals = new Map<string, number>();
+
+    for (const row of rows) {
+      const label = periodLabel(row.year, unit === 'year' ? null : row.month);
+      totals.set(label, (totals.get(label) ?? 0) + row.count);
+    }
+
+    const periods = rangeLabels(from, to, unit).map((label) => ({
+      label,
+      count: totals.get(label) ?? 0,
+    }));
+
+    return {
+      from,
+      to,
+      unit,
+      total: periods.reduce((sum, point) => sum + point.count, 0),
+      periods,
+      byCountry: await topCountries(tx, period, 20),
+    };
+  });

@@ -6,6 +6,8 @@ import type { Tx } from '#/db/client.ts';
 import { branches } from '#/modules/branches/schema.ts';
 import { events } from './schema.ts';
 
+export const writePermissions = [PERMISSIONS.events.manage, PERMISSIONS.events.branchManage];
+
 const assignments = (tx: Tx, userId: string) =>
   tx
     .select({ id: branches.id, name: branches.name })
@@ -38,12 +40,22 @@ export const eventAccess = async (tx: Tx, member: PluginMember) => {
       ? await assignments(tx, member.userId)
       : [];
 
+  const canManage = member.canChange() && (canManageAll || managedBranches.length > 0);
+
+  const audienceBranches = canManage
+    ? await tx
+        .select({ id: branches.id, name: branches.name })
+        .from(branches)
+        .orderBy(branches.name, branches.id)
+    : [];
+
   return {
-    canManage: member.canChange() && (canManageAll || managedBranches.length > 0),
+    canManage,
     canManageAll,
     canReview: member.canChange() && member.can(PERMISSIONS.events.review),
     canViewAll,
     managedBranches,
+    audienceBranches,
   };
 };
 

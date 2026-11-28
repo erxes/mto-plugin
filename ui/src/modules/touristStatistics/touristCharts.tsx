@@ -9,7 +9,7 @@ import {
 import { lazy, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type * as Recharts from 'recharts';
-import { monthLabel, type TouristStatistic } from './records.ts';
+import { monthLabel, type TouristRangeStatistic, type TouristStatistic } from './records.ts';
 
 type ChartComponents = Pick<
   typeof Recharts,
@@ -102,7 +102,7 @@ const MonthlyComparison = ({ statistic, charts }: ChartProps) => {
         <BarChart responsive data={rows}>
           <CartesianGrid vertical={false} />
           <XAxis dataKey="month" />
-          <YAxis tickFormatter={format.number} allowDecimals={false} />
+          <YAxis tickFormatter={(value: number) => format.number(value)} allowDecimals={false} />
           <Tooltip content={<ChartTooltipContent />} />
           <Legend content={<ChartLegendContent />} />
           <Bar dataKey="previousYear" fill="var(--color-previousYear)" radius={4} />
@@ -144,6 +144,86 @@ const DailyCountries = ({ statistic, charts }: ChartProps) => {
   );
 };
 
+const CountryChart = ({
+  title,
+  rows,
+  charts,
+}: {
+  title: string;
+  rows: TouristStatistic['monthByCountry'];
+  charts: ChartComponents;
+}) => {
+  const { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } = charts;
+  const { t } = useTranslation('mto', { keyPrefix: 'touristStatistic' });
+  const format = useFormat();
+
+  const config: ChartConfig = {
+    count: { label: t('charts.touristCount', 'Tourist count'), color: 'var(--chart-2)' },
+  };
+
+  return (
+    <ChartCard title={title} empty={!rows.length}>
+      <ChartContainer config={config} className="h-96 w-full">
+        <BarChart responsive data={rows} layout="vertical">
+          <CartesianGrid horizontal={false} />
+          <XAxis
+            type="number"
+            tickFormatter={(value: number) => format.number(value)}
+            allowDecimals={false}
+          />
+          <YAxis type="category" dataKey="label" width={120} interval={0} />
+          <Tooltip content={<ChartTooltipContent />} />
+          <Bar dataKey="count" fill="var(--color-count)" radius={4} />
+        </BarChart>
+      </ChartContainer>
+    </ChartCard>
+  );
+};
+
+const RangeCharts = ({
+  statistic,
+  charts,
+}: {
+  statistic: TouristRangeStatistic;
+  charts: ChartComponents;
+}) => {
+  const { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } = charts;
+  const { t } = useTranslation('mto', { keyPrefix: 'touristStatistic' });
+  const format = useFormat();
+
+  const config: ChartConfig = {
+    count: { label: t('charts.touristCount', 'Tourist count'), color: 'var(--chart-2)' },
+  };
+
+  return (
+    <div className="grid gap-4 xl:grid-cols-2">
+      <ChartCard
+        title={
+          statistic.unit === 'year'
+            ? t('charts.rangeByYear', 'Arrivals by year')
+            : t('charts.rangeByMonth', 'Arrivals by month')
+        }
+        empty={!statistic.total}
+      >
+        <ChartContainer config={config} className="h-80 w-full">
+          <BarChart responsive data={statistic.periods}>
+            <CartesianGrid vertical={false} />
+            <XAxis dataKey="label" />
+            <YAxis tickFormatter={(value: number) => format.number(value)} allowDecimals={false} />
+            <Tooltip content={<ChartTooltipContent />} />
+            <Bar dataKey="count" fill="var(--color-count)" radius={4} />
+          </BarChart>
+        </ChartContainer>
+      </ChartCard>
+      <CountryChart
+        title={t('charts.rangeByCountry', 'Arrivals by country')}
+        rows={statistic.byCountry}
+        charts={charts}
+      />
+    </div>
+  );
+};
+
 const Charts = ({ statistic, charts }: ChartProps) => {
   const { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } = charts;
   const { t } = useTranslation('mto', { keyPrefix: 'touristStatistic' });
@@ -164,41 +244,46 @@ const Charts = ({ statistic, charts }: ChartProps) => {
           <BarChart responsive data={statistic.yearByCountry}>
             <CartesianGrid vertical={false} />
             <XAxis dataKey="label" interval={0} angle={-40} textAnchor="end" height={70} />
-            <YAxis tickFormatter={format.number} allowDecimals={false} />
+            <YAxis tickFormatter={(value: number) => format.number(value)} allowDecimals={false} />
             <Tooltip content={<ChartTooltipContent />} />
             <Bar dataKey="count" fill="var(--color-count)" radius={4} />
           </BarChart>
         </ChartContainer>
       </ChartCard>
       <MonthlyComparison statistic={statistic} charts={charts} />
-      <ChartCard
+      <CountryChart
         title={t('charts.monthByCountry', 'Arrivals in {{period}}', { period })}
-        empty={!statistic.monthByCountry.length}
-      >
-        <ChartContainer config={config} className="h-96 w-full">
-          <BarChart responsive data={statistic.monthByCountry} layout="vertical">
-            <CartesianGrid horizontal={false} />
-            <XAxis type="number" tickFormatter={format.number} allowDecimals={false} />
-            <YAxis type="category" dataKey="label" width={120} interval={0} />
-            <Tooltip content={<ChartTooltipContent />} />
-            <Bar dataKey="count" fill="var(--color-count)" radius={4} />
-          </BarChart>
-        </ChartContainer>
-      </ChartCard>
+        rows={statistic.monthByCountry}
+        charts={charts}
+      />
       <DailyCountries statistic={statistic} charts={charts} />
     </div>
   );
 };
 
-export const TouristCharts = lazy(async () => {
+const loadCharts = async (): Promise<ChartComponents> => {
   const { Bar, BarChart, CartesianGrid, Legend, Pie, PieChart, Tooltip, XAxis, YAxis } =
     await import('recharts');
 
-  const charts = { Bar, BarChart, CartesianGrid, Legend, Pie, PieChart, Tooltip, XAxis, YAxis };
+  return { Bar, BarChart, CartesianGrid, Legend, Pie, PieChart, Tooltip, XAxis, YAxis };
+};
+
+export const TouristCharts = lazy(async () => {
+  const charts = await loadCharts();
 
   return {
     default: ({ statistic }: { statistic: TouristStatistic }) => (
       <Charts statistic={statistic} charts={charts} />
+    ),
+  };
+});
+
+export const TouristRangeCharts = lazy(async () => {
+  const charts = await loadCharts();
+
+  return {
+    default: ({ statistic }: { statistic: TouristRangeStatistic }) => (
+      <RangeCharts statistic={statistic} charts={charts} />
     ),
   };
 });

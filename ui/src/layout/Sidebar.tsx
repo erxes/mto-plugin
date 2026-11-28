@@ -1,24 +1,34 @@
 import {
   IconBriefcase,
+  IconBuilding,
   IconCalendarEvent,
   IconCategory,
-  IconClipboardList,
   IconChartBar,
-  IconChevronRight,
+  IconChartPie,
+  IconChevronDown,
   IconHeartHandshake,
+  IconLayoutGrid,
+  IconLock,
   IconSitemap,
+  IconUser,
   IconUsers,
   IconWorld,
 } from '@tabler/icons-react';
-import { Collapsible, NavigationMenuLinkItem, Sidebar, TextOverflowTooltip } from 'erxes-ui';
-import { type ReactNode, useState } from 'react';
+import {
+  cn,
+  NavigationMenuGroup,
+  NavigationMenuLinkItem,
+  Sidebar,
+  TextOverflowTooltip,
+} from 'erxes-ui';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   CONTACT_LIST_PATHS,
   type ContactType,
   REGISTRATION_MEMBERSHIP_TYPE_IDS,
-  useContactText,
+  REGISTRATION_TYPE_ICONS,
   useRegistrationTypeLabels,
 } from '@/contacts/useContacts.ts';
 import {
@@ -30,103 +40,14 @@ import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { PLUGIN } from '~/orpc.ts';
 
 const CONTACT_TYPES: ContactType[] = ['company', 'customer'];
-const CHEVRON = 'shrink-0 transition-transform in-data-panel-open:rotate-90';
+const TYPE_ORDER = Object.keys(REGISTRATION_TYPE_ICONS);
 const STATISTICS = `/${PLUGIN}/tourist-statistics`;
 const EVENTS = `/${PLUGIN}/events`;
+const PRIVATE_EVENTS = `/${PLUGIN}/private-events`;
 const CATEGORIES = `/${PLUGIN}/categories`;
 
 const isIn = (pathname: string, section: string) =>
   pathname === section || pathname.startsWith(`${section}/`);
-
-const NavigationMenuGroup = ({ name, children }: { name: string; children: ReactNode }) => (
-  <Collapsible defaultOpen>
-    <Sidebar.Group variant="compact">
-      <Sidebar.GroupLabel>
-        <Collapsible.Trigger className="w-full text-left">
-          <span className="flex items-center gap-2 uppercase">
-            <IconChevronRight aria-hidden className={`size-3.5 ${CHEVRON}`} />
-            {name}
-          </span>
-        </Collapsible.Trigger>
-      </Sidebar.GroupLabel>
-      <Collapsible.Panel>
-        <Sidebar.GroupContent className="mt-2">
-          <Sidebar.Menu>{children}</Sidebar.Menu>
-        </Sidebar.GroupContent>
-      </Collapsible.Panel>
-    </Sidebar.Group>
-  </Collapsible>
-);
-
-const RegistrationItem = ({
-  contactType,
-  applications,
-}: {
-  contactType: ContactType;
-  applications: ApplicationSummaryRow[] | undefined;
-}) => {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-  const labels = useRegistrationTypeLabels();
-  const { title } = useContactText(contactType);
-  const to = CONTACT_LIST_PATHS[contactType];
-  const types = REGISTRATION_MEMBERSHIP_TYPE_IDS[contactType];
-  const isActive = isIn(pathname, to);
-  const [open, setOpen] = useState(isActive);
-  const [wasActive, setWasActive] = useState(isActive);
-
-  if (wasActive !== isActive) {
-    setWasActive(isActive);
-
-    if (isActive) setOpen(true);
-  }
-
-  const onOpenChange = (next: boolean) => {
-    setOpen(!isActive || next);
-
-    if (!isActive) void navigate(`${to}/${types[0]}`);
-  };
-
-  return (
-    <Sidebar.MenuItem>
-      <Collapsible open={open} onOpenChange={onOpenChange}>
-        <Collapsible.Trigger render={<Sidebar.MenuButton isActive={isActive} size="lg" />}>
-          <span className="min-w-0 flex-1 font-semibold">
-            <TextOverflowTooltip value={title} />
-          </span>
-          <IconChevronRight aria-hidden className={CHEVRON} />
-        </Collapsible.Trigger>
-        <Collapsible.Panel keepMounted>
-          <Sidebar.Sub>
-            {types.map((id) => {
-              const path = `${to}/${id}`;
-              const selected = isIn(pathname, path);
-
-              return (
-                <Sidebar.SubItem key={id}>
-                  <Sidebar.SubButton
-                    aria-current={selected ? 'page' : undefined}
-                    isActive={selected}
-                    render={<Link to={path} />}
-                  >
-                    <span className="min-w-0 flex-1">
-                      <TextOverflowTooltip value={labels[id]} />
-                    </span>
-                    {applications && (
-                      <span className="shrink-0 tabular-nums text-muted-foreground">
-                        {applicationCount(applications, id)}
-                      </span>
-                    )}
-                  </Sidebar.SubButton>
-                </Sidebar.SubItem>
-              );
-            })}
-          </Sidebar.Sub>
-        </Collapsible.Panel>
-      </Collapsible>
-    </Sidebar.MenuItem>
-  );
-};
 
 const EventNavigation = ({
   name,
@@ -142,6 +63,13 @@ const EventNavigation = ({
   return (
     <NavigationMenuGroup name={name}>
       {canEvents && <NavigationMenuLinkItem to={EVENTS} name={name} icon={IconCalendarEvent} />}
+      {canEvents && (
+        <NavigationMenuLinkItem
+          to={PRIVATE_EVENTS}
+          name={t('private-events', 'Private events')}
+          icon={IconLock}
+        />
+      )}
       {canCategories && (
         <NavigationMenuLinkItem
           to={CATEGORIES}
@@ -157,7 +85,10 @@ const ContentNavigation = ({ hasRegistrations }: { hasRegistrations: boolean }) 
   const { t } = useTranslation('mto');
   const { pathname } = useLocation();
   const can = useMtoCan();
-  const isEvents = isIn(pathname, EVENTS) || isIn(pathname, CATEGORIES);
+
+  const isEvents =
+    isIn(pathname, EVENTS) || isIn(pathname, PRIVATE_EVENTS) || isIn(pathname, CATEGORIES);
+
   const canEvents = can('event.view') || can('event.branch_manage');
   const canCategories = can('category.view');
   const canStatistics = can('tourist_statistics.view');
@@ -197,8 +128,7 @@ const ContentNavigation = ({ hasRegistrations }: { hasRegistrations: boolean }) 
 
   return (
     <>
-      {hasRegistrations && <Sidebar.Separator />}
-      <NavigationMenuGroup name={t('content', 'Content')}>
+      <NavigationMenuGroup name={t('content', 'Content')} separate={hasRegistrations}>
         {links.map(({ to, name, icon, isActive }) => (
           <NavigationMenuLinkItem
             key={to}
@@ -231,45 +161,104 @@ const ContentNavigation = ({ hasRegistrations }: { hasRegistrations: boolean }) 
   );
 };
 
+const CONTACT_GROUP_ICONS = { company: IconBuilding, customer: IconUser };
+
+const RegistrationTypeGroup = ({
+  contactType,
+  summary,
+}: {
+  contactType: ContactType;
+  summary?: ApplicationSummaryRow[];
+}) => {
+  const { t } = useTranslation('mto');
+  const { pathname } = useLocation();
+  const labels = useRegistrationTypeLabels();
+  const [open, setOpen] = useState(true);
+  const Icon = CONTACT_GROUP_ICONS[contactType];
+
+  const ids = REGISTRATION_MEMBERSHIP_TYPE_IDS[contactType].toSorted(
+    (first, second) => TYPE_ORDER.indexOf(first) - TYPE_ORDER.indexOf(second),
+  );
+
+  return (
+    <Sidebar.MenuItem>
+      <Sidebar.MenuButton aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        <Icon className="text-accent-foreground" />
+        <span className="min-w-0 flex-1 truncate">
+          {contactType === 'company'
+            ? t('organizations', 'Organizations')
+            : t('individuals', 'Individuals')}
+        </span>
+        <IconChevronDown
+          className={cn('size-4 text-muted-foreground transition-transform', !open && '-rotate-90')}
+        />
+      </Sidebar.MenuButton>
+      {open && (
+        <Sidebar.Sub>
+          {ids.map((id) => {
+            const to = `${CONTACT_LIST_PATHS[contactType]}/${id}`;
+
+            return (
+              <Sidebar.SubItem key={id}>
+                <Sidebar.SubButton render={<Link to={to} />} isActive={isIn(pathname, to)}>
+                  <span className="flex min-w-0 flex-1">
+                    <TextOverflowTooltip value={labels[id]} />
+                  </span>
+                  {summary && (
+                    <span className="shrink-0 tabular-nums text-muted-foreground">
+                      {applicationCount(summary, id)}
+                    </span>
+                  )}
+                </Sidebar.SubButton>
+              </Sidebar.SubItem>
+            );
+          })}
+        </Sidebar.Sub>
+      )}
+    </Sidebar.MenuItem>
+  );
+};
+
 export const MtoSidebar = () => {
   const { t } = useTranslation('mto');
   const can = useMtoCan();
-  const registrations = CONTACT_TYPES.filter((contactType) => can(`${contactType}.view`));
   const canViewApplications = can('registration.view');
+  const contactTypes = CONTACT_TYPES.filter((contactType) => can(`${contactType}.view`));
+  const hasRegistrations = contactTypes.length > 0 || canViewApplications;
 
   const summary = useApplicationSummary({
     linkedOnly: true,
-    enabled: canViewApplications && registrations.length > 0,
+    enabled: canViewApplications && contactTypes.length > 0,
   });
 
   return (
     <>
-      {(registrations.length > 0 || canViewApplications) && (
-        <NavigationMenuGroup name={t('registrations', 'Registrations')}>
+      {hasRegistrations && (
+        <NavigationMenuGroup name={t('registrations', 'Registrations')} separate={false}>
           {canViewApplications && (
-            <>
-              <NavigationMenuLinkItem
-                to="/mto/registrations/overview"
-                name={t('application.overview', 'Registration overview')}
-                icon={IconChartBar}
-              />
-              <NavigationMenuLinkItem
-                to="/mto/registrations/archived"
-                name={t('application.archived-title', 'Archived applications')}
-                icon={IconClipboardList}
-              />
-            </>
+            <NavigationMenuLinkItem
+              to="/mto/registrations/overview"
+              name={t('overview', 'Overview')}
+              icon={IconLayoutGrid}
+            />
           )}
-          {registrations.map((contactType) => (
-            <RegistrationItem
+          {canViewApplications && (
+            <NavigationMenuLinkItem
+              to="/mto/membership-statistics"
+              name={t('membership-statistics', 'Membership statistics')}
+              icon={IconChartPie}
+            />
+          )}
+          {contactTypes.map((contactType) => (
+            <RegistrationTypeGroup
               key={contactType}
               contactType={contactType}
-              applications={canViewApplications ? summary.data : undefined}
+              summary={summary.data}
             />
           ))}
         </NavigationMenuGroup>
       )}
-      <ContentNavigation hasRegistrations={registrations.length > 0 || canViewApplications} />
+      <ContentNavigation hasRegistrations={hasRegistrations} />
     </>
   );
 };

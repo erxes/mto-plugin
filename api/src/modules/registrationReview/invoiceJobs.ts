@@ -52,7 +52,7 @@ const readyReview = (review: typeof reviews.$inferSelect, job: InvoiceJob, now: 
     return (
       review.paymentStatus === 'unpaid' &&
       !review.joiningInvoiceId &&
-      review.adminApprovedAt?.toISOString() === job.period
+      review.ceoApprovedAt?.toISOString() === job.period
     );
   }
 

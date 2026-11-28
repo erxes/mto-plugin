@@ -17,7 +17,6 @@ const statusVariants: Partial<
   pending: 'destructive',
   active: 'success',
   expired: 'warning',
-  suspended: 'destructive',
   rejected: 'destructive',
 };
 
@@ -35,7 +34,7 @@ export const useStatusLabels = () => {
     payment_pending: t('application.payment-pending', 'Waiting for payment'),
     active: t('active', 'Active'),
     expired: t('application.expired', 'Expired'),
-    materials_ended: t('application.materials-ended', 'Missing materials'),
+    materials_ended: t('application.materials-ended', 'Materials expired'),
     suspended: t('application.suspended', 'Suspended'),
     rejected: t('event-rejected', 'Rejected'),
     archived: t('application.archived', 'Archived'),

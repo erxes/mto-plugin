@@ -73,4 +73,8 @@ export const Registration = createSelectSchema(websiteRegistrations, { createdAt
     answers: true,
     branchIds: true,
   })
-  .extend({ contactId: z.string(), answers: RegistrationAnswers.nullable() });
+  .extend({
+    contactId: z.string(),
+    answers: RegistrationAnswers.nullable(),
+    fileNames: z.record(z.string(), z.string()).optional(),
+  });

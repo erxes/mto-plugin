@@ -20,6 +20,7 @@ import {
   Skeleton,
   Spinner,
   textOf,
+  toast,
   type TRecordDraftProps,
   type TRecordSlotProps,
 } from 'erxes-ui';
@@ -199,6 +200,7 @@ const BranchForm = ({
   const onSuccess = (saved: Branch) => {
     queryClient.setQueryData(orpc.branches.get.queryKey({ input: { id: saved.id } }), saved);
     void queryClient.invalidateQueries({ queryKey: orpc.key() });
+    toast({ title: t('saved', 'Saved') });
     onSaved?.(saved);
   };
 

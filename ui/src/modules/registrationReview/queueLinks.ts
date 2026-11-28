@@ -61,6 +61,23 @@ export const registrationQueuePath = (
   return `${path}?${query}`;
 };
 
+export const registrationStagePath = (
+  type: RegistrationMembershipTypeId,
+  stage: 'admin_pending' | 'ceo_pending',
+) => {
+  const query = new URLSearchParams({ membershipTypeId: type, status: 'pending' });
+
+  query.set(
+    'advanced',
+    advanced.serialize({
+      match: 'all',
+      rules: [{ path: 'subject.status', op: 'eq', value: stage }],
+    }),
+  );
+
+  return `${REGISTRATION_QUEUES}?${query}`;
+};
+
 const legacyTextFields = [
   ['name', 'subject.displayName', 'contains'],
   ['registrationNumber', 'subject.registrationNumber', 'contains'],

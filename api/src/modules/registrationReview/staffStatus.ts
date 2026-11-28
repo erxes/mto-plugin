@@ -6,7 +6,7 @@ type Review = typeof registrationReviews.$inferSelect;
 
 type StaffStatus = z.infer<typeof RegistrationStaffStatus>;
 
-const clearedRejection = { rejectedAt: null, rejectedBy: null, rejectionReason: null };
+export const clearedRejection = { rejectedAt: null, rejectedBy: null, rejectionReason: null };
 
 export const resetDecisions = {
   ...clearedRejection,

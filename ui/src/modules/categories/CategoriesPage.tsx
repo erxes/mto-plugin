@@ -10,7 +10,6 @@ import {
 import {
   Badge,
   DropdownMenu,
-  ListFilter,
   PageContainer,
   RecordTable,
   RecordTableInlineCell,
@@ -19,12 +18,12 @@ import {
   useFormat,
   useListFilterParams,
   useOpenRecord,
-  ViewBar,
 } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
 import { RecordLinkCell } from '~/components/RecordLinkCell.tsx';
 import { ContentRowMenu } from '~/components/ContentRowMenu.tsx';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
+import { ListFilterBar } from '~/components/ListFilterBar.tsx';
 import { ListTable } from '~/components/ListTable.tsx';
 import {
   CATEGORY_TYPE,
@@ -194,14 +193,7 @@ export const CategoriesPage = () => {
             : undefined
         }
       />
-      <ViewBar recordType={CATEGORY_TYPE} allLabel={t('all-categories', 'All categories')}>
-        <ListFilter
-          id="mto-categories"
-          recordType={CATEGORY_TYPE}
-          fields={fields}
-          totalCount={data?.pages[0]?.totalCount}
-        />
-      </ViewBar>
+      <ListFilterBar id="mto-categories" fields={fields} totalCount={data?.pages[0]?.totalCount} />
       <ListTable
         id="categories"
         columns={columns}

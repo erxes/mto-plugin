@@ -2,7 +2,7 @@ import { InfoCard, PanelLabel, Sidebar, Tabs, TextOverflowTooltip, Tooltip } fro
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnswerSection } from './Fields.tsx';
-import { answerText, type Answers, type EditAnswers } from './model.ts';
+import { answerText, sectionShown, type Answers, type EditAnswers } from './model.ts';
 import type { ControlMedia } from './media.ts';
 import type { RegistrationSection } from './sections.ts';
 
@@ -248,25 +248,28 @@ export const SectionAnswers = ({
   return (
     <div className={section.key === 'profile' ? 'grid gap-4 @lg:grid-cols-2' : 'space-y-4'}>
       {section.key === 'profile' && <ProfileDetails answers={answers} />}
-      {section.groups.map((group, index) => (
-        <div
-          key={group.key}
-          className={section.key === 'profile' && index >= 2 ? '@lg:col-span-2' : undefined}
-        >
-          <AnswerSection
-            section={group}
-            answers={answers}
-            previous={previous}
-            validate={validate}
-            onChange={editable ? onChange : undefined}
-            media={media}
-            profile={section.key === 'profile'}
-            columns={section.key === 'profile' && index >= 2}
-          >
-            {group.key === 'branchAssociationAnswer' && branchPicker}
-          </AnswerSection>
-        </div>
-      ))}
+      {section.groups.map(
+        (group, index) =>
+          sectionShown(group, answers) && (
+            <div
+              key={group.key}
+              className={section.key === 'profile' && index >= 2 ? '@lg:col-span-2' : undefined}
+            >
+              <AnswerSection
+                section={group}
+                answers={answers}
+                previous={previous}
+                validate={validate}
+                onChange={editable ? onChange : undefined}
+                media={media}
+                profile={section.key === 'profile'}
+                columns={section.key === 'profile' && index >= 2}
+              >
+                {group.key === 'branchAssociationAnswer' && branchPicker}
+              </AnswerSection>
+            </div>
+          ),
+      )}
     </div>
   );
 };

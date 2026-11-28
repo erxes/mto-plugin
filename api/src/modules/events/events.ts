@@ -1,6 +1,6 @@
 import { compileFilter, escapeLike, FilterParam } from '@erxes/plugin-sdk/filter';
 import { ORPCError } from '@orpc/server';
-import { and, desc, eq, ilike, or, sql } from 'drizzle-orm';
+import { and, desc, eq, ilike, inArray, ne, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { recordActivity } from '#/activity.ts';
 import { PERMISSIONS } from '#/core.ts';
@@ -12,6 +12,7 @@ import {
   eventReadScope,
   eventWriteBranches,
   eventWriteScope,
+  writePermissions,
 } from './event-access.ts';
 import {
   Event,
@@ -19,17 +20,18 @@ import {
   EventInput,
   assertBranch,
   assertEventDetails,
+  assignBranches,
   assignCategories,
   filterFields,
   loadEvent,
   lockEvent,
   selectEvents,
 } from './event-data.ts';
+import { approve, reject, submit } from './event-review.ts';
 import { enforceStatus, sameCategories, statusAfterEdit } from './event-status.ts';
 import { events } from './schema.ts';
 
 const readPermissions = [PERMISSIONS.events.view, PERMISSIONS.events.branchManage];
-const writePermissions = [PERMISSIONS.events.manage, PERMISSIONS.events.branchManage];
 
 const list = reads(readPermissions)
   .route({ method: 'GET' })
@@ -37,6 +39,7 @@ const list = reads(readPermissions)
     z.object({
       search: z.string().trim().max(200).optional(),
       filter: FilterParam.optional(),
+      visibility: EventInput.shape.visibility,
       cursor: z.string().optional(),
       limit: z.coerce.number().int().min(1).max(100).default(50),
     }),
@@ -55,6 +58,9 @@ const list = reads(readPermissions)
 
     const condition = and(
       scope,
+      input.visibility
+        ? eq(events.visibility, input.visibility)
+        : ne(events.visibility, 'branch_members'),
       pattern
         ? or(
             ilike(events.titleEn, pattern),
@@ -88,6 +94,7 @@ const access = reads(readPermissions)
       canReview: z.boolean(),
       canViewAll: z.boolean(),
       managedBranches: z.array(z.object({ id: z.string(), name: z.string() })),
+      audienceBranches: z.array(z.object({ id: z.string(), name: z.string() })),
     }),
   )
   .handler(({ context: { tx, member } }) => eventAccess(tx, member));
@@ -103,15 +110,21 @@ const get = reads(readPermissions)
 const create = writes(writePermissions)
   .input(EventInput)
   .output(Event)
-  .handler(async ({ input: { categoryIds, ...fields }, context: { tx, member } }) => {
-    const status = fields.status ?? 'draft';
+  .handler(async ({ input, context: { tx, member } }) => {
+    const { categoryIds, branchIds: audienceBranchIds = [], ...fields } = input;
+    const canReview = member.can(PERMISSIONS.events.review);
+    const initialStatus = canReview ? 'draft' : 'pending';
+    const status = fields.status ?? initialStatus;
+    const visibility = fields.visibility ?? 'public';
     const branchIds = await eventWriteBranches(tx, member);
     const branchAssociationId = branchForNewEvent(branchIds, fields.branchAssociationId ?? null);
-    enforceStatus(member.can(PERMISSIONS.events.review), status);
+
+    if (status !== initialStatus) enforceStatus(canReview, status);
     assertEventDetails({
       ...fields,
       branchAssociationId,
-      visibility: fields.visibility ?? 'public',
+      visibility,
+      branchIds: audienceBranchIds,
     });
     await assertBranch(tx, branchAssociationId);
 
@@ -129,6 +142,10 @@ const create = writes(writePermissions)
 
     if (!row) throw new ORPCError('INTERNAL_SERVER_ERROR');
     await assignCategories(tx, member.orgId, row.id, categoryIds);
+
+    if (visibility === 'branch_members')
+      await assignBranches(tx, member.orgId, row.id, audienceBranchIds);
+
     await recordActivity(tx, member.userId, {
       record: 'event',
       recordId: row.id,
@@ -145,7 +162,8 @@ const RevisedEvent = EventInput.partial().extend(EventId.shape);
 const update = writes(writePermissions)
   .input(RevisedEvent)
   .output(Event)
-  .handler(async ({ input: { id, categoryIds, ...fields }, context: { tx, member } }) => {
+  .handler(async ({ input, context: { tx, member } }) => {
+    const { id, categoryIds, branchIds: requested, ...fields } = input;
     const branchIds = await eventWriteBranches(tx, member);
     const existing = await lockEvent(tx, id, eventWriteScope(branchIds));
 
@@ -154,18 +172,25 @@ const update = writes(writePermissions)
         ? existing.branchAssociationId
         : assertManagedBranch(branchIds, fields.branchAssociationId);
 
+    const visibility = fields.visibility ?? existing.visibility;
+    const currentBranchIds = existing.privateBranches.map((branch) => branch.id);
+
+    const audienceBranchIds =
+      visibility === 'branch_members' ? (requested ?? currentBranchIds) : [];
+
     assertEventDetails({
       branchAssociationId,
       startDate: fields.startDate ?? existing.startDate,
       endDate: fields.endDate ?? existing.endDate,
-      visibility: fields.visibility ?? existing.visibility,
+      visibility,
+      branchIds: audienceBranchIds,
     });
 
     if (fields.branchAssociationId !== undefined) await assertBranch(tx, branchAssociationId);
 
     const status = statusAfterEdit(
       existing,
-      { ...fields, categoryIds },
+      { ...fields, categoryIds, branchIds: audienceBranchIds },
       member.can(PERMISSIONS.events.review),
     );
 
@@ -182,6 +207,10 @@ const update = writes(writePermissions)
 
     if (categoryIds && !sameCategories(existing.categoryIds, categoryIds)) {
       await assignCategories(tx, member.orgId, id, categoryIds);
+    }
+
+    if (!sameCategories(currentBranchIds, audienceBranchIds)) {
+      await assignBranches(tx, member.orgId, id, audienceBranchIds);
     }
 
     const action = publication
@@ -208,116 +237,33 @@ const update = writes(writePermissions)
   });
 
 const remove = writes(writePermissions)
-  .input(EventId)
-  .output(EventId)
-  .handler(async ({ input: { id }, context: { tx, member } }) => {
+  .input(z.union([EventId, z.object({ ids: z.array(z.string()).min(1).max(500) })]))
+  .output(z.object({ ids: z.array(z.string()) }))
+  .handler(async ({ input, context: { tx, member } }) => {
+    const ids = 'id' in input ? [input.id] : [...new Set(input.ids)];
     const branchIds = await eventWriteBranches(tx, member);
 
-    const [row] = await tx
+    const removed = await tx
       .delete(events)
-      .where(and(eq(events.id, id), eventWriteScope(branchIds)))
+      .where(and(inArray(events.id, ids), eventWriteScope(branchIds)))
       .returning({ id: events.id, titleEn: events.titleEn });
 
-    if (!row) throw new ORPCError('NOT_FOUND', { message: 'Event not found' });
-    await recordActivity(tx, member.userId, {
-      record: 'event',
-      recordId: id,
-      name: row.titleEn,
-      action: 'deleted',
-      summary: 'Event deleted',
-    });
+    if (removed.length !== ids.length)
+      throw new ORPCError('NOT_FOUND', { message: 'Event not found' });
 
-    return { id };
-  });
+    await Promise.all(
+      removed.map((row) =>
+        recordActivity(tx, member.userId, {
+          record: 'event',
+          recordId: row.id,
+          name: row.titleEn,
+          action: 'deleted',
+          summary: 'Event deleted',
+        }),
+      ),
+    );
 
-const submit = writes(writePermissions)
-  .input(EventId)
-  .output(Event)
-  .handler(async ({ input: { id }, context: { tx, member } }) => {
-    const branchIds = await eventWriteBranches(tx, member);
-    const event = await lockEvent(tx, id, eventWriteScope(branchIds));
-
-    if (event.status !== 'draft' && event.status !== 'rejected') {
-      throw new ORPCError('CONFLICT', {
-        message: 'Only draft or rejected events can be submitted',
-      });
-    }
-
-    await tx
-      .update(events)
-      .set({ status: 'pending', rejectionReason: '' })
-      .where(eq(events.id, id));
-    await recordActivity(tx, member.userId, {
-      record: 'event',
-      recordId: id,
-      name: event.titleEn,
-      action: 'submitted',
-      summary: 'Event submitted for review',
-    });
-
-    return loadEvent(tx, id);
-  });
-
-const approve = writes(PERMISSIONS.events.review)
-  .input(EventId)
-  .output(Event)
-  .handler(async ({ input: { id }, context: { tx, member } }) => {
-    const event = await lockEvent(tx, id);
-
-    if (event.status === 'published') {
-      throw new ORPCError('CONFLICT', { message: 'This event is already published' });
-    }
-
-    await tx
-      .update(events)
-      .set({
-        status: 'published',
-        rejectionReason: '',
-        reviewedBy: member.userId,
-        reviewedAt: new Date(),
-      })
-      .where(eq(events.id, id));
-    await recordActivity(tx, member.userId, {
-      record: 'event',
-      recordId: id,
-      name: event.titleEn,
-      action: 'published',
-      summary: 'Event published',
-    });
-
-    return loadEvent(tx, id);
-  });
-
-const reject = writes(PERMISSIONS.events.review)
-  .input(EventId.extend({ reason: z.string().trim().min(1).max(1000) }))
-  .output(Event)
-  .handler(async ({ input: { id, reason }, context: { tx, member } }) => {
-    const event = await lockEvent(tx, id);
-
-    if (event.status !== 'pending') {
-      throw new ORPCError('CONFLICT', {
-        message: 'Only events waiting for review can be rejected',
-      });
-    }
-
-    await tx
-      .update(events)
-      .set({
-        status: 'rejected',
-        rejectionReason: reason,
-        reviewedBy: member.userId,
-        reviewedAt: new Date(),
-      })
-      .where(eq(events.id, id));
-    await recordActivity(tx, member.userId, {
-      record: 'event',
-      recordId: id,
-      name: event.titleEn,
-      action: 'rejected',
-      summary: 'Event rejected',
-    });
-
-    return loadEvent(tx, id);
+    return { ids };
   });
 
 export const eventProcedures = {

@@ -11,6 +11,7 @@ import {
   Select,
   Skeleton,
   Spinner,
+  toast,
   type TRecordDraftProps,
   type TRecordSlotProps,
 } from 'erxes-ui';
@@ -41,6 +42,7 @@ const PartnerForm = ({
   const saved = (row: Partner) => {
     queryClient.setQueryData(orpc.partners.get.queryKey({ input: { id: row.id } }), row);
     void queryClient.invalidateQueries({ queryKey: orpc.partners.key() });
+    toast({ title: t('saved', 'Saved') });
     onSaved(row.id);
   };
 

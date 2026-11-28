@@ -9,7 +9,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Badge,
   DropdownMenu,
-  ListFilter,
   oneOf,
   PageContainer,
   readImage,
@@ -22,12 +21,12 @@ import {
   useConfirm,
   useListFilterParams,
   useOpenRecord,
-  ViewBar,
 } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
 import { RecordLinkCell } from '~/components/RecordLinkCell.tsx';
 import { ContentRowMenu } from '~/components/ContentRowMenu.tsx';
+import { ListFilterBar } from '~/components/ListFilterBar.tsx';
 import { ListTable } from '~/components/ListTable.tsx';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { orpc } from '~/orpc.ts';
@@ -64,7 +63,11 @@ const PartnerActions = ({ partner }: { partner: Partner }) => {
 
   const remove = useMutation(
     orpc.partners.remove.mutationOptions({
-      onSuccess: () => queryClient.invalidateQueries({ queryKey: orpc.partners.key() }),
+      onSuccess: () => {
+        toast({ variant: 'success', title: t('deleted', 'Deleted') });
+
+        return queryClient.invalidateQueries({ queryKey: orpc.partners.key() });
+      },
       onError: (error) =>
         toast({
           title: t('delete-failed', 'Could not delete'),
@@ -204,14 +207,11 @@ export const PartnersPage = () => {
             : undefined
         }
       />
-      <ViewBar recordType={PARTNER_TYPE} allLabel={t('all-partners', 'All partners')}>
-        <ListFilter
-          id="mto-partners"
-          recordType={PARTNER_TYPE}
-          fields={fields}
-          totalCount={list.data?.pages[0]?.totalCount}
-        />
-      </ViewBar>
+      <ListFilterBar
+        id="mto-partners"
+        fields={fields}
+        totalCount={list.data?.pages[0]?.totalCount}
+      />
       <ListTable
         id="partners"
         stickyColumns={['more', 'checkbox', 'name']}

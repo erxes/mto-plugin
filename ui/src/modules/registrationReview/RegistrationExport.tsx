@@ -14,8 +14,14 @@ import { usePaymentStatusLabels, useStaffStatusLabels, useStatusLabels } from '.
 
 type CsvValue = string | number | Date | null;
 
+const localDateTime = (date: Date) =>
+  new Date(date.getTime() - date.getTimezoneOffset() * 60_000)
+    .toISOString()
+    .slice(0, 16)
+    .replace('T', ' ');
+
 const csvField = (value: CsvValue) => {
-  const text = value instanceof Date ? value.toISOString() : String(value ?? '');
+  const text = value instanceof Date ? localDateTime(value) : String(value ?? '');
   const safe = /^\s*[=+\-@]/.test(text) ? "'" + text : text;
 
   return '"' + safe.replaceAll('"', '""') + '"';
@@ -193,7 +199,7 @@ export const ContactRegistrationExport = ({
             if (!contact.applicationId) return null;
 
             return [
-              contact.name,
+              contact.applicationDisplayName ?? contact.name,
               labels[contact.membershipTypeId],
               contact.applicationStaffStatus
                 ? staffStatuses[contact.applicationStaffStatus]
@@ -202,8 +208,8 @@ export const ContactRegistrationExport = ({
               contact.membershipValidUntil,
               contact.profileBundleTitle,
               contact.profileDomain,
-              contact.email,
-              contact.phone,
+              contact.applicationEmail ?? contact.email,
+              contact.applicationPhone ?? contact.phone,
               contact.branchName,
               contact.createdAt,
             ];

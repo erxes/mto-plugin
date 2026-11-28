@@ -1,0 +1,33 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast, useConfirm } from 'erxes-ui';
+import { useTranslation } from 'react-i18next';
+import { RecordDeleteBar } from '~/components/RecordDeleteBar.tsx';
+import { orpc } from '~/orpc.ts';
+
+export const EventCommandBar = () => {
+  const { t } = useTranslation('mto');
+  const { confirm } = useConfirm();
+  const queryClient = useQueryClient();
+
+  const remove = useMutation(
+    orpc.events.remove.mutationOptions({
+      onSuccess: async () => {
+        await queryClient.invalidateQueries({ queryKey: orpc.events.key() });
+      },
+      onError: (error) =>
+        toast({
+          title: t('delete-failed', 'Could not delete'),
+          description: error.message,
+          variant: 'destructive',
+        }),
+    }),
+  );
+
+  const ask = (ids: string[], onSuccess: () => void) =>
+    void confirm({
+      message: t('delete-events-confirm', 'Delete the selected events?'),
+      options: { variants: { ok: 'destructive' } },
+    }).then(() => remove.mutate({ ids }, { onSuccess }));
+
+  return <RecordDeleteBar onDelete={ask} pending={remove.isPending} />;
+};

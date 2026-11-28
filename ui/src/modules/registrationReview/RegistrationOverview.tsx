@@ -17,7 +17,7 @@ import {
   useApplicationSummary,
   useQueueGroupLabels,
 } from './queueSummary.ts';
-import { REGISTRATION_QUEUES, registrationQueuePath } from './queueLinks.ts';
+import { REGISTRATION_QUEUES, registrationQueuePath, registrationStagePath } from './queueLinks.ts';
 import { useStatusLabels } from './types.ts';
 
 const approvalStages = ['admin_pending', 'ceo_pending'] as const;
@@ -87,10 +87,7 @@ const AwaitingApprovals = ({ rows }: { rows: ApplicationSummaryRow[] }) => {
                 {counts.map(({ stage, count }) => (
                   <Link
                     key={stage}
-                    to={registrationQueuePath(
-                      type,
-                      stage === 'ceo_pending' ? 'pending' : undefined,
-                    )}
+                    to={registrationStagePath(type, stage)}
                     className="hover:underline"
                   >
                     <Badge variant="secondary">

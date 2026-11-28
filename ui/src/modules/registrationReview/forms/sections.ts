@@ -1,5 +1,6 @@
 import type { Answers, Field, Section } from './model.ts';
 import data from './sections.json';
+import type { RegistrationForm } from './useRegistrationForms.ts';
 
 type Group = { title: string; section?: string; keys: string[] };
 
@@ -113,11 +114,67 @@ const groupSections = (
   ];
 };
 
+type FormLabel = { mn?: string; en?: string };
+
+const labelFor = (label: FormLabel | undefined, language: string) =>
+  (language.startsWith('mn') ? label?.mn : label?.en) || label?.mn;
+
+const byOrder = (order: string[] = []) => {
+  const position = (key: string) => (order.includes(key) ? order.indexOf(key) : order.length);
+
+  return (a: { key: string }, b: { key: string }) => position(a.key) - position(b.key);
+};
+
+const changedGroup = (
+  group: Section,
+  form: RegistrationForm,
+  language: string,
+  hidden: boolean,
+): Section => {
+  const fields = [
+    ...group.fields.flatMap((field) => {
+      const change = form.fields[field.key];
+
+      if (change?.hidden && !hidden) return [];
+
+      return [
+        {
+          ...field,
+          label: labelFor(change?.label, language) ?? field.label,
+          required: change?.required ?? field.required,
+        },
+      ];
+    }),
+    ...form.custom
+      .filter((field) => field.group === group.key)
+      .map(({ key, kind, required, label, options, showWhen, hideWhen }) => ({
+        key,
+        kind,
+        required,
+        showWhen,
+        hideWhen,
+        label: labelFor(label, language) ?? label.mn,
+        options: options?.map((option) => ({
+          value: option.value,
+          label: labelFor(option.label, language) ?? option.label.mn,
+        })),
+      })),
+  ];
+
+  return { ...group, fields: fields.toSorted(byOrder(form.order[group.key])) };
+};
+
+export const fixedTab = (tab: string) => tab === 'general' || tab === 'profile';
+
+export const fixedSection = (tab: string, group: Section) => fixedTab(tab) || group.repeat === true;
+
 export const registrationSections = (
   type: string,
   sections: Section[],
   language: string,
   general: string,
+  form?: RegistrationForm,
+  hidden = false,
 ): RegistrationSection[] => {
   const bundle = copyFor(language);
   const entry = Object.entries(bundle.forms).find(([key]) => key === type)?.[1];
@@ -132,12 +189,27 @@ export const registrationSections = (
       title: general,
       groups: source.filter(({ key }) => key === 'branchAssociationAnswer'),
     },
-    ...(layouts[type] ?? []).map((layout) => ({
-      key: layout.key,
-      title:
-        copy.tabs?.[layout.key] ?? (layout.key === 'other' ? bundle.forms.otherTab : layout.title),
-      groups: layout.groups.flatMap((group) => groupSections(group, source, copy, profile)),
-    })),
+    ...(layouts[type] ?? [])
+      .map((layout) => ({
+        key: layout.key,
+        title:
+          copy.tabs?.[layout.key] ??
+          (layout.key === 'other' ? bundle.forms.otherTab : layout.title),
+        groups: layout.groups
+          .flatMap((group) => groupSections(group, source, copy, profile))
+          .map((group) =>
+            form && !fixedSection(layout.key, group)
+              ? changedGroup(group, form, language, hidden)
+              : group,
+          )
+          .toSorted(byOrder(fixedTab(layout.key) ? [] : form?.groupOrder?.[layout.key])),
+      }))
+      .filter(
+        ({ groups }) =>
+          !form ||
+          hidden ||
+          groups.some((group) => group.repeat === true || group.fields.length > 0),
+      ),
   ];
 };
 

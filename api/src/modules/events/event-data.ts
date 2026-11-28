@@ -1,13 +1,24 @@
 import { type FilterFields } from '@erxes/plugin-sdk/filter';
 import { ORPCError } from '@orpc/server';
 import { alias } from 'drizzle-orm/pg-core';
-import { and, eq, getTableColumns, inArray, sql, type SQL } from 'drizzle-orm';
+import { and, eq, getTableColumns, inArray, notInArray, sql, type SQL } from 'drizzle-orm';
 import { createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
 import type { Tx } from '#/db/client.ts';
-import { branches } from '#/db/schema.ts';
+import { branches, contacts, websiteRegistrations } from '#/db/schema.ts';
 import { categories } from '#/modules/categories/schema.ts';
-import { EVENT_STATUSES, EVENT_VISIBILITIES, eventCategories, events } from './schema.ts';
+import {
+  contactApplicationLink,
+  registrationDisplayName,
+} from '#/modules/registrationReview/listFields.ts';
+import {
+  EVENT_STATUSES,
+  EVENT_VISIBILITIES,
+  eventBranches,
+  eventCategories,
+  eventCollaborations,
+  events,
+} from './schema.ts';
 
 export const EventId = z.object({ id: z.string() });
 const Status = z.enum(EVENT_STATUSES);
@@ -33,6 +44,7 @@ export const EventInput = z.object({
   visibility: Visibility.optional(),
   isActive: z.boolean().optional(),
   branchAssociationId: z.string().trim().min(1).nullable().optional(),
+  branchIds: z.array(z.string().trim().min(1)).max(100).optional(),
 });
 
 const { orgId: ignoredOrgId, ...columns } = getTableColumns(events);
@@ -47,6 +59,36 @@ const categoryNames = (column: typeof categories.nameEn | typeof categories.name
     where ${eventCategories.eventId} = ${events.id}), '')
 `;
 
+const PrivateBranch = z.object({ id: z.string(), name: z.string(), collaborating: z.boolean() });
+
+const privateBranches = sql<z.infer<typeof PrivateBranch>[]>`coalesce((
+  select json_agg(json_build_object(
+    'id', ${branches.id},
+    'name', ${branches.name},
+    'collaborating', ${eventBranches.collaboratingAt} is not null
+  ) order by ${branches.name}, ${branches.id})
+  from ${eventBranches}
+  join ${branches} on ${branches.id} = ${eventBranches.branchId}
+  where ${eventBranches.eventId} = ${events.id}), '[]'::json)`;
+
+const CollaboratingMember = z.object({ id: z.string(), name: z.string() });
+
+const collaboratingMembers = sql<z.infer<typeof CollaboratingMember>[]>`coalesce((
+  select json_agg(json_build_object(
+    'id', ${websiteRegistrations.id},
+    'name', ${registrationDisplayName}
+  ) order by ${registrationDisplayName}, ${websiteRegistrations.id})
+  from ${eventCollaborations}
+  join ${websiteRegistrations} on ${websiteRegistrations.id} = ${eventCollaborations.registrationId}
+  left join ${contacts} on ${contactApplicationLink}
+  where ${eventCollaborations.eventId} = ${events.id}
+    and ${websiteRegistrations.archivedAt} is null
+    and exists (
+      select 1 from ${eventBranches}
+      where ${eventBranches.eventId} = ${events.id}
+        and ${eventBranches.branchId} = any(${websiteRegistrations.branchIds})
+    )), '[]'::json)`;
+
 export const Event = createSelectSchema(events, { status: Status, visibility: Visibility })
   .omit({ orgId: true })
   .extend({
@@ -54,6 +96,8 @@ export const Event = createSelectSchema(events, { status: Status, visibility: Vi
     branchName: z.string().nullable(),
     categoryNamesEn: z.string(),
     categoryNamesMn: z.string(),
+    privateBranches: z.array(PrivateBranch),
+    collaboratingMembers: z.array(CollaboratingMember),
   });
 
 export const filterFields = {
@@ -80,6 +124,8 @@ export const selectEvents = (tx: Tx, where?: SQL) =>
       branchName: branchRow.name,
       categoryNamesEn: categoryNames(categories.nameEn),
       categoryNamesMn: categoryNames(categories.nameMn),
+      privateBranches,
+      collaboratingMembers,
     })
     .from(events)
     .leftJoin(branchRow, eq(events.branchAssociationId, branchRow.id))
@@ -109,15 +155,15 @@ export const assertEventDetails = (
   detail: Pick<
     z.infer<typeof Event>,
     'startDate' | 'endDate' | 'visibility' | 'branchAssociationId'
-  >,
+  > & { branchIds: string[] },
 ) => {
   if (detail.endDate < detail.startDate) {
     throw new ORPCError('BAD_REQUEST', { message: 'End date must be on or after the start date' });
   }
 
-  if (detail.visibility === 'branch_members' && !detail.branchAssociationId) {
+  if (detail.visibility === 'branch_members' && !detail.branchIds.length) {
     throw new ORPCError('BAD_REQUEST', {
-      message: 'Select a branch association for this visibility',
+      message: 'Select at least one branch association',
     });
   }
 };
@@ -152,4 +198,39 @@ export const assignCategories = async (tx: Tx, orgId: string, eventId: string, i
   await tx
     .insert(eventCategories)
     .values(uniqueIds.map((categoryId) => ({ eventId, categoryId, orgId })));
+};
+
+export const assignBranches = async (tx: Tx, orgId: string, eventId: string, ids: string[]) => {
+  const uniqueIds = [...new Set(ids)];
+
+  if (uniqueIds.length) {
+    const rows = await tx
+      .select({ id: branches.id })
+      .from(branches)
+      .where(inArray(branches.id, uniqueIds))
+      .orderBy(branches.id)
+      .for('key share');
+
+    if (rows.length !== uniqueIds.length) {
+      throw new ORPCError('BAD_REQUEST', {
+        message: 'One or more branch associations could not be found',
+      });
+    }
+  }
+
+  await tx
+    .delete(eventBranches)
+    .where(
+      and(
+        eq(eventBranches.eventId, eventId),
+        uniqueIds.length ? notInArray(eventBranches.branchId, uniqueIds) : undefined,
+      ),
+    );
+
+  if (uniqueIds.length) {
+    await tx
+      .insert(eventBranches)
+      .values(uniqueIds.map((branchId) => ({ eventId, branchId, orgId })))
+      .onConflictDoNothing();
+  }
 };

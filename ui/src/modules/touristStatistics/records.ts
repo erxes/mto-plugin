@@ -12,6 +12,8 @@ export type TouristCountry = Awaited<ReturnType<ClientProcedures['getCountry']>>
 
 export type TouristStatistic = Awaited<ReturnType<ClientProcedures['summary']>>;
 
+export type TouristRangeStatistic = Awaited<ReturnType<ClientProcedures['rangeSummary']>>;
+
 export const ARRIVAL_TYPE = 'mto:tourist_arrival';
 export const COUNTRY_TYPE = 'mto:tourist_country';
 

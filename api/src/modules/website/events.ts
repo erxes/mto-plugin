@@ -1,11 +1,26 @@
+import { passCoreError } from '@erxes/plugin-sdk';
 import { ORPCError, os } from '@orpc/server';
-import { and, desc, eq, gte, ilike, inArray, lt, lte, or, sql } from 'drizzle-orm';
+import {
+  and,
+  desc,
+  eq,
+  exists,
+  gte,
+  ilike,
+  inArray,
+  lt,
+  lte,
+  or,
+  sql,
+  type SQL,
+} from 'drizzle-orm';
 import { createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
+import { core } from '#/core.ts';
 import { type Tx, withOrg } from '#/db/client.ts';
-import { registrationReviews } from '#/db/schema.ts';
+import { branches, registrationReviews } from '#/db/schema.ts';
 import { categories } from '#/modules/categories/schema.ts';
-import { eventCategories, events as eventRows } from '#/modules/events/schema.ts';
+import { eventBranches, eventCategories, events as eventRows } from '#/modules/events/schema.ts';
 import {
   isReady,
   ownedRegistration,
@@ -59,10 +74,10 @@ const publicAudience = eq(eventRows.visibility, 'public');
 
 export const publicEvent = and(publishedEvent, publicAudience);
 
-const customerVisibility = async (tx: Tx, customerId: string) => {
+export const memberRegistration = async (tx: Tx, customerId: string) => {
   const application = await ownedRegistration(tx, customerId);
 
-  if (!isReady(application) || application.status !== 'submitted') return publicEvent;
+  if (!isReady(application) || application.status !== 'submitted') return undefined;
 
   const [review] = await tx
     .select()
@@ -79,29 +94,73 @@ const customerVisibility = async (tx: Tx, customerId: string) => {
     review.manualStatus === 'expired' ||
     review.rejectedAt
   )
-    return publicEvent;
+    return undefined;
+
+  return application;
+};
+
+const customerVisibility = async (tx: Tx, customerId: string) => {
+  const application = await memberRegistration(tx, customerId);
+
+  if (!application) return publicEvent;
 
   return and(
     publishedEvent,
     or(
       publicAudience,
       eq(eventRows.visibility, 'all_members'),
-      and(
-        eq(eventRows.visibility, 'branch_members'),
-        inArray(eventRows.branchAssociationId, application.branchIds),
-      ),
+      privateEvent(tx, application.branchIds),
     ),
   );
 };
 
-const Filters = pageInput.extend({
+export const branchAccounts = async (orgId: string, customerId: string) => {
+  const profile = await core
+    .forOrg(orgId)
+    .customers.get({ id: customerId })
+    .catch(passCoreError('customers'));
+
+  const email = profile.primaryEmail?.trim().toLowerCase();
+
+  if (!email) return [];
+
+  return withOrg(orgId, (tx) =>
+    tx
+      .select({ id: branches.id, name: branches.name })
+      .from(branches)
+      .where(sql`lower(btrim(${branches.email})) = ${email}`)
+      .orderBy(branches.name, branches.id),
+  );
+};
+
+export const privateEvent = (tx: Tx, branchIds: string[]) =>
+  and(
+    publishedEvent,
+    eq(eventRows.visibility, 'branch_members'),
+    exists(
+      tx
+        .select({ id: eventBranches.eventId })
+        .from(eventBranches)
+        .where(
+          and(eq(eventBranches.eventId, eventRows.id), inArray(eventBranches.branchId, branchIds)),
+        ),
+    ),
+  );
+
+type Audience = (tx: Tx) => SQL | undefined | Promise<SQL | undefined>;
+
+export const Filters = pageInput.extend({
   categoryId: recordId.optional(),
   startDateFrom: DateTime,
   startDateTo: DateTime,
   searchValue,
 });
 
-const listEvents = async (input: z.infer<typeof Filters>, orgId: string, customerId?: string) => {
+export const listEvents = async (
+  input: z.infer<typeof Filters>,
+  orgId: string,
+  audience: Audience = () => publicEvent,
+) => {
   const {
     id,
     titleEn,
@@ -117,7 +176,7 @@ const listEvents = async (input: z.infer<typeof Filters>, orgId: string, custome
   const pattern = searchPattern(input.searchValue);
 
   const rows = await withOrg(orgId, async (tx) => {
-    const visible = customerId ? await customerVisibility(tx, customerId) : publicEvent;
+    const visible = await audience(tx);
     const categoryIds = publicCategoryIds(tx);
 
     return tx
@@ -165,12 +224,13 @@ export const events = read
     return { items: await publicImages(orgId, items, 'image'), nextCursor };
   });
 
-const customer = os.$context<{ customer: RegistrationCustomer }>();
+export const customer = os.$context<{ customer: RegistrationCustomer }>();
+export const CustomerEvent = Event.omit({ image: true }).extend({ hasImage: z.boolean() });
 
 export const customerEvents = customer
-  .route({ method: 'GET', path: '/events' })
+  .route({ method: 'GET', path: '/me/events' })
   .input(Filters)
-  .output(pageOutput(Event.omit({ image: true }).extend({ hasImage: z.boolean() })))
+  .output(pageOutput(CustomerEvent))
   .handler(
     async ({
       input,
@@ -178,7 +238,9 @@ export const customerEvents = customer
         customer: { orgId, customerId },
       },
     }) => {
-      const { items, nextCursor } = await listEvents(input, orgId, customerId);
+      const { items, nextCursor } = await listEvents(input, orgId, (tx) =>
+        customerVisibility(tx, customerId),
+      );
 
       return {
         items: items.map(({ image, ...event }) => ({ ...event, hasImage: Boolean(image) })),
@@ -187,8 +249,25 @@ export const customerEvents = customer
     },
   );
 
+const eventImage = (orgId: string, id: string, audience: Audience) =>
+  withOrg(orgId, async (tx) => {
+    const [event] = await tx
+      .select({ image: eventRows.image })
+      .from(eventRows)
+      .where(and(eq(eventRows.id, id), await audience(tx)))
+      .limit(1);
+
+    return event?.image;
+  });
+
+const privateEventImage = async (orgId: string, customerId: string, id: string) => {
+  const branchIds = (await branchAccounts(orgId, customerId)).map((branch) => branch.id);
+
+  return branchIds.length ? eventImage(orgId, id, (tx) => privateEvent(tx, branchIds)) : undefined;
+};
+
 export const customerEventImage = customer
-  .route({ method: 'GET', path: '/events/{id}/image' })
+  .route({ method: 'GET', path: '/me/events/{id}/image' })
   .input(z.object({ id: recordId }))
   .output(z.object({ url: z.url() }))
   .handler(
@@ -198,17 +277,9 @@ export const customerEventImage = customer
         customer: { orgId, customerId },
       },
     }) => {
-      const url = await withOrg(orgId, async (tx) => {
-        const visible = await customerVisibility(tx, customerId);
-
-        const [event] = await tx
-          .select({ image: eventRows.image })
-          .from(eventRows)
-          .where(and(eq(eventRows.id, input.id), visible))
-          .limit(1);
-
-        return event?.image;
-      });
+      const url =
+        (await eventImage(orgId, input.id, (tx) => customerVisibility(tx, customerId))) ||
+        (await privateEventImage(orgId, customerId, input.id));
 
       const image = url && (await imageUrl(orgId, url));
 

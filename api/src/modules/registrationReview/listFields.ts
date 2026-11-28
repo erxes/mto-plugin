@@ -54,7 +54,14 @@ export const registrationAnswer = (key: string) => sql<string | null>`case
     then nullif(btrim(${applications.answers} ->> ${key}), '')
 end`;
 
+const personName = sql<string | null>`case
+  when ${applications.contactType} = 'customer' then nullif(
+    concat_ws(' ', ${registrationAnswer('lastName')}, ${registrationAnswer('firstName')}), ''
+  )
+end`;
+
 export const registrationDisplayName = sql<string>`coalesce(
+  ${personName},
   ${registrationAnswer('profileBusinessNameMn')},
   nullif(${contacts.name}, ''),
   nullif(${applications.companyName}, ''),
@@ -76,8 +83,8 @@ const NAME_ANSWERS = [
   ['ownerLastName', 'ownerName'],
 ];
 
-const staffNames = sql<string | null>`(
-  select string_agg(staff ->> 'name', chr(10))
+const staffAnswers = (key: string) => sql<string | null>`(
+  select string_agg(nullif(btrim(staff ->> ${key}), ''), chr(10))
   from jsonb_array_elements(case
     when jsonb_typeof(${applications.answers} -> 'staff') = 'array'
       then ${applications.answers} -> 'staff'
@@ -96,7 +103,32 @@ export const registrationNames = sql<string>`concat_ws(chr(10),
     ),
     sql`, `,
   )},
-  ${staffNames}
+  ${staffAnswers('name')}
+)`;
+
+export const registrationEmail = sql<
+  string | null
+>`coalesce(${registrationAnswer('profileEmail')}, nullif(${contacts.email}, ''), ${registrationAnswer('email')}, ${registrationAnswer('contactEmail')})`;
+
+export const registrationPhone = sql<
+  string | null
+>`coalesce(${registrationAnswer('profilePhone')}, nullif(${contacts.phone}, ''), ${registrationAnswer('phone')}, ${registrationAnswer('phoneNumber')}, ${registrationAnswer('contactPhone')}, ${registrationAnswer('ownerPhone')})`;
+
+const EMAIL_ANSWERS = ['profileEmail', 'email', 'contactEmail'];
+
+const PHONE_ANSWERS = ['profilePhone', 'phone', 'phoneNumber', 'contactPhone', 'ownerPhone'];
+
+const answerLines = (keys: string[]) => sql.join(keys.map(registrationAnswer), sql`, `);
+
+export const registrationEmails = sql<string>`concat_ws(chr(10),
+  nullif(btrim(${contacts.email}), ''),
+  ${answerLines(EMAIL_ANSWERS)}
+)`;
+
+export const registrationPhones = sql<string>`concat_ws(chr(10),
+  nullif(btrim(${contacts.phone}), ''),
+  ${answerLines(PHONE_ANSWERS)},
+  ${staffAnswers('phone')}
 )`;
 
 export const profileBundleTitle = sql<

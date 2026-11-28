@@ -1,6 +1,7 @@
 import {
   IconCalendar,
   IconCategory,
+  IconCheck,
   IconEye,
   IconLetterCase,
   IconMapPin,
@@ -8,18 +9,24 @@ import {
   IconSitemap,
   IconTrash,
 } from '@tabler/icons-react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Badge,
+  Command,
   DropdownMenu,
+  PopoverScoped,
   RecordTable,
   RecordTableInlineCell,
   type RecordTableColumnDef,
+  toast,
   useFormat,
   useOpenRecord,
 } from 'erxes-ui';
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RecordLinkCell } from '~/components/RecordLinkCell.tsx';
 import { ContentRowMenu } from '~/components/ContentRowMenu.tsx';
+import { orpc } from '~/orpc.ts';
 import {
   canManageEvent,
   EVENT_TYPE,
@@ -41,7 +48,7 @@ const EventText = ({
   field,
 }: {
   event: Event;
-  field: 'title' | 'categories' | 'branch' | 'status' | 'visibility' | 'schedule';
+  field: 'title' | 'categories' | 'branch' | 'visibility' | 'schedule';
 }) => {
   const { t, i18n } = useTranslation('mto');
   const { dateTime } = useFormat();
@@ -53,14 +60,6 @@ const EventText = ({
       <RecordLinkCell contentType={EVENT_TYPE} id={event.id}>
         <span className="truncate">{isMn ? event.titleMn : event.titleEn}</span>
       </RecordLinkCell>
-    );
-  }
-
-  if (field === 'status') {
-    return (
-      <RecordTableInlineCell>
-        <Badge variant={STATUS_BADGE[event.status]}>{labels.status[event.status]}</Badge>
-      </RecordTableInlineCell>
     );
   }
 
@@ -94,6 +93,127 @@ const EventText = ({
   );
 };
 
+type EventStatusChange = { status?: Event['status']; isActive?: boolean };
+
+const EventStatusOptions = ({
+  event,
+  statuses,
+  onChange,
+}: {
+  event: Event;
+  statuses: Event['status'][];
+  onChange: (change: EventStatusChange) => void;
+}) => {
+  const { t } = useTranslation('mto');
+  const labels = useEventLabels();
+
+  return (
+    <Command shouldFilter={false}>
+      <Command.List>
+        {statuses.length > 0 && (
+          <>
+            <Command.Group heading={t('status', 'Status')}>
+              {statuses.map((status) => (
+                <Command.Item
+                  key={status}
+                  value={`status-${status}`}
+                  disabled={status === event.status}
+                  onSelect={() => onChange({ status })}
+                >
+                  <span>{labels.status[status]}</span>
+                  {status === event.status && (
+                    <IconCheck className="ml-auto size-4" aria-hidden="true" />
+                  )}
+                </Command.Item>
+              ))}
+            </Command.Group>
+            <Command.Separator />
+          </>
+        )}
+        <Command.Group heading={t('active', 'Active')}>
+          {[true, false].map((isActive) => (
+            <Command.Item
+              key={String(isActive)}
+              value={`active-${isActive}`}
+              disabled={isActive === event.isActive}
+              onSelect={() => onChange({ isActive })}
+            >
+              <span>{isActive ? t('active', 'Active') : t('inactive', 'Inactive')}</span>
+              {isActive === event.isActive && (
+                <IconCheck className="ml-auto size-4" aria-hidden="true" />
+              )}
+            </Command.Item>
+          ))}
+        </Command.Group>
+      </Command.List>
+    </Command>
+  );
+};
+
+const EventStatusCell = ({ event }: { event: Event }) => {
+  const { t } = useTranslation('mto');
+  const labels = useEventLabels();
+  const access = useEventAccess();
+  const queryClient = useQueryClient();
+  const badgeId = useId();
+  const [open, setOpen] = useState(false);
+
+  const update = useMutation(
+    orpc.events.update.mutationOptions({
+      onSuccess: (row) => {
+        queryClient.setQueryData(orpc.events.get.queryKey({ input: { id: row.id } }), row);
+
+        return queryClient.invalidateQueries({ queryKey: orpc.events.key() });
+      },
+      onError: (error) =>
+        toast({
+          title: t('event-change-failed', 'Could not update the event'),
+          description: error.message,
+          variant: 'destructive',
+        }),
+    }),
+  );
+
+  const badges = (
+    <>
+      <Badge id={badgeId} variant={STATUS_BADGE[event.status]}>
+        {labels.status[event.status]}
+      </Badge>
+      <Badge variant={event.isActive ? 'success' : 'secondary'}>
+        {event.isActive ? t('active', 'Active') : t('inactive', 'Inactive')}
+      </Badge>
+    </>
+  );
+
+  if (!canManageEvent(access.data, event))
+    return <RecordTableInlineCell>{badges}</RecordTableInlineCell>;
+
+  const change = (fields: EventStatusChange) => {
+    setOpen(false);
+    update.mutate({ id: event.id, ...fields });
+  };
+
+  return (
+    <PopoverScoped scope={`mto.event.status.${event.id}`} open={open} onOpenChange={setOpen}>
+      <RecordTableInlineCell.Trigger
+        aria-label={t('status', 'Status')}
+        aria-labelledby={undefined}
+        aria-describedby={badgeId}
+        disabled={update.isPending}
+      >
+        {badges}
+      </RecordTableInlineCell.Trigger>
+      <RecordTableInlineCell.Content>
+        <EventStatusOptions
+          event={event}
+          statuses={access.data?.canReview ? ['draft', 'published'] : []}
+          onChange={change}
+        />
+      </RecordTableInlineCell.Content>
+    </PopoverScoped>
+  );
+};
+
 const EventMore = ({ event }: { event: Event }) => {
   const { t } = useTranslation('mto');
   const { open } = useOpenRecord();
@@ -120,7 +240,7 @@ const EventMore = ({ event }: { event: Event }) => {
   );
 };
 
-export const useEventColumns = (): RecordTableColumnDef<Event>[] => {
+export const useEventColumns = (canManage: boolean): RecordTableColumnDef<Event>[] => {
   const { t } = useTranslation('mto');
 
   return [
@@ -130,6 +250,7 @@ export const useEventColumns = (): RecordTableColumnDef<Event>[] => {
       header: () => <RecordTable.ColumnSelector />,
       cell: ({ row }) => <EventMore event={row.original} />,
     },
+    ...(canManage ? [RecordTable.checkboxColumnOf<Event>()] : []),
     {
       id: 'title',
       size: 240,
@@ -181,11 +302,11 @@ export const useEventColumns = (): RecordTableColumnDef<Event>[] => {
     },
     {
       id: 'status',
-      size: 140,
+      size: 200,
       header: () => (
         <RecordTable.InlineHead label={t('status', 'Status')} icon={IconProgressCheck} />
       ),
-      cell: ({ row }) => <EventText event={row.original} field="status" />,
+      cell: ({ row }) => <EventStatusCell event={row.original} />,
     },
   ];
 };

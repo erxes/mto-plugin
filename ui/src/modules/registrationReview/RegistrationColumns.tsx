@@ -1,10 +1,13 @@
 import {
   IconBuilding,
+  IconBuildingStore,
   IconArchive,
   IconCalendar,
   IconCalendarDue,
   IconCoin,
+  IconMail,
   IconPackage,
+  IconPhone,
   IconProgress,
   IconTag,
   IconWorld,
@@ -66,6 +69,15 @@ const useRegistrationDetailColumns = (
 
   const dates: RecordTableColumnDef<ApplicationRow>[] = [
     {
+      id: 'createdAt',
+      accessorKey: 'createdAt',
+      size: 170,
+      header: () => (
+        <RecordTable.InlineHead icon={IconCalendar} label={t('application.columns.date', 'Date')} />
+      ),
+      cell: ({ row }) => <RegistrationDateCell value={row.original.createdAt} />,
+    },
+    {
       id: 'membershipValidUntil',
       accessorKey: 'membershipValidUntil',
       size: 160,
@@ -78,13 +90,18 @@ const useRegistrationDetailColumns = (
       cell: ({ row }) => <RegistrationValidUntilCell value={row.original.membershipValidUntil} />,
     },
     {
-      id: 'createdAt',
-      accessorKey: 'createdAt',
-      size: 170,
-      header: () => (
-        <RecordTable.InlineHead icon={IconCalendar} label={t('application.columns.date', 'Date')} />
-      ),
-      cell: ({ row }) => <RegistrationDateCell value={row.original.createdAt} />,
+      id: 'email',
+      accessorKey: 'email',
+      size: 220,
+      header: () => <RecordTable.InlineHead icon={IconMail} label={t('email', 'Email')} />,
+      cell: ({ row }) => <TextCell value={row.original.email} />,
+    },
+    {
+      id: 'phone',
+      accessorKey: 'phone',
+      size: 150,
+      header: () => <RecordTable.InlineHead icon={IconPhone} label={t('phone', 'Phone')} />,
+      cell: ({ row }) => <TextCell value={row.original.phone} />,
     },
   ];
 
@@ -138,6 +155,23 @@ const useMembershipColumn = (): RecordTableColumnDef<ApplicationRow> => {
   };
 };
 
+const useBusinessNameColumn = (): RecordTableColumnDef<ApplicationRow> => {
+  const { t } = useTranslation('mto');
+
+  return {
+    id: 'businessName',
+    accessorKey: 'businessName',
+    size: 220,
+    header: () => (
+      <RecordTable.InlineHead
+        icon={IconBuildingStore}
+        label={t('application.columns.brand-name', 'Brand name')}
+      />
+    ),
+    cell: ({ row }) => <TextCell value={row.original.businessName} />,
+  };
+};
+
 export const useRegistrationColumns = (
   canArchive: boolean,
   open: (id: string) => void,
@@ -147,6 +181,7 @@ export const useRegistrationColumns = (
   const { t } = useTranslation('mto');
   const details = useRegistrationDetailColumns(showOrganizationFields);
   const typeColumn = useMembershipColumn();
+  const brandColumn = useBusinessNameColumn();
 
   return [
     {
@@ -160,7 +195,16 @@ export const useRegistrationColumns = (
       id: 'displayName',
       accessorKey: 'displayName',
       size: 280,
-      header: () => <RecordTable.InlineHead icon={IconBuilding} label={t('name', 'Name')} />,
+      header: () => (
+        <RecordTable.InlineHead
+          icon={IconBuilding}
+          label={
+            showOrganizationFields && !showType
+              ? t('application.columns.legal-name', 'Legal entity name')
+              : t('name', 'Name')
+          }
+        />
+      ),
       cell: ({ row }) => (
         <RecordTableInlineCell>
           <RecordTableInlineCell.Anchor>
@@ -175,6 +219,7 @@ export const useRegistrationColumns = (
         </RecordTableInlineCell>
       ),
     },
+    ...(showOrganizationFields ? [brandColumn] : []),
     ...(showType ? [typeColumn] : []),
     {
       id: 'status',

@@ -1,4 +1,5 @@
 import { passCoreError } from '@erxes/plugin-sdk';
+import { textArray } from '@erxes/plugin-sdk/filter';
 import { ORPCError } from '@orpc/server';
 import { sql } from 'drizzle-orm';
 import { createSelectSchema } from 'drizzle-zod';
@@ -7,15 +8,24 @@ import { core, PERMISSIONS } from '#/core.ts';
 import type { Tx } from '#/db/client.ts';
 import { callsCore, reads, writes } from '#/orpc.ts';
 import { listRegistrationFees, RegistrationFee, RegistrationFeeChange } from './fees.ts';
+import { RegistrationForm, type RegistrationFormValue } from './forms.ts';
 import { mtoSettings } from './schema.ts';
 
-const SettingsFields = createSelectSchema(mtoSettings).pick({ instanceId: true, ceoUserIds: true });
+const SettingsFields = createSelectSchema(mtoSettings).pick({
+  instanceId: true,
+  ceoUserIds: true,
+  websitePortalId: true,
+});
 
 const Settings = SettingsFields.extend({
   registrationFees: z.array(RegistrationFee),
   canEditSettings: z.boolean(),
   canEditCeoUsers: z.boolean(),
   instanceIdReadOnly: z.boolean(),
+});
+
+const RegistrationForms = z.object({
+  registrationForms: z.record(z.string(), RegistrationForm),
 });
 
 type SettingsPatch = Partial<Omit<typeof mtoSettings.$inferInsert, 'id' | 'orgId'>>;
@@ -31,6 +41,9 @@ const save = async (tx: Tx, orgId: string, patch: SettingsPatch) => {
         ...(patch.registrationFees && {
           registrationFees: sql`${mtoSettings.registrationFees} || excluded.registration_fees`,
         }),
+        ...(patch.registrationForms && {
+          registrationForms: sql`${mtoSettings.registrationForms} || excluded.registration_forms`,
+        }),
       },
     })
     .returning();
@@ -38,6 +51,26 @@ const save = async (tx: Tx, orgId: string, patch: SettingsPatch) => {
   if (!row) throw new ORPCError('INTERNAL_SERVER_ERROR');
 
   return row;
+};
+
+const isEmptyForm = ({ fields, custom, order, groupOrder = {} }: RegistrationFormValue) =>
+  !custom.length && [fields, order, groupOrder].every((changes) => !Object.keys(changes).length);
+
+const dropEmptyForms = async (tx: Tx, forms: Record<string, RegistrationFormValue>) => {
+  const empty = Object.entries(forms)
+    .filter(([, form]) => isEmptyForm(form))
+    .map(([type]) => type);
+
+  if (!empty.length) return forms;
+
+  const [row] = await tx
+    .update(mtoSettings)
+    .set({ registrationForms: sql`${mtoSettings.registrationForms} - ${textArray(empty)}` })
+    .returning({ registrationForms: mtoSettings.registrationForms });
+
+  if (!row) throw new ORPCError('INTERNAL_SERVER_ERROR');
+
+  return row.registrationForms;
 };
 
 const get = reads(PERMISSIONS.settings.view)
@@ -51,6 +84,7 @@ const get = reads(PERMISSIONS.settings.view)
     return {
       instanceId: member.saas ? member.orgId : (saved?.instanceId ?? ''),
       ceoUserIds: saved?.ceoUserIds ?? [],
+      websitePortalId: saved?.websitePortalId ?? null,
       registrationFees: listRegistrationFees(saved?.registrationFees ?? {}),
       canEditSettings,
       canEditCeoUsers: canEditSettings && member.role === 'owner',
@@ -115,6 +149,20 @@ const saveCeoUsers = callsCore(PERMISSIONS.settings.manage)
     return { ceoUserIds };
   });
 
+const saveWebsitePortal = callsCore(PERMISSIONS.settings.manage)
+  .input(z.strictObject({ portalId: z.string().trim().min(1).max(64) }))
+  .output(SettingsFields.pick({ websitePortalId: true }))
+  .handler(async ({ input, context: { inOrg, member } }) => {
+    const { portalId } = await core
+      .forOrg(member.orgId)
+      .portals.attach({ id: input.portalId, recordId: 'website' })
+      .catch(passCoreError('portals'));
+
+    await inOrg((tx) => save(tx, member.orgId, { websitePortalId: portalId }));
+
+    return { websitePortalId: portalId };
+  });
+
 const saveRegistrationFees = writes(PERMISSIONS.settings.manage)
   .input(
     z
@@ -141,4 +189,44 @@ const saveRegistrationFees = writes(PERMISSIONS.settings.manage)
     return { registrationFees: listRegistrationFees(saved.registrationFees) };
   });
 
-export const settingsProcedures = { get, saveInstanceId, saveCeoUsers, saveRegistrationFees };
+const registrationForms = reads([PERMISSIONS.settings.view, PERMISSIONS.registrations.view])
+  .route({ method: 'GET' })
+  .input(z.object({}))
+  .output(RegistrationForms.extend({ canEditSettings: z.boolean() }))
+  .handler(async ({ context: { tx, member } }) => {
+    const [saved] = await tx
+      .select({ registrationForms: mtoSettings.registrationForms })
+      .from(mtoSettings)
+      .limit(1);
+
+    return {
+      registrationForms: saved?.registrationForms ?? {},
+      canEditSettings: member.canChange() && member.can(PERMISSIONS.settings.manage),
+    };
+  });
+
+const saveRegistrationForm = writes(PERMISSIONS.settings.manage)
+  .input(
+    z.strictObject({
+      membershipTypeId: RegistrationFee.shape.membershipTypeId,
+      registrationForm: RegistrationForm,
+    }),
+  )
+  .output(RegistrationForms)
+  .handler(async ({ input, context: { tx, member } }) => {
+    const saved = await save(tx, member.orgId, {
+      registrationForms: { [input.membershipTypeId]: input.registrationForm },
+    });
+
+    return { registrationForms: await dropEmptyForms(tx, saved.registrationForms) };
+  });
+
+export const settingsProcedures = {
+  get,
+  saveInstanceId,
+  saveCeoUsers,
+  saveWebsitePortal,
+  saveRegistrationFees,
+  registrationForms,
+  saveRegistrationForm,
+};

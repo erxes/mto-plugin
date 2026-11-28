@@ -25,6 +25,7 @@ export interface Field {
   legacyKey?: string;
   radio?: boolean;
   showWhen?: Condition & { also?: Condition };
+  hideWhen?: Condition;
 }
 
 export interface Section {
@@ -72,9 +73,13 @@ const matches = (answers: Answers, { key, value }: Condition) => {
 };
 
 export const fieldShown = (field: Field, answers: Answers) =>
-  !field.showWhen ||
-  (matches(answers, field.showWhen) &&
-    (!field.showWhen.also || matches(answers, field.showWhen.also)));
+  !(field.hideWhen && matches(answers, field.hideWhen)) &&
+  (!field.showWhen ||
+    (matches(answers, field.showWhen) &&
+      (!field.showWhen.also || matches(answers, field.showWhen.also))));
+
+export const sectionShown = (section: Section, answers: Answers) =>
+  section.repeat === true || section.fields.some((field) => fieldShown(field, answers));
 
 export const isAttachment = ({ kind }: Field) => kind === 'file' || kind === 'file_list';
 

@@ -12,6 +12,7 @@ export const PartnerCommandBar = () => {
   const remove = useMutation(
     orpc.partners.remove.mutationOptions({
       onSuccess: async () => {
+        toast({ variant: 'success', title: t('deleted', 'Deleted') });
         await queryClient.invalidateQueries({ queryKey: orpc.partners.key() });
       },
       onError: (error) =>

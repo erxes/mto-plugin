@@ -3,7 +3,13 @@ import type { z } from 'zod';
 import { Event, type EventInput } from './event-data.ts';
 
 export const enforceStatus = (canReview: boolean, status: z.infer<typeof Event>['status']) => {
-  if (status === 'rejected' || (status === 'published' && !canReview)) {
+  if (!canReview) {
+    throw new ORPCError('FORBIDDEN', {
+      message: 'Only an event reviewer can change the status',
+    });
+  }
+
+  if (status === 'rejected') {
     throw new ORPCError('FORBIDDEN', {
       message: 'Use the event review actions to publish or reject this event',
     });
@@ -26,7 +32,7 @@ export const statusAfterEdit = (
 
   if (canReview || (current.status !== 'published' && current.status !== 'rejected'))
     return current.status;
-  const { isActive, status, categoryIds, ...content } = fields;
+  const { isActive, status, categoryIds, branchIds, ...content } = fields;
 
   const changed =
     Object.entries(content).some(([field, value]) => {
@@ -37,7 +43,12 @@ export const statusAfterEdit = (
 
       return value !== undefined && value !== previous;
     }) ||
-    (categoryIds !== undefined && !sameCategories(current.categoryIds, categoryIds));
+    (categoryIds !== undefined && !sameCategories(current.categoryIds, categoryIds)) ||
+    (branchIds !== undefined &&
+      !sameCategories(
+        current.privateBranches.map((branch) => branch.id),
+        branchIds,
+      ));
 
   return changed ? 'pending' : current.status;
 };

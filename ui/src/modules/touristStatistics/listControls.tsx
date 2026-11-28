@@ -1,17 +1,16 @@
 import { IconChartBar, IconEdit, IconSitemap, IconTrash, type Icon } from '@tabler/icons-react';
 import {
+  AppBreadcrumb,
   DropdownMenu,
-  ListFilter,
   PageContainer,
   type RecordTableColumnDef,
   type TListFilterField,
   useOpenRecord,
-  ViewBar,
 } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
-import { AppBreadcrumb } from '~/components/AppBreadcrumb.tsx';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
 import { ContentRowMenu } from '~/components/ContentRowMenu.tsx';
+import { ListFilterBar } from '~/components/ListFilterBar.tsx';
 import { ListTable } from '~/components/ListTable.tsx';
 import { RecordDeleteBar } from '~/components/RecordDeleteBar.tsx';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
@@ -82,7 +81,6 @@ interface TouristListProps<T extends { id: string }> {
   path: string;
   icon: Icon;
   add: string;
-  all: string;
   empty: string;
   fields: TListFilterField[];
   columns: RecordTableColumnDef<T>[];
@@ -101,7 +99,6 @@ export const TouristList = <T extends { id: string }>({
   path,
   icon,
   add,
-  all,
   empty,
   fields,
   columns,
@@ -123,14 +120,7 @@ export const TouristList = <T extends { id: string }>({
         items={[statistic, { label, to: path, icon }]}
         add={canManage ? { label: add, onClick: () => openNew(recordType) } : undefined}
       />
-      <ViewBar recordType={recordType} allLabel={all}>
-        <ListFilter
-          id={recordType}
-          recordType={recordType}
-          fields={fields}
-          totalCount={totalCount}
-        />
-      </ViewBar>
+      <ListFilterBar id={recordType} fields={fields} totalCount={totalCount} />
       <ListTable
         id={recordType}
         columns={canManage ? columns : columns.filter(({ id }) => id !== 'checkbox')}

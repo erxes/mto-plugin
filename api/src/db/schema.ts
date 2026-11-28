@@ -93,6 +93,10 @@ export const websiteRegistrations = table(
       .notNull()
       .default(sql`'{}'::text[]`),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
     archivedAt: timestamp({ withTimezone: true }),
     archivedContactId: text(),
   },
@@ -119,7 +123,12 @@ export { registrationReviews } from '#/modules/registrationReview/schema.ts';
 
 export { registrationStaffUploads } from '#/modules/registrationReview/uploadSchema.ts';
 
-export { eventCategories, events } from '#/modules/events/schema.ts';
+export {
+  eventBranches,
+  eventCategories,
+  eventCollaborations,
+  events,
+} from '#/modules/events/schema.ts';
 
 export { jobOffers } from '#/modules/jobOffers/schema.ts';
 
