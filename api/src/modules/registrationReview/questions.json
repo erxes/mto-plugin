@@ -319,34 +319,6 @@
         "group": "organization.2"
       },
       {
-        "key": "summerCapacity",
-        "label": "Зун",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "autumnCapacity",
-        "label": "Намар",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "springCapacity",
-        "label": "Хавар",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "winterCapacity",
-        "label": "Өвөл",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
         "key": "taxPayerCode",
         "label": "Татвар төлөгчийн код ",
         "type": "text",
@@ -510,34 +482,6 @@
     ],
     "fields": [
       {
-        "key": "summerCapacity",
-        "label": "Зун",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "autumnCapacity",
-        "label": "Намар",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "springCapacity",
-        "label": "Хавар",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "winterCapacity",
-        "label": "Өвөл",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
         "key": "taxPayerCode",
         "label": "Татвар төлөгчийн код",
         "type": "text",
@@ -683,35 +627,6 @@
       }
     ],
     "fields": [
-      {
-        "key": "aimagAssociationMember",
-        "label": "Аймгийн аялал жуулчлалын холбоонд бүртгэлтэй эсэх",
-        "type": "select",
-        "options": [
-          {
-            "value": "Тийм",
-            "label": "Тийм"
-          },
-          {
-            "value": "Үгүй",
-            "label": "Үгүй"
-          }
-        ],
-        "required": true,
-        "group": "organization.4"
-      },
-      {
-        "key": "aimagTourismAssociation",
-        "label": "Аймгийн аялал жуулчлалын холбоог бичнэ үү ",
-        "type": "text",
-        "required": true,
-        "group": "organization.4",
-        "hiddenWhen": {
-          "field": "aimagAssociationMember",
-          "operator": "eq",
-          "value": "Үгүй"
-        }
-      },
       {
         "key": "tourismYears",
         "label": "Та аялал жуулчлалын үйл ажиллагаа эрхлээд хэдэн жил болж байна вэ?",
@@ -1483,77 +1398,6 @@
         "type": "longText",
         "required": true,
         "group": "contact.1"
-      },
-      {
-        "key": "openMonths",
-        "label": "Сар",
-        "type": "multiSelect",
-        "options": [
-          {
-            "value": "1",
-            "label": "1 сар"
-          },
-          {
-            "value": "2",
-            "label": "2 сар"
-          },
-          {
-            "value": "3",
-            "label": "3 сар"
-          },
-          {
-            "value": "4",
-            "label": "4 сар"
-          },
-          {
-            "value": "5",
-            "label": "5 сар"
-          },
-          {
-            "value": "6",
-            "label": "6 сар"
-          },
-          {
-            "value": "7",
-            "label": "7 сар"
-          },
-          {
-            "value": "8",
-            "label": "8 сар"
-          },
-          {
-            "value": "9",
-            "label": "9 сар"
-          },
-          {
-            "value": "10",
-            "label": "10 сар"
-          },
-          {
-            "value": "11",
-            "label": "11 сар"
-          },
-          {
-            "value": "12",
-            "label": "12 сар"
-          }
-        ],
-        "required": true,
-        "group": "activity.2"
-      },
-      {
-        "key": "capacity",
-        "label": "Хүчин чадал (өрөө, орны тоо)",
-        "type": "text",
-        "required": true,
-        "group": "activity.3"
-      },
-      {
-        "key": "extraServices",
-        "label": "Нэмэлт үйлчилгээ",
-        "type": "longText",
-        "required": true,
-        "group": "activity.3"
       },
       {
         "key": "docRegistration",

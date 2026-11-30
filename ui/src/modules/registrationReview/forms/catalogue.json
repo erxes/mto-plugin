@@ -1255,6 +1255,36 @@
           ]
         },
         {
+          "key": "khuchinChadal",
+          "title": "Хүчин чадал",
+          "fields": [
+            {
+              "key": "summerCapacity",
+              "kind": "text",
+              "label": "Зун",
+              "required": true
+            },
+            {
+              "key": "autumnCapacity",
+              "kind": "text",
+              "label": "Намар",
+              "required": true
+            },
+            {
+              "key": "springCapacity",
+              "kind": "text",
+              "label": "Хавар",
+              "required": true
+            },
+            {
+              "key": "winterCapacity",
+              "kind": "text",
+              "label": "Өвөл",
+              "required": true
+            }
+          ]
+        },
+        {
           "key": "membership",
           "title": "Гишүүнчлэл",
           "fields": [
@@ -1896,6 +1926,36 @@
           ]
         },
         {
+          "key": "khuchinChadal",
+          "title": "Хүчин чадал",
+          "fields": [
+            {
+              "key": "summerCapacity",
+              "kind": "text",
+              "label": "Зун",
+              "required": true
+            },
+            {
+              "key": "autumnCapacity",
+              "kind": "text",
+              "label": "Намар",
+              "required": true
+            },
+            {
+              "key": "springCapacity",
+              "kind": "text",
+              "label": "Хавар",
+              "required": true
+            },
+            {
+              "key": "winterCapacity",
+              "kind": "text",
+              "label": "Өвөл",
+              "required": true
+            }
+          ]
+        },
+        {
           "key": "ajmkhDGishuuneerElsekhTukhaiKhuselt",
           "title": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
           "fields": [
@@ -2384,6 +2444,16 @@
               }
             },
             {
+              "key": "aimagTourismAssociation",
+              "kind": "text",
+              "label": "Аймгийн аялал жуулчлалын холбоог бичнэ үү ",
+              "required": true,
+              "hideWhen": {
+                "key": "aimagAssociationMember",
+                "value": "Үгүй"
+              }
+            },
+            {
               "key": "establishedDate",
               "kind": "date",
               "label": "Үүсгэн байгуулагдсан огноо",
@@ -2392,6 +2462,23 @@
                 "key": "applicantType",
                 "value": "Хувь хүн"
               }
+            },
+            {
+              "key": "aimagAssociationMember",
+              "kind": "checkbox_group",
+              "label": "Аймгийн аялал жуулчлалын холбоонд бүртгэлтэй эсэх",
+              "required": true,
+              "options": [
+                {
+                  "value": "Тийм",
+                  "label": "Тийм"
+                },
+                {
+                  "value": "Үгүй",
+                  "label": "Үгүй"
+                }
+              ],
+              "radio": true
             }
           ]
         },
@@ -4602,6 +4689,18 @@
               "required": true
             },
             {
+              "key": "capacity",
+              "kind": "text",
+              "label": "Хүчин чадал (өрөө, орны тоо)",
+              "required": true
+            },
+            {
+              "key": "extraServices",
+              "kind": "textarea",
+              "label": "Нэмэлт үйлчилгээ",
+              "required": true
+            },
+            {
               "key": "contactChannels",
               "kind": "text",
               "label": "Захиалга/мэдээллийн холбоос",
@@ -4654,6 +4753,68 @@
                 {
                   "value": "food_production",
                   "label": "Хоол үйлдвэрлэл"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "monthsOpen",
+          "title": "Ажилладаг сарууд",
+          "fields": [
+            {
+              "key": "openMonths",
+              "kind": "multiselect",
+              "label": "Сар",
+              "required": true,
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1 сар"
+                },
+                {
+                  "value": "2",
+                  "label": "2 сар"
+                },
+                {
+                  "value": "3",
+                  "label": "3 сар"
+                },
+                {
+                  "value": "4",
+                  "label": "4 сар"
+                },
+                {
+                  "value": "5",
+                  "label": "5 сар"
+                },
+                {
+                  "value": "6",
+                  "label": "6 сар"
+                },
+                {
+                  "value": "7",
+                  "label": "7 сар"
+                },
+                {
+                  "value": "8",
+                  "label": "8 сар"
+                },
+                {
+                  "value": "9",
+                  "label": "9 сар"
+                },
+                {
+                  "value": "10",
+                  "label": "10 сар"
+                },
+                {
+                  "value": "11",
+                  "label": "11 сар"
+                },
+                {
+                  "value": "12",
+                  "label": "12 сар"
                 }
               ]
             }

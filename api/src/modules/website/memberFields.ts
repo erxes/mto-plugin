@@ -1,10 +1,6 @@
 import { sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
-import { core } from '#/core.ts';
 import { REGISTRATION_MEMBERSHIP_TYPE_IDS, websiteRegistrations } from '#/db/schema.ts';
-import type { FieldValues } from '#/db/table.ts';
-import { registrationFieldsType } from '#/fields.ts';
-import { logger } from '#/logger.ts';
 
 export const MemberType = z.enum(REGISTRATION_MEMBERSHIP_TYPE_IDS.company);
 
@@ -135,29 +131,4 @@ export const publicAnswers = (
   }
 
   return picked;
-};
-
-export const fieldAnswers = async (
-  orgId: string,
-  membershipTypeId: z.infer<typeof MemberType>,
-  customFields: FieldValues,
-) => {
-  const fields = await core
-    .forOrg(orgId)
-    .dataFields.list({ recordType: registrationFieldsType(membershipTypeId) })
-    .then(({ data }) => data)
-    .catch((error: unknown) => {
-      logger.warn(
-        { err: error, orgId, membershipTypeId },
-        'member answers unavailable from Data model',
-      );
-
-      return [];
-    });
-
-  return Object.fromEntries(
-    fields.flatMap((field) =>
-      field.id in customFields ? [[field.key, customFields[field.id]] as const] : [],
-    ),
-  );
 };

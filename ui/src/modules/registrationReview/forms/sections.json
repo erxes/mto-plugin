@@ -164,6 +164,16 @@
         ]
       },
       {
+        "key": "activity",
+        "title": "Үйл ажиллагаа",
+        "groups": [
+          {
+            "title": "Хүчин чадал",
+            "keys": ["summerCapacity", "autumnCapacity", "springCapacity", "winterCapacity"]
+          }
+        ]
+      },
+      {
         "key": "staff",
         "title": "Ажилчид",
         "groups": [
@@ -264,6 +274,16 @@
         ]
       },
       {
+        "key": "activity",
+        "title": "Үйл ажиллагаа",
+        "groups": [
+          {
+            "title": "Хүчин чадал",
+            "keys": ["summerCapacity", "autumnCapacity", "springCapacity", "winterCapacity"]
+          }
+        ]
+      },
+      {
         "key": "staff",
         "title": "Ажилчид",
         "groups": [
@@ -324,6 +344,10 @@
           {
             "title": "ТББ, хоршооны бүртгэл",
             "keys": ["establishedDate", "certificateCopy"]
+          },
+          {
+            "title": "Аймгийн аялал жуулчлалын холбоо",
+            "keys": ["aimagAssociationMember", "aimagTourismAssociation"]
           },
           {
             "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
@@ -664,6 +688,14 @@
           {
             "title": "Байгууллагын төрөл",
             "keys": ["orgCategories"]
+          },
+          {
+            "title": "Ажилладаг сарууд",
+            "keys": ["openMonths"]
+          },
+          {
+            "title": "Хүчин чадал, үйлчилгээ",
+            "keys": ["capacity", "extraServices"]
           }
         ]
       },
@@ -872,6 +904,7 @@
             "uilAjillagaaErkhlekhKhayag": "Business address",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Organization website (per Law on Tourism, article 7.2.7)",
             "staff": "Employee information (used only for tourism sector statistics)",
+            "khuchinChadal": "Capacity",
             "membership": "Membership",
             "kholbooBarinMedeelelOgokhAjiltan12KhunOruuljBolokh": "Contact person",
             "gishuuniiTatvarTolsonBarimt": "Membership fee payment receipt",
@@ -919,6 +952,10 @@
             "taxNumber": "Taxpayer number",
             "years": "Years in the tourism sector",
             "phone": "Phone number",
+            "summerCapacity": "Summer",
+            "autumnCapacity": "Autumn",
+            "springCapacity": "Spring",
+            "winterCapacity": "Winter",
             "membershipRequest": "Request to join the Tourism Professional Association as a member",
             "contactIsDirector": "The contact person is the director (use the director's details)",
             "contactPhone": "Phone number",
@@ -965,6 +1002,7 @@
             "foreignInvestment": "Investment",
             "ownerLastName": "Director",
             "contactIsDirector": "Contact person",
+            "summerCapacity": "Capacity",
             "staff": "Employees",
             "membershipRequest": "Membership request",
             "feePaidDate": "Membership fee",
@@ -983,6 +1021,7 @@
             "uilAjillagaaErkhlekhKhayag": "Business address",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Organization website (per Law on Tourism, article 7.2.7)",
             "staff": "Employee information (used only for tourism sector statistics)",
+            "khuchinChadal": "Capacity",
             "ajmkhDGishuuneerElsekhTukhaiKhuselt": "Request to join the Tourism Professional Association as a member",
             "kholbooBarinMedeelelOgokhAjiltan": "Contact person",
             "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag": "Email for receiving Tourism Professional Association information",
@@ -1028,6 +1067,10 @@
             "name": "Full name",
             "professionalLicensePhoto": "Professional ID card photos of drivers, cooks and guides",
             "professionalLicenseNumber": "Must include professional ID card number",
+            "summerCapacity": "Summer",
+            "autumnCapacity": "Autumn",
+            "springCapacity": "Spring",
+            "winterCapacity": "Winter",
             "membershipRequest": "Request to join the Tourism Professional Association as a member",
             "contactIsDirector": "The contact person is the director (use the director's details)",
             "contactPhone": "Phone number",
@@ -1073,6 +1116,7 @@
             "foreignInvestment": "Investment",
             "ownerLastName": "Director",
             "contactIsDirector": "Contact person",
+            "summerCapacity": "Capacity",
             "staff": "Employees",
             "membershipRequest": "Membership request",
             "feePaidDate": "Membership fee",
@@ -1109,6 +1153,7 @@
             "citizenIdCopy": "Copy of national ID card (front and back)",
             "activityCategory": "Products and services per Law on Tourism, article 11",
             "certificateCopy": "For NGOs, cooperatives or legal entities, copy of certificate (front and back)",
+            "aimagTourismAssociation": "Please specify the provincial tourism association",
             "establishedDate": "Date of establishment",
             "foreignInvestment": "Has foreign investment",
             "country": "Country",
@@ -1133,7 +1178,8 @@
             "branchAssociationDeclineReason": "Reason for not joining a branch association",
             "branchAssociationDeclineOther": "Other reason",
             "communityServices": "Which community-based tourism services do you provide?",
-            "communityServicesOther": "Other services"
+            "communityServicesOther": "Other services",
+            "aimagAssociationMember": "Registered with a provincial tourism association"
           },
           "options": {
             "applicantType": ["Individual", "Non-governmental organization"],
@@ -1165,7 +1211,8 @@
               "Hiking tour",
               "Handicrafts and souvenirs",
               "Other"
-            ]
+            ],
+            "aimagAssociationMember": ["Yes", "No"]
           },
           "tabs": {
             "organization": "Organization",
@@ -1178,6 +1225,7 @@
             "applicantType": "Applicant type",
             "lastName": "Responsible citizen",
             "establishedDate": "NGO and cooperative registration",
+            "aimagAssociationMember": "Provincial tourism association",
             "certificateCity": "Address on the state registration certificate",
             "city": "Business address",
             "foreignInvestment": "Investment",
@@ -1546,6 +1594,7 @@
             "activityAddress": "Business address",
             "orgBase": "Organization basic information",
             "orgCategories": "Organization type",
+            "monthsOpen": "Operating months",
             "ethics": "Tourism code of ethics",
             "documents": "Documents to upload",
             "contact": "Contact information",
@@ -1565,8 +1614,11 @@
             "hasForeignInvestment": "Has foreign investment",
             "country": "Country",
             "businessNameEn": "Trade name used for business operations",
+            "capacity": "Capacity (number of rooms and beds)",
+            "extraServices": "Additional services",
             "contactChannels": "Booking / information link",
             "orgCategories": "Type",
+            "openMonths": "Month",
             "ethicsAcknowledged": "I have read the code of ethics",
             "docMembershipRequest": "Request to join the Tourism Professional Association as a member",
             "docMembershipFee": "Membership fee payment receipt",
@@ -1588,6 +1640,20 @@
               "Guest house",
               "Transportation",
               "Food production"
+            ],
+            "openMonths": [
+              "January",
+              "February",
+              "March",
+              "April",
+              "May",
+              "June",
+              "July",
+              "August",
+              "September",
+              "October",
+              "November",
+              "December"
             ],
             "branchAssociationJoin": ["Will join", "Will not join"],
             "branchAssociationDeclineReason": [
@@ -1611,6 +1677,8 @@
             "city": "Business address",
             "contactPhone": "Contact",
             "orgCategories": "Organization type",
+            "openMonths": "Operating months",
+            "capacity": "Capacity and services",
             "docMembershipRequest": "Join as a member",
             "ethicsAcknowledged": "Confirmation",
             "profile": "Information publicly displayed on the Tourism Professional Association website"
@@ -1845,6 +1913,7 @@
             "uilAjillagaaErkhlekhKhayag": "Үйл ажиллагаа эрхлэх хаяг",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Байгууллагын цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
             "staff": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
+            "khuchinChadal": "Хүчин чадал",
             "membership": "Гишүүнчлэл",
             "kholbooBarinMedeelelOgokhAjiltan12KhunOruuljBolokh": "Холбоо барин мэдээлэл өгөх ажилтан",
             "gishuuniiTatvarTolsonBarimt": "Гишүүний татвар төлсөн баримт",
@@ -1892,6 +1961,10 @@
             "taxNumber": "Татвар төлөгчийн дугаар",
             "years": "АЖ салбарт ажилласан жил",
             "phone": "Утасны дугаар",
+            "summerCapacity": "Зун",
+            "autumnCapacity": "Намар",
+            "springCapacity": "Хавар",
+            "winterCapacity": "Өвөл",
             "membershipRequest": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
             "contactIsDirector": "Холбоо барих ажилтан нь захирал өөрөө (захирлын мэдээллийг ашиглана)",
             "contactPhone": "Утасны дугаар",
@@ -1938,6 +2011,7 @@
             "foreignInvestment": "Хөрөнгө оруулалт",
             "ownerLastName": "Захирал",
             "contactIsDirector": "Холбоо барих ажилтан",
+            "summerCapacity": "Хүчин чадал",
             "staff": "Ажилчид",
             "membershipRequest": "Гишүүнээр элсэх хүсэлт",
             "feePaidDate": "Гишүүний хураамж",
@@ -1956,6 +2030,7 @@
             "uilAjillagaaErkhlekhKhayag": "Үйл ажиллагаа эрхлэх хаяг",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Байгууллагын цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
             "staff": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
+            "khuchinChadal": "Хүчин чадал",
             "ajmkhDGishuuneerElsekhTukhaiKhuselt": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
             "kholbooBarinMedeelelOgokhAjiltan": "Холбоо барин мэдээлэл өгөх ажилтан",
             "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
@@ -2001,6 +2076,10 @@
             "name": "Овог, нэр",
             "professionalLicensePhoto": "Жолооч, тогооч, хөтөч нарын мэргэжлийн үнэмлэхний зураг",
             "professionalLicenseNumber": "Мэргэжлийн үнэмлэхний дугаар ордог байх",
+            "summerCapacity": "Зун",
+            "autumnCapacity": "Намар",
+            "springCapacity": "Хавар",
+            "winterCapacity": "Өвөл",
             "membershipRequest": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
             "contactIsDirector": "Холбоо барих ажилтан нь захирал өөрөө (захирлын мэдээллийг ашиглана)",
             "contactPhone": "Утасны дугаар",
@@ -2046,6 +2125,7 @@
             "foreignInvestment": "Хөрөнгө оруулалт",
             "ownerLastName": "Захирал",
             "contactIsDirector": "Холбоо барих ажилтан",
+            "summerCapacity": "Хүчин чадал",
             "staff": "Ажилчид",
             "membershipRequest": "Гишүүнээр элсэх хүсэлт",
             "feePaidDate": "Гишүүний хураамж",
@@ -2082,6 +2162,7 @@
             "citizenIdCopy": "Иргэний үнэмлэхний хуулбар (ар, өвөргүй)",
             "activityCategory": "Аялал жуулчлалын тухай хуулийн 11-д заасан бүтээгдэхүүн үйлчилгээ",
             "certificateCopy": "ТББ, Хоршоо буюу хуулийн этгээд бол гэрчилгээний хуулбар (ар, өвөргүй)",
+            "aimagTourismAssociation": "Аймгийн аялал жуулчлалын холбоог бичнэ үү",
             "establishedDate": "Үүсгэн байгуулагдсан огноо",
             "foreignInvestment": "Гадны хөрөнгө оруулалттай эсэх",
             "country": "Улс",
@@ -2106,7 +2187,8 @@
             "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
             "branchAssociationDeclineOther": "Бусад шалтгаан",
             "communityServices": "Та нутгийн иргэдэд түшиглэсэн аялал жуулчлалын ямар үйлчилгээ эрхэлдэг вэ?",
-            "communityServicesOther": "Бусад үйлчилгээ"
+            "communityServicesOther": "Бусад үйлчилгээ",
+            "aimagAssociationMember": "Аймгийн аялал жуулчлалын холбоонд бүртгэлтэй эсэх"
           },
           "options": {
             "applicantType": ["Хувь хүн", "Төрийн бус байгууллага"],
@@ -2138,7 +2220,8 @@
               "Явган аялал",
               "Гар урлал, бэлэг дурсгалын бүтээгдэхүүн",
               "Бусад"
-            ]
+            ],
+            "aimagAssociationMember": ["Тийм", "Үгүй"]
           },
           "tabs": {
             "organization": "Байгууллага",
@@ -2151,6 +2234,7 @@
             "applicantType": "Бүртгүүлэх хэлбэр",
             "lastName": "Хариуцсан иргэн",
             "establishedDate": "ТББ, хоршооны бүртгэл",
+            "aimagAssociationMember": "Аймгийн аялал жуулчлалын холбоо",
             "certificateCity": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
             "city": "Үйл ажиллагаа эрхлэх хаяг",
             "foreignInvestment": "Хөрөнгө оруулалт",
@@ -2519,6 +2603,7 @@
             "activityAddress": "Үйл ажиллагаа эрхлэх хаяг",
             "orgBase": "Байгууллагын үндсэн мэдээлэл",
             "orgCategories": "Байгууллагын төрөл",
+            "monthsOpen": "Ажилладаг сарууд",
             "ethics": "Аялал жуулчлалын ёс зүйн дүрэм",
             "documents": "Байршуулах баримт бичгүүд",
             "contact": "Холбоо барих мэдээлэл",
@@ -2538,8 +2623,11 @@
             "hasForeignInvestment": "Гадны хөрөнгө оруулалттай эсэх",
             "country": "Улс",
             "businessNameEn": "Бизнесийн үйл ажиллагаа эрхэлдэг нэр",
+            "capacity": "Хүчин чадал (өрөө, орны тоо)",
+            "extraServices": "Нэмэлт үйлчилгээ",
             "contactChannels": "Захиалга/мэдээллийн холбоос",
             "orgCategories": "Төрөл",
+            "openMonths": "Сар",
             "ethicsAcknowledged": "Ёс зүйн дүрэмтэй танилцсан",
             "docMembershipRequest": "АЖМХ-д гишүүнээр элсэх хүсэлт",
             "docMembershipFee": "Гишүүний татвар төлсөн баримт",
@@ -2561,6 +2649,20 @@
               "Гэст хаус (Guest House)",
               "Тээвэр",
               "Хоол үйлдвэрлэл"
+            ],
+            "openMonths": [
+              "1 сар",
+              "2 сар",
+              "3 сар",
+              "4 сар",
+              "5 сар",
+              "6 сар",
+              "7 сар",
+              "8 сар",
+              "9 сар",
+              "10 сар",
+              "11 сар",
+              "12 сар"
             ],
             "branchAssociationJoin": ["Орно", "Орохгүй"],
             "branchAssociationDeclineReason": [
@@ -2584,6 +2686,8 @@
             "city": "Үйл ажиллагаа эрхлэх хаяг",
             "contactPhone": "Холбоо барих",
             "orgCategories": "Байгууллагын төрөл",
+            "openMonths": "Ажилладаг сарууд",
+            "capacity": "Хүчин чадал, үйлчилгээ",
             "docMembershipRequest": "Гишүүнээр элсэх",
             "ethicsAcknowledged": "Баталгаажуулалт",
             "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл"
