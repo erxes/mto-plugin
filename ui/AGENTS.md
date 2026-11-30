@@ -45,11 +45,9 @@ and renders `./mto` (the `Mto` export) under `/mto/*`.
   under them, for a picker of the plugin's own records.
 - Pages look and behave like core's: follow the `ui-patterns` skill.
 - `/mto/settings` contains instance ID, executive director selection and
-  registration fees. `/mto/settings/forms/:type` (`src/modules/settings/forms`) lists a
-  registration form's questions by tab and group, as core's Properties: staff rename,
-  require, hide and add questions, drag a tab's groups by their handles and order a
-  group's questions in its Layout sheet. The staff editor applies the saved changes in
-  `registrationSections`; General, the public profile and repeat rows stay fixed.
+  registration fees. Questions added to membership applications are core's Data model
+  fields: the application record type's `dataFields` (`src/modules/registrationReview/record.tsx`)
+  shows them in core's Fields tab, in groups limited by membership type.
   Organization registrations are available on the typed
   Companies lists, and individual registrations on the typed Customers lists.
   Staff with registration access can open a linked application from a contact

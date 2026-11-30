@@ -1,10 +1,12 @@
 import { isDeepStrictEqual } from 'node:util';
 import { ORPCError } from '@orpc/server';
 import { eq } from 'drizzle-orm';
+import { z } from 'zod';
 import { recordActivity } from '#/activity.ts';
 import { withOrg } from '#/db/client.ts';
 import { contacts, registrationReviews, websiteRegistrations } from '#/db/schema.ts';
 import { assertBranchEligibility } from '#/modules/branches/branches.ts';
+import { checkProperties } from '#/modules/registrationReview/properties.ts';
 import { resetDecisions } from '#/modules/registrationReview/staffStatus.ts';
 import { isContact } from '#/modules/sync/copies.ts';
 import type { SubmitRegistration } from './contracts.ts';
@@ -16,14 +18,53 @@ import {
   type RegistrationCustomer,
 } from './registrations.ts';
 
+const FileList = z.array(z.object({ id: z.string() }));
+
 const noRegistration = () =>
   new ORPCError('NOT_FOUND', { message: 'Start a registration before submitting' });
 
-export const submitRegistration = (
+const checkedFields = async (
   { orgId, customerId }: RegistrationCustomer,
   input: SubmitRegistration,
-) =>
-  withOrg(orgId, async (tx) => {
+) => {
+  if (!input.customFields) return undefined;
+
+  const current = await withOrg(orgId, (tx) => ownedRegistration(tx, customerId));
+
+  if (!isReady(current)) throw noRegistration();
+
+  const values = await checkProperties(orgId, {
+    membershipTypeId: current.membershipTypeId,
+    current: current.customFields,
+    patch: input.customFields,
+    create: true,
+  });
+
+  const owned = new Set(current.fileIds);
+
+  const files = Object.values(values).flatMap((value) => {
+    const parsed = FileList.safeParse(value);
+
+    return parsed.success ? parsed.data.map(({ id }) => id) : [];
+  });
+
+  if (files.some((id) => !owned.has(id))) {
+    throw new ORPCError('BAD_REQUEST', {
+      message: 'One of the files belongs to another registration',
+    });
+  }
+
+  return values;
+};
+
+export const submitRegistration = async (
+  customer: RegistrationCustomer,
+  input: SubmitRegistration,
+) => {
+  const { orgId, customerId } = customer;
+  const customFields = await checkedFields(customer, input);
+
+  return withOrg(orgId, async (tx) => {
     const current = await ownedRegistration(tx, customerId);
 
     if (!isReady(current)) throw noRegistration();
@@ -51,6 +92,7 @@ export const submitRegistration = (
     if (row.status === 'submitted' && !resubmit) {
       if (
         !isDeepStrictEqual(row.answers, input.answers) ||
+        !isDeepStrictEqual(row.customFields, customFields ?? row.customFields) ||
         !isDeepStrictEqual(row.branchIds, branchIds)
       ) {
         throw new ORPCError('CONFLICT', { message: 'This registration was already submitted' });
@@ -72,7 +114,7 @@ export const submitRegistration = (
 
     const [registration] = await tx
       .update(websiteRegistrations)
-      .set({ status: 'submitted', answers: input.answers, branchIds })
+      .set({ status: 'submitted', answers: input.answers, customFields, branchIds })
       .where(eq(websiteRegistrations.id, row.id))
       .returning();
 
@@ -107,3 +149,4 @@ export const submitRegistration = (
 
     return { registration };
   });
+};

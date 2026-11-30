@@ -53,6 +53,12 @@ await run(
    EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL; END $$`,
 );
 
+await run(
+  adminUrl,
+  `DO $$ BEGIN CREATE ROLE erxes_core_reader NOLOGIN NOBYPASSRLS;
+   EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL; END $$`,
+);
+
 await run(adminUrl, `CREATE DATABASE ${database} OWNER ${ROLE}`);
 
 await run(urlOf(database), CORE_FUNCTIONS);

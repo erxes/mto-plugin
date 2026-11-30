@@ -1,9 +1,8 @@
-import { IconArrowLeft, IconForms, IconLock, IconSettings } from '@tabler/icons-react';
+import { IconArrowLeft, IconLock, IconSettings } from '@tabler/icons-react';
 import {
   AppLayout,
   AppLayoutFooterLink,
   addPluginStyles,
-  cn,
   Empty,
   NavigationMenuLinkItem,
   RecordPage,
@@ -13,7 +12,6 @@ import {
 import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Link,
   matchRoutes,
   Navigate,
   Outlet,
@@ -31,7 +29,6 @@ import {
 } from '@/registrationReview/queueLinks.ts';
 import { RegistrationEditor } from '@/registrationReview/RegistrationEditor.tsx';
 import { APPLICATION_TYPE } from '@/registrationReview/types.ts';
-import { FORMS_PATH, SETTINGS_PATH } from '@/settings/forms/constants.ts';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { contentRoutes } from '~/layout/contentRoutes.tsx';
 import { MtoSidebar } from '~/layout/Sidebar.tsx';
@@ -60,10 +57,6 @@ const REGISTRATION_ROUTES = (
 
 const MtoSettingsPage = lazy(async () => ({
   default: (await import('@/settings/MtoSettingsPage.tsx')).MtoSettingsPage,
-}));
-
-const FormsSettingsRoutes = lazy(async () => ({
-  default: (await import('@/settings/forms/FormsSettingsRoutes.tsx')).FormsSettingsRoutes,
 }));
 
 const reviewPages = () => import('@/registrationReview/RegistrationReviewPage.tsx');
@@ -169,31 +162,15 @@ const MtoIndex = () => {
 /** The page module web renders under `/mto/*` (loaded as `mto_ui/mto`). */
 const SettingsNavigation = () => {
   const { t } = useTranslation('mto');
-  const { pathname } = useLocation();
-  const general = pathname.replace(/\/$/, '') === SETTINGS_PATH;
 
   return (
     <Sidebar.Group>
       <Sidebar.GroupContent>
         <Sidebar.Menu>
-          <Sidebar.MenuItem>
-            <Sidebar.MenuButton
-              isActive={general}
-              aria-current={general ? 'page' : undefined}
-              render={<Link to={SETTINGS_PATH} />}
-            >
-              <IconSettings
-                className={cn('text-accent-foreground', general && 'text-primary-text')}
-              />
-              <span className="min-w-0 flex-1 truncate capitalize">
-                {t('settings.general', 'General')}
-              </span>
-            </Sidebar.MenuButton>
-          </Sidebar.MenuItem>
           <NavigationMenuLinkItem
-            to={FORMS_PATH}
-            name={t('settings.forms.title', 'Registration forms')}
-            icon={IconForms}
+            to="/mto/settings"
+            name={t('settings.general', 'General')}
+            icon={IconSettings}
           />
         </Sidebar.Menu>
       </Sidebar.GroupContent>
@@ -206,7 +183,6 @@ const MtoRoutes = () => (
     <Route index element={<MtoIndex />} />
     <Route element={<MtoRouteGuard permission="settings.view" />}>
       <Route path="settings" element={<MtoSettingsPage />} />
-      <Route path="settings/forms/*" element={<FormsSettingsRoutes />} />
     </Route>
     <Route element={<MtoRouteGuard permission="registration.view" />}>
       {REGISTRATION_REVIEW_ROUTES.map(({ path, element }) => (

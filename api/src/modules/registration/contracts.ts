@@ -2,6 +2,7 @@ import { isoDate } from '@erxes/core-contract';
 import { createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
 import { REGISTRATION_MEMBERSHIP_TYPE_IDS, websiteRegistrations } from '#/db/schema.ts';
+import { FieldValuesPatch } from '#/db/table.ts';
 
 const name = z.string().trim().min(1).max(100);
 
@@ -50,6 +51,7 @@ export const RegistrationBranches = z
 export const SubmitRegistration = z
   .strictObject({
     answers: RegistrationAnswers,
+    customFields: FieldValuesPatch.optional(),
     branchId: BranchId.nullable().optional(),
     branchIds: RegistrationBranches.optional(),
   })
@@ -71,6 +73,7 @@ export const Registration = createSelectSchema(websiteRegistrations, { createdAt
     companyName: true,
     createdAt: true,
     answers: true,
+    customFields: true,
     branchIds: true,
   })
   .extend({

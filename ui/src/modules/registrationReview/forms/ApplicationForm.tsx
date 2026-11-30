@@ -26,7 +26,6 @@ import {
   updateProfileAnswers,
   type RegistrationSection,
 } from './sections.ts';
-import { useRegistrationForms } from './useRegistrationForms.ts';
 
 const membershipTypes = Object.values(REGISTRATION_MEMBERSHIP_TYPE_IDS).flat();
 
@@ -179,7 +178,6 @@ export const ApplicationForm = (props: FormProps) => {
   const draft = useApplicationDraft(initial, initialBranches);
   const [validate, setValidate] = useState(false);
   const media = useRegistrationMedia(props.uploadTarget, props.id);
-  const forms = useRegistrationForms();
   const definition = formForMembership(membershipTypeId);
   const membershipType = membershipTypes.find((type) => type === membershipTypeId);
 
@@ -196,7 +194,6 @@ export const ApplicationForm = (props: FormProps) => {
     definition.sections,
     i18n.language,
     t('application.general', 'General'),
-    forms.data?.registrationForms[membershipType],
   );
 
   const errors = invalidSections(sections, mode, answers, previous);

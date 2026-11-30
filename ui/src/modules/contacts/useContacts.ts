@@ -93,10 +93,8 @@ export const useContactText = (contactType: ContactType) => {
       };
 };
 
-export const useRegistrationTypeLabels = () => {
-  const { t } = useTranslation('mto');
-
-  return {
+export const registrationTypeLabels = (t: (key: string, fallback: string) => string) =>
+  ({
     tour_operator: t('type-tour-operator', 'Tour operator'),
     tourist_camp: t('type-tourist-camp', 'Resort and tourist camp'),
     hotel: t('type-hotel', 'Hotel'),
@@ -106,7 +104,12 @@ export const useRegistrationTypeLabels = () => {
     teacher: t('type-teacher', 'Teachers and researchers'),
     tourism_service_org: t('type-tourism-service-org', 'Tourism service organization'),
     tourist_transport_driver: t('type-tourist-transport-driver', 'Tourist transport driver'),
-  } satisfies Record<RegistrationMembershipTypeId, string>;
+  }) satisfies Record<RegistrationMembershipTypeId, string>;
+
+export const useRegistrationTypeLabels = () => {
+  const { t } = useTranslation('mto');
+
+  return registrationTypeLabels(t);
 };
 
 export const useContacts = (

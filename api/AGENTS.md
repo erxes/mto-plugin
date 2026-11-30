@@ -26,8 +26,9 @@ Node 26 runs the TypeScript directly; imports carry `.ts` and `#/` is `src/`.
   `/branches` accepts a membership type
   filter for registration forms. `/registration-fees` exposes the
   tenant's public fee keys and amounts in whole MNT.
-  `/registration-forms` exposes the saved changes to each registration form,
-  by membership type ID.
+  `/registration-forms` lists, by membership type ID, the questions members
+  added to membership applications in core's Settings › Data model that an
+  applicant fills in.
   `/registration-counts` returns the total number of MTO-linked
   registrations and counts by membership type ID.
   `/members` and `/member/{membershipTypeId}/{id}` expose
@@ -86,12 +87,14 @@ Node 26 runs the TypeScript directly; imports carry `.ts` and `#/` is `src/`.
   Expired also suspends eligibility for member listings and events until a
   successful renewal or another staff status change. The registration lists
   expose and filter the five choices separately from workflow status.
-- `settings.saveRegistrationForm` (`mto.settings.manage`) keeps the changes to one
-  registration form in `mto_settings.registration_forms`, a document per membership type
-  (`src/modules/settings/forms.ts`): label, required and hidden changes to built-in
-  questions, added questions (`custom_<8 hex>` keys), question order by group (`order`) and
-  group order by tab (`groupOrder`). `settings.registrationForms` reads them for
-  `mto.settings.view` or `mto.registration.view`. Answers are not checked against them.
+- Membership applications are a Data Extensions object, `mto.registration`
+  (`src/fields.ts`): members add questions in core's Settings › Data model, in groups
+  limited by `membership_type`. An application keeps the answers in `custom_fields` by
+  field id, and core reads them from the view `mto_registration_fields`.
+  `registrations.properties` reads them and `registrations.setProperties` saves a patch
+  after core's `dataValues.check`; the website sends them as `customFields` in
+  `PATCH /me/registration`, checked the same way, with files the applicant uploaded.
+  `mto_settings.registration_forms` is no longer read or written.
 - `membershipStatistics` (`mto.registration.view`) counts a current member (staff status
   Active, as on the public member list) once overall and
   once per branch (`branch_ids`, else the contact's branch), by year in Asia/Ulaanbaatar.

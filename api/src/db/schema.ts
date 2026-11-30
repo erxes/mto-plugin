@@ -9,7 +9,7 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import { branches } from '#/modules/branches/schema.ts';
-import { table } from './table.ts';
+import { type FieldValues, table } from './table.ts';
 
 export {
   branches,
@@ -84,6 +84,10 @@ export const websiteRegistrations = table(
       .notNull()
       .default('draft'),
     answers: jsonb().$type<Record<string, unknown>>(),
+    customFields: jsonb()
+      .$type<FieldValues>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
     branchIds: text()
       .array()
       .notNull()

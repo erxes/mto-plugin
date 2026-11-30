@@ -2,6 +2,7 @@ import type { PluginManifest } from '@erxes/core-contract';
 import { activityManifest } from '#/activity.ts';
 import { config } from '#/config.ts';
 import { PERMISSIONS } from '#/core.ts';
+import { OBJECTS } from '#/fields.ts';
 import { manifestJobs } from '#/jobs.ts';
 
 const registrationActions = [
@@ -125,6 +126,7 @@ export const manifest = {
     },
   ],
   ...activityManifest,
+  objects: OBJECTS,
   subscriptions: ['core.company.*', 'core.customer.*', 'core.payment.paid'],
   jobs: manifestJobs,
 } satisfies PluginManifest;
