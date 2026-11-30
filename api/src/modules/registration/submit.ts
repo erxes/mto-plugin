@@ -10,7 +10,7 @@ import { checkProperties } from '#/modules/registrationReview/properties.ts';
 import { resetDecisions } from '#/modules/registrationReview/staffStatus.ts';
 import { isContact } from '#/modules/sync/copies.ts';
 import type { SubmitRegistration } from './contracts.ts';
-import { assertOwnedFiles } from './files.ts';
+import { assertOwnedFiles, registrationFileValues } from './files.ts';
 import {
   isReady,
   isRejected,
@@ -36,7 +36,7 @@ const checkedFields = async (
   const values = await checkProperties(orgId, {
     membershipTypeId: current.membershipTypeId,
     current: current.customFields,
-    patch: input.customFields,
+    patch: await registrationFileValues(orgId, input.customFields, current.fileIds),
     create: true,
   });
 

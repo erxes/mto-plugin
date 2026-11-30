@@ -7,6 +7,7 @@ import { config } from '#/config.ts';
 import { core } from '#/core.ts';
 import { type Tx, withOrg } from '#/db/client.ts';
 import { websiteRegistrations } from '#/db/schema.ts';
+import type { FieldValuesPatch } from '#/db/table.ts';
 import { logger } from '#/logger.ts';
 import {
   applicantMayEdit,
@@ -14,6 +15,8 @@ import {
   ownedRegistration,
   type RegistrationCustomer,
 } from './registrations.ts';
+
+type FieldValues = z.infer<typeof FieldValuesPatch>;
 
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
@@ -191,6 +194,55 @@ const registrationFileId = (key: unknown) => {
   const id = decode(key.slice(filePrefix.length, -'/download'.length));
 
   return id.length > 0 && id.length <= 64 && registrationFileKey(id) === key ? id : null;
+};
+
+const FileKeys = z.array(z.string()).min(1);
+
+const fileIdsOf = (value: unknown) => {
+  const keys = FileKeys.safeParse(value);
+  const ids = keys.success ? keys.data.flatMap((key) => registrationFileId(key) ?? []) : [];
+
+  return keys.success && ids.length === keys.data.length ? ids : null;
+};
+
+export const registrationFileValues = async (
+  orgId: string,
+  values: FieldValues,
+  fileIds: string[],
+): Promise<FieldValues> => {
+  const files = core.forOrg(orgId).files;
+
+  const entries = await Promise.all(
+    Object.entries(values).map(async ([key, value]): Promise<[string, FieldValues[string]]> => {
+      const ids = fileIdsOf(value);
+
+      if (!ids) return [key, value];
+
+      if (ids.some((id) => !fileIds.includes(id))) {
+        throw new ORPCError('BAD_REQUEST', {
+          message: 'One of the files belongs to another registration',
+        });
+      }
+
+      const listed = await Promise.all(
+        ids.map((id) =>
+          files.get({ id }, { signal: AbortSignal.timeout(5_000) }).catch(passCoreError('files')),
+        ),
+      );
+
+      return [
+        key,
+        listed.map((file) => ({
+          id: file.id,
+          name: file.name,
+          type: file.contentType,
+          size: file.size,
+        })),
+      ];
+    }),
+  );
+
+  return Object.fromEntries(entries);
 };
 
 export const registrationFileNames = async (orgId: string, ids: string[]) => {
