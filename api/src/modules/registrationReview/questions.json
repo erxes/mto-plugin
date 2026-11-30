@@ -1,0 +1,1732 @@
+{
+  "tour_operator": {
+    "groups": [
+      {
+        "code": "organization.1",
+        "label": "Нэр",
+        "layoutKey": "legalEntityName"
+      },
+      {
+        "code": "organization.2",
+        "label": "Улсын бүртгэл",
+        "layoutKey": "specialPermit"
+      },
+      {
+        "code": "organization.3",
+        "label": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+        "layoutKey": "certificateCity"
+      },
+      {
+        "code": "organization.4",
+        "label": "Үйл ажиллагаа эрхлэх хаяг",
+        "layoutKey": "city"
+      },
+      {
+        "code": "organization.5",
+        "label": "Хөрөнгө оруулалт",
+        "layoutKey": "foreignInvestment"
+      },
+      {
+        "code": "organization.6",
+        "label": "Захирал",
+        "layoutKey": "ownerLastName"
+      },
+      {
+        "code": "contact.1",
+        "label": "Холбоо барих ажилтан",
+        "layoutKey": "contactIsDirector"
+      },
+      {
+        "code": "activity.1",
+        "label": "Үйл ажиллагааны ангилал",
+        "layoutKey": "activityCategory"
+      },
+      {
+        "code": "documents.1",
+        "label": "Татварын тодорхойлолт",
+        "layoutKey": "taxPayerCode"
+      },
+      {
+        "code": "documents.2",
+        "label": "НДШ-ийн тодорхойлолт",
+        "layoutKey": "socialInsuranceCode"
+      },
+      {
+        "code": "documents.3",
+        "label": "Хариуцлагын даатгал",
+        "layoutKey": "liabilityInsurance"
+      },
+      {
+        "code": "membership.1",
+        "label": "Гишүүнээр элсэх хүсэлт",
+        "layoutKey": "membershipRequest"
+      },
+      {
+        "code": "membership.2",
+        "label": "Гишүүний хураамж",
+        "layoutKey": "feePaidDate"
+      },
+      {
+        "code": "membership.3",
+        "label": "Баталгаажуулалт",
+        "layoutKey": "ethicsAcknowledged"
+      },
+      {
+        "code": "profile.2",
+        "label": "Цахим хуудас",
+        "layoutKey": "website"
+      }
+    ],
+    "fields": [
+      {
+        "key": "taxPayerCode",
+        "label": "Татвар төлөгчийн код /заавал /",
+        "type": "text",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "taxCertificate",
+        "label": "Тодорхойлолт PDF/заавал/",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "socialInsuranceCode",
+        "label": "НДШ төлөгчийн код ",
+        "type": "text",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "socialInsuranceEmployeeCount",
+        "label": "НДШ төлдөг ажилтны тоо нөхөх ",
+        "type": "text",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "socialInsuranceCertificate",
+        "label": "Тодорхойлолт PDF ",
+        "type": "files",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "insuranceContractPeriod",
+        "label": " Гэрээний хугацаа эхлэх болон дуусах хугацаа",
+        "type": "date",
+        "required": true,
+        "group": "documents.3"
+      },
+      {
+        "key": "liabilityInsurance",
+        "label": "Байгууллагын хариуцлагын даатгал ",
+        "type": "multiSelect",
+        "options": [
+          {
+            "value": "Миг даатгал",
+            "label": "Миг даатгал "
+          },
+          {
+            "value": "Бодь даатгал",
+            "label": "Бодь даатгал "
+          },
+          {
+            "value": "Номин даатгал",
+            "label": "Номин даатгал"
+          },
+          {
+            "value": "Ард даатгал",
+            "label": "Ард даатгал "
+          },
+          {
+            "value": "Монгол даатгал",
+            "label": "Монгол даатгал "
+          },
+          {
+            "value": "Хаан даатгал",
+            "label": "Хаан даатгал "
+          },
+          {
+            "value": "Мөнх даатгал",
+            "label": "Мөнх даатгал "
+          },
+          {
+            "value": "Практикал даатгал",
+            "label": "Практикал даатгал "
+          },
+          {
+            "value": "Мандал даатгал",
+            "label": "Мандал даатгал "
+          },
+          {
+            "value": "Агула даатгал",
+            "label": "Агула даатгал "
+          },
+          {
+            "value": "Бусад",
+            "label": "Бусад "
+          }
+        ],
+        "required": true,
+        "group": "documents.3"
+      },
+      {
+        "key": "liabilityInsuranceOther",
+        "label": "Бусад даатгалын компани",
+        "type": "longText",
+        "required": true,
+        "group": "documents.3",
+        "visibleWhen": {
+          "field": "liabilityInsurance",
+          "operator": "eq",
+          "value": "Бусад"
+        }
+      },
+      {
+        "key": "insuranceValuation",
+        "label": "Байгууллагын даатгалын үнэлгээгий дүн ",
+        "type": "multiSelect",
+        "options": [
+          {
+            "value": "50 саяаас доош",
+            "label": "50 саяаас доош "
+          },
+          {
+            "value": "50-100 сая хүртэл",
+            "label": "50-100 сая хүртэл "
+          },
+          {
+            "value": "100 саяас дээш",
+            "label": "100 саяас дээш "
+          }
+        ],
+        "required": true,
+        "group": "documents.3"
+      },
+      {
+        "key": "insuranceContract",
+        "label": "Хариуцлагын даатгалын гэрчилгээний хуулбар PDF",
+        "type": "files",
+        "required": true,
+        "group": "documents.3"
+      },
+      {
+        "key": "membershipRequest",
+        "label": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
+        "type": "longText",
+        "required": true,
+        "group": "membership.1"
+      }
+    ]
+  },
+  "tourist_camp": {
+    "groups": [
+      {
+        "code": "organization.1",
+        "label": "Нэр",
+        "layoutKey": "legalEntityName"
+      },
+      {
+        "code": "organization.2",
+        "label": "Ангиллын гэрчилгээ",
+        "layoutKey": "classificationCampName"
+      },
+      {
+        "code": "organization.3",
+        "label": "Улсын бүртгэл",
+        "layoutKey": "registrationNumber"
+      },
+      {
+        "code": "organization.4",
+        "label": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+        "layoutKey": "certificateCity"
+      },
+      {
+        "code": "organization.5",
+        "label": "Үйл ажиллагаа эрхлэх хаяг",
+        "layoutKey": "city"
+      },
+      {
+        "code": "organization.6",
+        "label": "Хөрөнгө оруулалт",
+        "layoutKey": "foreignInvestment"
+      },
+      {
+        "code": "organization.7",
+        "label": "Захирал",
+        "layoutKey": "ownerLastName"
+      },
+      {
+        "code": "contact.1",
+        "label": "Холбоо барих ажилтан",
+        "layoutKey": "contactIsDirector"
+      },
+      {
+        "code": "activity.1",
+        "label": "Хүчин чадал",
+        "layoutKey": "summerCapacity"
+      },
+      {
+        "code": "documents.1",
+        "label": "Татварын тодорхойлолт",
+        "layoutKey": "taxPayerCode"
+      },
+      {
+        "code": "documents.2",
+        "label": "НДШ-ийн тодорхойлолт",
+        "layoutKey": "socialInsuranceCode"
+      },
+      {
+        "code": "documents.3",
+        "label": "Тохирлын гэрчилгээ",
+        "layoutKey": "conformityCertificateNumber"
+      },
+      {
+        "code": "documents.4",
+        "label": "Одны зэрэглэл",
+        "layoutKey": "starCertificateNumber"
+      },
+      {
+        "code": "membership.1",
+        "label": "Гишүүнээр элсэх хүсэлт",
+        "layoutKey": "membershipRequest"
+      },
+      {
+        "code": "membership.2",
+        "label": "Гишүүний хураамж",
+        "layoutKey": "feePaidDate"
+      },
+      {
+        "code": "membership.3",
+        "label": "Баталгаажуулалт",
+        "layoutKey": "ethicsAcknowledged"
+      },
+      {
+        "code": "profile.2",
+        "label": "Цахим хуудас",
+        "layoutKey": "website"
+      }
+    ],
+    "fields": [
+      {
+        "key": "classificationCampName",
+        "label": "Олон баазтай бол ангиллын гэрчилгээ авах баазын нэр",
+        "type": "text",
+        "required": false,
+        "group": "organization.2"
+      },
+      {
+        "key": "taxPayerCode",
+        "label": "Татвар төлөгчийн код ",
+        "type": "text",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "taxCertificate",
+        "label": "Тодорхойлолт PDF",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "socialInsuranceCode",
+        "label": "НДШ төлөгчийн код",
+        "type": "text",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "socialInsuranceEmployeeCount",
+        "label": "НДШ төлдөг ажилтны тоо нөхөх ",
+        "type": "text",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "socialInsuranceCertificate",
+        "label": "Тодорхойлолт PDF",
+        "type": "files",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "conformityCertificateNumber",
+        "label": "Тохирлын гэрчилгээний дугаар",
+        "type": "text",
+        "required": false,
+        "group": "documents.3"
+      },
+      {
+        "key": "conformityCertificate",
+        "label": " PDF",
+        "type": "files",
+        "required": false,
+        "group": "documents.3"
+      },
+      {
+        "key": "starCertificateNumber",
+        "label": "Одны гэрчилгээний дугаар ",
+        "type": "text",
+        "required": false,
+        "group": "documents.4"
+      },
+      {
+        "key": "ratingStartDate",
+        "label": "Зэрэглэлийн эхлэх хугацаа",
+        "type": "date",
+        "required": false,
+        "group": "documents.4"
+      },
+      {
+        "key": "ratingEndDate",
+        "label": "Зэрэглэлийн дуусах хугацаа",
+        "type": "date",
+        "required": false,
+        "group": "documents.4"
+      },
+      {
+        "key": "starCertificate",
+        "label": "PDF",
+        "type": "files",
+        "required": false,
+        "group": "documents.4"
+      },
+      {
+        "key": "summerCapacity",
+        "label": "Зун",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "autumnCapacity",
+        "label": "Намар",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "springCapacity",
+        "label": "Хавар",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "winterCapacity",
+        "label": "Өвөл",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      }
+    ]
+  },
+  "hotel": {
+    "groups": [
+      {
+        "code": "organization.1",
+        "label": "Нэр",
+        "layoutKey": "legalEntityName"
+      },
+      {
+        "code": "organization.2",
+        "label": "Улсын бүртгэл",
+        "layoutKey": "registrationNumber"
+      },
+      {
+        "code": "organization.3",
+        "label": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+        "layoutKey": "certificateCity"
+      },
+      {
+        "code": "organization.4",
+        "label": "Үйл ажиллагаа эрхлэх хаяг",
+        "layoutKey": "city"
+      },
+      {
+        "code": "organization.5",
+        "label": "Хөрөнгө оруулалт",
+        "layoutKey": "foreignInvestment"
+      },
+      {
+        "code": "organization.6",
+        "label": "Захирал",
+        "layoutKey": "ownerLastName"
+      },
+      {
+        "code": "contact.1",
+        "label": "Холбоо барих ажилтан",
+        "layoutKey": "contactIsDirector"
+      },
+      {
+        "code": "activity.1",
+        "label": "Хүчин чадал",
+        "layoutKey": "summerCapacity"
+      },
+      {
+        "code": "documents.1",
+        "label": "Татварын тодорхойлолт",
+        "layoutKey": "taxPayerCode"
+      },
+      {
+        "code": "documents.2",
+        "label": "НДШ-ийн тодорхойлолт",
+        "layoutKey": "socialInsuranceCode"
+      },
+      {
+        "code": "documents.3",
+        "label": "Тохирлын гэрчилгээ",
+        "layoutKey": "conformityCertificateNumber"
+      },
+      {
+        "code": "documents.4",
+        "label": "Одны зэрэглэл",
+        "layoutKey": "starCertificateNumber"
+      },
+      {
+        "code": "membership.1",
+        "label": "Гишүүнээр элсэх хүсэлт",
+        "layoutKey": "membershipRequest"
+      },
+      {
+        "code": "membership.2",
+        "label": "Гишүүний хураамж",
+        "layoutKey": "feePaidDate"
+      },
+      {
+        "code": "membership.3",
+        "label": "Баталгаажуулалт",
+        "layoutKey": "ethicsAcknowledged"
+      },
+      {
+        "code": "profile.2",
+        "label": "Цахим хуудас",
+        "layoutKey": "website"
+      }
+    ],
+    "fields": [
+      {
+        "key": "taxPayerCode",
+        "label": "Татвар төлөгчийн код",
+        "type": "text",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "taxCertificate",
+        "label": "Тодорхойлолт PDF/заавал/",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "socialInsuranceCode",
+        "label": "НДШ төлөгчийн код /заавал/",
+        "type": "text",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "socialInsuranceEmployeeCount",
+        "label": "НДШ төлдөг ажилтны тоо нөхөх /заавал/",
+        "type": "text",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "socialInsuranceCertificate",
+        "label": "Тодорхойлолт PDF /заавал/",
+        "type": "files",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "conformityCertificateNumber",
+        "label": "Тохирлын гэрчилгээний дугаар ",
+        "type": "text",
+        "required": true,
+        "group": "documents.3"
+      },
+      {
+        "key": "conformityCertificate",
+        "label": "PDF",
+        "type": "files",
+        "required": true,
+        "group": "documents.3"
+      },
+      {
+        "key": "starCertificateNumber",
+        "label": "Одны гэрчилгээний дугаар ",
+        "type": "text",
+        "required": false,
+        "group": "documents.4"
+      },
+      {
+        "key": "ratingStartDate",
+        "label": "Зэрэглэлийн эхлэх хугацаа ",
+        "type": "date",
+        "required": false,
+        "group": "documents.4"
+      },
+      {
+        "key": "ratingEndDate",
+        "label": "Зэрэглэлийн дуусах хугацаа ",
+        "type": "date",
+        "required": false,
+        "group": "documents.4"
+      },
+      {
+        "key": "summerCapacity",
+        "label": "Зун",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "autumnCapacity",
+        "label": "Намар",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "springCapacity",
+        "label": "Хавар",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "winterCapacity",
+        "label": "Өвөл",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      }
+    ]
+  },
+  "local_community": {
+    "groups": [
+      {
+        "code": "organization.1",
+        "label": "Бүртгүүлэх хэлбэр",
+        "layoutKey": "applicantType"
+      },
+      {
+        "code": "organization.2",
+        "label": "Хариуцсан иргэн",
+        "layoutKey": "lastName"
+      },
+      {
+        "code": "organization.3",
+        "label": "ТББ, хоршооны бүртгэл",
+        "layoutKey": "establishedDate"
+      },
+      {
+        "code": "organization.4",
+        "label": "Аймгийн аялал жуулчлалын холбоо",
+        "layoutKey": "aimagAssociationMember"
+      },
+      {
+        "code": "organization.5",
+        "label": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+        "layoutKey": "certificateCity"
+      },
+      {
+        "code": "organization.6",
+        "label": "Үйл ажиллагаа эрхлэх хаяг",
+        "layoutKey": "city"
+      },
+      {
+        "code": "organization.7",
+        "label": "Хөрөнгө оруулалт",
+        "layoutKey": "foreignInvestment"
+      },
+      {
+        "code": "contact.1",
+        "label": "Холбоо барих ажилтан",
+        "layoutKey": "contactName"
+      },
+      {
+        "code": "activity.1",
+        "label": "Бүтээгдэхүүн, үйлчилгээ",
+        "layoutKey": "activityCategory"
+      },
+      {
+        "code": "activity.2",
+        "label": "Үйл ажиллагааны мэдээлэл",
+        "layoutKey": "tourismYears"
+      },
+      {
+        "code": "membership.1",
+        "label": "Гишүүнээр элсэх хүсэлт",
+        "layoutKey": "membershipRequest"
+      },
+      {
+        "code": "membership.2",
+        "label": "Гишүүний хураамж",
+        "layoutKey": "feePaidDate"
+      },
+      {
+        "code": "membership.3",
+        "label": "Баталгаажуулалт",
+        "layoutKey": "ethicsAcknowledged"
+      },
+      {
+        "code": "profile.2",
+        "label": "Цахим хуудас",
+        "layoutKey": "website"
+      }
+    ],
+    "fields": [
+      {
+        "key": "tourismYears",
+        "label": "Та аялал жуулчлалын үйл ажиллагаа эрхлээд хэдэн жил болж байна вэ?",
+        "type": "select",
+        "options": [
+          {
+            "value": "1 жил хүртэл",
+            "label": "1 жил хүртэл"
+          },
+          {
+            "value": "1–3 жил",
+            "label": "1–3 жил"
+          },
+          {
+            "value": "4–5 жил",
+            "label": "4–5 жил"
+          },
+          {
+            "value": "6–10 жил",
+            "label": "6–10 жил"
+          },
+          {
+            "value": "11 ба түүнээс дээш жил",
+            "label": "11 ба түүнээс дээш жил"
+          }
+        ],
+        "required": true,
+        "group": "activity.2"
+      },
+      {
+        "key": "operatingMonths",
+        "label": "Танай үйлчилгээний үйл ажиллагааны улирал аль вэ?",
+        "type": "multiSelect",
+        "options": [
+          {
+            "value": "1",
+            "label": "1 сар"
+          },
+          {
+            "value": "2",
+            "label": "2 сар"
+          },
+          {
+            "value": "3",
+            "label": "3 сар"
+          },
+          {
+            "value": "4",
+            "label": "4 сар"
+          },
+          {
+            "value": "5",
+            "label": "5 сар"
+          },
+          {
+            "value": "6",
+            "label": "6 сар"
+          },
+          {
+            "value": "7",
+            "label": "7 сар"
+          },
+          {
+            "value": "8",
+            "label": "8 сар"
+          },
+          {
+            "value": "9",
+            "label": "9 сар"
+          },
+          {
+            "value": "10",
+            "label": "10 сар"
+          },
+          {
+            "value": "11",
+            "label": "11 сар"
+          },
+          {
+            "value": "12",
+            "label": "12 сар"
+          }
+        ],
+        "required": true,
+        "group": "activity.2"
+      },
+      {
+        "key": "guestCapacity",
+        "label": "Та нэг удаад хэдэн жуулчин хүлээн авах боломжтой вэ?",
+        "type": "select",
+        "options": [
+          {
+            "value": "1–5 хүн",
+            "label": "1–5 хүн"
+          },
+          {
+            "value": "6–10 хүн",
+            "label": "6–10 хүн"
+          },
+          {
+            "value": "11–20 хүн",
+            "label": "11–20 хүн"
+          },
+          {
+            "value": "21–30 хүн",
+            "label": "21–30 хүн"
+          },
+          {
+            "value": "31 ба түүнээс дээш хүн",
+            "label": "31 ба түүнээс дээш хүн"
+          }
+        ],
+        "required": true,
+        "group": "activity.2"
+      },
+      {
+        "key": "guestChannels",
+        "label": "Та жуулчдыг голчлон ямар сувгаар хүлээн авдаг вэ?",
+        "type": "multiSelect",
+        "options": [
+          {
+            "value": "Тур оператор байгууллагаар дамжуулан",
+            "label": "Тур оператор байгууллагаар дамжуулан"
+          },
+          {
+            "value": "Аяллын агентлагаар дамжуулан",
+            "label": "Аяллын агентлагаар дамжуулан"
+          },
+          {
+            "value": "Цахим орчин сошиал сувгаар",
+            "label": "Цахим орчин, сошиал сувгаар"
+          },
+          {
+            "value": "Шууд захиалгаар",
+            "label": "Шууд захиалгаар"
+          },
+          {
+            "value": "Орон нутгийн аялал жуулчлалын байгууллагаар дамжуулан",
+            "label": "Орон нутгийн аялал жуулчлалын байгууллагаар дамжуулан"
+          },
+          {
+            "value": "Бусад",
+            "label": "Бусад"
+          }
+        ],
+        "required": true,
+        "group": "activity.2"
+      },
+      {
+        "key": "aimagTourismAssociation",
+        "label": "Аймгийн аялал жуулчлалын холбоог бичнэ үү ",
+        "type": "text",
+        "required": true,
+        "group": "organization.4",
+        "hiddenWhen": {
+          "field": "aimagAssociationMember",
+          "operator": "eq",
+          "value": "Үгүй"
+        }
+      },
+      {
+        "key": "aimagAssociationMember",
+        "label": "Аймгийн аялал жуулчлалын холбоонд бүртгэлтэй эсэх",
+        "type": "select",
+        "options": [
+          {
+            "value": "Тийм",
+            "label": "Тийм"
+          },
+          {
+            "value": "Үгүй",
+            "label": "Үгүй"
+          }
+        ],
+        "required": true,
+        "group": "organization.4"
+      }
+    ]
+  },
+  "travel_agent": {
+    "groups": [
+      {
+        "code": "organization.1",
+        "label": "Нэр",
+        "layoutKey": "legalEntityName"
+      },
+      {
+        "code": "organization.2",
+        "label": "Улсын бүртгэл",
+        "layoutKey": "specialPermit"
+      },
+      {
+        "code": "organization.3",
+        "label": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+        "layoutKey": "certificateCity"
+      },
+      {
+        "code": "organization.4",
+        "label": "Үйл ажиллагаа эрхлэх хаяг",
+        "layoutKey": "city"
+      },
+      {
+        "code": "organization.5",
+        "label": "Хөрөнгө оруулалт",
+        "layoutKey": "foreignInvestment"
+      },
+      {
+        "code": "organization.6",
+        "label": "Захирал",
+        "layoutKey": "ownerLastName"
+      },
+      {
+        "code": "contact.1",
+        "label": "Холбоо барих ажилтан",
+        "layoutKey": "contactIsDirector"
+      },
+      {
+        "code": "activity.1",
+        "label": "Үйл ажиллагааны ангилал",
+        "layoutKey": "activityCategory"
+      },
+      {
+        "code": "documents.1",
+        "label": "Татварын тодорхойлолт",
+        "layoutKey": "taxPayerCode"
+      },
+      {
+        "code": "documents.2",
+        "label": "НДШ-ийн тодорхойлолт",
+        "layoutKey": "socialInsuranceCode"
+      },
+      {
+        "code": "documents.3",
+        "label": "Хариуцлагын даатгал",
+        "layoutKey": "insuranceCompany"
+      },
+      {
+        "code": "membership.1",
+        "label": "Гишүүнээр элсэх хүсэлт",
+        "layoutKey": "membershipRequest"
+      },
+      {
+        "code": "membership.2",
+        "label": "Гишүүний хураамж",
+        "layoutKey": "feePaidDate"
+      },
+      {
+        "code": "membership.3",
+        "label": "Баталгаажуулалт",
+        "layoutKey": "ethicsAcknowledged"
+      },
+      {
+        "code": "profile.2",
+        "label": "Цахим хуудас",
+        "layoutKey": "website"
+      }
+    ],
+    "fields": [
+      {
+        "key": "taxPayerCode",
+        "label": "Татвар төлөгчийн код ",
+        "type": "text",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "taxCertificate",
+        "label": "Тодорхойлолт PDF",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "socialInsuranceCode",
+        "label": "НДШ төлөгчийн код",
+        "type": "text",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "socialInsuranceEmployeeCount",
+        "label": "НДШ төлдөг ажилтны тоо нөхөх ",
+        "type": "text",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "socialInsuranceCertificate",
+        "label": "Тодорхойлолт PDF",
+        "type": "files",
+        "required": true,
+        "group": "documents.2"
+      },
+      {
+        "key": "insuranceStartDate",
+        "label": "Гэрээний эхлэх хугацаа ",
+        "type": "date",
+        "required": true,
+        "group": "documents.3"
+      },
+      {
+        "key": "insuranceEndDate",
+        "label": "Гэрээний дуусах хугацаа ",
+        "type": "date",
+        "required": true,
+        "group": "documents.3"
+      },
+      {
+        "key": "insuranceCompany",
+        "label": "Даатгалын газрын нэр ",
+        "type": "text",
+        "required": true,
+        "group": "documents.3"
+      },
+      {
+        "key": "insuranceValuation",
+        "label": "Байгууллагын даатгалын үнэлгээгий дүн ",
+        "type": "multiSelect",
+        "options": [
+          {
+            "value": "50 саяаас доош",
+            "label": "50 саяаас доош "
+          },
+          {
+            "value": "50-100 сая хүртэл",
+            "label": "50-100 сая хүртэл "
+          },
+          {
+            "value": "100 саяас дээш",
+            "label": "100 саяас дээш "
+          }
+        ],
+        "required": true,
+        "group": "documents.3"
+      },
+      {
+        "key": "insuranceContract",
+        "label": "Хариуцлагын даатгалын гэрчилгээний хуулбар PDF",
+        "type": "files",
+        "required": true,
+        "group": "documents.3"
+      }
+    ]
+  },
+  "tour_guide": {
+    "groups": [
+      {
+        "code": "registration.1",
+        "label": "Бүртгэлийн хэлбэр",
+        "layoutKey": "guideRegistrationOption"
+      },
+      {
+        "code": "personal.1",
+        "label": "Хувийн мэдээлэл",
+        "layoutKey": "lastName"
+      },
+      {
+        "code": "personal.2",
+        "label": "Оршин суугаа хаяг",
+        "layoutKey": "residenceCity"
+      },
+      {
+        "code": "professional.1",
+        "label": "Шалгалт",
+        "layoutKey": "examPurpose"
+      },
+      {
+        "code": "professional.2",
+        "label": "Мэргэжлийн үнэмлэх",
+        "layoutKey": "professionalLicenseNumber"
+      },
+      {
+        "code": "professional.3",
+        "label": "Мэргэжлийн боловсрол",
+        "layoutKey": "hasTourismEducation"
+      },
+      {
+        "code": "professional.4",
+        "label": "Хэлний мэдлэг",
+        "layoutKey": "primaryLanguage"
+      },
+      {
+        "code": "professional.5",
+        "label": "Ажилласан хугацаа",
+        "layoutKey": "guideExperience"
+      },
+      {
+        "code": "professional.6",
+        "label": "Мэргэшсэн чиглэл",
+        "layoutKey": "specialization"
+      },
+      {
+        "code": "professional.7",
+        "label": "Сургалт",
+        "layoutKey": "completedTrainings"
+      },
+      {
+        "code": "professional.8",
+        "label": "Ажлын байр",
+        "layoutKey": "employmentStatus"
+      },
+      {
+        "code": "membership.1",
+        "label": "Төлбөрийн баримт",
+        "layoutKey": "docMembershipFee"
+      },
+      {
+        "code": "membership.2",
+        "label": "Баталгаажуулалт",
+        "layoutKey": "licenseRulesAcknowledged"
+      }
+    ],
+    "fields": [
+      {
+        "key": "professionalLicenseNumber",
+        "label": "Мэргэжлийн үнэмлэхний дугаар ",
+        "type": "text",
+        "required": false,
+        "group": "professional.2"
+      },
+      {
+        "key": "professionalLicense",
+        "label": "Мэргэжлийн үнэмлэхний PDF",
+        "type": "files",
+        "required": false,
+        "group": "professional.2"
+      },
+      {
+        "key": "guideExperience",
+        "label": "Жуулчны хөтөч-тайлбарлагчаар ажилласан хугацаа",
+        "type": "multiSelect",
+        "options": [
+          {
+            "value": "Анхны жил",
+            "label": "Анхны жил"
+          },
+          {
+            "value": "1-3 жил",
+            "label": "1-3 жил"
+          },
+          {
+            "value": "4-6 жил",
+            "label": "4-6 жил"
+          },
+          {
+            "value": "7-9 жил",
+            "label": "7-9 жил"
+          },
+          {
+            "value": "10+ жил",
+            "label": "10+ жил"
+          }
+        ],
+        "required": true,
+        "group": "professional.5"
+      },
+      {
+        "key": "specialization",
+        "label": "Жуулчны хөтөч-тайлбарлагчийн мэргэшсэн чиглэл ",
+        "type": "multiSelect",
+        "options": [
+          {
+            "value": "Ерөнхий аяллын хөтөч",
+            "label": "Ерөнхий аяллын хөтөч"
+          },
+          {
+            "value": "Тусгай сонирхлын аяллын хөтөч",
+            "label": "Тусгай сонирхлын аяллын хөтөч"
+          },
+          {
+            "value": "Орон нутгийн хөтөч",
+            "label": "Орон нутгийн хөтөч"
+          }
+        ],
+        "required": true,
+        "group": "professional.6"
+      }
+    ]
+  },
+  "teacher": {
+    "groups": [
+      {
+        "code": "personal.1",
+        "label": "Хувийн мэдээлэл",
+        "layoutKey": "lastName"
+      },
+      {
+        "code": "personal.2",
+        "label": "Холбоо барих",
+        "layoutKey": "phoneNumber"
+      },
+      {
+        "code": "personal.3",
+        "label": "Танилцуулга",
+        "layoutKey": "publicBio"
+      },
+      {
+        "code": "career.1",
+        "label": "Ажил",
+        "layoutKey": "currentOrganization"
+      },
+      {
+        "code": "career.2",
+        "label": "Боловсрол",
+        "layoutKey": "educationDegree"
+      },
+      {
+        "code": "career.3",
+        "label": "Хэлний мэдлэг",
+        "layoutKey": "languages"
+      },
+      {
+        "code": "expertise.1",
+        "label": "Судалгаа, зөвлөх үйлчилгээ",
+        "layoutKey": "researchField"
+      },
+      {
+        "code": "expertise.2",
+        "label": "Төсөл, арга хэмжээ",
+        "layoutKey": "projects"
+      },
+      {
+        "code": "expertise.3",
+        "label": "Бүтээл, шагнал",
+        "layoutKey": "publications"
+      },
+      {
+        "code": "expertise.4",
+        "label": "Нийгмийн оролцоо",
+        "layoutKey": "educationContribution"
+      },
+      {
+        "code": "expertise.5",
+        "label": "Баталгаажуулалт",
+        "layoutKey": "ethicsAcknowledged"
+      }
+    ],
+    "fields": [
+      {
+        "key": "publicBio",
+        "label": "Сайтад нийтлэх товч танилцуулга (Өөрийн танилцуулга 100 үгэнд багтаана уу.)",
+        "type": "longText",
+        "required": true,
+        "group": "personal.3"
+      },
+      {
+        "key": "educationInstitutionType",
+        "label": "Боловсролын байгууллагын төрөл",
+        "type": "multiSelect",
+        "options": [
+          {
+            "value": "ИС",
+            "label": "ИС"
+          },
+          {
+            "value": "ДС",
+            "label": "ДС"
+          },
+          {
+            "value": "Политехник коллеж",
+            "label": "Политехник коллеж"
+          },
+          {
+            "value": "Мэргэжлийн боловсролын сургууль",
+            "label": "Мэргэжлийн боловсролын сургууль"
+          },
+          {
+            "value": "Сургалтын төв",
+            "label": "Сургалтын төв "
+          }
+        ],
+        "required": true,
+        "group": "career.2"
+      },
+      {
+        "key": "currentOrganization",
+        "label": "Одоогийн ажиллаж буй байгууллага",
+        "type": "text",
+        "required": true,
+        "group": "career.1"
+      },
+      {
+        "key": "position",
+        "label": "Албан тушаал",
+        "type": "text",
+        "required": true,
+        "group": "career.1"
+      },
+      {
+        "key": "teachingField",
+        "label": "Заадаг хичээл / мэргэжлийн чиглэл",
+        "type": "longText",
+        "required": true,
+        "group": "career.2"
+      },
+      {
+        "key": "educationDegree",
+        "label": "Боловсролын зэрэг",
+        "type": "text",
+        "required": true,
+        "group": "career.2"
+      },
+      {
+        "key": "yearsOfExperience",
+        "label": "Мэргэжлээрээ ажилласан жил",
+        "type": "text",
+        "required": true,
+        "group": "career.1"
+      },
+      {
+        "key": "researchField",
+        "label": "Судалгааны чиглэл",
+        "type": "longText",
+        "required": true,
+        "group": "expertise.1"
+      },
+      {
+        "key": "consultingField",
+        "label": "Сургалт, зөвлөх үйлчилгээ үзүүлэх чиглэл",
+        "type": "longText",
+        "required": true,
+        "group": "expertise.1"
+      },
+      {
+        "key": "languages",
+        "label": "Гадаад хэлний мэдлэг",
+        "type": "multiSelect",
+        "options": [
+          {
+            "value": "Герман",
+            "label": "Герман"
+          },
+          {
+            "value": "Орос",
+            "label": "Орос"
+          },
+          {
+            "value": "Англи",
+            "label": "Англи"
+          },
+          {
+            "value": "Испани",
+            "label": "Испани"
+          },
+          {
+            "value": "Солонгос",
+            "label": "Солонгос"
+          },
+          {
+            "value": "Итали",
+            "label": "Итали"
+          },
+          {
+            "value": "Япон",
+            "label": "Япон"
+          },
+          {
+            "value": "Хятад",
+            "label": "Хятад"
+          },
+          {
+            "value": "Франц",
+            "label": "Франц"
+          },
+          {
+            "value": "Араб",
+            "label": "Араб"
+          },
+          {
+            "value": "Түрк",
+            "label": "Түрк"
+          },
+          {
+            "value": "Вьетнам",
+            "label": "Вьетнам"
+          },
+          {
+            "value": "Тайланд",
+            "label": "Тайланд"
+          },
+          {
+            "value": "Бусад",
+            "label": "Бусад .............."
+          }
+        ],
+        "required": true,
+        "group": "career.3"
+      },
+      {
+        "key": "projects",
+        "label": "Оролцсон төсөл, хөтөлбөр",
+        "type": "longText",
+        "required": false,
+        "group": "expertise.2"
+      },
+      {
+        "key": "eventExperience",
+        "label": "Олон улсын болон дотоодын арга хэмжээнд оролцсон туршлага",
+        "type": "longText",
+        "required": false,
+        "group": "expertise.2"
+      },
+      {
+        "key": "educationContribution",
+        "label": "Боловсролын салбарт оруулсан хувь нэмэр",
+        "type": "longText",
+        "required": false,
+        "group": "expertise.4"
+      },
+      {
+        "key": "organizationMemberships",
+        "label": "Олон нийтийн байгууллагийн гишүүнчлэл",
+        "type": "longText",
+        "required": false,
+        "group": "expertise.4"
+      }
+    ]
+  },
+  "tourism_service_org": {
+    "groups": [
+      {
+        "code": "organization.1",
+        "label": "Нэр",
+        "layoutKey": "orgName"
+      },
+      {
+        "code": "organization.2",
+        "label": "Улсын бүртгэл",
+        "layoutKey": "registrationNumber"
+      },
+      {
+        "code": "organization.3",
+        "label": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
+        "layoutKey": "certificateCity"
+      },
+      {
+        "code": "organization.4",
+        "label": "Үйл ажиллагаа эрхлэх хаяг",
+        "layoutKey": "city"
+      },
+      {
+        "code": "organization.5",
+        "label": "Удирдлага",
+        "layoutKey": "managementInfo"
+      },
+      {
+        "code": "contact.1",
+        "label": "Хаяг",
+        "layoutKey": "businessAddress"
+      },
+      {
+        "code": "contact.2",
+        "label": "Холбоо барих",
+        "layoutKey": "contactPhone"
+      },
+      {
+        "code": "activity.1",
+        "label": "Байгууллагын төрөл",
+        "layoutKey": "orgCategories"
+      },
+      {
+        "code": "activity.2",
+        "label": "Ажилладаг сарууд",
+        "layoutKey": "openMonths"
+      },
+      {
+        "code": "activity.3",
+        "label": "Хүчин чадал, үйлчилгээ",
+        "layoutKey": "capacity"
+      },
+      {
+        "code": "documents.1",
+        "label": "Баримт бичиг",
+        "layoutKey": "docRegistration"
+      },
+      {
+        "code": "membership.1",
+        "label": "Гишүүнээр элсэх",
+        "layoutKey": "docMembershipRequest"
+      },
+      {
+        "code": "membership.2",
+        "label": "Баталгаажуулалт",
+        "layoutKey": "ethicsAcknowledged"
+      }
+    ],
+    "fields": [
+      {
+        "key": "businessAddress",
+        "label": "Үйл ажиллагаа эрхэлж буй хаяг",
+        "type": "longText",
+        "required": true,
+        "group": "contact.1"
+      },
+      {
+        "key": "managementInfo",
+        "label": "Удирдлагын мэдээлэл",
+        "type": "longText",
+        "required": true,
+        "group": "organization.5"
+      },
+      {
+        "key": "capacity",
+        "label": "Хүчин чадал (өрөө, орны тоо)",
+        "type": "text",
+        "required": true,
+        "group": "activity.3"
+      },
+      {
+        "key": "extraServices",
+        "label": "Нэмэлт үйлчилгээ",
+        "type": "longText",
+        "required": true,
+        "group": "activity.3"
+      },
+      {
+        "key": "openMonths",
+        "label": "Сар",
+        "type": "multiSelect",
+        "options": [
+          {
+            "value": "1",
+            "label": "1 сар"
+          },
+          {
+            "value": "2",
+            "label": "2 сар"
+          },
+          {
+            "value": "3",
+            "label": "3 сар"
+          },
+          {
+            "value": "4",
+            "label": "4 сар"
+          },
+          {
+            "value": "5",
+            "label": "5 сар"
+          },
+          {
+            "value": "6",
+            "label": "6 сар"
+          },
+          {
+            "value": "7",
+            "label": "7 сар"
+          },
+          {
+            "value": "8",
+            "label": "8 сар"
+          },
+          {
+            "value": "9",
+            "label": "9 сар"
+          },
+          {
+            "value": "10",
+            "label": "10 сар"
+          },
+          {
+            "value": "11",
+            "label": "11 сар"
+          },
+          {
+            "value": "12",
+            "label": "12 сар"
+          }
+        ],
+        "required": true,
+        "group": "activity.2"
+      },
+      {
+        "key": "docRegistration",
+        "label": "Улсын бүртгэлийн гэрчилгээний хуулбар",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "docLogo",
+        "label": "Байгууллагын лого",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "docTax",
+        "label": "Татвар төлөгчийн тодорхойлолт",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "docSocialInsurance",
+        "label": "А.А.Н.Б-ын нийгмийн даатгалын шимтгэл төлөлтийн тодорхойлолт",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "docStarRating",
+        "label": "Одны зэрэглэл / Тохирлын гэрчилгээний хуулбар",
+        "type": "files",
+        "required": false,
+        "group": "documents.1"
+      }
+    ]
+  },
+  "tourist_transport_driver": {
+    "groups": [
+      {
+        "code": "personal.1",
+        "label": "Хувийн мэдээлэл",
+        "layoutKey": "lastName"
+      },
+      {
+        "code": "personal.2",
+        "label": "Тээврийн хэрэгсэл",
+        "layoutKey": "vehicleMakeType"
+      },
+      {
+        "code": "personal.3",
+        "label": "Туршлага",
+        "layoutKey": "touristDrivingYears"
+      },
+      {
+        "code": "personal.4",
+        "label": "Ажлын байр",
+        "layoutKey": "notSeekingJob"
+      },
+      {
+        "code": "documents.1",
+        "label": "Үнэмлэх, гэрчилгээ",
+        "layoutKey": "docRegularLicense"
+      },
+      {
+        "code": "documents.2",
+        "label": "Төлбөрийн баримт",
+        "layoutKey": "docMembershipFee"
+      },
+      {
+        "code": "documents.3",
+        "label": "Баталгаажуулалт",
+        "layoutKey": "ethicsAcknowledged"
+      }
+    ],
+    "fields": [
+      {
+        "key": "vehicleMakeType",
+        "label": "Авто машины марк / төрөл",
+        "type": "select",
+        "options": [
+          {
+            "value": "suv",
+            "label": "Жийп (Ланд/Лексус/Прадо гэх мэт)"
+          },
+          {
+            "value": "van",
+            "label": "Пургон"
+          },
+          {
+            "value": "delica",
+            "label": "Делика"
+          },
+          {
+            "value": "starex",
+            "label": "Старекс"
+          },
+          {
+            "value": "hiace",
+            "label": "Тоёото Хайс"
+          },
+          {
+            "value": "alphard",
+            "label": "Альфард"
+          },
+          {
+            "value": "other",
+            "label": "Бусад"
+          }
+        ],
+        "required": true,
+        "group": "personal.2"
+      },
+      {
+        "key": "vehicleYear",
+        "label": "Үйлдвэрлэсэн он",
+        "type": "text",
+        "required": true,
+        "group": "personal.2"
+      },
+      {
+        "key": "steeringPosition",
+        "label": "Хүрдний байрлал",
+        "type": "select",
+        "options": [
+          {
+            "value": "right",
+            "label": "Баруун (Right-hand drive)"
+          },
+          {
+            "value": "left",
+            "label": "Зүүн (Left-hand drive)"
+          }
+        ],
+        "required": true,
+        "group": "personal.2"
+      },
+      {
+        "key": "docTrainingCertificate",
+        "label": "Сургалтын сертификат",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "docVehicleRegistration",
+        "label": "Тээврийн хэрэгслийн гэрчилгээ",
+        "type": "files",
+        "required": true,
+        "group": "personal.2"
+      },
+      {
+        "key": "docRegularLicense",
+        "label": "Энгийн жолооны үнэмлэх",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "docProfessionalLicense",
+        "label": "Мэргэшсэн жолооны үнэмлэх",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "docOperatorStatement",
+        "label": "Тур оператор компанийн тодорхойлолт",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      }
+    ]
+  }
+}

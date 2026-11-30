@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
 import { orpc } from '~/orpc.ts';
+import { RegistrationQuestions } from './RegistrationQuestions.tsx';
 import { SettingsForm } from './SettingsForm.tsx';
 
 export const MtoSettingsPage = () => {
@@ -12,6 +13,9 @@ export const MtoSettingsPage = () => {
   const settings = useQuery(orpc.settings.get.queryOptions({ input: {} }));
   const identity = useQuery(core.auth.me.queryOptions({ staleTime: 60_000, retry: false }));
   const canManagePayments = identity.data?.permissions.includes('payments.manage');
+
+  const canAddQuestions =
+    settings.data?.canEditSettings && identity.data?.permissions.includes('properties.manage');
 
   return (
     <PageContainer>
@@ -30,6 +34,7 @@ export const MtoSettingsPage = () => {
             </div>
           )}
           {settings.data && <SettingsForm settings={settings.data} />}
+          {canAddQuestions && <RegistrationQuestions />}
           {settings.data && canManagePayments && (
             <section className="grid gap-2 rounded-lg border p-4">
               <h2 className="font-semibold">{t('settings.payments.title', 'Payments')}</h2>

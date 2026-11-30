@@ -22,6 +22,7 @@ import {
   searchValue,
 } from './contracts.ts';
 import {
+  fieldAnswers,
   MemberType,
   profileFields,
   publicAnswers,
@@ -226,6 +227,7 @@ export const member = read
           ...columns,
           ...mediaColumns,
           answers: applications.answers,
+          customFields: applications.customFields,
           branchIds: applications.branchIds,
         })
         .from(applications)
@@ -244,7 +246,7 @@ export const member = read
       };
     });
 
-    const { answers, branchIds, logoReference, fileIds, ...publicFields } = record;
+    const { answers, customFields, branchIds, logoReference, fileIds, ...publicFields } = record;
 
     const byId = new Map(
       (await publicBranchProfiles(orgId, branchRows)).map((branch) => [branch.id, branch]),
@@ -266,7 +268,10 @@ export const member = read
       hasLogo: Boolean(memberImageReference(logoReference, fileIds)),
       coverCount: memberCoverReferences(answers?.profileCoverImages, fileIds).length,
       socialLinks: memberSocialLinks(answers),
-      publicAnswers: publicAnswers(input.membershipTypeId, answers),
+      publicAnswers: publicAnswers(input.membershipTypeId, {
+        ...answers,
+        ...(await fieldAnswers(orgId, input.membershipTypeId, customFields)),
+      }),
       branchAssociations,
     };
   });

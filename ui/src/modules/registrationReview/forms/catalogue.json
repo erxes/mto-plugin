@@ -516,148 +516,6 @@
           ]
         },
         {
-          "key": "aANIinTatvarTologchiinTodorkhoilolt",
-          "title": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
-          "fields": [
-            {
-              "key": "taxPayerCode",
-              "kind": "text",
-              "label": "Татвар төлөгчийн код /заавал /",
-              "required": true
-            },
-            {
-              "key": "taxCertificate",
-              "kind": "file",
-              "label": "Тодорхойлолт PDF/заавал/",
-              "required": true
-            }
-          ]
-        },
-        {
-          "key": "aANIinNdshimtgelTololtiinTodorkhoilolt",
-          "title": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
-          "fields": [
-            {
-              "key": "socialInsuranceCode",
-              "kind": "text",
-              "label": "НДШ төлөгчийн код ",
-              "required": true
-            },
-            {
-              "key": "socialInsuranceEmployeeCount",
-              "kind": "text",
-              "label": "НДШ төлдөг ажилтны тоо нөхөх ",
-              "required": true
-            },
-            {
-              "key": "socialInsuranceCertificate",
-              "kind": "file_list",
-              "label": "Тодорхойлолт PDF ",
-              "required": true
-            }
-          ]
-        },
-        {
-          "key": "baiguullaginKhariutslaginDaatgalGerchilgeeGereeTatajOruulakh",
-          "title": "Байгууллагын хариуцлагын даатгал",
-          "fields": [
-            {
-              "key": "insuranceContractPeriod",
-              "kind": "date",
-              "label": " Гэрээний хугацаа эхлэх болон дуусах хугацаа",
-              "required": true
-            },
-            {
-              "key": "liabilityInsurance",
-              "kind": "checkbox_group",
-              "label": "Байгууллагын хариуцлагын даатгал ",
-              "required": true,
-              "options": [
-                {
-                  "value": "Миг даатгал",
-                  "label": "Миг даатгал "
-                },
-                {
-                  "value": "Бодь даатгал",
-                  "label": "Бодь даатгал "
-                },
-                {
-                  "value": "Номин даатгал",
-                  "label": "Номин даатгал"
-                },
-                {
-                  "value": "Ард даатгал",
-                  "label": "Ард даатгал "
-                },
-                {
-                  "value": "Монгол даатгал",
-                  "label": "Монгол даатгал "
-                },
-                {
-                  "value": "Хаан даатгал",
-                  "label": "Хаан даатгал "
-                },
-                {
-                  "value": "Мөнх даатгал",
-                  "label": "Мөнх даатгал "
-                },
-                {
-                  "value": "Практикал даатгал",
-                  "label": "Практикал даатгал "
-                },
-                {
-                  "value": "Мандал даатгал",
-                  "label": "Мандал даатгал "
-                },
-                {
-                  "value": "Агула даатгал",
-                  "label": "Агула даатгал "
-                },
-                {
-                  "value": "Бусад",
-                  "label": "Бусад "
-                }
-              ]
-            },
-            {
-              "key": "liabilityInsuranceOther",
-              "kind": "textarea",
-              "label": "Бусад даатгалын компани",
-              "required": true,
-              "showWhen": {
-                "key": "liabilityInsurance",
-                "value": "Бусад"
-              }
-            },
-            {
-              "key": "insuranceValuation",
-              "kind": "multiselect",
-              "label": "Байгууллагын даатгалын үнэлгээгий дүн ",
-              "required": true,
-              "options": [
-                {
-                  "value": "50 саяаас доош",
-                  "label": "50 саяаас доош "
-                },
-                {
-                  "value": "50-100 сая хүртэл",
-                  "label": "50-100 сая хүртэл "
-                },
-                {
-                  "value": "100 саяас дээш",
-                  "label": "100 саяас дээш "
-                }
-              ]
-            },
-            {
-              "key": "insuranceContract",
-              "kind": "file",
-              "label": "Хариуцлагын даатгалын гэрчилгээний хуулбар PDF",
-              "required": true
-            }
-          ]
-        },
-        {
           "key": "activityCategory",
           "title": "АЖТХуулийн 12-т заасан ангилал",
           "fields": [
@@ -745,12 +603,6 @@
                   "label": "Тусгай сонирхлын"
                 }
               ]
-            },
-            {
-              "key": "membershipRequest",
-              "kind": "textarea",
-              "label": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
-              "required": true
             }
           ]
         },
@@ -1078,12 +930,6 @@
               "required": true
             },
             {
-              "key": "classificationCampName",
-              "kind": "text",
-              "label": "Олон баазтай бол ангиллын гэрчилгээ авах баазын нэр",
-              "required": false
-            },
-            {
               "key": "registrationCertificateCopy",
               "kind": "file_list",
               "label": "Улсын бүртгэлийн гэрчилгээний хуулбар (ар, өвөргүй)",
@@ -1405,126 +1251,6 @@
               "kind": "text",
               "label": "Утасны дугаар",
               "required": false
-            }
-          ]
-        },
-        {
-          "key": "aANIinTatvarTologchiinTodorkhoilolt",
-          "title": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
-          "fields": [
-            {
-              "key": "taxPayerCode",
-              "kind": "text",
-              "label": "Татвар төлөгчийн код ",
-              "required": true
-            },
-            {
-              "key": "taxCertificate",
-              "kind": "file",
-              "label": "Тодорхойлолт PDF",
-              "required": true
-            }
-          ]
-        },
-        {
-          "key": "aANIinNdshimtgelTololtiinTodorkhoilolt",
-          "title": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
-          "fields": [
-            {
-              "key": "socialInsuranceCode",
-              "kind": "text",
-              "label": "НДШ төлөгчийн код",
-              "required": true
-            },
-            {
-              "key": "socialInsuranceEmployeeCount",
-              "kind": "text",
-              "label": "НДШ төлдөг ажилтны тоо нөхөх ",
-              "required": true
-            },
-            {
-              "key": "socialInsuranceCertificate",
-              "kind": "file",
-              "label": "Тодорхойлолт PDF",
-              "required": true
-            }
-          ]
-        },
-        {
-          "key": "tokhirlinGerchilgee",
-          "title": "Тохирлын гэрчилгээ",
-          "fields": [
-            {
-              "key": "conformityCertificateNumber",
-              "kind": "text",
-              "label": "Тохирлын гэрчилгээний дугаар",
-              "required": false
-            },
-            {
-              "key": "conformityCertificate",
-              "kind": "file",
-              "label": " PDF",
-              "required": false
-            }
-          ]
-        },
-        {
-          "key": "odniZereglel",
-          "title": "Одны зэрэглэл",
-          "fields": [
-            {
-              "key": "starCertificateNumber",
-              "kind": "text",
-              "label": "Одны гэрчилгээний дугаар ",
-              "required": false
-            },
-            {
-              "key": "ratingStartDate",
-              "kind": "date",
-              "label": "Зэрэглэлийн эхлэх хугацаа",
-              "required": false
-            },
-            {
-              "key": "ratingEndDate",
-              "kind": "date",
-              "label": "Зэрэглэлийн дуусах хугацаа",
-              "required": false
-            },
-            {
-              "key": "starCertificate",
-              "kind": "file",
-              "label": "PDF",
-              "required": false
-            }
-          ]
-        },
-        {
-          "key": "khuchinChadal",
-          "title": "Хүчин чадал",
-          "fields": [
-            {
-              "key": "summerCapacity",
-              "kind": "text",
-              "label": "Зун",
-              "required": true
-            },
-            {
-              "key": "autumnCapacity",
-              "kind": "text",
-              "label": "Намар",
-              "required": true
-            },
-            {
-              "key": "springCapacity",
-              "kind": "text",
-              "label": "Хавар",
-              "required": true
-            },
-            {
-              "key": "winterCapacity",
-              "kind": "text",
-              "label": "Өвөл",
-              "required": true
             }
           ]
         },
@@ -2170,120 +1896,6 @@
           ]
         },
         {
-          "key": "aANIinTatvarTologchiinTodorkhoilolt",
-          "title": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
-          "fields": [
-            {
-              "key": "taxPayerCode",
-              "kind": "text",
-              "label": "Татвар төлөгчийн код",
-              "required": true
-            },
-            {
-              "key": "taxCertificate",
-              "kind": "file",
-              "label": "Тодорхойлолт PDF/заавал/",
-              "required": true
-            }
-          ]
-        },
-        {
-          "key": "aANIinNdshimtgelTololtiinTodorkhoilolt",
-          "title": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
-          "fields": [
-            {
-              "key": "socialInsuranceCode",
-              "kind": "text",
-              "label": "НДШ төлөгчийн код /заавал/",
-              "required": true
-            },
-            {
-              "key": "socialInsuranceEmployeeCount",
-              "kind": "text",
-              "label": "НДШ төлдөг ажилтны тоо нөхөх /заавал/",
-              "required": true
-            },
-            {
-              "key": "socialInsuranceCertificate",
-              "kind": "file",
-              "label": "Тодорхойлолт PDF /заавал/",
-              "required": true
-            }
-          ]
-        },
-        {
-          "key": "tokhirlinGerchilgee",
-          "title": "Тохирлын гэрчилгээ",
-          "fields": [
-            {
-              "key": "conformityCertificateNumber",
-              "kind": "text",
-              "label": "Тохирлын гэрчилгээний дугаар ",
-              "required": true
-            },
-            {
-              "key": "conformityCertificate",
-              "kind": "file",
-              "label": "PDF",
-              "required": true
-            }
-          ]
-        },
-        {
-          "key": "odniZereglel",
-          "title": "Одны зэрэглэл",
-          "fields": [
-            {
-              "key": "starCertificateNumber",
-              "kind": "text",
-              "label": "Одны гэрчилгээний дугаар ",
-              "required": false
-            },
-            {
-              "key": "ratingStartDate",
-              "kind": "date",
-              "label": "Зэрэглэлийн эхлэх хугацаа ",
-              "required": false
-            },
-            {
-              "key": "ratingEndDate",
-              "kind": "date",
-              "label": "Зэрэглэлийн дуусах хугацаа ",
-              "required": false
-            }
-          ]
-        },
-        {
-          "key": "khuchinChadal",
-          "title": "Хүчин чадал",
-          "fields": [
-            {
-              "key": "summerCapacity",
-              "kind": "text",
-              "label": "Зун",
-              "required": true
-            },
-            {
-              "key": "autumnCapacity",
-              "kind": "text",
-              "label": "Намар",
-              "required": true
-            },
-            {
-              "key": "springCapacity",
-              "kind": "text",
-              "label": "Хавар",
-              "required": true
-            },
-            {
-              "key": "winterCapacity",
-              "kind": "text",
-              "label": "Өвөл",
-              "required": true
-            }
-          ]
-        },
-        {
           "key": "ajmkhDGishuuneerElsekhTukhaiKhuselt",
           "title": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
           "fields": [
@@ -2754,150 +2366,6 @@
                 "key": "communityServices",
                 "value": "Бусад"
               }
-            },
-            {
-              "key": "tourismYears",
-              "kind": "select",
-              "label": "Та аялал жуулчлалын үйл ажиллагаа эрхлээд хэдэн жил болж байна вэ?",
-              "required": true,
-              "options": [
-                {
-                  "value": "1 жил хүртэл",
-                  "label": "1 жил хүртэл"
-                },
-                {
-                  "value": "1–3 жил",
-                  "label": "1–3 жил"
-                },
-                {
-                  "value": "4–5 жил",
-                  "label": "4–5 жил"
-                },
-                {
-                  "value": "6–10 жил",
-                  "label": "6–10 жил"
-                },
-                {
-                  "value": "11 ба түүнээс дээш жил",
-                  "label": "11 ба түүнээс дээш жил"
-                }
-              ]
-            },
-            {
-              "key": "operatingMonths",
-              "kind": "multiselect",
-              "label": "Танай үйлчилгээний үйл ажиллагааны улирал аль вэ?",
-              "required": true,
-              "options": [
-                {
-                  "value": "1",
-                  "label": "1 сар"
-                },
-                {
-                  "value": "2",
-                  "label": "2 сар"
-                },
-                {
-                  "value": "3",
-                  "label": "3 сар"
-                },
-                {
-                  "value": "4",
-                  "label": "4 сар"
-                },
-                {
-                  "value": "5",
-                  "label": "5 сар"
-                },
-                {
-                  "value": "6",
-                  "label": "6 сар"
-                },
-                {
-                  "value": "7",
-                  "label": "7 сар"
-                },
-                {
-                  "value": "8",
-                  "label": "8 сар"
-                },
-                {
-                  "value": "9",
-                  "label": "9 сар"
-                },
-                {
-                  "value": "10",
-                  "label": "10 сар"
-                },
-                {
-                  "value": "11",
-                  "label": "11 сар"
-                },
-                {
-                  "value": "12",
-                  "label": "12 сар"
-                }
-              ]
-            },
-            {
-              "key": "guestCapacity",
-              "kind": "select",
-              "label": "Та нэг удаад хэдэн жуулчин хүлээн авах боломжтой вэ?",
-              "required": true,
-              "options": [
-                {
-                  "value": "1–5 хүн",
-                  "label": "1–5 хүн"
-                },
-                {
-                  "value": "6–10 хүн",
-                  "label": "6–10 хүн"
-                },
-                {
-                  "value": "11–20 хүн",
-                  "label": "11–20 хүн"
-                },
-                {
-                  "value": "21–30 хүн",
-                  "label": "21–30 хүн"
-                },
-                {
-                  "value": "31 ба түүнээс дээш хүн",
-                  "label": "31 ба түүнээс дээш хүн"
-                }
-              ]
-            },
-            {
-              "key": "guestChannels",
-              "kind": "checkbox_group",
-              "label": "Та жуулчдыг голчлон ямар сувгаар хүлээн авдаг вэ?",
-              "required": true,
-              "options": [
-                {
-                  "value": "Тур оператор байгууллагаар дамжуулан",
-                  "label": "Тур оператор байгууллагаар дамжуулан"
-                },
-                {
-                  "value": "Аяллын агентлагаар дамжуулан",
-                  "label": "Аяллын агентлагаар дамжуулан"
-                },
-                {
-                  "value": "Цахим орчин, сошиал сувгаар",
-                  "label": "Цахим орчин, сошиал сувгаар"
-                },
-                {
-                  "value": "Шууд захиалгаар",
-                  "label": "Шууд захиалгаар"
-                },
-                {
-                  "value": "Орон нутгийн аялал жуулчлалын байгууллагаар дамжуулан",
-                  "label": "Орон нутгийн аялал жуулчлалын байгууллагаар дамжуулан"
-                },
-                {
-                  "value": "Бусад",
-                  "label": "Бусад"
-                }
-              ]
             }
           ]
         },
@@ -2916,16 +2384,6 @@
               }
             },
             {
-              "key": "aimagTourismAssociation",
-              "kind": "text",
-              "label": "Аймгийн аялал жуулчлалын холбоог бичнэ үү ",
-              "required": true,
-              "hideWhen": {
-                "key": "aimagAssociationMember",
-                "value": "Үгүй"
-              }
-            },
-            {
               "key": "establishedDate",
               "kind": "date",
               "label": "Үүсгэн байгуулагдсан огноо",
@@ -2934,23 +2392,6 @@
                 "key": "applicantType",
                 "value": "Хувь хүн"
               }
-            },
-            {
-              "key": "aimagAssociationMember",
-              "kind": "checkbox_group",
-              "label": "Аймгийн аялал жуулчлалын холбоонд бүртгэлтэй эсэх",
-              "required": true,
-              "options": [
-                {
-                  "value": "Тийм",
-                  "label": "Тийм"
-                },
-                {
-                  "value": "Үгүй",
-                  "label": "Үгүй"
-                }
-              ],
-              "radio": true
             }
           ]
         },
@@ -3795,98 +3236,6 @@
           ]
         },
         {
-          "key": "aANIinTatvarTologchiinTodorkhoilolt",
-          "title": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
-          "fields": [
-            {
-              "key": "taxPayerCode",
-              "kind": "text",
-              "label": "Татвар төлөгчийн код ",
-              "required": true
-            },
-            {
-              "key": "taxCertificate",
-              "kind": "file",
-              "label": "Тодорхойлолт PDF",
-              "required": true
-            }
-          ]
-        },
-        {
-          "key": "aANIinNdshimtgelTololtiinTodorkhoilolt",
-          "title": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
-          "fields": [
-            {
-              "key": "socialInsuranceCode",
-              "kind": "text",
-              "label": "НДШ төлөгчийн код",
-              "required": true
-            },
-            {
-              "key": "socialInsuranceEmployeeCount",
-              "kind": "text",
-              "label": "НДШ төлдөг ажилтны тоо нөхөх ",
-              "required": true
-            },
-            {
-              "key": "socialInsuranceCertificate",
-              "kind": "file",
-              "label": "Тодорхойлолт PDF",
-              "required": true
-            }
-          ]
-        },
-        {
-          "key": "baiguullaginKhariutslaginDaatgal",
-          "title": "Байгууллагын хариуцлагын даатгал",
-          "fields": [
-            {
-              "key": "insuranceStartDate",
-              "kind": "date",
-              "label": "Гэрээний эхлэх хугацаа ",
-              "required": true
-            },
-            {
-              "key": "insuranceEndDate",
-              "kind": "date",
-              "label": "Гэрээний дуусах хугацаа ",
-              "required": true
-            },
-            {
-              "key": "insuranceCompany",
-              "kind": "text",
-              "label": "Даатгалын газрын нэр ",
-              "required": true
-            },
-            {
-              "key": "insuranceValuation",
-              "kind": "checkbox_group",
-              "label": "Байгууллагын даатгалын үнэлгээгий дүн ",
-              "required": true,
-              "options": [
-                {
-                  "value": "50 саяаас доош",
-                  "label": "50 саяаас доош "
-                },
-                {
-                  "value": "50-100 сая хүртэл",
-                  "label": "50-100 сая хүртэл "
-                },
-                {
-                  "value": "100 саяас дээш",
-                  "label": "100 саяас дээш "
-                }
-              ]
-            },
-            {
-              "key": "insuranceContract",
-              "kind": "file",
-              "label": "Хариуцлагын даатгалын гэрчилгээний хуулбар PDF",
-              "required": true
-            }
-          ]
-        },
-        {
           "key": "ajtkhuuliin811DZaasanTurOperatorinAjInUilchilgeeniiBaiguullaginButeegdekhuunUilchilgeenuud",
           "title": "АЖТХуулийн 8.1.1-д заасан тур операторын АЖ-ын үйлчилгээний байгууллагын бүтээгдэхүүн, үйлчилгээнүүд",
           "fields": [
@@ -4474,81 +3823,9 @@
           ]
         },
         {
-          "key": "ajtkhuuliin101DZaasanAjInMergejliinDiplomniKhuulbarEsvelKhotochTailbarlagchiinSurgaltandKhamragdsanGerchilgeeniiKhuulbar",
-          "title": "АЖТХуулийн 10.1-д заасан АЖ-ын мэргэжлийн дипломны хуулбар эсвэл хөтөч-тайлбарлагчийн сургалтанд хамрагдсан гэрчилгээний хуулбар",
-          "fields": [
-            {
-              "key": "professionalLicenseNumber",
-              "kind": "text",
-              "label": "Мэргэжлийн үнэмлэхний дугаар ",
-              "required": false
-            },
-            {
-              "key": "professionalLicense",
-              "kind": "file",
-              "label": "Мэргэжлийн үнэмлэхний PDF",
-              "required": false
-            }
-          ]
-        },
-        {
-          "key": "juulchniKhotochTailbarlagchaarAjillasanKhugatsaa",
-          "title": "Жуулчны хөтөч-тайлбарлагчаар ажилласан хугацаа",
-          "fields": [
-            {
-              "key": "guideExperience",
-              "kind": "checkbox_group",
-              "label": "Жуулчны хөтөч-тайлбарлагчаар ажилласан хугацаа",
-              "required": true,
-              "options": [
-                {
-                  "value": "Анхны жил",
-                  "label": "Анхны жил"
-                },
-                {
-                  "value": "1-3 жил",
-                  "label": "1-3 жил"
-                },
-                {
-                  "value": "4-6 жил",
-                  "label": "4-6 жил"
-                },
-                {
-                  "value": "7-9 жил",
-                  "label": "7-9 жил"
-                },
-                {
-                  "value": "10+ жил",
-                  "label": "10+ жил"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "key": "juulchniKhotochTailbarlagchiinMergeshsenChiglel",
           "title": "Жуулчны хөтөч-тайлбарлагчийн мэргэшсэн чиглэл",
           "fields": [
-            {
-              "key": "specialization",
-              "kind": "checkbox_group",
-              "label": "Жуулчны хөтөч-тайлбарлагчийн мэргэшсэн чиглэл ",
-              "required": true,
-              "options": [
-                {
-                  "value": "Ерөнхий аяллын хөтөч",
-                  "label": "Ерөнхий аяллын хөтөч"
-                },
-                {
-                  "value": "Тусгай сонирхлын аяллын хөтөч",
-                  "label": "Тусгай сонирхлын аяллын хөтөч"
-                },
-                {
-                  "value": "Орон нутгийн хөтөч",
-                  "label": "Орон нутгийн хөтөч"
-                }
-              ]
-            },
             {
               "key": "citizenIdCopy",
               "kind": "file",
@@ -5021,152 +4298,6 @@
               "required": true
             },
             {
-              "key": "publicBio",
-              "kind": "textarea",
-              "label": "Сайтад нийтлэх товч танилцуулга (Өөрийн танилцуулга 100 үгэнд багтаана уу.)",
-              "required": true
-            },
-            {
-              "key": "educationInstitutionType",
-              "kind": "multiselect",
-              "label": "Боловсролын байгууллагын төрөл",
-              "required": true,
-              "options": [
-                {
-                  "value": "ИС",
-                  "label": "ИС"
-                },
-                {
-                  "value": "ДС",
-                  "label": "ДС"
-                },
-                {
-                  "value": "Политехник коллеж",
-                  "label": "Политехник коллеж"
-                },
-                {
-                  "value": "Мэргэжлийн боловсролын сургууль",
-                  "label": "Мэргэжлийн боловсролын сургууль"
-                },
-                {
-                  "value": "Сургалтын төв",
-                  "label": "Сургалтын төв "
-                }
-              ]
-            },
-            {
-              "key": "currentOrganization",
-              "kind": "text",
-              "label": "Одоогийн ажиллаж буй байгууллага",
-              "required": true
-            },
-            {
-              "key": "position",
-              "kind": "text",
-              "label": "Албан тушаал",
-              "required": true
-            },
-            {
-              "key": "teachingField",
-              "kind": "textarea",
-              "label": "Заадаг хичээл / мэргэжлийн чиглэл",
-              "required": true
-            },
-            {
-              "key": "educationDegree",
-              "kind": "text",
-              "label": "Боловсролын зэрэг",
-              "required": true
-            },
-            {
-              "key": "yearsOfExperience",
-              "kind": "text",
-              "label": "Мэргэжлээрээ ажилласан жил",
-              "required": true
-            },
-            {
-              "key": "researchField",
-              "kind": "textarea",
-              "label": "Судалгааны чиглэл",
-              "required": true
-            },
-            {
-              "key": "consultingField",
-              "kind": "textarea",
-              "label": "Сургалт, зөвлөх үйлчилгээ үзүүлэх чиглэл",
-              "required": true
-            },
-            {
-              "key": "languages",
-              "kind": "multiselect",
-              "label": "Гадаад хэлний мэдлэг",
-              "required": true,
-              "options": [
-                {
-                  "value": "Герман",
-                  "label": "Герман"
-                },
-                {
-                  "value": "Орос",
-                  "label": "Орос"
-                },
-                {
-                  "value": "Англи",
-                  "label": "Англи"
-                },
-                {
-                  "value": "Испани",
-                  "label": "Испани"
-                },
-                {
-                  "value": "Солонгос",
-                  "label": "Солонгос"
-                },
-                {
-                  "value": "Итали",
-                  "label": "Итали"
-                },
-                {
-                  "value": "Япон",
-                  "label": "Япон"
-                },
-                {
-                  "value": "Хятад",
-                  "label": "Хятад"
-                },
-                {
-                  "value": "Франц",
-                  "label": "Франц"
-                },
-                {
-                  "value": "Араб",
-                  "label": "Араб"
-                },
-                {
-                  "value": "Түрк",
-                  "label": "Түрк"
-                },
-                {
-                  "value": "Вьетнам",
-                  "label": "Вьетнам"
-                },
-                {
-                  "value": "Тайланд",
-                  "label": "Тайланд"
-                },
-                {
-                  "value": "Бусад",
-                  "label": "Бусад .............."
-                }
-              ]
-            },
-            {
-              "key": "projects",
-              "kind": "textarea",
-              "label": "Оролцсон төсөл, хөтөлбөр",
-              "required": false
-            },
-            {
               "key": "awards",
               "kind": "textarea",
               "label": "Авсан шагнал, урамшуулал",
@@ -5176,24 +4307,6 @@
               "key": "publications",
               "kind": "textarea",
               "label": "Хэвлүүлсэн судалгааны өгүүлэл, ном, гарын авлага",
-              "required": false
-            },
-            {
-              "key": "eventExperience",
-              "kind": "textarea",
-              "label": "Олон улсын болон дотоодын арга хэмжээнд оролцсон туршлага",
-              "required": false
-            },
-            {
-              "key": "educationContribution",
-              "kind": "textarea",
-              "label": "Боловсролын салбарт оруулсан хувь нэмэр",
-              "required": false
-            },
-            {
-              "key": "organizationMemberships",
-              "kind": "textarea",
-              "label": "Олон нийтийн байгууллагийн гишүүнчлэл",
               "required": false
             }
           ]
@@ -5489,30 +4602,6 @@
               "required": true
             },
             {
-              "key": "businessAddress",
-              "kind": "textarea",
-              "label": "Үйл ажиллагаа эрхэлж буй хаяг",
-              "required": true
-            },
-            {
-              "key": "managementInfo",
-              "kind": "textarea",
-              "label": "Удирдлагын мэдээлэл",
-              "required": true
-            },
-            {
-              "key": "capacity",
-              "kind": "text",
-              "label": "Хүчин чадал (өрөө, орны тоо)",
-              "required": true
-            },
-            {
-              "key": "extraServices",
-              "kind": "textarea",
-              "label": "Нэмэлт үйлчилгээ",
-              "required": true
-            },
-            {
               "key": "contactChannels",
               "kind": "text",
               "label": "Захиалга/мэдээллийн холбоос",
@@ -5571,68 +4660,6 @@
           ]
         },
         {
-          "key": "monthsOpen",
-          "title": "Ажилладаг сарууд",
-          "fields": [
-            {
-              "key": "openMonths",
-              "kind": "multiselect",
-              "label": "Сар",
-              "required": true,
-              "options": [
-                {
-                  "value": "1",
-                  "label": "1 сар"
-                },
-                {
-                  "value": "2",
-                  "label": "2 сар"
-                },
-                {
-                  "value": "3",
-                  "label": "3 сар"
-                },
-                {
-                  "value": "4",
-                  "label": "4 сар"
-                },
-                {
-                  "value": "5",
-                  "label": "5 сар"
-                },
-                {
-                  "value": "6",
-                  "label": "6 сар"
-                },
-                {
-                  "value": "7",
-                  "label": "7 сар"
-                },
-                {
-                  "value": "8",
-                  "label": "8 сар"
-                },
-                {
-                  "value": "9",
-                  "label": "9 сар"
-                },
-                {
-                  "value": "10",
-                  "label": "10 сар"
-                },
-                {
-                  "value": "11",
-                  "label": "11 сар"
-                },
-                {
-                  "value": "12",
-                  "label": "12 сар"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "key": "ethics",
           "title": "Аялал жуулчлалын ёс зүйн дүрэм",
           "fields": [
@@ -5649,36 +4676,6 @@
           "key": "documents",
           "title": "Байршуулах баримт бичгүүд",
           "fields": [
-            {
-              "key": "docRegistration",
-              "kind": "file",
-              "label": "Улсын бүртгэлийн гэрчилгээний хуулбар",
-              "required": true
-            },
-            {
-              "key": "docLogo",
-              "kind": "file",
-              "label": "Байгууллагын лого",
-              "required": true
-            },
-            {
-              "key": "docTax",
-              "kind": "file",
-              "label": "Татвар төлөгчийн тодорхойлолт",
-              "required": true
-            },
-            {
-              "key": "docSocialInsurance",
-              "kind": "file",
-              "label": "А.А.Н.Б-ын нийгмийн даатгалын шимтгэл төлөлтийн тодорхойлолт",
-              "required": true
-            },
-            {
-              "key": "docStarRating",
-              "kind": "file",
-              "label": "Одны зэрэглэл / Тохирлын гэрчилгээний хуулбар",
-              "required": false
-            },
             {
               "key": "docMembershipRequest",
               "kind": "file",
@@ -5844,70 +4841,6 @@
           ]
         },
         {
-          "key": "vehicle",
-          "title": "Тээврийн хэрэгслийн мэдээлэл",
-          "fields": [
-            {
-              "key": "vehicleMakeType",
-              "kind": "select",
-              "label": "Авто машины марк / төрөл",
-              "required": true,
-              "options": [
-                {
-                  "value": "suv",
-                  "label": "Жийп (Ланд/Лексус/Прадо гэх мэт)"
-                },
-                {
-                  "value": "van",
-                  "label": "Пургон"
-                },
-                {
-                  "value": "delica",
-                  "label": "Делика"
-                },
-                {
-                  "value": "starex",
-                  "label": "Старекс"
-                },
-                {
-                  "value": "hiace",
-                  "label": "Тоёото Хайс"
-                },
-                {
-                  "value": "alphard",
-                  "label": "Альфард"
-                },
-                {
-                  "value": "other",
-                  "label": "Бусад"
-                }
-              ]
-            },
-            {
-              "key": "vehicleYear",
-              "kind": "text",
-              "label": "Үйлдвэрлэсэн он",
-              "required": true
-            },
-            {
-              "key": "steeringPosition",
-              "kind": "select",
-              "label": "Хүрдний байрлал",
-              "required": true,
-              "options": [
-                {
-                  "value": "right",
-                  "label": "Баруун (Right-hand drive)"
-                },
-                {
-                  "value": "left",
-                  "label": "Зүүн (Left-hand drive)"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "key": "experience",
           "title": "Мэргэжлийн туршлага",
           "fields": [
@@ -5955,36 +4888,6 @@
               "key": "docPhoto",
               "kind": "file",
               "label": "Зураг (профайл зураг)",
-              "required": true
-            },
-            {
-              "key": "docTrainingCertificate",
-              "kind": "file",
-              "label": "Сургалтын сертификат",
-              "required": true
-            },
-            {
-              "key": "docVehicleRegistration",
-              "kind": "file",
-              "label": "Тээврийн хэрэгслийн гэрчилгээ",
-              "required": true
-            },
-            {
-              "key": "docRegularLicense",
-              "kind": "file",
-              "label": "Энгийн жолооны үнэмлэх",
-              "required": true
-            },
-            {
-              "key": "docProfessionalLicense",
-              "kind": "file",
-              "label": "Мэргэшсэн жолооны үнэмлэх",
-              "required": true
-            },
-            {
-              "key": "docOperatorStatement",
-              "kind": "file",
-              "label": "Тур оператор компанийн тодорхойлолт",
               "required": true
             },
             {

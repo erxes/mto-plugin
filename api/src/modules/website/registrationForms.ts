@@ -1,8 +1,7 @@
-import { type DataExtensionField, groupApplies } from '@erxes/core-contract';
+import type { DataExtensionField } from '@erxes/core-contract';
 import { z } from 'zod';
 import { core } from '#/core.ts';
-import { websiteRegistrations } from '#/db/schema.ts';
-import { REGISTRATION_FIELDS_TYPE } from '#/fields.ts';
+import { MEMBERSHIP_TYPES, type MembershipTypeId, registrationFieldsType } from '#/fields.ts';
 import { logger } from '#/logger.ts';
 import { read } from './contracts.ts';
 
@@ -40,17 +39,22 @@ const RegistrationField = z.object({
   visibleWhen: z.json().nullable(),
   hiddenWhen: z.json().nullable(),
   requiredWhen: z.json().nullable(),
+  groupCode: z.string().nullable(),
+  groupLabel: z.string().nullable(),
 });
 
-const registrationFields = async (orgId: string) => {
+type RegistrationField = z.infer<typeof RegistrationField>;
+
+const registrationFields = async (orgId: string, membershipTypeId: MembershipTypeId) => {
   const client = core.forOrg(orgId);
+  const recordType = registrationFieldsType(membershipTypeId);
 
   const [fields, groups] = await Promise.all([
-    client.dataFields.list({ recordType: REGISTRATION_FIELDS_TYPE }),
-    client.dataFieldGroups.list({ recordType: REGISTRATION_FIELDS_TYPE }),
+    client.dataFields.list({ recordType }),
+    client.dataFieldGroups.list({ recordType }),
   ]);
 
-  const appliesTo = new Map(groups.data.map((group) => [group.id, group.appliesTo]));
+  const groupOf = new Map(groups.data.map((group) => [group.id, group]));
 
   return fields.data.flatMap((field) => {
     const type = ApplicantType.safeParse(field.type);
@@ -68,7 +72,8 @@ const registrationFields = async (orgId: string) => {
             visibleWhen: field.settings.visibleWhen ?? null,
             hiddenWhen: field.settings.hiddenWhen ?? null,
             requiredWhen: field.settings.requiredWhen ?? null,
-            appliesTo: appliesTo.get(field.groupId ?? '') ?? {},
+            groupCode: groupOf.get(field.groupId ?? '')?.code ?? null,
+            groupLabel: groupOf.get(field.groupId ?? '')?.label ?? null,
           },
         ]
       : [];
@@ -78,19 +83,22 @@ const registrationFields = async (orgId: string) => {
 export const registrationForms = read
   .route({ method: 'GET', path: '/registration-forms' })
   .output(z.record(z.string(), z.array(RegistrationField)))
-  .handler(async ({ context: { orgId } }) => {
-    const fields = await registrationFields(orgId).catch((error: unknown) => {
-      logger.warn({ err: error, orgId }, 'registration fields unavailable for the website');
+  .handler(async ({ context: { orgId } }) =>
+    Object.fromEntries(
+      await Promise.all(
+        MEMBERSHIP_TYPES.map(
+          async (membershipTypeId): Promise<[MembershipTypeId, RegistrationField[]]> => [
+            membershipTypeId,
+            await registrationFields(orgId, membershipTypeId).catch((error: unknown) => {
+              logger.warn(
+                { err: error, orgId, membershipTypeId },
+                'registration fields unavailable for the website',
+              );
 
-      return [];
-    });
-
-    return Object.fromEntries(
-      websiteRegistrations.membershipTypeId.enumValues.map((membershipTypeId) => [
-        membershipTypeId,
-        fields
-          .filter((field) => groupApplies(field.appliesTo, { membership_type: [membershipTypeId] }))
-          .map(({ appliesTo, ...field }) => field),
-      ]),
-    );
-  });
+              return [];
+            }),
+          ],
+        ),
+      ),
+    ),
+  );

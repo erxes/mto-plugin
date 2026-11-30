@@ -79,41 +79,9 @@
         ]
       },
       {
-        "key": "documents",
-        "title": "Баримт бичиг",
-        "groups": [
-          {
-            "title": "Татварын тодорхойлолт",
-            "keys": ["taxPayerCode", "taxCertificate"]
-          },
-          {
-            "title": "НДШ-ийн тодорхойлолт",
-            "keys": [
-              "socialInsuranceCode",
-              "socialInsuranceEmployeeCount",
-              "socialInsuranceCertificate"
-            ]
-          },
-          {
-            "title": "Хариуцлагын даатгал",
-            "keys": [
-              "liabilityInsurance",
-              "liabilityInsuranceOther",
-              "insuranceContractPeriod",
-              "insuranceValuation",
-              "insuranceContract"
-            ]
-          }
-        ]
-      },
-      {
         "key": "membership",
         "title": "Гишүүнчлэл",
         "groups": [
-          {
-            "title": "Гишүүнээр элсэх хүсэлт",
-            "keys": ["membershipRequest"]
-          },
           {
             "title": "Гишүүний хураамж",
             "keys": ["feePaidDate", "receipt"]
@@ -148,10 +116,6 @@
           {
             "title": "Нэр",
             "keys": ["legalEntityName", "legalEntityNameEn", "businessName", "businessNameEn"]
-          },
-          {
-            "title": "Ангиллын гэрчилгээ",
-            "keys": ["classificationCampName"]
           },
           {
             "title": "Улсын бүртгэл",
@@ -200,16 +164,6 @@
         ]
       },
       {
-        "key": "activity",
-        "title": "Үйл ажиллагаа",
-        "groups": [
-          {
-            "title": "Хүчин чадал",
-            "keys": ["summerCapacity", "autumnCapacity", "springCapacity", "winterCapacity"]
-          }
-        ]
-      },
-      {
         "key": "staff",
         "title": "Ажилчид",
         "groups": [
@@ -217,32 +171,6 @@
             "title": "Ажилчид",
             "section": "staff",
             "keys": []
-          }
-        ]
-      },
-      {
-        "key": "documents",
-        "title": "Баримт бичиг",
-        "groups": [
-          {
-            "title": "Татварын тодорхойлолт",
-            "keys": ["taxPayerCode", "taxCertificate"]
-          },
-          {
-            "title": "НДШ-ийн тодорхойлолт",
-            "keys": [
-              "socialInsuranceCode",
-              "socialInsuranceEmployeeCount",
-              "socialInsuranceCertificate"
-            ]
-          },
-          {
-            "title": "Тохирлын гэрчилгээ",
-            "keys": ["conformityCertificateNumber", "conformityCertificate"]
-          },
-          {
-            "title": "Одны зэрэглэл",
-            "keys": ["starCertificateNumber", "ratingStartDate", "ratingEndDate", "starCertificate"]
           }
         ]
       },
@@ -336,16 +264,6 @@
         ]
       },
       {
-        "key": "activity",
-        "title": "Үйл ажиллагаа",
-        "groups": [
-          {
-            "title": "Хүчин чадал",
-            "keys": ["summerCapacity", "autumnCapacity", "springCapacity", "winterCapacity"]
-          }
-        ]
-      },
-      {
         "key": "staff",
         "title": "Ажилчид",
         "groups": [
@@ -353,32 +271,6 @@
             "title": "Ажилчид",
             "section": "staff",
             "keys": []
-          }
-        ]
-      },
-      {
-        "key": "documents",
-        "title": "Баримт бичиг",
-        "groups": [
-          {
-            "title": "Татварын тодорхойлолт",
-            "keys": ["taxPayerCode", "taxCertificate"]
-          },
-          {
-            "title": "НДШ-ийн тодорхойлолт",
-            "keys": [
-              "socialInsuranceCode",
-              "socialInsuranceEmployeeCount",
-              "socialInsuranceCertificate"
-            ]
-          },
-          {
-            "title": "Тохирлын гэрчилгээ",
-            "keys": ["conformityCertificateNumber", "conformityCertificate"]
-          },
-          {
-            "title": "Одны зэрэглэл",
-            "keys": ["starCertificateNumber", "ratingStartDate", "ratingEndDate"]
           }
         ]
       },
@@ -434,10 +326,6 @@
             "keys": ["establishedDate", "certificateCopy"]
           },
           {
-            "title": "Аймгийн аялал жуулчлалын холбоо",
-            "keys": ["aimagAssociationMember", "aimagTourismAssociation"]
-          },
-          {
             "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
             "keys": ["certificateCity", "certificateDistrict", "certificateKhoroo"]
           },
@@ -468,10 +356,6 @@
           {
             "title": "Бүтээгдэхүүн, үйлчилгээ",
             "keys": ["activityCategory", "communityServices", "communityServicesOther"]
-          },
-          {
-            "title": "Үйл ажиллагааны мэдээлэл",
-            "keys": ["tourismYears", "operatingMonths", "guestCapacity", "guestChannels"]
           }
         ]
       },
@@ -589,34 +473,6 @@
         ]
       },
       {
-        "key": "documents",
-        "title": "Баримт бичиг",
-        "groups": [
-          {
-            "title": "Татварын тодорхойлолт",
-            "keys": ["taxPayerCode", "taxCertificate"]
-          },
-          {
-            "title": "НДШ-ийн тодорхойлолт",
-            "keys": [
-              "socialInsuranceCode",
-              "socialInsuranceEmployeeCount",
-              "socialInsuranceCertificate"
-            ]
-          },
-          {
-            "title": "Хариуцлагын даатгал",
-            "keys": [
-              "insuranceCompany",
-              "insuranceStartDate",
-              "insuranceEndDate",
-              "insuranceValuation",
-              "insuranceContract"
-            ]
-          }
-        ]
-      },
-      {
         "key": "membership",
         "title": "Гишүүнчлэл",
         "groups": [
@@ -694,10 +550,6 @@
             "keys": ["examPurpose", "examLanguages"]
           },
           {
-            "title": "Мэргэжлийн үнэмлэх",
-            "keys": ["professionalLicenseNumber", "professionalLicense"]
-          },
-          {
             "title": "Мэргэжлийн боловсрол",
             "keys": [
               "hasTourismEducation",
@@ -716,14 +568,6 @@
               "hasLanguageCertificate",
               "languageCertificates"
             ]
-          },
-          {
-            "title": "Ажилласан хугацаа",
-            "keys": ["guideExperience"]
-          },
-          {
-            "title": "Мэргэшсэн чиглэл",
-            "keys": ["specialization"]
           },
           {
             "title": "Сургалт",
@@ -762,28 +606,6 @@
           {
             "title": "Холбоо барих",
             "keys": ["phoneNumber", "email"]
-          },
-          {
-            "title": "Танилцуулга",
-            "keys": ["publicBio"]
-          }
-        ]
-      },
-      {
-        "key": "career",
-        "title": "Ажил, боловсрол",
-        "groups": [
-          {
-            "title": "Ажил",
-            "keys": ["currentOrganization", "position", "yearsOfExperience"]
-          },
-          {
-            "title": "Боловсрол",
-            "keys": ["educationDegree", "educationInstitutionType", "teachingField"]
-          },
-          {
-            "title": "Хэлний мэдлэг",
-            "keys": ["languages"]
           }
         ]
       },
@@ -792,20 +614,8 @@
         "title": "Мэргэшил, туршлага",
         "groups": [
           {
-            "title": "Судалгаа, зөвлөх үйлчилгээ",
-            "keys": ["researchField", "consultingField"]
-          },
-          {
-            "title": "Төсөл, арга хэмжээ",
-            "keys": ["projects", "eventExperience"]
-          },
-          {
             "title": "Бүтээл, шагнал",
             "keys": ["publications", "awards"]
-          },
-          {
-            "title": "Нийгмийн оролцоо",
-            "keys": ["educationContribution", "organizationMemberships"]
           },
           {
             "title": "Баталгаажуулалт",
@@ -834,10 +644,6 @@
           {
             "title": "Үйл ажиллагаа эрхлэх хаяг",
             "keys": ["city", "district", "khoroo"]
-          },
-          {
-            "title": "Удирдлага",
-            "keys": ["managementInfo"]
           }
         ]
       },
@@ -845,10 +651,6 @@
         "key": "contact",
         "title": "Холбоо барих",
         "groups": [
-          {
-            "title": "Хаяг",
-            "keys": ["businessAddress"]
-          },
           {
             "title": "Холбоо барих",
             "keys": ["contactPhone", "contactEmail", "contactChannels"]
@@ -862,24 +664,6 @@
           {
             "title": "Байгууллагын төрөл",
             "keys": ["orgCategories"]
-          },
-          {
-            "title": "Ажилладаг сарууд",
-            "keys": ["openMonths"]
-          },
-          {
-            "title": "Хүчин чадал, үйлчилгээ",
-            "keys": ["capacity", "extraServices"]
-          }
-        ]
-      },
-      {
-        "key": "documents",
-        "title": "Баримт бичиг",
-        "groups": [
-          {
-            "title": "Баримт бичиг",
-            "keys": ["docRegistration", "docLogo", "docTax", "docSocialInsurance", "docStarRating"]
           }
         ]
       },
@@ -919,10 +703,6 @@
             "keys": ["lastName", "firstName", "contactPhone", "bloodType", "docPhoto"]
           },
           {
-            "title": "Тээврийн хэрэгсэл",
-            "keys": ["vehicleMakeType", "vehicleYear", "steeringPosition", "docVehicleRegistration"]
-          },
-          {
             "title": "Туршлага",
             "keys": ["touristDrivingYears", "tourOperatorNames"]
           },
@@ -936,15 +716,6 @@
         "key": "documents",
         "title": "Баримт бичиг",
         "groups": [
-          {
-            "title": "Үнэмлэх, гэрчилгээ",
-            "keys": [
-              "docRegularLicense",
-              "docProfessionalLicense",
-              "docTrainingCertificate",
-              "docOperatorStatement"
-            ]
-          },
           {
             "title": "Төлбөрийн баримт",
             "keys": ["docMembershipFee"]
@@ -969,9 +740,6 @@
             "uilAjillagaaErkhlekhKhayag": "Business address",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Organization website (per Law on Tourism, article 7.2.7)",
             "staff": "Employee information (used only for tourism sector statistics)",
-            "aANIinTatvarTologchiinTodorkhoilolt": "Business entity taxpayer certificate",
-            "aANIinNdshimtgelTololtiinTodorkhoilolt": "Business entity social insurance contribution certificate",
-            "baiguullaginKhariutslaginDaatgalGerchilgeeGereeTatajOruulakh": "Organization liability insurance",
             "activityCategory": "Classification per Law on Tourism, article 12",
             "kholbooBarinMedeelelOgokhAjiltan": "Contact person (up to 1-2 people)",
             "feePaidDate": "Membership fee payment receipt",
@@ -1018,19 +786,8 @@
             "taxNumber": "Taxpayer number",
             "years": "Years in the tourism sector",
             "phone": "Phone number",
-            "taxPayerCode": "Taxpayer code",
-            "taxCertificate": "Certificate PDF",
-            "socialInsuranceCode": "Social insurance payer code",
-            "socialInsuranceEmployeeCount": "Number of employees paying social insurance",
-            "socialInsuranceCertificate": "Certificate PDF",
-            "insuranceContractPeriod": "Contract start and end dates",
-            "liabilityInsurance": "Organization liability insurance",
-            "liabilityInsuranceOther": "Other insurance company",
-            "insuranceValuation": "Organization insurance coverage amount",
-            "insuranceContract": "Copy of liability insurance certificate PDF",
             "activityCategory": "Classification per Law on Tourism, article 12",
             "productTypes": "Product types per Law on Tourism, article 12.2.2",
-            "membershipRequest": "Request to join the Tourism Professional Association as a member",
             "contactIsDirector": "The contact person is the director (use the director's details)",
             "contactPhone": "Phone number",
             "contactName": "First name",
@@ -1053,20 +810,6 @@
             "ownerGender": ["Male", "Female"],
             "employmentType": ["Full-time employee", "Contract employee"],
             "years": ["1–2 years", "3–5 years", "6–10 years", "More than 10"],
-            "liabilityInsurance": [
-              "Mig Insurance",
-              "Bodi Insurance",
-              "Nomin Insurance",
-              "Ard Insurance",
-              "Mongol Insurance",
-              "Khaan Insurance",
-              "Munkh Insurance",
-              "Practical Insurance",
-              "Mandal Insurance",
-              "Agula Insurance",
-              "Other"
-            ],
-            "insuranceValuation": ["Under 50 million", "50-100 million", "Over 100 million"],
             "activityCategory": [
               "2.1.1 Tourism services from Mongolia to other countries",
               "12.1.2 Tourism services from other countries to Mongolia",
@@ -1114,10 +857,6 @@
             "contactIsDirector": "Contact person",
             "activityCategory": "Activity classification",
             "staff": "Employees",
-            "taxPayerCode": "Tax certificate",
-            "socialInsuranceCode": "Social insurance certificate",
-            "liabilityInsurance": "Liability insurance",
-            "membershipRequest": "Membership request",
             "feePaidDate": "Membership fee",
             "ethicsAcknowledged": "Confirmation",
             "profile": "Information publicly displayed on the Tourism Professional Association website",
@@ -1133,11 +872,6 @@
             "uilAjillagaaErkhlekhKhayag": "Business address",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Organization website (per Law on Tourism, article 7.2.7)",
             "staff": "Employee information (used only for tourism sector statistics)",
-            "aANIinTatvarTologchiinTodorkhoilolt": "Business entity taxpayer certificate",
-            "aANIinNdshimtgelTololtiinTodorkhoilolt": "Business entity social insurance contribution certificate",
-            "tokhirlinGerchilgee": "Certificate of conformity",
-            "odniZereglel": "Star rating",
-            "khuchinChadal": "Capacity",
             "membership": "Membership",
             "kholbooBarinMedeelelOgokhAjiltan12KhunOruuljBolokh": "Contact person",
             "gishuuniiTatvarTolsonBarimt": "Membership fee payment receipt",
@@ -1154,7 +888,6 @@
             "legalEntityNameEn": "Legal entity name on the state registration certificate (English)",
             "businessName": "Trade name used for business operations (Mongolian)",
             "businessNameEn": "Trade name used for business operations (English)",
-            "classificationCampName": "If you have several camps, the name of the camp to receive the classification certificate",
             "registrationCertificateCopy": "Copy of state registration certificate (front and back)",
             "registrationNumber": "Legal entity registration number",
             "activityCode": "Activity code on the state registration certificate",
@@ -1186,21 +919,6 @@
             "taxNumber": "Taxpayer number",
             "years": "Years in the tourism sector",
             "phone": "Phone number",
-            "taxPayerCode": "Taxpayer code",
-            "taxCertificate": "Certificate PDF",
-            "socialInsuranceCode": "Social insurance payer code",
-            "socialInsuranceEmployeeCount": "Number of employees paying social insurance",
-            "socialInsuranceCertificate": "Certificate PDF",
-            "conformityCertificateNumber": "Certificate of conformity number",
-            "conformityCertificate": "PDF",
-            "starCertificateNumber": "Star rating certificate number",
-            "ratingStartDate": "Rating start date",
-            "ratingEndDate": "Rating end date",
-            "starCertificate": "PDF",
-            "summerCapacity": "Summer",
-            "autumnCapacity": "Autumn",
-            "springCapacity": "Spring",
-            "winterCapacity": "Winter",
             "membershipRequest": "Request to join the Tourism Professional Association as a member",
             "contactIsDirector": "The contact person is the director (use the director's details)",
             "contactPhone": "Phone number",
@@ -1241,19 +959,13 @@
           },
           "groups": {
             "legalEntityName": "Name",
-            "classificationCampName": "Classification certificate",
             "registrationNumber": "State registration",
             "certificateCity": "Address on the state registration certificate",
             "city": "Business address",
             "foreignInvestment": "Investment",
             "ownerLastName": "Director",
             "contactIsDirector": "Contact person",
-            "summerCapacity": "Capacity",
             "staff": "Employees",
-            "taxPayerCode": "Tax certificate",
-            "socialInsuranceCode": "Social insurance certificate",
-            "conformityCertificateNumber": "Certificate of conformity",
-            "starCertificateNumber": "Star rating",
             "membershipRequest": "Membership request",
             "feePaidDate": "Membership fee",
             "ethicsAcknowledged": "Confirmation",
@@ -1271,11 +983,6 @@
             "uilAjillagaaErkhlekhKhayag": "Business address",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Organization website (per Law on Tourism, article 7.2.7)",
             "staff": "Employee information (used only for tourism sector statistics)",
-            "aANIinTatvarTologchiinTodorkhoilolt": "Business entity taxpayer certificate",
-            "aANIinNdshimtgelTololtiinTodorkhoilolt": "Business entity social insurance contribution certificate",
-            "tokhirlinGerchilgee": "Certificate of conformity",
-            "odniZereglel": "Star rating",
-            "khuchinChadal": "Capacity",
             "ajmkhDGishuuneerElsekhTukhaiKhuselt": "Request to join the Tourism Professional Association as a member",
             "kholbooBarinMedeelelOgokhAjiltan": "Contact person",
             "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag": "Email for receiving Tourism Professional Association information",
@@ -1321,20 +1028,6 @@
             "name": "Full name",
             "professionalLicensePhoto": "Professional ID card photos of drivers, cooks and guides",
             "professionalLicenseNumber": "Must include professional ID card number",
-            "taxPayerCode": "Taxpayer code",
-            "taxCertificate": "Certificate PDF",
-            "socialInsuranceCode": "Social insurance payer code",
-            "socialInsuranceEmployeeCount": "Number of employees paying social insurance",
-            "socialInsuranceCertificate": "Certificate PDF",
-            "conformityCertificateNumber": "Certificate of conformity number",
-            "conformityCertificate": "PDF",
-            "starCertificateNumber": "Star rating certificate number",
-            "ratingStartDate": "Rating start date",
-            "ratingEndDate": "Rating end date",
-            "summerCapacity": "Summer",
-            "autumnCapacity": "Autumn",
-            "springCapacity": "Spring",
-            "winterCapacity": "Winter",
             "membershipRequest": "Request to join the Tourism Professional Association as a member",
             "contactIsDirector": "The contact person is the director (use the director's details)",
             "contactPhone": "Phone number",
@@ -1380,12 +1073,7 @@
             "foreignInvestment": "Investment",
             "ownerLastName": "Director",
             "contactIsDirector": "Contact person",
-            "summerCapacity": "Capacity",
             "staff": "Employees",
-            "taxPayerCode": "Tax certificate",
-            "socialInsuranceCode": "Social insurance certificate",
-            "conformityCertificateNumber": "Certificate of conformity",
-            "starCertificateNumber": "Star rating",
             "membershipRequest": "Membership request",
             "feePaidDate": "Membership fee",
             "ethicsAcknowledged": "Confirmation",
@@ -1421,7 +1109,6 @@
             "citizenIdCopy": "Copy of national ID card (front and back)",
             "activityCategory": "Products and services per Law on Tourism, article 11",
             "certificateCopy": "For NGOs, cooperatives or legal entities, copy of certificate (front and back)",
-            "aimagTourismAssociation": "Please specify the provincial tourism association",
             "establishedDate": "Date of establishment",
             "foreignInvestment": "Has foreign investment",
             "country": "Country",
@@ -1446,12 +1133,7 @@
             "branchAssociationDeclineReason": "Reason for not joining a branch association",
             "branchAssociationDeclineOther": "Other reason",
             "communityServices": "Which community-based tourism services do you provide?",
-            "communityServicesOther": "Other services",
-            "tourismYears": "How many years have you been in tourism?",
-            "operatingMonths": "Which months do you operate?",
-            "guestCapacity": "How many tourists can you host at once?",
-            "guestChannels": "Through which channels do you mainly receive tourists?",
-            "aimagAssociationMember": "Registered with a provincial tourism association"
+            "communityServicesOther": "Other services"
           },
           "options": {
             "applicantType": ["Individual", "Non-governmental organization"],
@@ -1483,44 +1165,7 @@
               "Hiking tour",
               "Handicrafts and souvenirs",
               "Other"
-            ],
-            "tourismYears": [
-              "Up to 1 year",
-              "1–3 years",
-              "4–5 years",
-              "6–10 years",
-              "11 years or more"
-            ],
-            "operatingMonths": [
-              "January",
-              "February",
-              "March",
-              "April",
-              "May",
-              "June",
-              "July",
-              "August",
-              "September",
-              "October",
-              "November",
-              "December"
-            ],
-            "guestCapacity": [
-              "1–5 people",
-              "6–10 people",
-              "11–20 people",
-              "21–30 people",
-              "31 people or more"
-            ],
-            "guestChannels": [
-              "Through tour operators",
-              "Through travel agencies",
-              "Online and social media",
-              "Direct bookings",
-              "Through local tourism organizations",
-              "Other"
-            ],
-            "aimagAssociationMember": ["Yes", "No"]
+            ]
           },
           "tabs": {
             "organization": "Organization",
@@ -1533,13 +1178,11 @@
             "applicantType": "Applicant type",
             "lastName": "Responsible citizen",
             "establishedDate": "NGO and cooperative registration",
-            "aimagAssociationMember": "Provincial tourism association",
             "certificateCity": "Address on the state registration certificate",
             "city": "Business address",
             "foreignInvestment": "Investment",
             "contactName": "Contact person",
             "activityCategory": "Products and services",
-            "tourismYears": "Activity details",
             "membershipRequest": "Membership request",
             "feePaidDate": "Membership fee",
             "ethicsAcknowledged": "Confirmation",
@@ -1556,9 +1199,6 @@
             "zakhirlinMedeelel": "Director information",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Organization website (per Law on Tourism, article 7.2.7)",
             "staff": "Employee information (used only for tourism sector statistics)",
-            "aANIinTatvarTologchiinTodorkhoilolt": "Business entity taxpayer certificate",
-            "aANIinNdshimtgelTololtiinTodorkhoilolt": "Business entity social insurance contribution certificate",
-            "baiguullaginKhariutslaginDaatgal": "Organization liability insurance",
             "ajtkhuuliin811DZaasanTurOperatorinAjInUilchilgeeniiBaiguullaginButeegdekhuunUilchilgeenuud": "Tourism service products and services of a tour operator per Law on Tourism, article 8.1.1",
             "ajmkhDGishuuneerElsekhTukhaiKhuselt": "Request to join the Tourism Professional Association as a member",
             "kholbooBarinMedeelelOgokhAjiltan": "Contact person",
@@ -1611,16 +1251,6 @@
             "taxNumber": "Taxpayer number",
             "years": "Years in the tourism sector",
             "phone": "Phone number",
-            "taxPayerCode": "Taxpayer code",
-            "taxCertificate": "Certificate PDF",
-            "socialInsuranceCode": "Social insurance payer code",
-            "socialInsuranceEmployeeCount": "Number of employees paying social insurance",
-            "socialInsuranceCertificate": "Certificate PDF",
-            "insuranceStartDate": "Contract start date",
-            "insuranceEndDate": "Contract end date",
-            "insuranceCompany": "Insurance company name",
-            "insuranceValuation": "Organization insurance coverage amount",
-            "insuranceContract": "Copy of liability insurance certificate PDF",
             "activityCategory": "Tourism service products and services of a tour operator per Law on Tourism, article 8.1.1",
             "membershipRequest": "Request to join the Tourism Professional Association as a member",
             "contactIsDirector": "The contact person is the director (use the director's details)",
@@ -1658,7 +1288,6 @@
             "ownerGender": ["Male", "Female"],
             "employmentType": ["Full-time employee", "Contract employee"],
             "years": ["1–2 years", "3–5 years", "6–10 years", "More than 10"],
-            "insuranceValuation": ["Under 50 million", "50-100 million", "Over 100 million"],
             "activityCategory": [
               "International airline",
               "Domestic airline",
@@ -1703,9 +1332,6 @@
             "contactIsDirector": "Contact person",
             "activityCategory": "Activity classification",
             "staff": "Employees",
-            "taxPayerCode": "Tax certificate",
-            "socialInsuranceCode": "Social insurance certificate",
-            "insuranceCompany": "Liability insurance",
             "membershipRequest": "Membership request",
             "feePaidDate": "Membership fee",
             "ethicsAcknowledged": "Confirmation",
@@ -1719,8 +1345,6 @@
             "basicInformation": "Basic information",
             "yamarKhelDeerKhotochTailbarlagchKhiidegVe": "In which languages do you work as a guide-interpreter?",
             "juulchniKhotochTailbarlagchidUnemlekhOlgokhSungakhTudgelzuulekhSergeekhKhuchinguiBolgokhBolonMergejliinUrChadvarinZereglelTogtookhJuramtaiTaniltssanEsekh": "Familiar with the regulation on issuing, renewing, suspending, restoring and revoking tour guide-interpreter licenses and setting professional skill levels",
-            "ajtkhuuliin101DZaasanAjInMergejliinDiplomniKhuulbarEsvelKhotochTailbarlagchiinSurgaltandKhamragdsanGerchilgeeniiKhuulbar": "Copy of tourism professional diploma per Law on Tourism, article 10.1, or copy of guide-interpreter training certificate",
-            "juulchniKhotochTailbarlagchaarAjillasanKhugatsaa": "Experience as a tour guide-interpreter",
             "juulchniKhotochTailbarlagchiinMergeshsenChiglel": "Tour guide-interpreter specialization",
             "ajliinBair": "Workplace",
             "burtgeliinKhelber": "Registration type",
@@ -1736,10 +1360,6 @@
             "photo": "Photo",
             "guideLanguages": "In which languages do you work as a guide-interpreter?",
             "licenseRulesAcknowledged": "Familiar with the regulation on issuing, renewing, suspending, restoring and revoking tour guide-interpreter licenses and setting professional skill levels",
-            "professionalLicenseNumber": "Professional ID card number",
-            "professionalLicense": "Professional ID card PDF",
-            "guideExperience": "Experience as a tour guide-interpreter",
-            "specialization": "Tour guide-interpreter specialization",
             "citizenIdCopy": "Copy of national ID card (front/back)",
             "phone": "Contact phone number",
             "notSeekingJob": "Not looking for work",
@@ -1789,8 +1409,6 @@
               "Other"
             ],
             "licenseRulesAcknowledged": ["Yes", "No"],
-            "guideExperience": ["First year", "1-3 years", "4-6 years", "7-9 years", "10+ years"],
-            "specialization": ["General tour guide", "Special interest tour guide", "Local guide"],
             "guideRegistrationOption": [
               "Option 1: To take the professional license exam, {fee} MNT; the registration fee is included in this amount",
               "Option 2: To become a TPA member guide, {fee} MNT. You will also be able to attend certain trainings free of charge or at a discount."
@@ -1871,11 +1489,8 @@
             "lastName": "Personal information",
             "residenceCity": "Residential address",
             "examPurpose": "Exam",
-            "professionalLicenseNumber": "Professional ID card",
             "hasTourismEducation": "Professional education",
             "primaryLanguage": "Language skills",
-            "guideExperience": "Work experience",
-            "specialization": "Specialization",
             "completedTrainings": "Training",
             "employmentStatus": "Workplace",
             "docMembershipFee": "Payment receipt",
@@ -1896,22 +1511,8 @@
             "phoneNumber": "Phone number",
             "email": "Email address",
             "profilePicture": "Profile photo",
-            "publicBio": "Short bio to publish on the site (please keep it within 100 words)",
-            "educationInstitutionType": "Educational institution type",
-            "currentOrganization": "Current organization",
-            "position": "Position",
-            "teachingField": "Subjects taught / field of expertise",
-            "educationDegree": "Academic degree",
-            "yearsOfExperience": "Years of professional experience",
-            "researchField": "Research area",
-            "consultingField": "Training and consulting areas",
-            "languages": "Foreign language skills",
-            "projects": "Projects and programs participated in",
             "awards": "Awards and honors received",
             "publications": "Published research articles, books and manuals",
-            "eventExperience": "Experience participating in international and domestic events",
-            "educationContribution": "Contribution to the education sector",
-            "organizationMemberships": "Membership in public organizations",
             "ethicsAcknowledged": "I have read the code of ethics of the tourism sector",
             "branchAssociationJoin": "Join a branch association",
             "branchAssociationDeclineReason": "Reason for not joining a branch association",
@@ -1919,29 +1520,6 @@
           },
           "options": {
             "gender": ["Male", "Female"],
-            "educationInstitutionType": [
-              "University",
-              "College",
-              "Polytechnic college",
-              "Vocational school",
-              "Training center"
-            ],
-            "languages": [
-              "German",
-              "Russian",
-              "English",
-              "Spanish",
-              "Korean",
-              "Italian",
-              "Japanese",
-              "Chinese",
-              "French",
-              "Arabic",
-              "Turkish",
-              "Vietnamese",
-              "Thai",
-              "Other"
-            ],
             "branchAssociationJoin": ["Will join", "Will not join"],
             "branchAssociationDeclineReason": [
               "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
@@ -1957,14 +1535,7 @@
           "groups": {
             "lastName": "Personal information",
             "phoneNumber": "Contact",
-            "publicBio": "Introduction",
-            "currentOrganization": "Work",
-            "educationDegree": "Education",
-            "languages": "Language skills",
-            "researchField": "Research and consulting",
-            "projects": "Projects and events",
             "publications": "Publications and awards",
-            "educationContribution": "Community involvement",
             "ethicsAcknowledged": "Confirmation"
           }
         },
@@ -1975,7 +1546,6 @@
             "activityAddress": "Business address",
             "orgBase": "Organization basic information",
             "orgCategories": "Organization type",
-            "monthsOpen": "Operating months",
             "ethics": "Tourism code of ethics",
             "documents": "Documents to upload",
             "contact": "Contact information",
@@ -1995,19 +1565,9 @@
             "hasForeignInvestment": "Has foreign investment",
             "country": "Country",
             "businessNameEn": "Trade name used for business operations",
-            "businessAddress": "Business address",
-            "managementInfo": "Management information",
-            "capacity": "Capacity (number of rooms and beds)",
-            "extraServices": "Additional services",
             "contactChannels": "Booking / information link",
             "orgCategories": "Type",
-            "openMonths": "Month",
             "ethicsAcknowledged": "I have read the code of ethics",
-            "docRegistration": "Copy of state registration certificate",
-            "docLogo": "Organization logo",
-            "docTax": "Taxpayer certificate",
-            "docSocialInsurance": "Business entity social insurance contribution certificate",
-            "docStarRating": "Star rating / Copy of certificate of conformity",
             "docMembershipRequest": "Request to join the Tourism Professional Association as a member",
             "docMembershipFee": "Membership fee payment receipt",
             "contactPhone": "Contact phone",
@@ -2029,20 +1589,6 @@
               "Transportation",
               "Food production"
             ],
-            "openMonths": [
-              "January",
-              "February",
-              "March",
-              "April",
-              "May",
-              "June",
-              "July",
-              "August",
-              "September",
-              "October",
-              "November",
-              "December"
-            ],
             "branchAssociationJoin": ["Will join", "Will not join"],
             "branchAssociationDeclineReason": [
               "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
@@ -2059,18 +1605,12 @@
             "profile": "Information publicly displayed on the Tourism Professional Association website"
           },
           "groups": {
-            "website": "Website",
             "orgName": "Name",
             "registrationNumber": "State registration",
             "certificateCity": "Address on the state registration certificate",
             "city": "Business address",
-            "managementInfo": "Management",
-            "businessAddress": "Address",
             "contactPhone": "Contact",
             "orgCategories": "Organization type",
-            "openMonths": "Operating months",
-            "capacity": "Capacity and services",
-            "docRegistration": "Documents",
             "docMembershipRequest": "Join as a member",
             "ethicsAcknowledged": "Confirmation",
             "profile": "Information publicly displayed on the Tourism Professional Association website"
@@ -2081,7 +1621,6 @@
           "title": "Tourist transport driver",
           "sections": {
             "personal": "Personal information",
-            "vehicle": "Vehicle information",
             "experience": "Professional experience",
             "documents": "Documents to upload",
             "ajliinBair": "Workplace",
@@ -2094,17 +1633,9 @@
             "firstName": "First name",
             "contactPhone": "Phone number",
             "bloodType": "Blood type",
-            "vehicleMakeType": "Vehicle make / type",
-            "vehicleYear": "Year of manufacture",
-            "steeringPosition": "Steering position",
             "touristDrivingYears": "Years of tourist transport experience",
             "tourOperatorNames": "Affiliated tour operator companies",
             "docPhoto": "Photo (profile photo)",
-            "docTrainingCertificate": "Training certificate",
-            "docVehicleRegistration": "Vehicle registration certificate",
-            "docRegularLicense": "Standard driver's license",
-            "docProfessionalLicense": "Professional driver's license",
-            "docOperatorStatement": "Tour operator company reference letter",
             "docMembershipFee": "Membership fee payment receipt",
             "notSeekingJob": "Not looking for work",
             "showOnWeb": "Show on website",
@@ -2116,16 +1647,6 @@
           },
           "options": {
             "bloodType": ["Type I (O)", "Type II (A)", "Type III (B)", "Type IV (AB)"],
-            "vehicleMakeType": [
-              "SUV (Land Cruiser/Lexus/Prado, etc.)",
-              "Purgon (UAZ van)",
-              "Delica",
-              "Starex",
-              "Toyota Hiace",
-              "Alphard",
-              "Other"
-            ],
-            "steeringPosition": ["Right (Right-hand drive)", "Left (Left-hand drive)"],
             "touristDrivingYears": [
               "1-3 years",
               "3-6 years",
@@ -2146,10 +1667,8 @@
           },
           "groups": {
             "lastName": "Personal information",
-            "vehicleMakeType": "Vehicle",
             "touristDrivingYears": "Experience",
             "notSeekingJob": "Workplace",
-            "docRegularLicense": "IDs and certificates",
             "docMembershipFee": "Payment receipt",
             "ethicsAcknowledged": "Confirmation"
           },
@@ -2194,9 +1713,6 @@
             "uilAjillagaaErkhlekhKhayag": "Үйл ажиллагаа эрхлэх хаяг",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Байгууллагын цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
             "staff": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
-            "aANIinTatvarTologchiinTodorkhoilolt": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
-            "aANIinNdshimtgelTololtiinTodorkhoilolt": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
-            "baiguullaginKhariutslaginDaatgalGerchilgeeGereeTatajOruulakh": "Байгууллагын хариуцлагын даатгал",
             "activityCategory": "АЖТХуулийн 12-т заасан ангилал",
             "kholbooBarinMedeelelOgokhAjiltan": "Холбоо барин мэдээлэл өгөх ажилтан ( 1 - 2 хүн оруулж болох)",
             "feePaidDate": "Гишүүний татвар төлсөн баримт",
@@ -2243,19 +1759,8 @@
             "taxNumber": "Татвар төлөгчийн дугаар",
             "years": "АЖ салбарт ажилласан жил",
             "phone": "Утасны дугаар",
-            "taxPayerCode": "Татвар төлөгчийн код",
-            "taxCertificate": "Тодорхойлолт PDF",
-            "socialInsuranceCode": "НДШ төлөгчийн код",
-            "socialInsuranceEmployeeCount": "НДШ төлдөг ажилтны тоо",
-            "socialInsuranceCertificate": "Тодорхойлолт PDF",
-            "insuranceContractPeriod": "Гэрээний хугацаа эхлэх болон дуусах хугацаа",
-            "liabilityInsurance": "Байгууллагын хариуцлагын даатгал",
-            "liabilityInsuranceOther": "Бусад даатгалын компани",
-            "insuranceValuation": "Байгууллагын даатгалын үнэлгээгий дүн",
-            "insuranceContract": "Хариуцлагын даатгалын гэрчилгээний хуулбар PDF",
             "activityCategory": "АЖТХуулийн 12-т заасан ангилал",
             "productTypes": "АЖТХуулийн 12.2.2-т заасан бүтээгдэхүүний нэр төрөл",
-            "membershipRequest": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
             "contactIsDirector": "Холбоо барих ажилтан нь захирал өөрөө (захирлын мэдээллийг ашиглана)",
             "contactPhone": "Утасны дугаар",
             "contactName": "Нэр",
@@ -2278,20 +1783,6 @@
             "ownerGender": ["Эрэгтэй", "Эмэгтэй"],
             "employmentType": ["Үндсэн ажилтан", "Гэрээт ажилтан"],
             "years": ["1–2 жил", "3–5 жил", "6–10 жил", "10-с дээш"],
-            "liabilityInsurance": [
-              "Миг даатгал ",
-              "Бодь даатгал ",
-              "Номин даатгал",
-              "Ард даатгал ",
-              "Монгол даатгал ",
-              "Хаан даатгал ",
-              "Мөнх даатгал ",
-              "Практикал даатгал ",
-              "Мандал даатгал ",
-              "Агула даатгал ",
-              "Бусад "
-            ],
-            "insuranceValuation": ["50 саяаас доош ", "50-100 сая хүртэл ", "100 саяас дээш "],
             "activityCategory": [
               "2.1.1 Монгол Улсаас бусад улс руу хийх АЖ-ийн үйлчилгээ",
               "12.1.2 Бусад улсаас Монгол Улс руу хийх АЖ-ийн үйлчилгээ",
@@ -2339,10 +1830,6 @@
             "contactIsDirector": "Холбоо барих ажилтан",
             "activityCategory": "Үйл ажиллагааны ангилал",
             "staff": "Ажилчид",
-            "taxPayerCode": "Татварын тодорхойлолт",
-            "socialInsuranceCode": "НДШ-ийн тодорхойлолт",
-            "liabilityInsurance": "Хариуцлагын даатгал",
-            "membershipRequest": "Гишүүнээр элсэх хүсэлт",
             "feePaidDate": "Гишүүний хураамж",
             "ethicsAcknowledged": "Баталгаажуулалт",
             "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
@@ -2358,11 +1845,6 @@
             "uilAjillagaaErkhlekhKhayag": "Үйл ажиллагаа эрхлэх хаяг",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Байгууллагын цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
             "staff": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
-            "aANIinTatvarTologchiinTodorkhoilolt": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
-            "aANIinNdshimtgelTololtiinTodorkhoilolt": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
-            "tokhirlinGerchilgee": "Тохирлын гэрчилгээ",
-            "odniZereglel": "Одны зэрэглэл",
-            "khuchinChadal": "Хүчин чадал",
             "membership": "Гишүүнчлэл",
             "kholbooBarinMedeelelOgokhAjiltan12KhunOruuljBolokh": "Холбоо барин мэдээлэл өгөх ажилтан",
             "gishuuniiTatvarTolsonBarimt": "Гишүүний татвар төлсөн баримт",
@@ -2379,7 +1861,6 @@
             "legalEntityNameEn": "Улсын бүртгэлтийн гэрчилгээн дээрх хуулийн этгээдийн нэр (англи)",
             "businessName": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (монгол)",
             "businessNameEn": "Бизнес үйл ажиллагаа эрхэлж буй оноосон нэр (англи)",
-            "classificationCampName": "Олон баазтай бол ангиллын гэрчилгээ авах баазын нэр",
             "registrationCertificateCopy": "Улсын бүртгэлийн гэрчилгээний хуулбар (ар, өвөргүй)",
             "registrationNumber": "Хуулийн этгээдийн регистрийн дугаар",
             "activityCode": "Улсын бүртгэлийн гэрчилгээн дээрх үйл ажиллагаа эрхлэх код",
@@ -2411,21 +1892,6 @@
             "taxNumber": "Татвар төлөгчийн дугаар",
             "years": "АЖ салбарт ажилласан жил",
             "phone": "Утасны дугаар",
-            "taxPayerCode": "Татвар төлөгчийн код",
-            "taxCertificate": "Тодорхойлолт PDF",
-            "socialInsuranceCode": "НДШ төлөгчийн код",
-            "socialInsuranceEmployeeCount": "НДШ төлдөг ажилтны тоо",
-            "socialInsuranceCertificate": "Тодорхойлолт PDF",
-            "conformityCertificateNumber": "Тохирлын гэрчилгээний дугаар",
-            "conformityCertificate": "PDF",
-            "starCertificateNumber": "Одны гэрчилгээний дугаар",
-            "ratingStartDate": "Зэрэглэлийн эхлэх хугацаа",
-            "ratingEndDate": "Зэрэглэлийн дуусах хугацаа",
-            "starCertificate": "PDF",
-            "summerCapacity": "Зун",
-            "autumnCapacity": "Намар",
-            "springCapacity": "Хавар",
-            "winterCapacity": "Өвөл",
             "membershipRequest": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
             "contactIsDirector": "Холбоо барих ажилтан нь захирал өөрөө (захирлын мэдээллийг ашиглана)",
             "contactPhone": "Утасны дугаар",
@@ -2466,19 +1932,13 @@
           },
           "groups": {
             "legalEntityName": "Нэр",
-            "classificationCampName": "Ангиллын гэрчилгээ",
             "registrationNumber": "Улсын бүртгэл",
             "certificateCity": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
             "city": "Үйл ажиллагаа эрхлэх хаяг",
             "foreignInvestment": "Хөрөнгө оруулалт",
             "ownerLastName": "Захирал",
             "contactIsDirector": "Холбоо барих ажилтан",
-            "summerCapacity": "Хүчин чадал",
             "staff": "Ажилчид",
-            "taxPayerCode": "Татварын тодорхойлолт",
-            "socialInsuranceCode": "НДШ-ийн тодорхойлолт",
-            "conformityCertificateNumber": "Тохирлын гэрчилгээ",
-            "starCertificateNumber": "Одны зэрэглэл",
             "membershipRequest": "Гишүүнээр элсэх хүсэлт",
             "feePaidDate": "Гишүүний хураамж",
             "ethicsAcknowledged": "Баталгаажуулалт",
@@ -2496,11 +1956,6 @@
             "uilAjillagaaErkhlekhKhayag": "Үйл ажиллагаа эрхлэх хаяг",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Байгууллагын цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
             "staff": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
-            "aANIinTatvarTologchiinTodorkhoilolt": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
-            "aANIinNdshimtgelTololtiinTodorkhoilolt": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
-            "tokhirlinGerchilgee": "Тохирлын гэрчилгээ",
-            "odniZereglel": "Одны зэрэглэл",
-            "khuchinChadal": "Хүчин чадал",
             "ajmkhDGishuuneerElsekhTukhaiKhuselt": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
             "kholbooBarinMedeelelOgokhAjiltan": "Холбоо барин мэдээлэл өгөх ажилтан",
             "ajmkhNiMedeelelKhuleenAvakhIMeilKhayag": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
@@ -2546,20 +2001,6 @@
             "name": "Овог, нэр",
             "professionalLicensePhoto": "Жолооч, тогооч, хөтөч нарын мэргэжлийн үнэмлэхний зураг",
             "professionalLicenseNumber": "Мэргэжлийн үнэмлэхний дугаар ордог байх",
-            "taxPayerCode": "Татвар төлөгчийн код",
-            "taxCertificate": "Тодорхойлолт PDF",
-            "socialInsuranceCode": "НДШ төлөгчийн код",
-            "socialInsuranceEmployeeCount": "НДШ төлдөг ажилтны тоо",
-            "socialInsuranceCertificate": "Тодорхойлолт PDF",
-            "conformityCertificateNumber": "Тохирлын гэрчилгээний дугаар",
-            "conformityCertificate": "PDF",
-            "starCertificateNumber": "Одны гэрчилгээний дугаар",
-            "ratingStartDate": "Зэрэглэлийн эхлэх хугацаа",
-            "ratingEndDate": "Зэрэглэлийн дуусах хугацаа",
-            "summerCapacity": "Зун",
-            "autumnCapacity": "Намар",
-            "springCapacity": "Хавар",
-            "winterCapacity": "Өвөл",
             "membershipRequest": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
             "contactIsDirector": "Холбоо барих ажилтан нь захирал өөрөө (захирлын мэдээллийг ашиглана)",
             "contactPhone": "Утасны дугаар",
@@ -2605,12 +2046,7 @@
             "foreignInvestment": "Хөрөнгө оруулалт",
             "ownerLastName": "Захирал",
             "contactIsDirector": "Холбоо барих ажилтан",
-            "summerCapacity": "Хүчин чадал",
             "staff": "Ажилчид",
-            "taxPayerCode": "Татварын тодорхойлолт",
-            "socialInsuranceCode": "НДШ-ийн тодорхойлолт",
-            "conformityCertificateNumber": "Тохирлын гэрчилгээ",
-            "starCertificateNumber": "Одны зэрэглэл",
             "membershipRequest": "Гишүүнээр элсэх хүсэлт",
             "feePaidDate": "Гишүүний хураамж",
             "ethicsAcknowledged": "Баталгаажуулалт",
@@ -2646,7 +2082,6 @@
             "citizenIdCopy": "Иргэний үнэмлэхний хуулбар (ар, өвөргүй)",
             "activityCategory": "Аялал жуулчлалын тухай хуулийн 11-д заасан бүтээгдэхүүн үйлчилгээ",
             "certificateCopy": "ТББ, Хоршоо буюу хуулийн этгээд бол гэрчилгээний хуулбар (ар, өвөргүй)",
-            "aimagTourismAssociation": "Аймгийн аялал жуулчлалын холбоог бичнэ үү",
             "establishedDate": "Үүсгэн байгуулагдсан огноо",
             "foreignInvestment": "Гадны хөрөнгө оруулалттай эсэх",
             "country": "Улс",
@@ -2671,12 +2106,7 @@
             "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
             "branchAssociationDeclineOther": "Бусад шалтгаан",
             "communityServices": "Та нутгийн иргэдэд түшиглэсэн аялал жуулчлалын ямар үйлчилгээ эрхэлдэг вэ?",
-            "communityServicesOther": "Бусад үйлчилгээ",
-            "tourismYears": "Та аялал жуулчлалын үйл ажиллагаа эрхлээд хэдэн жил болж байна вэ?",
-            "operatingMonths": "Танай үйлчилгээний үйл ажиллагааны улирал аль вэ?",
-            "guestCapacity": "Та нэг удаад хэдэн жуулчин хүлээн авах боломжтой вэ?",
-            "guestChannels": "Та жуулчдыг голчлон ямар сувгаар хүлээн авдаг вэ?",
-            "aimagAssociationMember": "Аймгийн аялал жуулчлалын холбоонд бүртгэлтэй эсэх"
+            "communityServicesOther": "Бусад үйлчилгээ"
           },
           "options": {
             "applicantType": ["Хувь хүн", "Төрийн бус байгууллага"],
@@ -2708,44 +2138,7 @@
               "Явган аялал",
               "Гар урлал, бэлэг дурсгалын бүтээгдэхүүн",
               "Бусад"
-            ],
-            "tourismYears": [
-              "1 жил хүртэл",
-              "1–3 жил",
-              "4–5 жил",
-              "6–10 жил",
-              "11 ба түүнээс дээш жил"
-            ],
-            "operatingMonths": [
-              "1 сар",
-              "2 сар",
-              "3 сар",
-              "4 сар",
-              "5 сар",
-              "6 сар",
-              "7 сар",
-              "8 сар",
-              "9 сар",
-              "10 сар",
-              "11 сар",
-              "12 сар"
-            ],
-            "guestCapacity": [
-              "1–5 хүн",
-              "6–10 хүн",
-              "11–20 хүн",
-              "21–30 хүн",
-              "31 ба түүнээс дээш хүн"
-            ],
-            "guestChannels": [
-              "Тур оператор байгууллагаар дамжуулан",
-              "Аяллын агентлагаар дамжуулан",
-              "Цахим орчин, сошиал сувгаар",
-              "Шууд захиалгаар",
-              "Орон нутгийн аялал жуулчлалын байгууллагаар дамжуулан",
-              "Бусад"
-            ],
-            "aimagAssociationMember": ["Тийм", "Үгүй"]
+            ]
           },
           "tabs": {
             "organization": "Байгууллага",
@@ -2758,13 +2151,11 @@
             "applicantType": "Бүртгүүлэх хэлбэр",
             "lastName": "Хариуцсан иргэн",
             "establishedDate": "ТББ, хоршооны бүртгэл",
-            "aimagAssociationMember": "Аймгийн аялал жуулчлалын холбоо",
             "certificateCity": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
             "city": "Үйл ажиллагаа эрхлэх хаяг",
             "foreignInvestment": "Хөрөнгө оруулалт",
             "contactName": "Холбоо барих ажилтан",
             "activityCategory": "Бүтээгдэхүүн, үйлчилгээ",
-            "tourismYears": "Үйл ажиллагааны мэдээлэл",
             "membershipRequest": "Гишүүнээр элсэх хүсэлт",
             "feePaidDate": "Гишүүний хураамж",
             "ethicsAcknowledged": "Баталгаажуулалт",
@@ -2781,9 +2172,6 @@
             "zakhirlinMedeelel": "Захирлын мэдээлэл",
             "baiguullaginTsakhimKhuudasAjtkhuuliin727DZaasan": "Байгууллагын цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
             "staff": "Ажилчдын мэдээлэл (Зөвхөн аялал жуулчлалын салбарын статистикт ашиглана)",
-            "aANIinTatvarTologchiinTodorkhoilolt": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
-            "aANIinNdshimtgelTololtiinTodorkhoilolt": "А.А.Н-ийн НДШимтгэл төлөлтийн тодорхойлолт",
-            "baiguullaginKhariutslaginDaatgal": "Байгууллагын хариуцлагын даатгал",
             "ajtkhuuliin811DZaasanTurOperatorinAjInUilchilgeeniiBaiguullaginButeegdekhuunUilchilgeenuud": "АЖТХуулийн 8.1.1-д заасан тур операторын АЖ-ын үйлчилгээний байгууллагын бүтээгдэхүүн, үйлчилгээнүүд",
             "ajmkhDGishuuneerElsekhTukhaiKhuselt": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
             "kholbooBarinMedeelelOgokhAjiltan": "Холбоо барин мэдээлэл өгөх ажилтан",
@@ -2836,16 +2224,6 @@
             "taxNumber": "Татвар төлөгчийн дугаар",
             "years": "АЖ салбарт ажилласан жил",
             "phone": "Утасны дугаар",
-            "taxPayerCode": "Татвар төлөгчийн код",
-            "taxCertificate": "Тодорхойлолт PDF",
-            "socialInsuranceCode": "НДШ төлөгчийн код",
-            "socialInsuranceEmployeeCount": "НДШ төлдөг ажилтны тоо",
-            "socialInsuranceCertificate": "Тодорхойлолт PDF",
-            "insuranceStartDate": "Гэрээний эхлэх хугацаа",
-            "insuranceEndDate": "Гэрээний дуусах хугацаа",
-            "insuranceCompany": "Даатгалын газрын нэр",
-            "insuranceValuation": "Байгууллагын даатгалын үнэлгээгий дүн",
-            "insuranceContract": "Хариуцлагын даатгалын гэрчилгээний хуулбар PDF",
             "activityCategory": "АЖТХуулийн 8.1.1-д заасан тур операторын АЖ-ын үйлчилгээний байгууллагын бүтээгдэхүүн, үйлчилгээнүүд",
             "membershipRequest": "АЖМХ-д гишүүнээр элсэх тухай хүсэлт",
             "contactIsDirector": "Холбоо барих ажилтан нь захирал өөрөө (захирлын мэдээллийг ашиглана)",
@@ -2883,7 +2261,6 @@
             "ownerGender": ["Эрэгтэй", "Эмэгтэй"],
             "employmentType": ["Үндсэн ажилтан", "Гэрээт ажилтан"],
             "years": ["1–2 жил", "3–5 жил", "6–10 жил", "10-с дээш"],
-            "insuranceValuation": ["50 саяаас доош ", "50-100 сая хүртэл ", "100 саяас дээш "],
             "activityCategory": [
               "Олон улсын авиа компани",
               "Дотоодын авиа компани",
@@ -2928,9 +2305,6 @@
             "contactIsDirector": "Холбоо барих ажилтан",
             "activityCategory": "Үйл ажиллагааны ангилал",
             "staff": "Ажилчид",
-            "taxPayerCode": "Татварын тодорхойлолт",
-            "socialInsuranceCode": "НДШ-ийн тодорхойлолт",
-            "insuranceCompany": "Хариуцлагын даатгал",
             "membershipRequest": "Гишүүнээр элсэх хүсэлт",
             "feePaidDate": "Гишүүний хураамж",
             "ethicsAcknowledged": "Баталгаажуулалт",
@@ -2944,8 +2318,6 @@
             "basicInformation": "Үндсэн мэдээлэл",
             "yamarKhelDeerKhotochTailbarlagchKhiidegVe": "Ямар хэл дээр хөтөч-тайлбарлагч хийдэг вэ?",
             "juulchniKhotochTailbarlagchidUnemlekhOlgokhSungakhTudgelzuulekhSergeekhKhuchinguiBolgokhBolonMergejliinUrChadvarinZereglelTogtookhJuramtaiTaniltssanEsekh": "Жуулчны хөтөч-тайлбарлагчид үнэмлэх олгох, сунгах, түдгэлзүүлэх, сэргээх, хүчингүй болгох болон мэргэжлийн ур чадварын зэрэглэл тогтоох журамтай танилцсан эсэх",
-            "ajtkhuuliin101DZaasanAjInMergejliinDiplomniKhuulbarEsvelKhotochTailbarlagchiinSurgaltandKhamragdsanGerchilgeeniiKhuulbar": "АЖТХуулийн 10.1-д заасан АЖ-ын мэргэжлийн дипломны хуулбар эсвэл хөтөч-тайлбарлагчийн сургалтанд хамрагдсан гэрчилгээний хуулбар",
-            "juulchniKhotochTailbarlagchaarAjillasanKhugatsaa": "Жуулчны хөтөч-тайлбарлагчаар ажилласан хугацаа",
             "juulchniKhotochTailbarlagchiinMergeshsenChiglel": "Жуулчны хөтөч-тайлбарлагчийн мэргэшсэн чиглэл",
             "ajliinBair": "Ажлын байр",
             "burtgeliinKhelber": "Бүртгэлийн хэлбэр",
@@ -2961,10 +2333,6 @@
             "photo": "Зураг",
             "guideLanguages": "Ямар хэл дээр хөтөч-тайлбарлагч хийдэг вэ?",
             "licenseRulesAcknowledged": "Жуулчны хөтөч-тайлбарлагчид үнэмлэх олгох, сунгах, түдгэлзүүлэх, сэргээх, хүчингүй болгох болон мэргэжлийн ур чадварын зэрэглэл тогтоох журамтай танилцсан эсэх",
-            "professionalLicenseNumber": "Мэргэжлийн үнэмлэхний дугаар",
-            "professionalLicense": "Мэргэжлийн үнэмлэхний PDF",
-            "guideExperience": "Жуулчны хөтөч-тайлбарлагчаар ажилласан хугацаа",
-            "specialization": "Жуулчны хөтөч-тайлбарлагчийн мэргэшсэн чиглэл",
             "citizenIdCopy": "Иргэний үнэмлэхний хуулбар: (ар/өвөргүй)",
             "phone": "Холбоо барих утасны дугаар",
             "notSeekingJob": "Ажил хайхгүй байгаа",
@@ -3014,12 +2382,6 @@
               "Бусад"
             ],
             "licenseRulesAcknowledged": ["Тийм", "Үгүй"],
-            "guideExperience": ["Анхны жил", "1-3 жил", "4-6 жил", "7-9 жил", "10+ жил"],
-            "specialization": [
-              "Ерөнхий аяллын хөтөч",
-              "Тусгай сонирхлын аяллын хөтөч",
-              "Орон нутгийн хөтөч"
-            ],
             "guideRegistrationOption": [
               "Сонголт 1: Мэргэжлийн үнэмлэх авах шалгалтад орох бол {fee} төгрөг, бүртгэлийн хураамж уг дүнд багтсан",
               "Сонголт 2: АЖМХ-ны гишүүн хөтөч болох бол {fee} төгрөг. Мөн тодорхой сургалтад үнэ төлбөргүй, хөнгөлөлттэй хамрагдана."
@@ -3100,11 +2462,8 @@
             "lastName": "Хувийн мэдээлэл",
             "residenceCity": "Оршин суугаа хаяг",
             "examPurpose": "Шалгалт",
-            "professionalLicenseNumber": "Мэргэжлийн үнэмлэх",
             "hasTourismEducation": "Мэргэжлийн боловсрол",
             "primaryLanguage": "Хэлний мэдлэг",
-            "guideExperience": "Ажилласан хугацаа",
-            "specialization": "Мэргэшсэн чиглэл",
             "completedTrainings": "Сургалт",
             "employmentStatus": "Ажлын байр",
             "docMembershipFee": "Төлбөрийн баримт",
@@ -3125,22 +2484,8 @@
             "phoneNumber": "Утасны дугаар",
             "email": "Имэйл хаяг",
             "profilePicture": "Профайл зураг",
-            "publicBio": "Сайтад нийтлэх товч танилцуулга (Өөрийн танилцуулга 100 үгэнд багтаана уу.)",
-            "educationInstitutionType": "Боловсролын байгууллагын төрөл",
-            "currentOrganization": "Одоогийн ажиллаж буй байгууллага",
-            "position": "Албан тушаал",
-            "teachingField": "Заадаг хичээл / мэргэжлийн чиглэл",
-            "educationDegree": "Боловсролын зэрэг",
-            "yearsOfExperience": "Мэргэжлээрээ ажилласан жил",
-            "researchField": "Судалгааны чиглэл",
-            "consultingField": "Сургалт, зөвлөх үйлчилгээ үзүүлэх чиглэл",
-            "languages": "Гадаад хэлний мэдлэг",
-            "projects": "Оролцсон төсөл, хөтөлбөр",
             "awards": "Авсан шагнал, урамшуулал",
             "publications": "Хэвлүүлсэн судалгааны өгүүлэл, ном, гарын авлага",
-            "eventExperience": "Олон улсын болон дотоодын арга хэмжээнд оролцсон туршлага",
-            "educationContribution": "Боловсролын салбарт оруулсан хувь нэмэр",
-            "organizationMemberships": "Олон нийтийн байгууллагийн гишүүнчлэл",
             "ethicsAcknowledged": "Аялал жуулчлалын салбарын ёс зүйн дүрэмтэй танилцсан",
             "branchAssociationJoin": "Салбар холбоонд орох эсэх",
             "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
@@ -3148,29 +2493,6 @@
           },
           "options": {
             "gender": ["Эрэгтэй", "Эмэгтэй"],
-            "educationInstitutionType": [
-              "ИС",
-              "ДС",
-              "Политехник коллеж",
-              "Мэргэжлийн боловсролын сургууль",
-              "Сургалтын төв "
-            ],
-            "languages": [
-              "Герман",
-              "Орос",
-              "Англи",
-              "Испани",
-              "Солонгос",
-              "Итали",
-              "Япон",
-              "Хятад",
-              "Франц",
-              "Араб",
-              "Түрк",
-              "Вьетнам",
-              "Тайланд",
-              "Бусад .............."
-            ],
             "branchAssociationJoin": ["Орно", "Орохгүй"],
             "branchAssociationDeclineReason": [
               "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
@@ -3186,14 +2508,7 @@
           "groups": {
             "lastName": "Хувийн мэдээлэл",
             "phoneNumber": "Холбоо барих",
-            "publicBio": "Танилцуулга",
-            "currentOrganization": "Ажил",
-            "educationDegree": "Боловсрол",
-            "languages": "Хэлний мэдлэг",
-            "researchField": "Судалгаа, зөвлөх үйлчилгээ",
-            "projects": "Төсөл, арга хэмжээ",
             "publications": "Бүтээл, шагнал",
-            "educationContribution": "Нийгмийн оролцоо",
             "ethicsAcknowledged": "Баталгаажуулалт"
           }
         },
@@ -3204,7 +2519,6 @@
             "activityAddress": "Үйл ажиллагаа эрхлэх хаяг",
             "orgBase": "Байгууллагын үндсэн мэдээлэл",
             "orgCategories": "Байгууллагын төрөл",
-            "monthsOpen": "Ажилладаг сарууд",
             "ethics": "Аялал жуулчлалын ёс зүйн дүрэм",
             "documents": "Байршуулах баримт бичгүүд",
             "contact": "Холбоо барих мэдээлэл",
@@ -3224,19 +2538,9 @@
             "hasForeignInvestment": "Гадны хөрөнгө оруулалттай эсэх",
             "country": "Улс",
             "businessNameEn": "Бизнесийн үйл ажиллагаа эрхэлдэг нэр",
-            "businessAddress": "Үйл ажиллагаа эрхэлж буй хаяг",
-            "managementInfo": "Удирдлагын мэдээлэл",
-            "capacity": "Хүчин чадал (өрөө, орны тоо)",
-            "extraServices": "Нэмэлт үйлчилгээ",
             "contactChannels": "Захиалга/мэдээллийн холбоос",
             "orgCategories": "Төрөл",
-            "openMonths": "Сар",
             "ethicsAcknowledged": "Ёс зүйн дүрэмтэй танилцсан",
-            "docRegistration": "Улсын бүртгэлийн гэрчилгээний хуулбар",
-            "docLogo": "Байгууллагын лого",
-            "docTax": "Татвар төлөгчийн тодорхойлолт",
-            "docSocialInsurance": "А.А.Н.Б-ын нийгмийн даатгалын шимтгэл төлөлтийн тодорхойлолт",
-            "docStarRating": "Одны зэрэглэл / Тохирлын гэрчилгээний хуулбар",
             "docMembershipRequest": "АЖМХ-д гишүүнээр элсэх хүсэлт",
             "docMembershipFee": "Гишүүний татвар төлсөн баримт",
             "contactPhone": "Холбоо барих утас",
@@ -3258,20 +2562,6 @@
               "Тээвэр",
               "Хоол үйлдвэрлэл"
             ],
-            "openMonths": [
-              "1 сар",
-              "2 сар",
-              "3 сар",
-              "4 сар",
-              "5 сар",
-              "6 сар",
-              "7 сар",
-              "8 сар",
-              "9 сар",
-              "10 сар",
-              "11 сар",
-              "12 сар"
-            ],
             "branchAssociationJoin": ["Орно", "Орохгүй"],
             "branchAssociationDeclineReason": [
               "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
@@ -3288,18 +2578,12 @@
             "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл"
           },
           "groups": {
-            "website": "Цахим хуудас",
             "orgName": "Нэр",
             "registrationNumber": "Улсын бүртгэл",
             "certificateCity": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
             "city": "Үйл ажиллагаа эрхлэх хаяг",
-            "managementInfo": "Удирдлага",
-            "businessAddress": "Хаяг",
             "contactPhone": "Холбоо барих",
             "orgCategories": "Байгууллагын төрөл",
-            "openMonths": "Ажилладаг сарууд",
-            "capacity": "Хүчин чадал, үйлчилгээ",
-            "docRegistration": "Баримт бичиг",
             "docMembershipRequest": "Гишүүнээр элсэх",
             "ethicsAcknowledged": "Баталгаажуулалт",
             "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл"
@@ -3310,7 +2594,6 @@
           "title": "Жуулчин тээврийн жолооч",
           "sections": {
             "personal": "Хувийн мэдээлэл",
-            "vehicle": "Тээврийн хэрэгслийн мэдээлэл",
             "experience": "Мэргэжлийн туршлага",
             "documents": "Байршуулах баримт бичгүүд",
             "ajliinBair": "Ажлын байр",
@@ -3323,17 +2606,9 @@
             "firstName": "Нэр",
             "contactPhone": "Утасны дугаар",
             "bloodType": "Цусны бүлэг",
-            "vehicleMakeType": "Авто машины марк / төрөл",
-            "vehicleYear": "Үйлдвэрлэсэн он",
-            "steeringPosition": "Хүрдний байрлал",
             "touristDrivingYears": "Жуулчин тээвэрт явсан жил",
             "tourOperatorNames": "Харьяалагддаг тур оператор компанийн нэрс",
             "docPhoto": "Зураг (профайл зураг)",
-            "docTrainingCertificate": "Сургалтын сертификат",
-            "docVehicleRegistration": "Тээврийн хэрэгслийн гэрчилгээ",
-            "docRegularLicense": "Энгийн жолооны үнэмлэх",
-            "docProfessionalLicense": "Мэргэшсэн жолооны үнэмлэх",
-            "docOperatorStatement": "Тур оператор компанийн тодорхойлолт",
             "docMembershipFee": "Гишүүний татвар төлсөн баримт",
             "notSeekingJob": "Ажил хайхгүй байгаа",
             "showOnWeb": "Вэб дээр харуулах",
@@ -3345,16 +2620,6 @@
           },
           "options": {
             "bloodType": ["I бүлэг (O)", "II бүлэг (A)", "III бүлэг (B)", "IV бүлэг (AB)"],
-            "vehicleMakeType": [
-              "Жийп (Ланд/Лексус/Прадо гэх мэт)",
-              "Пургон",
-              "Делика",
-              "Старекс",
-              "Тоёото Хайс",
-              "Альфард",
-              "Бусад"
-            ],
-            "steeringPosition": ["Баруун (Right-hand drive)", "Зүүн (Left-hand drive)"],
             "touristDrivingYears": ["1-3 жил", "3-6 жил", "6-9 жил", "9-12 жил", "12-оос дээш"],
             "branchAssociationJoin": ["Орно", "Орохгүй"],
             "branchAssociationDeclineReason": [
@@ -3369,10 +2634,8 @@
           },
           "groups": {
             "lastName": "Хувийн мэдээлэл",
-            "vehicleMakeType": "Тээврийн хэрэгсэл",
             "touristDrivingYears": "Туршлага",
             "notSeekingJob": "Ажлын байр",
-            "docRegularLicense": "Үнэмлэх, гэрчилгээ",
             "docMembershipFee": "Төлбөрийн баримт",
             "ethicsAcknowledged": "Баталгаажуулалт"
           },

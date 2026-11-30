@@ -6,7 +6,7 @@ import { core, PERMISSIONS } from '#/core.ts';
 import type { Tx } from '#/db/client.ts';
 import { websiteRegistrations } from '#/db/schema.ts';
 import { type FieldValues, FieldValues as Values, FieldValuesPatch } from '#/db/table.ts';
-import { REGISTRATION_FIELDS_TYPE } from '#/fields.ts';
+import { type MembershipTypeId, registrationFieldsType } from '#/fields.ts';
 import { callsCore, reads } from '#/orpc.ts';
 
 type Patch = z.infer<typeof FieldValuesPatch>;
@@ -14,7 +14,7 @@ type Patch = z.infer<typeof FieldValuesPatch>;
 export const checkProperties = async (
   orgId: string,
   input: {
-    membershipTypeId: string;
+    membershipTypeId: MembershipTypeId;
     current: FieldValues;
     patch: Patch;
     userId?: string;
@@ -25,11 +25,10 @@ export const checkProperties = async (
     await core
       .forOrg(orgId)
       .dataValues.check({
-        recordType: REGISTRATION_FIELDS_TYPE,
+        recordType: registrationFieldsType(input.membershipTypeId),
         current: input.current,
         patch: input.patch,
         userId: input.userId,
-        appliesTo: { membership_type: [input.membershipTypeId] },
         create: input.create,
       })
       .catch(passCoreError('fields'))
