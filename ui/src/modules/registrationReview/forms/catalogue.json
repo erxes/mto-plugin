@@ -478,6 +478,18 @@
               "required": false
             },
             {
+              "key": "professionalLicensePhoto",
+              "kind": "file",
+              "label": "Жолооч, тогооч, хөтөч нарын мэргэжлийн үнэмлэхний зураг",
+              "required": false
+            },
+            {
+              "key": "professionalLicenseNumber",
+              "kind": "text",
+              "label": "Мэргэжлийн үнэмлэхний дугаар",
+              "required": false
+            },
+            {
               "key": "taxNumber",
               "kind": "text",
               "label": "Татвар төлөгчийн дугаар",
@@ -1361,7 +1373,7 @@
             {
               "key": "professionalLicensePhoto",
               "kind": "file",
-              "label": "Мэргэжлийн үнэмлэхний зураг",
+              "label": "Жолооч, тогооч, хөтөч нарын мэргэжлийн үнэмлэхний зураг",
               "required": false
             },
             {
@@ -2164,7 +2176,7 @@
             {
               "key": "professionalLicenseNumber",
               "kind": "text",
-              "label": "Мэргэжлийн үнэмлэхний дугаар ордог байх",
+              "label": "Мэргэжлийн үнэмлэхний дугаар",
               "required": false
             }
           ]
