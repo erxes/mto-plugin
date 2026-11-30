@@ -114,13 +114,6 @@
         "group": "documents.2"
       },
       {
-        "key": "insuranceContractPeriod",
-        "label": " Гэрээний хугацаа эхлэх болон дуусах хугацаа",
-        "type": "date",
-        "required": true,
-        "group": "documents.3"
-      },
-      {
         "key": "liabilityInsurance",
         "label": "Байгууллагын хариуцлагын даатгал ",
         "type": "multiSelect",
@@ -184,6 +177,13 @@
           "operator": "eq",
           "value": "Бусад"
         }
+      },
+      {
+        "key": "insuranceContractPeriod",
+        "label": " Гэрээний хугацаа эхлэх болон дуусах хугацаа",
+        "type": "date",
+        "required": true,
+        "group": "documents.3"
       },
       {
         "key": "insuranceValuation",
@@ -319,6 +319,34 @@
         "group": "organization.2"
       },
       {
+        "key": "summerCapacity",
+        "label": "Зун",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "autumnCapacity",
+        "label": "Намар",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "springCapacity",
+        "label": "Хавар",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "winterCapacity",
+        "label": "Өвөл",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
         "key": "taxPayerCode",
         "label": "Татвар төлөгчийн код ",
         "type": "text",
@@ -394,34 +422,6 @@
         "type": "files",
         "required": false,
         "group": "documents.4"
-      },
-      {
-        "key": "summerCapacity",
-        "label": "Зун",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "autumnCapacity",
-        "label": "Намар",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "springCapacity",
-        "label": "Хавар",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "winterCapacity",
-        "label": "Өвөл",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
       }
     ]
   },
@@ -510,6 +510,34 @@
     ],
     "fields": [
       {
+        "key": "summerCapacity",
+        "label": "Зун",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "autumnCapacity",
+        "label": "Намар",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "springCapacity",
+        "label": "Хавар",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
+        "key": "winterCapacity",
+        "label": "Өвөл",
+        "type": "text",
+        "required": true,
+        "group": "activity.1"
+      },
+      {
         "key": "taxPayerCode",
         "label": "Татвар төлөгчийн код",
         "type": "text",
@@ -578,34 +606,6 @@
         "type": "date",
         "required": false,
         "group": "documents.4"
-      },
-      {
-        "key": "summerCapacity",
-        "label": "Зун",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "autumnCapacity",
-        "label": "Намар",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "springCapacity",
-        "label": "Хавар",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
-      },
-      {
-        "key": "winterCapacity",
-        "label": "Өвөл",
-        "type": "text",
-        "required": true,
-        "group": "activity.1"
       }
     ]
   },
@@ -683,6 +683,35 @@
       }
     ],
     "fields": [
+      {
+        "key": "aimagAssociationMember",
+        "label": "Аймгийн аялал жуулчлалын холбоонд бүртгэлтэй эсэх",
+        "type": "select",
+        "options": [
+          {
+            "value": "Тийм",
+            "label": "Тийм"
+          },
+          {
+            "value": "Үгүй",
+            "label": "Үгүй"
+          }
+        ],
+        "required": true,
+        "group": "organization.4"
+      },
+      {
+        "key": "aimagTourismAssociation",
+        "label": "Аймгийн аялал жуулчлалын холбоог бичнэ үү ",
+        "type": "text",
+        "required": true,
+        "group": "organization.4",
+        "hiddenWhen": {
+          "field": "aimagAssociationMember",
+          "operator": "eq",
+          "value": "Үгүй"
+        }
+      },
       {
         "key": "tourismYears",
         "label": "Та аялал жуулчлалын үйл ажиллагаа эрхлээд хэдэн жил болж байна вэ?",
@@ -830,35 +859,6 @@
         ],
         "required": true,
         "group": "activity.2"
-      },
-      {
-        "key": "aimagTourismAssociation",
-        "label": "Аймгийн аялал жуулчлалын холбоог бичнэ үү ",
-        "type": "text",
-        "required": true,
-        "group": "organization.4",
-        "hiddenWhen": {
-          "field": "aimagAssociationMember",
-          "operator": "eq",
-          "value": "Үгүй"
-        }
-      },
-      {
-        "key": "aimagAssociationMember",
-        "label": "Аймгийн аялал жуулчлалын холбоонд бүртгэлтэй эсэх",
-        "type": "select",
-        "options": [
-          {
-            "value": "Тийм",
-            "label": "Тийм"
-          },
-          {
-            "value": "Үгүй",
-            "label": "Үгүй"
-          }
-        ],
-        "required": true,
-        "group": "organization.4"
       }
     ]
   },
@@ -977,6 +977,13 @@
         "group": "documents.2"
       },
       {
+        "key": "insuranceCompany",
+        "label": "Даатгалын газрын нэр ",
+        "type": "text",
+        "required": true,
+        "group": "documents.3"
+      },
+      {
         "key": "insuranceStartDate",
         "label": "Гэрээний эхлэх хугацаа ",
         "type": "date",
@@ -987,13 +994,6 @@
         "key": "insuranceEndDate",
         "label": "Гэрээний дуусах хугацаа ",
         "type": "date",
-        "required": true,
-        "group": "documents.3"
-      },
-      {
-        "key": "insuranceCompany",
-        "label": "Даатгалын газрын нэр ",
-        "type": "text",
         "required": true,
         "group": "documents.3"
       },
@@ -1229,6 +1229,34 @@
         "group": "personal.3"
       },
       {
+        "key": "currentOrganization",
+        "label": "Одоогийн ажиллаж буй байгууллага",
+        "type": "text",
+        "required": true,
+        "group": "career.1"
+      },
+      {
+        "key": "position",
+        "label": "Албан тушаал",
+        "type": "text",
+        "required": true,
+        "group": "career.1"
+      },
+      {
+        "key": "yearsOfExperience",
+        "label": "Мэргэжлээрээ ажилласан жил",
+        "type": "text",
+        "required": true,
+        "group": "career.1"
+      },
+      {
+        "key": "educationDegree",
+        "label": "Боловсролын зэрэг",
+        "type": "text",
+        "required": true,
+        "group": "career.2"
+      },
+      {
         "key": "educationInstitutionType",
         "label": "Боловсролын байгууллагын төрөл",
         "type": "multiSelect",
@@ -1258,53 +1286,11 @@
         "group": "career.2"
       },
       {
-        "key": "currentOrganization",
-        "label": "Одоогийн ажиллаж буй байгууллага",
-        "type": "text",
-        "required": true,
-        "group": "career.1"
-      },
-      {
-        "key": "position",
-        "label": "Албан тушаал",
-        "type": "text",
-        "required": true,
-        "group": "career.1"
-      },
-      {
         "key": "teachingField",
         "label": "Заадаг хичээл / мэргэжлийн чиглэл",
         "type": "longText",
         "required": true,
         "group": "career.2"
-      },
-      {
-        "key": "educationDegree",
-        "label": "Боловсролын зэрэг",
-        "type": "text",
-        "required": true,
-        "group": "career.2"
-      },
-      {
-        "key": "yearsOfExperience",
-        "label": "Мэргэжлээрээ ажилласан жил",
-        "type": "text",
-        "required": true,
-        "group": "career.1"
-      },
-      {
-        "key": "researchField",
-        "label": "Судалгааны чиглэл",
-        "type": "longText",
-        "required": true,
-        "group": "expertise.1"
-      },
-      {
-        "key": "consultingField",
-        "label": "Сургалт, зөвлөх үйлчилгээ үзүүлэх чиглэл",
-        "type": "longText",
-        "required": true,
-        "group": "expertise.1"
       },
       {
         "key": "languages",
@@ -1370,6 +1356,20 @@
         ],
         "required": true,
         "group": "career.3"
+      },
+      {
+        "key": "researchField",
+        "label": "Судалгааны чиглэл",
+        "type": "longText",
+        "required": true,
+        "group": "expertise.1"
+      },
+      {
+        "key": "consultingField",
+        "label": "Сургалт, зөвлөх үйлчилгээ үзүүлэх чиглэл",
+        "type": "longText",
+        "required": true,
+        "group": "expertise.1"
       },
       {
         "key": "projects",
@@ -1471,13 +1471,6 @@
     ],
     "fields": [
       {
-        "key": "businessAddress",
-        "label": "Үйл ажиллагаа эрхэлж буй хаяг",
-        "type": "longText",
-        "required": true,
-        "group": "contact.1"
-      },
-      {
         "key": "managementInfo",
         "label": "Удирдлагын мэдээлэл",
         "type": "longText",
@@ -1485,18 +1478,11 @@
         "group": "organization.5"
       },
       {
-        "key": "capacity",
-        "label": "Хүчин чадал (өрөө, орны тоо)",
-        "type": "text",
-        "required": true,
-        "group": "activity.3"
-      },
-      {
-        "key": "extraServices",
-        "label": "Нэмэлт үйлчилгээ",
+        "key": "businessAddress",
+        "label": "Үйл ажиллагаа эрхэлж буй хаяг",
         "type": "longText",
         "required": true,
-        "group": "activity.3"
+        "group": "contact.1"
       },
       {
         "key": "openMonths",
@@ -1554,6 +1540,20 @@
         ],
         "required": true,
         "group": "activity.2"
+      },
+      {
+        "key": "capacity",
+        "label": "Хүчин чадал (өрөө, орны тоо)",
+        "type": "text",
+        "required": true,
+        "group": "activity.3"
+      },
+      {
+        "key": "extraServices",
+        "label": "Нэмэлт үйлчилгээ",
+        "type": "longText",
+        "required": true,
+        "group": "activity.3"
       },
       {
         "key": "docRegistration",
@@ -1693,13 +1693,6 @@
         "group": "personal.2"
       },
       {
-        "key": "docTrainingCertificate",
-        "label": "Сургалтын сертификат",
-        "type": "files",
-        "required": true,
-        "group": "documents.1"
-      },
-      {
         "key": "docVehicleRegistration",
         "label": "Тээврийн хэрэгслийн гэрчилгээ",
         "type": "files",
@@ -1716,6 +1709,13 @@
       {
         "key": "docProfessionalLicense",
         "label": "Мэргэшсэн жолооны үнэмлэх",
+        "type": "files",
+        "required": true,
+        "group": "documents.1"
+      },
+      {
+        "key": "docTrainingCertificate",
+        "label": "Сургалтын сертификат",
         "type": "files",
         "required": true,
         "group": "documents.1"
