@@ -1,4 +1,4 @@
-import type { Answers, Field, Section } from './model.ts';
+import { type Answers, type Field, type Section, withOtherAnswers } from './model.ts';
 import data from './sections.json';
 import type { RegistrationForm } from './useRegistrationForms.ts';
 
@@ -125,6 +125,28 @@ const byOrder = (order: string[] = []) => {
   return (a: { key: string }, b: { key: string }) => position(a.key) - position(b.key);
 };
 
+type FormOption = { value: string; label: FormLabel };
+
+const optionsFor = (options: FormOption[] | undefined, language: string) =>
+  options?.map((option) => ({
+    value: option.value,
+    label: labelFor(option.label, language) ?? option.label.mn ?? option.value,
+  }));
+
+const changedField = (
+  field: Field,
+  change: RegistrationForm['fields'][string] | undefined,
+  language: string,
+): Field => ({
+  ...field,
+  label: labelFor(change?.label, language) ?? field.label,
+  required: change?.required ?? field.required,
+  options: optionsFor(change?.options, language) ?? field.options,
+  showWhen: change?.showWhen === undefined ? field.showWhen : (change.showWhen ?? undefined),
+  hideWhen: change?.hideWhen === undefined ? field.hideWhen : (change.hideWhen ?? undefined),
+  other: change?.other ?? field.other,
+});
+
 const changedGroup = (
   group: Section,
   form: RegistrationForm,
@@ -137,27 +159,19 @@ const changedGroup = (
 
       if (change?.hidden && !hidden) return [];
 
-      return [
-        {
-          ...field,
-          label: labelFor(change?.label, language) ?? field.label,
-          required: change?.required ?? field.required,
-        },
-      ];
+      return [changedField(field, change, language)];
     }),
     ...form.custom
       .filter((field) => field.group === group.key)
-      .map(({ key, kind, required, label, options, showWhen, hideWhen }) => ({
+      .map(({ key, kind, required, label, options, showWhen, hideWhen, other }) => ({
         key,
         kind,
         required,
         showWhen,
         hideWhen,
+        other,
         label: labelFor(label, language) ?? label.mn,
-        options: options?.map((option) => ({
-          value: option.value,
-          label: labelFor(option.label, language) ?? option.label.mn,
-        })),
+        options: optionsFor(options, language),
       })),
   ];
 
@@ -201,6 +215,17 @@ export const registrationSections = (
             form && !fixedSection(layout.key, group)
               ? changedGroup(group, form, language, hidden)
               : group,
+          )
+          .map((group) =>
+            group.repeat
+              ? group
+              : {
+                  ...group,
+                  fields: withOtherAnswers(group.fields, {
+                    option: bundle.forms.otherOption,
+                    answer: bundle.forms.otherAnswer,
+                  }),
+                },
           )
           .toSorted(byOrder(fixedTab(layout.key) ? [] : form?.groupOrder?.[layout.key])),
       }))

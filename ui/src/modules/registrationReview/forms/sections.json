@@ -2157,7 +2157,9 @@
           },
           "description": "Membership fee: 300,000 ₮"
         },
-        "otherTab": "Other"
+        "otherTab": "Other",
+        "otherOption": "Other",
+        "otherAnswer": "Other (please specify)"
       },
       "profile": {
         "active": "Active",
@@ -3382,7 +3384,9 @@
           },
           "description": "Гишүүний татвар: 300,000 ₮"
         },
-        "otherTab": "Бусад"
+        "otherTab": "Бусад",
+        "otherOption": "Бусад",
+        "otherAnswer": "Бусад (тодруулна уу)"
       },
       "profile": {
         "active": "Идэвхтэй",

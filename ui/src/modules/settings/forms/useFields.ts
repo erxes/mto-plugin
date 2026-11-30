@@ -13,7 +13,7 @@ import {
 } from '@/registrationReview/forms/useRegistrationForms.ts';
 import { EMPTY_FORM } from './constants.ts';
 import { type FieldType, fieldTypeOf } from './fieldTypes.ts';
-import { logicCandidates } from './formFieldSchema.ts';
+import { heldOptions, logicCandidates } from './formFieldSchema.ts';
 
 const FEE_QUESTION = 'guideRegistrationOption';
 
@@ -56,7 +56,8 @@ const askedFields = (sections: RegistrationSection[]) =>
   sections
     .flatMap(({ groups }) => groups)
     .filter(({ repeat }) => !repeat)
-    .flatMap(({ fields }) => fields);
+    .flatMap(({ fields }) => fields)
+    .filter(({ otherOf }) => otherOf === undefined);
 
 const dependsOn = ({ showWhen, hideWhen }: Field, key: string) =>
   [showWhen, showWhen?.also, hideWhen].some((condition) => condition?.key === key);
@@ -68,10 +69,11 @@ const lockOf = (key: string, dependents: string[], locks: RowSource['locks']) =>
 };
 
 const groupRows = (group: Section, fixed: boolean, source: RowSource): FormFieldRow[] => {
-  const siblings = group.fields.map(({ key }) => key);
+  const asked = group.fields.filter(({ otherOf }) => otherOf === undefined);
+  const siblings = asked.map(({ key }) => key);
   const builtIn = source.builtIn.find(({ key }) => key === group.key)?.fields ?? [];
 
-  return group.fields.map((field) => {
+  return asked.map((field) => {
     const custom = !fixed && source.form.custom.some(({ key }) => key === field.key);
 
     const dependents = fixed
@@ -99,7 +101,7 @@ const groupRows = (group: Section, fixed: boolean, source: RowSource): FormField
   });
 };
 
-const builtInLabel = ({ membershipTypeId, group, key }: FormFieldRow, language: string) =>
+export const builtInGroup = ({ membershipTypeId, group }: FormFieldRow, language: string) =>
   registrationSections(
     membershipTypeId,
     formForMembership(membershipTypeId)?.sections ?? [],
@@ -107,12 +109,14 @@ const builtInLabel = ({ membershipTypeId, group, key }: FormFieldRow, language: 
     '',
   )
     .flatMap(({ groups }) => groups)
-    .find((item) => item.key === group)
-    ?.fields.find((field) => field.key === key)?.label ?? '';
+    .find((item) => item.key === group);
+
+export const builtInField = (row: FormFieldRow, language: string) =>
+  builtInGroup(row, language)?.fields.find((field) => field.key === row.key);
 
 export const builtInLabels = (row: FormFieldRow) => ({
-  mn: builtInLabel(row, 'mn'),
-  en: builtInLabel(row, 'en'),
+  mn: builtInField(row, 'mn')?.label ?? '',
+  en: builtInField(row, 'en')?.label ?? '',
 });
 
 export const useFields = (type: RegistrationMembershipTypeId) => {
@@ -182,3 +186,6 @@ export const useLogicCandidates = ({ sections, form }: FormFields, self?: string
     no: t('settings.forms.no', 'No'),
   });
 };
+
+export const heldAnswers = ({ sections }: FormFields, key: string) =>
+  heldOptions(askedFields(sections), key);

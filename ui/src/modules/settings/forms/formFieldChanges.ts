@@ -4,7 +4,12 @@ import type { FormFieldRow } from './useFields.ts';
 
 export type FormChange = (form: RegistrationForm) => RegistrationForm;
 
-type BuiltInState = { mn: string; en: string; required: boolean; hidden: boolean };
+type FieldChange = RegistrationForm['fields'][string];
+
+type BuiltInState = { mn: string; en: string; required: boolean; hidden: boolean } & Pick<
+  FieldChange,
+  'options' | 'showWhen' | 'hideWhen' | 'other'
+>;
 
 type BuiltInTarget = Pick<FormFieldRow, 'key' | 'builtInRequired'>;
 
@@ -16,13 +21,24 @@ const builtInState = (form: RegistrationForm, { key, builtInRequired }: BuiltInT
     en: change?.label?.en ?? '',
     required: change?.required ?? builtInRequired,
     hidden: change?.hidden ?? false,
+    options: change?.options,
+    showWhen: change?.showWhen,
+    hideWhen: change?.hideWhen,
+    other: change?.other,
   };
 };
 
-const fieldChange = ({ mn, en, required, hidden }: BuiltInState, builtInRequired: boolean) => ({
+const fieldChange = (
+  { mn, en, required, hidden, options, showWhen, hideWhen, other }: BuiltInState,
+  builtInRequired: boolean,
+): FieldChange => ({
   ...(mn || en ? { label: { ...(mn ? { mn } : {}), ...(en ? { en } : {}) } } : {}),
   ...(required === builtInRequired ? {} : { required }),
   ...(hidden ? { hidden } : {}),
+  ...(options ? { options } : {}),
+  ...(showWhen === undefined ? {} : { showWhen }),
+  ...(hideWhen === undefined ? {} : { hideWhen }),
+  ...(other === undefined ? {} : { other }),
 });
 
 export const builtInChange =

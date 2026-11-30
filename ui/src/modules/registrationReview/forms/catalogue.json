@@ -2719,7 +2719,8 @@
                   "value": "Бусад",
                   "label": "Бусад"
                 }
-              ]
+              ],
+              "other": true
             },
             {
               "key": "communityServices",
@@ -2909,7 +2910,8 @@
                   "value": "Бусад",
                   "label": "Бусад"
                 }
-              ]
+              ],
+              "other": true
             }
           ]
         },
@@ -4359,7 +4361,8 @@
                   "value": "Бусад",
                   "label": "Бусад"
                 }
-              ]
+              ],
+              "other": true
             },
             {
               "key": "primaryLanguageLevel",
@@ -4455,7 +4458,8 @@
                   "value": "Бусад",
                   "label": "Бусад"
                 }
-              ]
+              ],
+              "other": true
             }
           ]
         },
@@ -4764,7 +4768,8 @@
               "hideWhen": {
                 "key": "guideRegistrationOption",
                 "value": "Мэргэжлийн үнэмлэхний шалгалт"
-              }
+              },
+              "other": true
             },
             {
               "key": "completedTrainings",
@@ -4800,7 +4805,8 @@
               "hideWhen": {
                 "key": "guideRegistrationOption",
                 "value": "Мэргэжлийн үнэмлэхний шалгалт"
-              }
+              },
+              "other": true
             }
           ]
         },
@@ -4894,7 +4900,8 @@
               "hideWhen": {
                 "key": "guideRegistrationOption",
                 "value": "Гишүүн хөтөч"
-              }
+              },
+              "other": true
             }
           ]
         },
@@ -5170,7 +5177,8 @@
                   "value": "Бусад",
                   "label": "Бусад .............."
                 }
-              ]
+              ],
+              "other": true
             },
             {
               "key": "projects",
@@ -5893,7 +5901,8 @@
                   "value": "other",
                   "label": "Бусад"
                 }
-              ]
+              ],
+              "other": true
             },
             {
               "key": "vehicleYear",

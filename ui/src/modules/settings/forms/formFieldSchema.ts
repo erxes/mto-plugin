@@ -20,6 +20,7 @@ export type FormFieldValues = {
   type: FieldType;
   group: string;
   options: FormFieldOption[];
+  other: boolean;
   logic: { action: 'always' | 'show' | 'hide'; key: string; value: string };
 };
 
@@ -38,6 +39,7 @@ export const EMPTY_VALUES: FormFieldValues = {
   type: 'text',
   group: '',
   options: [],
+  other: false,
   logic: { action: 'always', key: '', value: '' },
 };
 
@@ -52,6 +54,7 @@ export const customValues = (field: CustomField): FormFieldValues => {
     type: field.kind,
     group: field.group,
     options: (field.options ?? []).map(({ value, label }) => ({ value, ...label })),
+    other: field.other ?? false,
     logic: {
       action: field.showWhen ? 'show' : field.hideWhen ? 'hide' : 'always',
       key: condition?.key ?? '',
@@ -97,6 +100,7 @@ export const customFieldOf = (
     label: { mn: values.mn.trim(), en: values.en.trim() },
     required: values.required,
     ...(type === 'yes_no' || hasOptions(type) ? { options } : {}),
+    ...(hasOptions(type) && values.other ? { other: true } : {}),
     ...(logic.action === 'show' ? { showWhen: condition } : {}),
     ...(logic.action === 'hide' ? { hideWhen: condition } : {}),
     group: values.group,
@@ -133,10 +137,10 @@ export const logicCandidates = (
       return answers.length ? [{ key, label, boolean: false, answers }] : [];
     });
 
-export const heldOptions = (form: RegistrationForm, key: string) =>
-  form.custom
+export const heldOptions = (asked: Field[], key: string) =>
+  asked
     .filter((field) => field.key !== key)
-    .flatMap(({ showWhen, hideWhen }) => [showWhen, hideWhen])
+    .flatMap(({ showWhen, hideWhen }) => [showWhen, showWhen?.also, hideWhen])
     .flatMap((condition) =>
       condition?.key === key && typeof condition.value === 'string' ? [condition.value] : [],
     );

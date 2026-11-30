@@ -26,6 +26,8 @@ export interface Field {
   radio?: boolean;
   showWhen?: Condition & { also?: Condition };
   hideWhen?: Condition;
+  other?: boolean;
+  otherOf?: string;
 }
 
 export interface Section {
@@ -46,6 +48,33 @@ const places = [catalogue.capital, ...catalogue.aimags];
 
 export const formForMembership = (type: string) =>
   definitions.find(({ membershipTypeId }) => membershipTypeId === type);
+
+const isOtherOption = ({ value, label }: Option) =>
+  value === 'Бусад' || value === 'other' || /^(бусад|other)/i.test(label.trim());
+
+export const otherAnswerKey = (key: string) => `${key}Other`;
+
+export const withOtherAnswers = (fields: Field[], words: { option: string; answer: string }) =>
+  fields.flatMap((field): Field[] => {
+    const key = otherAnswerKey(field.key);
+
+    if (!field.other || !field.options || fields.some((item) => item.key === key)) return [field];
+
+    const own = field.options.find(isOtherOption);
+    const option = own ?? { value: 'Бусад', label: words.option };
+
+    return [
+      own ? field : { ...field, options: [...field.options, option] },
+      {
+        key,
+        kind: 'text',
+        label: words.answer,
+        required: true,
+        showWhen: { key: field.key, value: option.value },
+        otherOf: field.key,
+      },
+    ];
+  });
 
 export const answerText = (value: unknown) => (typeof value === 'string' ? value : '');
 

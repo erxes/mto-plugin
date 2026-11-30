@@ -1,15 +1,26 @@
 import { Sheet } from 'erxes-ui';
 import { useAtom } from 'jotai';
 import type { RegistrationMembershipTypeId } from '@/contacts/useContacts.ts';
+import { type Field, otherAnswerKey } from '@/registrationReview/forms/model.ts';
+import { hasOptions } from './fieldTypes.ts';
 import { builtInChange, customChange, type FormChange } from './formFieldChanges.ts';
 import { FormFieldForm } from './FormFieldForm.tsx';
-import { customFieldOf, customValues, EMPTY_VALUES, heldOptions } from './formFieldSchema.ts';
+import {
+  customFieldOf,
+  customValues,
+  EMPTY_VALUES,
+  type FormFieldOption,
+  type FormFieldValues,
+} from './formFieldSchema.ts';
 import { activeFormFieldState } from './states.ts';
 import {
+  builtInField,
+  builtInGroup,
   builtInLabels,
   editableGroups,
   type FormFieldRow,
   type FormFields,
+  heldAnswers,
   useLogicCandidates,
 } from './useFields.ts';
 import { useEditFormField } from './useFormFieldMutations.ts';
@@ -22,24 +33,115 @@ type EditProps = {
   onCancel: () => void;
 };
 
+type Condition = Field['hideWhen'];
+
+const optionsOf = (mn: Field | undefined, en: Field | undefined): FormFieldOption[] =>
+  (mn?.options ?? []).map((option, index) => ({
+    value: option.value,
+    mn: option.label,
+    en: en?.options?.[index]?.label ?? '',
+  }));
+
+const logicOf = (showWhen: Condition, hideWhen: Condition): FormFieldValues['logic'] => {
+  const condition = showWhen ?? hideWhen;
+
+  return {
+    action: showWhen ? 'show' : hideWhen ? 'hide' : 'always',
+    key: condition?.key ?? '',
+    value: condition ? String(condition.value) : '',
+  };
+};
+
+const sameOptions = (next: FormFieldOption[], base: FormFieldOption[]) =>
+  next.length === base.length &&
+  next.every((option, index) => {
+    const other = base[index];
+
+    return (
+      (option.value || option.mn.trim()) === other?.value &&
+      option.mn.trim() === other.mn &&
+      option.en.trim() === other.en
+    );
+  });
+
+const conditionChange = (next: Condition, base: Condition) => {
+  if (!next) return base ? null : undefined;
+
+  return next.key === base?.key && next.value === base.value ? undefined : next;
+};
+
 const BuiltInEdit = ({ row, fields, loading, onSave, onCancel }: EditProps) => {
-  const label = fields.form.fields[row.key]?.label;
+  const candidates = useLogicCandidates(fields, row.key);
+  const change = fields.form.fields[row.key];
+  const base = builtInField(row, 'mn');
+  const baseOptions = optionsOf(base, builtInField(row, 'en'));
+
+  const optionsShown =
+    hasOptions(row.type) &&
+    baseOptions.length > 0 &&
+    !base?.location &&
+    !base?.options?.some(({ fee }) => fee);
+
+  const otherShown =
+    optionsShown &&
+    !builtInGroup(row, 'mn')?.fields.some(
+      ({ key, otherOf }) => key === otherAnswerKey(row.key) && otherOf === undefined,
+    );
+
+  const showWhen = change?.showWhen === undefined ? base?.showWhen : change.showWhen;
+  const hideWhen = change?.hideWhen === undefined ? base?.hideWhen : change.hideWhen;
+
+  const submit = (values: FormFieldValues) => {
+    const asked = customFieldOf(values, row.key, candidates);
+    const logicShown = !base?.showWhen?.also;
+
+    onSave(
+      builtInChange(row, {
+        mn: values.mn.trim(),
+        en: values.en.trim(),
+        required: values.required,
+        hidden: !values.shown,
+        options:
+          optionsShown && !sameOptions(values.options, baseOptions) ? asked.options : undefined,
+        showWhen: logicShown ? conditionChange(asked.showWhen, base?.showWhen) : undefined,
+        hideWhen: logicShown ? conditionChange(asked.hideWhen, base?.hideWhen) : undefined,
+        other: otherShown && values.other !== (base?.other ?? false) ? values.other : undefined,
+      }),
+    );
+  };
 
   return (
     <FormFieldForm
-      mode={{ builtIn: { labels: builtInLabels(row), lock: row.lock } }}
+      mode={{
+        builtIn: {
+          labels: builtInLabels(row),
+          lock: row.lock,
+          options: optionsShown,
+          other: otherShown,
+          logic: !base?.showWhen?.also,
+          candidates,
+          held: heldAnswers(fields, row.key),
+        },
+      }}
       description={row.label}
       defaultValues={{
         ...EMPTY_VALUES,
-        mn: label?.mn ?? '',
-        en: label?.en ?? '',
+        mn: change?.label?.mn ?? '',
+        en: change?.label?.en ?? '',
         required: row.required,
         shown: !row.hidden,
+        type: row.type,
+        options:
+          change?.options?.map(({ value, label }) => ({
+            value,
+            mn: label.mn,
+            en: label.en,
+          })) ?? baseOptions,
+        other: change?.other ?? base?.other ?? false,
+        logic: logicOf(showWhen ?? undefined, hideWhen ?? undefined),
       }}
       loading={loading}
-      onSubmit={({ mn, en, required, shown }) =>
-        onSave(builtInChange(row, { mn: mn.trim(), en: en.trim(), required, hidden: !shown }))
-      }
+      onSubmit={submit}
       onCancel={onCancel}
     />
   );
@@ -58,7 +160,7 @@ const CustomEdit = ({ row, fields, loading, onSave, onCancel }: EditProps) => {
           isEdit: true,
           groups: editableGroups(fields),
           candidates,
-          held: heldOptions(fields.form, row.key),
+          held: heldAnswers(fields, row.key),
         },
       }}
       description={row.label}

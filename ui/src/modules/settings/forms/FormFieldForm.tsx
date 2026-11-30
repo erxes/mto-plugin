@@ -9,7 +9,15 @@ import { FormFieldOptionsField } from './FormFieldOptionsField.tsx';
 import { type FormFieldValues, type LogicCandidate, useLabelRule } from './formFieldSchema.ts';
 import { FormFieldGroupField, FormFieldTypeField } from './FormFieldTypeFields.tsx';
 
-type BuiltInMode = { labels: { mn: string; en: string }; lock: string | undefined };
+type BuiltInMode = {
+  labels: { mn: string; en: string };
+  lock: string | undefined;
+  options: boolean;
+  other: boolean;
+  logic: boolean;
+  candidates: LogicCandidate[];
+  held: string[];
+};
 
 type CustomMode = {
   isEdit: boolean;
@@ -78,11 +86,13 @@ const FormFieldSwitchField = ({
   name,
   label,
   lock,
+  hint,
 }: {
   form: FormFieldFormApi;
-  name: 'required' | 'shown';
+  name: 'required' | 'shown' | 'other';
   label: string;
   lock?: string;
+  hint?: string;
 }) => (
   <Form.Field
     control={form.control}
@@ -97,12 +107,30 @@ const FormFieldSwitchField = ({
             disabled={lock !== undefined}
           />
         </Form.Control>
-        {lock && <Form.Description className="mt-1.5 basis-full">{lock}</Form.Description>}
+        {(lock ?? hint) && (
+          <Form.Description className="mt-1.5 basis-full">{lock ?? hint}</Form.Description>
+        )}
         <Form.Message />
       </Form.Item>
     )}
   />
 );
+
+const FormFieldOtherField = ({ form }: { form: FormFieldFormApi }) => {
+  const { t } = useTranslation('mto');
+
+  return (
+    <FormFieldSwitchField
+      form={form}
+      name="other"
+      label={t('settings.forms.other', 'Other answer')}
+      hint={t(
+        'settings.forms.otherHint',
+        'Adds an Other option. Choosing it asks for the answer in a text box.',
+      )}
+    />
+  );
+};
 
 const CustomFields = ({ form, custom }: { form: FormFieldFormApi; custom: CustomMode }) => {
   const { t } = useTranslation('mto');
@@ -118,6 +146,7 @@ const CustomFields = ({ form, custom }: { form: FormFieldFormApi; custom: Custom
         label={t('settings.forms.required', 'Required')}
       />
       {hasOptions(type) && <FormFieldOptionsField form={form} held={custom.held} />}
+      {hasOptions(type) && <FormFieldOtherField form={form} />}
       <FormFieldLogicField form={form} candidates={custom.candidates} />
     </>
   );
@@ -147,6 +176,9 @@ const BuiltInFields = ({
         label={t('settings.forms.shown', 'Shown')}
         lock={shown ? builtIn.lock : undefined}
       />
+      {builtIn.options && <FormFieldOptionsField form={form} held={builtIn.held} />}
+      {builtIn.other && <FormFieldOtherField form={form} />}
+      {builtIn.logic && <FormFieldLogicField form={form} candidates={builtIn.candidates} />}
     </>
   );
 };

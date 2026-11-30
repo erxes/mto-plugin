@@ -5,13 +5,25 @@ const key = z.string().min(1).max(200);
 const Label = z.strictObject({ mn: text.min(1), en: text });
 const Condition = z.strictObject({ key, value: z.union([text, z.boolean()]) });
 
+const Option = z.strictObject({ value: text.min(1), label: Label });
+
+const Options = z
+  .array(Option)
+  .min(1)
+  .max(50)
+  .refine((options) => new Set(options.map(({ value }) => value)).size === options.length, {
+    message: 'Each option needs its own value',
+  });
+
 const FieldChange = z.strictObject({
   label: Label.partial().optional(),
   required: z.boolean().optional(),
   hidden: z.boolean().optional(),
+  options: Options.optional(),
+  showWhen: Condition.nullable().optional(),
+  hideWhen: Condition.nullable().optional(),
+  other: z.boolean().optional(),
 });
-
-const Option = z.strictObject({ value: text.min(1), label: Label });
 
 const CustomField = z
   .strictObject({
@@ -19,19 +31,20 @@ const CustomField = z
     kind: z.enum(['text', 'textarea', 'date', 'select', 'checkbox_group', 'file', 'file_list']),
     label: Label,
     required: z.boolean(),
-    options: z.array(Option).min(1).max(50).optional(),
+    options: Options.optional(),
     showWhen: Condition.optional(),
     hideWhen: Condition.optional(),
+    other: z.boolean().optional(),
     group: key,
   })
   .refine(({ kind, options }) => (kind === 'select' || kind === 'checkbox_group') === !!options, {
     path: ['options'],
     message: 'Only a choice question has options',
   })
-  .refine(
-    ({ options = [] }) => new Set(options.map(({ value }) => value)).size === options.length,
-    { path: ['options'], message: 'Each option needs its own value' },
-  );
+  .refine(({ options, other }) => !other || !!options, {
+    path: ['other'],
+    message: 'Only a choice question has an Other answer',
+  });
 
 export const RegistrationForm = z
   .strictObject({
