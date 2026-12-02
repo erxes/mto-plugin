@@ -14,7 +14,7 @@ import {
 } from '@/registrationReview/forms/useRegistrationForms.ts';
 import { CUSTOM_LIMIT, EMPTY_FORM } from './constants.ts';
 import { archivedItems } from './archivedItems.ts';
-import { type FieldType, fieldTypeOf } from './fieldTypes.ts';
+import { customTypeOf, type FieldType, fieldTypeOf } from './fieldTypes.ts';
 import { heldOptions, logicCandidates } from './formFieldSchema.ts';
 
 const FEE_QUESTION = 'guideRegistrationOption';
@@ -100,7 +100,8 @@ const groupRows = (group: Section, tab: string, source: RowSource): FormFieldRow
 
   return asked.map((field) => {
     const changeKey = fieldChangeKey(group, field.key);
-    const custom = !limited && source.form.custom.some(({ key }) => key === field.key);
+    const record = limited ? undefined : source.form.custom.find(({ key }) => key === field.key);
+    const custom = record !== undefined;
     const dependents = group.repeat ? [] : dependentsOf(source.asked, [field.key]);
 
     return {
@@ -112,7 +113,7 @@ const groupRows = (group: Section, tab: string, source: RowSource): FormFieldRow
       limited,
       siblings,
       label: field.label,
-      type: fieldTypeOf(field),
+      type: record ? customTypeOf(record) : fieldTypeOf(field),
       required: field.required,
       builtInRequired: builtIn.find(({ key }) => key === field.key)?.required ?? field.required,
       hidden: source.form.fields[changeKey]?.hidden === true,

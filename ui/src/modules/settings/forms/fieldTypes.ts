@@ -50,6 +50,14 @@ export const hasOptions = (type: FieldType) => type === 'select' || type === 'ch
 export const kindOf = (type: FieldType): CustomField['kind'] =>
   type === 'yes_no' ? 'select' : type;
 
+export const customTypeOf = ({ kind, options, other }: CustomField): FieldType =>
+  kind === 'select' &&
+  !other &&
+  options?.length === YES_NO_OPTIONS.length &&
+  options.every(({ value }, index) => value === YES_NO_OPTIONS[index]?.value)
+    ? 'yes_no'
+    : kind;
+
 export const fieldTypeOf = ({ kind, radio }: Pick<Field, 'kind' | 'radio'>): FieldType => {
   if (kind === 'boolean') return 'yes_no';
 

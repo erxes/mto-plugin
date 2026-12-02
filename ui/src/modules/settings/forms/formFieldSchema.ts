@@ -4,6 +4,7 @@ import type { RegistrationForm } from '@/registrationReview/forms/useRegistratio
 import { LABEL_LIMIT } from './constants.ts';
 import {
   type CustomField,
+  customTypeOf,
   type FieldType,
   hasOptions,
   kindOf,
@@ -51,7 +52,7 @@ export const customValues = (field: CustomField): FormFieldValues => {
     mn: field.label.mn,
     en: field.label.en,
     required: field.required,
-    type: field.kind,
+    type: customTypeOf(field),
     group: field.group,
     options: (field.options ?? []).map(({ value, label }) => ({ value, ...label })),
     other: field.other ?? false,
