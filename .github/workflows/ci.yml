@@ -42,3 +42,16 @@ jobs:
           DATA_TEST_URL: postgres://ci:ci-only-password@127.0.0.1:5432/postgres
       - run: pnpm image:context
       - run: docker build --build-arg VERSION=${{ github.sha }} -t mto-plugin .
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Tag and push sha-<12 chars> and main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          image="docker.io/erxes/mto-plugin"
+          for tag in "sha-${GITHUB_SHA::12}" main; do
+            docker tag mto-plugin "$image:$tag"
+            docker push "$image:$tag"
+          done
