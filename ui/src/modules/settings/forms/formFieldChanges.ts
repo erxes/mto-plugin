@@ -103,3 +103,47 @@ export const removedChange =
     custom: form.custom.filter((field) => field.key !== key),
     order: withoutKey(form.order, key),
   });
+
+type CustomGroup = NonNullable<RegistrationForm['customGroups']>[number];
+
+export const groupChange =
+  (key: string, { mn, en }: { mn: string; en: string }): FormChange =>
+  (form) => {
+    const groups = Object.fromEntries(
+      Object.entries(form.groups ?? {}).filter(([group]) => group !== key),
+    );
+
+    const label = { ...(mn ? { mn } : {}), ...(en ? { en } : {}) };
+
+    return {
+      ...form,
+      groups: Object.keys(label).length ? { ...groups, [key]: { label } } : groups,
+    };
+  };
+
+export const customGroupChange =
+  (group: CustomGroup): FormChange =>
+  (form) => {
+    const previous = form.customGroups ?? [];
+
+    return {
+      ...form,
+      customGroups: previous.some(({ key }) => key === group.key)
+        ? previous.map((item) => (item.key === group.key ? group : item))
+        : [...previous, group],
+    };
+  };
+
+export const removedGroupChange =
+  (key: string): FormChange =>
+  (form) => ({
+    ...form,
+    customGroups: (form.customGroups ?? []).filter((group) => group.key !== key),
+    order: Object.fromEntries(Object.entries(form.order).filter(([group]) => group !== key)),
+    groupOrder: Object.fromEntries(
+      Object.entries(form.groupOrder ?? {}).map(([tab, keys]) => [
+        tab,
+        keys.filter((group) => group !== key),
+      ]),
+    ),
+  });

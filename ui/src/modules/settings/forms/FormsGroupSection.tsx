@@ -1,6 +1,12 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { IconDots, IconGripVertical, IconLayoutRows } from '@tabler/icons-react';
+import {
+  IconDots,
+  IconEdit,
+  IconGripVertical,
+  IconLayoutRows,
+  IconTrash,
+} from '@tabler/icons-react';
 import {
   Badge,
   Button,
@@ -9,19 +15,47 @@ import {
   DropdownMenu,
   Empty,
   RecordTable,
+  toast,
+  useConfirm,
   useSortRoleDescription,
 } from 'erxes-ui';
 import { useSetAtom } from 'jotai';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useFormsColumns } from './formsColumns.tsx';
+import { removedGroupChange } from './formFieldChanges.ts';
 import { FormsRow } from './FormsRow.tsx';
-import { activeLayoutGroupState } from './states.ts';
+import { activeFormFieldGroupState, activeLayoutGroupState } from './states.ts';
 import type { FormFieldGroup } from './useFields.ts';
+import { useEditFormField } from './useFormFieldMutations.ts';
 
 const FormsGroupActions = ({ group }: { group: FormFieldGroup }) => {
   const { t } = useTranslation('mto');
   const setLayoutGroup = useSetAtom(activeLayoutGroupState);
+  const setEditGroup = useSetAtom(activeFormFieldGroupState);
+  const { mutate } = useEditFormField(group.membershipTypeId);
+  const { confirm } = useConfirm();
+
+  const remove = () => {
+    if (group.rows.length) {
+      toast({
+        title: t('settings.forms.removeGroupBlocked', 'This group cannot be removed'),
+        description: t(
+          'settings.forms.removeGroupBlockedBy',
+          'Remove or move its questions to another group first.',
+        ),
+        variant: 'warning',
+      });
+
+      return;
+    }
+
+    void confirm({
+      message: t('settings.forms.removeGroupConfirm', 'Remove the group "{{name}}"?', {
+        name: group.title,
+      }),
+    }).then(() => mutate(removedGroupChange(group.key)));
+  };
 
   return (
     <DropdownMenu>
@@ -39,10 +73,20 @@ const FormsGroupActions = ({ group }: { group: FormFieldGroup }) => {
         <IconDots />
       </DropdownMenu.Trigger>
       <DropdownMenu.Content className="min-w-48" onClick={(event) => event.stopPropagation()}>
+        <DropdownMenu.Item onClick={() => setEditGroup(group.key)}>
+          <IconEdit />
+          {t('settings.forms.edit', 'Edit')}
+        </DropdownMenu.Item>
         <DropdownMenu.Item onClick={() => setLayoutGroup(group.key)}>
           <IconLayoutRows />
           {t('settings.forms.layout', 'Layout')}
         </DropdownMenu.Item>
+        {group.custom && (
+          <DropdownMenu.Item variant="destructive" onClick={remove}>
+            <IconTrash />
+            {t('settings.forms.remove', 'Remove')}
+          </DropdownMenu.Item>
+        )}
       </DropdownMenu.Content>
     </DropdownMenu>
   );
@@ -75,6 +119,11 @@ const GroupShell = ({ group, handle, actions }: GroupShellProps) => {
           {group.fixed && (
             <Badge variant="muted" size="sm">
               {t('settings.forms.fixed', 'Fixed')}
+            </Badge>
+          )}
+          {group.custom && (
+            <Badge variant="muted" size="sm">
+              {t('settings.forms.added', 'Added')}
             </Badge>
           )}
         </Collapsible.Trigger>

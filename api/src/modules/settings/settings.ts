@@ -53,8 +53,17 @@ const save = async (tx: Tx, orgId: string, patch: SettingsPatch) => {
   return row;
 };
 
-const isEmptyForm = ({ fields, custom, order, groupOrder = {} }: RegistrationFormValue) =>
-  !custom.length && [fields, order, groupOrder].every((changes) => !Object.keys(changes).length);
+const isEmptyForm = ({
+  fields,
+  custom,
+  order,
+  groupOrder = {},
+  groups = {},
+  customGroups = [],
+}: RegistrationFormValue) =>
+  !custom.length &&
+  !customGroups.length &&
+  [fields, order, groupOrder, groups].every((changes) => !Object.keys(changes).length);
 
 const dropEmptyForms = async (tx: Tx, forms: Record<string, RegistrationFormValue>) => {
   const empty = Object.entries(forms)

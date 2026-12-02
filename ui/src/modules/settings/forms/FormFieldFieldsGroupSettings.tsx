@@ -10,10 +10,15 @@ import { useTranslation } from 'react-i18next';
 import type { RegistrationMembershipTypeId } from '@/contacts/useContacts.ts';
 import { useSortSensors } from '~/hooks/useSortSensors.ts';
 import { FormFieldEditSheet } from './FormFieldEdit.tsx';
+import { FormFieldGroupEditSheet } from './FormFieldGroupEdit.tsx';
 import { FormFieldGroupLayoutSheet } from './FormFieldGroupLayoutSheet.tsx';
 import { FormsGroupSection } from './FormsGroupSection.tsx';
 import { groupOrderChange } from './reorder.ts';
-import { activeFormFieldState, activeLayoutGroupState } from './states.ts';
+import {
+  activeFormFieldGroupState,
+  activeFormFieldState,
+  activeLayoutGroupState,
+} from './states.ts';
 import { type FormFields, useFields } from './useFields.ts';
 import { useEditFormField } from './useFormFieldMutations.ts';
 
@@ -98,19 +103,22 @@ export const FormFieldFieldsGroupSettings = ({ type }: { type: RegistrationMembe
   const fields = useFields(type);
   const setActive = useSetAtom(activeFormFieldState);
   const setLayoutGroup = useSetAtom(activeLayoutGroupState);
+  const setEditGroup = useSetAtom(activeFormFieldGroupState);
 
   useEffect(
     () => () => {
       setActive(null);
       setLayoutGroup(null);
+      setEditGroup(null);
     },
-    [setActive, setLayoutGroup],
+    [setActive, setLayoutGroup, setEditGroup],
   );
 
   return (
     <>
       <FormFieldEditSheet type={type} fields={fields} />
       <FormFieldGroupLayoutSheet type={type} fields={fields} />
+      <FormFieldGroupEditSheet type={type} fields={fields} />
       <div className="mx-auto my-3 flex max-w-4xl flex-col gap-2 px-3">
         {fields.error ? (
           <p className="py-12 text-center text-sm text-destructive-text">

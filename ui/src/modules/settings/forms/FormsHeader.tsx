@@ -7,6 +7,7 @@ import {
 } from '@/contacts/useContacts.ts';
 import { FORMS_PATH, SETTINGS_PATH } from './constants.ts';
 import { AddFormField } from './FormFieldAdd.tsx';
+import { AddFormFieldGroup } from './FormFieldGroupAdd.tsx';
 import { useFields } from './useFields.ts';
 import { useCanManageFormFields } from './useFormFieldMutations.ts';
 
@@ -31,7 +32,14 @@ export const FormsHeader = ({ type }: { type: RegistrationMembershipTypeId }) =>
           ]}
         />
       </PageHeader.Start>
-      <PageHeader.End>{manager && <AddFormField type={type} fields={fields} />}</PageHeader.End>
+      <PageHeader.End>
+        {manager && (
+          <>
+            <AddFormFieldGroup type={type} fields={fields} />
+            <AddFormField type={type} fields={fields} />
+          </>
+        )}
+      </PageHeader.End>
     </PageHeader>
   );
 };

@@ -175,8 +175,21 @@ const changedGroup = (
       })),
   ];
 
-  return { ...group, fields: fields.toSorted(byOrder(form.order[group.key])) };
+  return {
+    ...group,
+    title: labelFor(form.groups?.[group.key]?.label, language) ?? group.title,
+    fields: fields.toSorted(byOrder(form.order[group.key])),
+  };
 };
+
+const customGroups = (tab: string, form: RegistrationForm | undefined, language: string) =>
+  (form?.customGroups ?? [])
+    .filter((group) => group.tab === tab)
+    .map(({ key, label }): Section => ({
+      key,
+      title: labelFor(label, language) ?? key,
+      fields: [],
+    }));
 
 export const fixedTab = (tab: string) => tab === 'general' || tab === 'profile';
 
@@ -209,13 +222,16 @@ export const registrationSections = (
         title:
           copy.tabs?.[layout.key] ??
           (layout.key === 'other' ? bundle.forms.otherTab : layout.title),
-        groups: layout.groups
-          .flatMap((group) => groupSections(group, source, copy, profile))
+        groups: [
+          ...layout.groups.flatMap((group) => groupSections(group, source, copy, profile)),
+          ...(fixedTab(layout.key) ? [] : customGroups(layout.key, form, language)),
+        ]
           .map((group) =>
             form && !fixedSection(layout.key, group)
               ? changedGroup(group, form, language, hidden)
               : group,
           )
+          .filter((group) => hidden || group.repeat === true || group.fields.length > 0)
           .map((group) =>
             group.repeat
               ? group

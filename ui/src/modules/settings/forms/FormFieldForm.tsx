@@ -1,5 +1,6 @@
 import { IconPencil, IconPlus } from '@tabler/icons-react';
 import { Button, Form, Input, Sheet, Spinner, Switch } from 'erxes-ui';
+import type { ComponentProps } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { hasOptions } from './fieldTypes.ts';
@@ -28,6 +29,29 @@ type CustomMode = {
 
 export type FormFieldMode = { builtIn: BuiltInMode } | { custom: CustomMode };
 
+export const FormFieldLabelItem = ({
+  input,
+  label,
+  required = false,
+  placeholder,
+  hint,
+}: {
+  input: ComponentProps<typeof Input>;
+  label: string;
+  required?: boolean;
+  placeholder?: string;
+  hint?: string;
+}) => (
+  <Form.Item>
+    <Form.Label required={required}>{label}</Form.Label>
+    <Form.Control>
+      <Input {...input} placeholder={placeholder} />
+    </Form.Control>
+    {hint && <Form.Description>{hint}</Form.Description>}
+    <Form.Message />
+  </Form.Item>
+);
+
 const FormFieldLabels = ({ form, builtIn }: { form: FormFieldFormApi; builtIn?: BuiltInMode }) => {
   const { t } = useTranslation('mto');
   const rule = useLabelRule();
@@ -39,20 +63,17 @@ const FormFieldLabels = ({ form, builtIn }: { form: FormFieldFormApi; builtIn?: 
         name="mn"
         rules={rule(!builtIn)}
         render={({ field }) => (
-          <Form.Item>
-            <Form.Label required={!builtIn}>
-              {t('settings.forms.labelMn', 'Mongolian label')}
-            </Form.Label>
-            <Form.Control>
-              <Input {...field} placeholder={builtIn?.labels.mn} />
-            </Form.Control>
-            {builtIn && (
-              <Form.Description>
-                {t('settings.forms.builtInMnHint', 'Leave empty to use the built-in label.')}
-              </Form.Description>
-            )}
-            <Form.Message />
-          </Form.Item>
+          <FormFieldLabelItem
+            input={field}
+            label={t('settings.forms.labelMn', 'Mongolian label')}
+            required={!builtIn}
+            placeholder={builtIn?.labels.mn}
+            hint={
+              builtIn
+                ? t('settings.forms.builtInMnHint', 'Leave empty to use the built-in label.')
+                : undefined
+            }
+          />
         )}
       />
       <Form.Field
@@ -60,21 +81,19 @@ const FormFieldLabels = ({ form, builtIn }: { form: FormFieldFormApi; builtIn?: 
         name="en"
         rules={rule(false)}
         render={({ field }) => (
-          <Form.Item>
-            <Form.Label>{t('settings.forms.labelEn', 'English label')}</Form.Label>
-            <Form.Control>
-              <Input {...field} placeholder={builtIn?.labels.en} />
-            </Form.Control>
-            <Form.Description>
-              {builtIn
+          <FormFieldLabelItem
+            input={field}
+            label={t('settings.forms.labelEn', 'English label')}
+            placeholder={builtIn?.labels.en}
+            hint={
+              builtIn
                 ? t(
                     'settings.forms.builtInEnHint',
                     'Leave empty to use the built-in label, or the Mongolian label above when it is filled in.',
                   )
-                : t('settings.forms.customEnHint', 'Leave empty to show the Mongolian label.')}
-            </Form.Description>
-            <Form.Message />
-          </Form.Item>
+                : t('settings.forms.customEnHint', 'Leave empty to show the Mongolian label.')
+            }
+          />
         )}
       />
     </>

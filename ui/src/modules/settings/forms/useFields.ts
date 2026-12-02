@@ -35,10 +35,13 @@ export type FormFieldRow = {
 };
 
 export type FormFieldGroup = {
+  membershipTypeId: RegistrationMembershipTypeId;
   key: string;
+  tab: string;
   title: string;
   path: string;
   fixed: boolean;
+  custom: boolean;
   editable: boolean;
   rows: FormFieldRow[];
 };
@@ -101,7 +104,10 @@ const groupRows = (group: Section, fixed: boolean, source: RowSource): FormField
   });
 };
 
-export const builtInGroup = ({ membershipTypeId, group }: FormFieldRow, language: string) =>
+export const builtInGroup = (
+  { membershipTypeId, group }: Pick<FormFieldRow, 'membershipTypeId' | 'group'>,
+  language: string,
+) =>
   registrationSections(
     membershipTypeId,
     formForMembership(membershipTypeId)?.sections ?? [],
@@ -110,6 +116,14 @@ export const builtInGroup = ({ membershipTypeId, group }: FormFieldRow, language
   )
     .flatMap(({ groups }) => groups)
     .find((item) => item.key === group);
+
+export const builtInGroupTitles = (
+  membershipTypeId: RegistrationMembershipTypeId,
+  group: string,
+) => ({
+  mn: builtInGroup({ membershipTypeId, group }, 'mn')?.title ?? '',
+  en: builtInGroup({ membershipTypeId, group }, 'en')?.title ?? '',
+});
 
 export const builtInField = (row: FormFieldRow, language: string) =>
   builtInGroup(row, language)?.fields.find((field) => field.key === row.key);
@@ -153,14 +167,18 @@ export const useFields = (type: RegistrationMembershipTypeId) => {
       key: tab.key,
       title: tab.title,
       sortable: source.editable && !fixedTab(tab.key) && tab.groups.length > 1,
+      groupable: source.editable && !fixedTab(tab.key),
       groups: tab.groups.map((group): FormFieldGroup => {
         const fixed = fixedSection(tab.key, group);
 
         return {
+          membershipTypeId: type,
           key: group.key,
+          tab: tab.key,
           title: group.title,
           path: `${tab.title} — ${group.title}`,
           fixed,
+          custom: !fixed && (form.customGroups ?? []).some(({ key }) => key === group.key),
           editable: source.editable && !fixed,
           rows: groupRows(group, fixed, source),
         };

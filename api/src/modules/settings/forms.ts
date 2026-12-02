@@ -46,21 +46,36 @@ const CustomField = z
     message: 'Only a choice question has an Other answer',
   });
 
+const GroupChange = z.strictObject({ label: Label.partial() });
+
+const CustomGroup = z.strictObject({
+  key: z.string().regex(/^group_[a-f0-9]{8}$/),
+  tab: key,
+  label: Label,
+});
+
 export const RegistrationForm = z
   .strictObject({
     fields: z.record(key, FieldChange),
     custom: z.array(CustomField).max(50),
     order: z.record(key, z.array(key).max(250)),
     groupOrder: z.record(key, z.array(key).max(250)).optional(),
+    groups: z.record(key, GroupChange).optional(),
+    customGroups: z.array(CustomGroup).max(20).optional(),
   })
   .refine(
-    ({ fields, order, groupOrder = {} }) =>
-      [fields, order, groupOrder].every((changes) => Object.keys(changes).length <= 250),
+    ({ fields, order, groupOrder = {}, groups = {} }) =>
+      [fields, order, groupOrder, groups].every((changes) => Object.keys(changes).length <= 250),
     { message: 'The form has too many changes' },
   )
   .refine(({ custom }) => new Set(custom.map((field) => field.key)).size === custom.length, {
     path: ['custom'],
     message: 'Each question needs its own key',
-  });
+  })
+  .refine(
+    ({ customGroups = [] }) =>
+      new Set(customGroups.map((group) => group.key)).size === customGroups.length,
+    { path: ['customGroups'], message: 'Each group needs its own key' },
+  );
 
 export type RegistrationFormValue = z.infer<typeof RegistrationForm>;

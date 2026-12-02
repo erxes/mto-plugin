@@ -18,5 +18,6 @@ export const formsPath = (type: RegistrationMembershipTypeId) => `${FORMS_PATH}/
 export const LABEL_LIMIT = 300;
 export const OPTION_LIMIT = 50;
 export const CUSTOM_LIMIT = 50;
+export const CUSTOM_GROUP_LIMIT = 20;
 
 export const EMPTY_FORM: RegistrationForm = { fields: {}, custom: [], order: {} };

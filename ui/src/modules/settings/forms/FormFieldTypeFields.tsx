@@ -53,6 +53,39 @@ export const FormFieldTypeField = ({
   );
 };
 
+export const FormFieldSelectItem = ({
+  value,
+  onChange,
+  label,
+  placeholder,
+  options,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  label: string;
+  placeholder: string;
+  options: { key: string; label: string }[];
+}) => (
+  <Form.Item className="flex-auto">
+    <Form.Label required>{label}</Form.Label>
+    <Select value={value} onValueChange={onChange}>
+      <Form.Control>
+        <Select.Trigger>
+          <Select.Value placeholder={placeholder} />
+        </Select.Trigger>
+      </Form.Control>
+      <Select.Content>
+        {options.map((option) => (
+          <Select.Item key={option.key} value={option.key}>
+            {option.label}
+          </Select.Item>
+        ))}
+      </Select.Content>
+    </Select>
+    <Form.Message />
+  </Form.Item>
+);
+
 export const FormFieldGroupField = ({
   form,
   groups,
@@ -72,24 +105,13 @@ export const FormFieldGroupField = ({
           t('settings.forms.groupRequired', 'Choose a group'),
       }}
       render={({ field }) => (
-        <Form.Item className="flex-auto">
-          <Form.Label required>{t('settings.forms.group', 'Group')}</Form.Label>
-          <Select value={field.value} onValueChange={field.onChange}>
-            <Form.Control>
-              <Select.Trigger>
-                <Select.Value placeholder={t('settings.forms.selectGroup', 'Select group')} />
-              </Select.Trigger>
-            </Form.Control>
-            <Select.Content>
-              {groups.map(({ key, label }) => (
-                <Select.Item key={key} value={key}>
-                  {label}
-                </Select.Item>
-              ))}
-            </Select.Content>
-          </Select>
-          <Form.Message />
-        </Form.Item>
+        <FormFieldSelectItem
+          value={field.value}
+          onChange={field.onChange}
+          label={t('settings.forms.group', 'Group')}
+          placeholder={t('settings.forms.selectGroup', 'Select group')}
+          options={groups}
+        />
       )}
     />
   );
