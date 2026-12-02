@@ -111,11 +111,11 @@ const memberRows = (tx: Tx, filter: SQL | undefined, branchId?: string) =>
 
 export const branchSummary = reads(PERMISSIONS.registrations.view)
   .route({ method: 'GET' })
-  .input(SummaryInput.extend({ branchId: z.string().optional() }))
+  .input(SummaryInput)
   .output(BranchStatistic)
   .handler(async ({ input, context: { tx } }) => {
     const year = input.year ?? currentYear();
-    const filter = registrationsOf(input.membershipTypeId);
+    const filter = registrationsOf(input);
 
     return {
       year,

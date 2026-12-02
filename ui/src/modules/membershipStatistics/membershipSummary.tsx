@@ -1,7 +1,7 @@
 import { IconChartPie } from '@tabler/icons-react';
 import { useQuery } from '@tanstack/react-query';
 import { Button, Card, PageContainer, PageSubHeader, Select, Spinner, useFormat } from 'erxes-ui';
-import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
 import { Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -9,6 +9,7 @@ import {
   type RegistrationMembershipTypeId,
   useRegistrationTypeLabels,
 } from '@/contacts/useContacts.ts';
+import { useBranchOptions } from '@/branches/useBranches.ts';
 import { REGISTRATION_QUEUES } from '@/registrationReview/queueLinks.ts';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
 import { orpc } from '~/orpc.ts';
@@ -18,21 +19,60 @@ import { MembershipTypeTable, PaymentTable, StatusTable } from './membershipTabl
 import { type MembershipStatistic, STATISTIC_PATH, sumOf } from './records.ts';
 
 const ALL_TYPES = 'all';
+const ALL_BRANCHES = 'all';
+
+type Period = {
+  year: number | null;
+  membershipTypeId: RegistrationMembershipTypeId | null;
+  branchId: string | null;
+};
 
 const membershipTypes = Object.values(REGISTRATION_MEMBERSHIP_TYPE_IDS).flat();
+
+const BranchPicker = ({
+  branchId,
+  onChange,
+}: {
+  branchId: string | null;
+  onChange: (branchId: string | null) => void;
+}) => {
+  const { t } = useTranslation('mto', { keyPrefix: 'membershipStatistic' });
+  const branches = useBranchOptions();
+
+  return (
+    <Select
+      value={branchId ?? ALL_BRANCHES}
+      onValueChange={(value) => onChange(value === ALL_BRANCHES ? null : value)}
+    >
+      <Select.Trigger aria-label={t('filters.branch', 'Branch')} className="w-72">
+        <Select.Value />
+      </Select.Trigger>
+      <Select.Content>
+        <Select.Item value={ALL_BRANCHES}>{t('filters.allBranches', 'All branches')}</Select.Item>
+        {branches.map((branch) => (
+          <Select.Item key={branch.value} value={branch.value}>
+            {branch.label}
+          </Select.Item>
+        ))}
+      </Select.Content>
+    </Select>
+  );
+};
 
 const PeriodPicker = ({
   year,
   years,
   membershipTypeId,
+  branchId,
   clear,
   onChange,
 }: {
   year: number;
   years: number[];
   membershipTypeId: RegistrationMembershipTypeId | null;
+  branchId: string | null;
   clear: boolean;
-  onChange: (year: number | null, membershipTypeId: RegistrationMembershipTypeId | null) => void;
+  onChange: (period: Partial<Period>) => void;
 }) => {
   const { t } = useTranslation('mto', { keyPrefix: 'membershipStatistic' });
   const labels = useRegistrationTypeLabels();
@@ -40,10 +80,7 @@ const PeriodPicker = ({
 
   return (
     <PageSubHeader>
-      <Select
-        value={String(year)}
-        onValueChange={(value) => onChange(Number(value), membershipTypeId)}
-      >
+      <Select value={String(year)} onValueChange={(value) => onChange({ year: Number(value) })}>
         <Select.Trigger aria-label={t('filters.year', 'Year')} className="w-28">
           <Select.Value />
         </Select.Trigger>
@@ -57,7 +94,9 @@ const PeriodPicker = ({
       </Select>
       <Select
         value={membershipTypeId ?? ALL_TYPES}
-        onValueChange={(value) => onChange(year, value === ALL_TYPES ? null : value)}
+        onValueChange={(value) =>
+          onChange({ membershipTypeId: value === ALL_TYPES ? null : value })
+        }
       >
         <Select.Trigger
           aria-label={t('filters.membershipType', 'Membership type')}
@@ -76,8 +115,12 @@ const PeriodPicker = ({
           ))}
         </Select.Content>
       </Select>
+      <BranchPicker branchId={branchId} onChange={(next) => onChange({ branchId: next })} />
       {clear && (
-        <Button variant="ghost" onClick={() => onChange(null, null)}>
+        <Button
+          variant="ghost"
+          onClick={() => onChange({ year: null, membershipTypeId: null, branchId: null })}
+        >
           {t('filters.clear', 'Clear')}
         </Button>
       )}
@@ -92,6 +135,7 @@ const SummaryCards = ({ statistic }: { statistic: MembershipStatistic }) => {
 
   const cards = [
     { label: t('cards.members', 'Current members'), value: format.number(statistic.members) },
+    { label: t('cards.expired', 'Expired members'), value: format.number(statistic.expired) },
     {
       label: t('cards.registrations', 'All registrations'),
       value: format.number(statistic.registrations),
@@ -109,7 +153,7 @@ const SummaryCards = ({ statistic }: { statistic: MembershipStatistic }) => {
   ];
 
   return (
-    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-5">
       {cards.map(({ label, value, note }) => (
         <Card key={label}>
           <Card.Header>
@@ -128,6 +172,7 @@ const SummaryCards = ({ statistic }: { statistic: MembershipStatistic }) => {
 const periodParams = {
   year: parseAsInteger,
   membershipTypeId: parseAsStringLiteral(membershipTypes),
+  branchId: parseAsString,
 };
 
 export const MembershipStatisticsPage = () => {
@@ -135,7 +180,13 @@ export const MembershipStatisticsPage = () => {
   const [period, setPeriod] = useQueryStates(periodParams);
   const [now] = useState(() => new Date());
   const year = period.year && period.year >= 1 && period.year <= 9999 ? period.year : undefined;
-  const input = { year, membershipTypeId: period.membershipTypeId ?? undefined };
+
+  const input = {
+    year,
+    membershipTypeId: period.membershipTypeId ?? undefined,
+    branchId: period.branchId ?? undefined,
+  };
+
   const summary = useQuery(orpc.membershipStatistics.summary.queryOptions({ input }));
   const branches = useQuery(orpc.membershipStatistics.branchSummary.queryOptions({ input }));
 
@@ -155,10 +206,9 @@ export const MembershipStatisticsPage = () => {
         year={year ?? summary.data?.year ?? now.getFullYear()}
         years={summary.data?.years.map((row) => row.year).toReversed() ?? []}
         membershipTypeId={period.membershipTypeId}
+        branchId={period.branchId}
         clear={Object.values(period).some((value) => value !== null)}
-        onChange={(nextYear, membershipTypeId) =>
-          void setPeriod({ year: nextYear, membershipTypeId })
-        }
+        onChange={(next) => void setPeriod(next)}
       />
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto p-4">
         {(summary.isPending || branches.isPending) && <Spinner area="lg" />}

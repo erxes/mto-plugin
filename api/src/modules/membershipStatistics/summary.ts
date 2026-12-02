@@ -35,6 +35,7 @@ const listStatus = sql<
 const Statistic = z.object({
   year: z.number(),
   members: z.number(),
+  expired: z.number(),
   registrations: z.number(),
   byMembershipType: z.array(z.object({ membershipTypeId: MembershipTypeId, count: z.number() })),
   statuses: z.array(z.object({ month: z.number(), status: ListStatus, count: z.number() })),
@@ -124,7 +125,7 @@ export const summary = reads(PERMISSIONS.registrations.view)
   .output(Statistic)
   .handler(async ({ input, context: { tx } }) => {
     const year = input.year ?? currentYear();
-    const filter = registrationsOf(input.membershipTypeId);
+    const filter = registrationsOf(input);
     const byMembershipType = await membersByType(tx, filter);
 
     const joining = await paymentMonths(
@@ -144,6 +145,12 @@ export const summary = reads(PERMISSIONS.registrations.view)
     return {
       year,
       members: byMembershipType.reduce((total, row) => total + row.count, 0),
+      expired: await tx
+        .select({ count: count() })
+        .from(applications)
+        .leftJoin(reviews, registrationReviewLink)
+        .where(and(filter, eq(registrationStaffStatus, 'expired')))
+        .then(([row]) => row?.count ?? 0),
       registrations: await tx.$count(applications, filter),
       byMembershipType,
       statuses: await statusMonths(tx, filter, year),
