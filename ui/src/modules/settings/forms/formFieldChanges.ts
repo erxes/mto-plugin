@@ -11,10 +11,10 @@ type BuiltInState = { mn: string; en: string; required: boolean; hidden: boolean
   'options' | 'showWhen' | 'hideWhen' | 'other'
 >;
 
-type BuiltInTarget = Pick<FormFieldRow, 'key' | 'builtInRequired'>;
+type BuiltInTarget = Pick<FormFieldRow, 'changeKey' | 'builtInRequired'>;
 
-const builtInState = (form: RegistrationForm, { key, builtInRequired }: BuiltInTarget) => {
-  const change = form.fields[key];
+const builtInState = (form: RegistrationForm, { changeKey, builtInRequired }: BuiltInTarget) => {
+  const change = form.fields[changeKey];
 
   return {
     mn: change?.label?.mn ?? '',
@@ -47,12 +47,12 @@ export const builtInChange =
     const change = fieldChange({ ...builtInState(form, target), ...patch }, target.builtInRequired);
 
     const fields = Object.fromEntries(
-      Object.entries(form.fields).filter(([key]) => key !== target.key),
+      Object.entries(form.fields).filter(([key]) => key !== target.changeKey),
     );
 
     return {
       ...form,
-      fields: Object.keys(change).length ? { ...fields, [target.key]: change } : fields,
+      fields: Object.keys(change).length ? { ...fields, [target.changeKey]: change } : fields,
     };
   };
 
@@ -86,6 +86,11 @@ export const customChange =
     };
   };
 
+export const hiddenChange =
+  (rows: BuiltInTarget[]): FormChange =>
+  (form) =>
+    rows.reduce((next, row) => builtInChange(row, { hidden: true })(next), form);
+
 export const requiredChange = (row: FormFieldRow, required: boolean): FormChange =>
   row.custom
     ? (form) => ({
@@ -97,11 +102,25 @@ export const requiredChange = (row: FormFieldRow, required: boolean): FormChange
     : builtInChange(row, { required });
 
 export const removedChange =
-  (key: string): FormChange =>
+  (keys: string[]): FormChange =>
   (form) => ({
     ...form,
-    custom: form.custom.filter((field) => field.key !== key),
-    order: withoutKey(form.order, key),
+    custom: form.custom.filter((field) => !keys.includes(field.key)),
+    order: keys.reduce(withoutKey, form.order),
+  });
+
+const archived = <T extends { archivedAt?: string }>(item: T, archive: boolean): T => ({
+  ...item,
+  archivedAt: archive ? new Date().toISOString() : undefined,
+});
+
+export const archivedChange =
+  (keys: string[], archive: boolean): FormChange =>
+  (form) => ({
+    ...form,
+    custom: form.custom.map((field) =>
+      keys.includes(field.key) ? archived(field, archive) : field,
+    ),
   });
 
 type CustomGroup = NonNullable<RegistrationForm['customGroups']>[number];
@@ -134,10 +153,20 @@ export const customGroupChange =
     };
   };
 
+export const archivedGroupChange =
+  (key: string, archive: boolean): FormChange =>
+  (form) => ({
+    ...form,
+    customGroups: (form.customGroups ?? []).map((group) =>
+      group.key === key ? archived(group, archive) : group,
+    ),
+  });
+
 export const removedGroupChange =
   (key: string): FormChange =>
   (form) => ({
     ...form,
+    custom: form.custom.filter((field) => field.group !== key),
     customGroups: (form.customGroups ?? []).filter((group) => group.key !== key),
     order: Object.fromEntries(Object.entries(form.order).filter(([group]) => group !== key)),
     groupOrder: Object.fromEntries(

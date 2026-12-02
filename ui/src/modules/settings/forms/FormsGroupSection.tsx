@@ -5,6 +5,7 @@ import {
   IconEdit,
   IconGripVertical,
   IconLayoutRows,
+  IconPlus,
   IconTrash,
 } from '@tabler/icons-react';
 import {
@@ -15,47 +16,24 @@ import {
   DropdownMenu,
   Empty,
   RecordTable,
-  toast,
-  useConfirm,
   useSortRoleDescription,
 } from 'erxes-ui';
 import { useSetAtom } from 'jotai';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useOpenAddFormField } from './FormFieldAdd.tsx';
+import { useOpenArchiveTarget } from './FormFieldArchiveDialog.tsx';
 import { useFormsColumns } from './formsColumns.tsx';
-import { removedGroupChange } from './formFieldChanges.ts';
 import { FormsRow } from './FormsRow.tsx';
 import { activeFormFieldGroupState, activeLayoutGroupState } from './states.ts';
 import type { FormFieldGroup } from './useFields.ts';
-import { useEditFormField } from './useFormFieldMutations.ts';
 
-const FormsGroupActions = ({ group }: { group: FormFieldGroup }) => {
+const FormsGroupActions = ({ group, full }: { group: FormFieldGroup; full: boolean }) => {
   const { t } = useTranslation('mto');
   const setLayoutGroup = useSetAtom(activeLayoutGroupState);
   const setEditGroup = useSetAtom(activeFormFieldGroupState);
-  const { mutate } = useEditFormField(group.membershipTypeId);
-  const { confirm } = useConfirm();
-
-  const remove = () => {
-    if (group.rows.length) {
-      toast({
-        title: t('settings.forms.removeGroupBlocked', 'This group cannot be removed'),
-        description: t(
-          'settings.forms.removeGroupBlockedBy',
-          'Remove or move its questions to another group first.',
-        ),
-        variant: 'warning',
-      });
-
-      return;
-    }
-
-    void confirm({
-      message: t('settings.forms.removeGroupConfirm', 'Remove the group "{{name}}"?', {
-        name: group.title,
-      }),
-    }).then(() => mutate(removedGroupChange(group.key)));
-  };
+  const openAdd = useOpenAddFormField(full);
+  const openArchive = useOpenArchiveTarget();
 
   return (
     <DropdownMenu>
@@ -73,6 +51,12 @@ const FormsGroupActions = ({ group }: { group: FormFieldGroup }) => {
         <IconDots />
       </DropdownMenu.Trigger>
       <DropdownMenu.Content className="min-w-48" onClick={(event) => event.stopPropagation()}>
+        {group.addable && (
+          <DropdownMenu.Item onClick={() => openAdd(group.key)}>
+            <IconPlus />
+            {t('settings.forms.addQuestion', 'Add question')}
+          </DropdownMenu.Item>
+        )}
         <DropdownMenu.Item onClick={() => setEditGroup(group.key)}>
           <IconEdit />
           {t('settings.forms.edit', 'Edit')}
@@ -82,7 +66,15 @@ const FormsGroupActions = ({ group }: { group: FormFieldGroup }) => {
           {t('settings.forms.layout', 'Layout')}
         </DropdownMenu.Item>
         {group.custom && (
-          <DropdownMenu.Item variant="destructive" onClick={remove}>
+          <DropdownMenu.Item
+            variant="destructive"
+            onClick={() =>
+              openArchive(
+                { kind: 'group', key: group.key, label: `«${group.title}»` },
+                group.dependents,
+              )
+            }
+          >
             <IconTrash />
             {t('settings.forms.remove', 'Remove')}
           </DropdownMenu.Item>
@@ -100,7 +92,7 @@ type GroupShellProps = {
 
 const GroupShell = ({ group, handle, actions }: GroupShellProps) => {
   const { t } = useTranslation('mto');
-  const columns = useFormsColumns();
+  const columns = useFormsColumns(group.editable ? group.rows.map(({ id }) => id) : []);
   const [toggled, setToggled] = useState<boolean>();
   const open = toggled ?? group.rows.length > 0;
 
@@ -116,11 +108,6 @@ const GroupShell = ({ group, handle, actions }: GroupShellProps) => {
           <Badge variant="secondary" className="ml-1">
             {group.rows.length}
           </Badge>
-          {group.fixed && (
-            <Badge variant="muted" size="sm">
-              {t('settings.forms.fixed', 'Fixed')}
-            </Badge>
-          )}
           {group.custom && (
             <Badge variant="muted" size="sm">
               {t('settings.forms.added', 'Added')}
@@ -140,7 +127,7 @@ const GroupShell = ({ group, handle, actions }: GroupShellProps) => {
           <RecordTable.Provider
             columns={columns}
             data={group.rows}
-            stickyColumns={['more', 'name']}
+            stickyColumns={['more', 'checkbox', 'name']}
             variant="inset"
           >
             <RecordTable.Scroll className="h-auto" viewportClassName="max-h-96">
@@ -198,12 +185,14 @@ const SortableGroupSection = ({ group, actions }: Omit<GroupShellProps, 'handle'
 
 export const FormsGroupSection = ({
   group,
+  full,
   sortable = false,
 }: {
   group: FormFieldGroup;
+  full: boolean;
   sortable?: boolean;
 }) => {
-  const actions = group.editable ? <FormsGroupActions group={group} /> : undefined;
+  const actions = group.editable ? <FormsGroupActions group={group} full={full} /> : undefined;
 
   return sortable ? (
     <SortableGroupSection group={group} actions={actions} />

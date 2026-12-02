@@ -147,22 +147,31 @@ const changedField = (
   other: change?.other ?? field.other,
 });
 
+export const groupsAddable = (tab: string) => tab !== 'general' && tab !== 'profile';
+
+export const questionsAddable = (tab: string, group: Section) =>
+  groupsAddable(tab) && group.repeat !== true;
+
+export const fieldChangeKey = (group: Pick<Section, 'key' | 'repeat'>, key: string) =>
+  group.repeat ? `${group.key}.${key}` : key;
+
 const changedGroup = (
   group: Section,
   form: RegistrationForm,
   language: string,
   hidden: boolean,
+  addable: boolean,
 ): Section => {
   const fields = [
     ...group.fields.flatMap((field) => {
-      const change = form.fields[field.key];
+      const change = form.fields[fieldChangeKey(group, field.key)];
 
       if (change?.hidden && !hidden) return [];
 
       return [changedField(field, change, language)];
     }),
     ...form.custom
-      .filter((field) => field.group === group.key)
+      .filter((field) => addable && field.group === group.key && !field.archivedAt)
       .map(({ key, kind, required, label, options, showWhen, hideWhen, other }) => ({
         key,
         kind,
@@ -184,16 +193,12 @@ const changedGroup = (
 
 const customGroups = (tab: string, form: RegistrationForm | undefined, language: string) =>
   (form?.customGroups ?? [])
-    .filter((group) => group.tab === tab)
+    .filter((group) => group.tab === tab && !group.archivedAt)
     .map(({ key, label }): Section => ({
       key,
       title: labelFor(label, language) ?? key,
       fields: [],
     }));
-
-export const fixedTab = (tab: string) => tab === 'general' || tab === 'profile';
-
-export const fixedSection = (tab: string, group: Section) => fixedTab(tab) || group.repeat === true;
 
 export const registrationSections = (
   type: string,
@@ -210,11 +215,14 @@ export const registrationSections = (
   const profile: Record<string, string> = bundle.profile;
   const source = sections.map((section) => localized(section, copy, profile));
 
+  const changed = (tab: string) => (group: Section) =>
+    form ? changedGroup(group, form, language, hidden, questionsAddable(tab, group)) : group;
+
   return [
     {
       key: 'general',
       title: general,
-      groups: source.filter(({ key }) => key === 'branchAssociationAnswer'),
+      groups: source.filter(({ key }) => key === 'branchAssociationAnswer').map(changed('general')),
     },
     ...(layouts[type] ?? [])
       .map((layout) => ({
@@ -224,13 +232,9 @@ export const registrationSections = (
           (layout.key === 'other' ? bundle.forms.otherTab : layout.title),
         groups: [
           ...layout.groups.flatMap((group) => groupSections(group, source, copy, profile)),
-          ...(fixedTab(layout.key) ? [] : customGroups(layout.key, form, language)),
+          ...(groupsAddable(layout.key) ? customGroups(layout.key, form, language) : []),
         ]
-          .map((group) =>
-            form && !fixedSection(layout.key, group)
-              ? changedGroup(group, form, language, hidden)
-              : group,
-          )
+          .map(changed(layout.key))
           .filter((group) => hidden || group.repeat === true || group.fields.length > 0)
           .map((group) =>
             group.repeat
@@ -243,7 +247,7 @@ export const registrationSections = (
                   }),
                 },
           )
-          .toSorted(byOrder(fixedTab(layout.key) ? [] : form?.groupOrder?.[layout.key])),
+          .toSorted(byOrder(form?.groupOrder?.[layout.key])),
       }))
       .filter(
         ({ groups }) =>

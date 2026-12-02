@@ -72,11 +72,12 @@ const conditionChange = (next: Condition, base: Condition) => {
 
 const BuiltInEdit = ({ row, fields, loading, onSave, onCancel }: EditProps) => {
   const candidates = useLogicCandidates(fields, row.key);
-  const change = fields.form.fields[row.key];
+  const change = fields.form.fields[row.changeKey];
   const base = builtInField(row, 'mn');
   const baseOptions = optionsOf(base, builtInField(row, 'en'));
 
   const optionsShown =
+    !row.limited &&
     hasOptions(row.type) &&
     baseOptions.length > 0 &&
     !base?.location &&
@@ -93,7 +94,7 @@ const BuiltInEdit = ({ row, fields, loading, onSave, onCancel }: EditProps) => {
 
   const submit = (values: FormFieldValues) => {
     const asked = customFieldOf(values, row.key, candidates);
-    const logicShown = !base?.showWhen?.also;
+    const logicShown = !row.limited && !base?.showWhen?.also;
 
     onSave(
       builtInChange(row, {
@@ -118,7 +119,7 @@ const BuiltInEdit = ({ row, fields, loading, onSave, onCancel }: EditProps) => {
           lock: row.lock,
           options: optionsShown,
           other: otherShown,
-          logic: !base?.showWhen?.also,
+          logic: !row.limited && !base?.showWhen?.also,
           candidates,
           held: heldAnswers(fields, row.key),
         },

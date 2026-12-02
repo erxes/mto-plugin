@@ -36,6 +36,7 @@ const CustomField = z
     hideWhen: Condition.optional(),
     other: z.boolean().optional(),
     group: key,
+    archivedAt: z.iso.datetime().optional(),
   })
   .refine(({ kind, options }) => (kind === 'select' || kind === 'checkbox_group') === !!options, {
     path: ['options'],
@@ -52,6 +53,7 @@ const CustomGroup = z.strictObject({
   key: z.string().regex(/^group_[a-f0-9]{8}$/),
   tab: key,
   label: Label,
+  archivedAt: z.iso.datetime().optional(),
 });
 
 export const RegistrationForm = z

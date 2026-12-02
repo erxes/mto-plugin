@@ -1,21 +1,21 @@
 import { IconArrowDown, IconArrowUp, IconEdit, IconTrash } from '@tabler/icons-react';
 import {
   Badge,
+  Checkbox,
   DropdownMenu,
   RecordTable,
   type RecordTableColumnDef,
   RecordTableInlineCell,
   Switch,
   TextOverflowTooltip,
-  toast,
-  useConfirm,
 } from 'erxes-ui';
-import { useSetAtom } from 'jotai';
+import { useAtom, useSetAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 import { FIELD_TYPE_ICONS, useFieldTypeLabels } from './fieldTypes.ts';
-import { builtInChange, removedChange, requiredChange } from './formFieldChanges.ts';
+import { useOpenArchiveTarget } from './FormFieldArchiveDialog.tsx';
+import { builtInChange, requiredChange } from './formFieldChanges.ts';
 import { canMove, moveChange } from './reorder.ts';
-import { activeFormFieldState } from './states.ts';
+import { activeFormFieldState, selectedFieldIdsState } from './states.ts';
 import type { FormFieldRow } from './useFields.ts';
 import { useEditFormField } from './useFormFieldMutations.ts';
 
@@ -98,33 +98,12 @@ const FormFieldMoreCell = ({ row }: { row: FormFieldRow }) => {
   const { t } = useTranslation('mto');
   const setActive = useSetAtom(activeFormFieldState);
   const { mutate } = useEditFormField(row.membershipTypeId);
-  const { confirm } = useConfirm();
+  const openArchive = useOpenArchiveTarget();
 
   if (!row.editable) return null;
 
-  const remove = () => {
-    const [dependent] = row.dependents;
-
-    if (dependent !== undefined) {
-      toast({
-        title: t('settings.forms.removeBlocked', 'This question cannot be removed'),
-        description: t(
-          'settings.forms.removeBlockedBy',
-          'The condition of "{{name}}" depends on its answer. Change that condition first.',
-          { name: dependent },
-        ),
-        variant: 'warning',
-      });
-
-      return;
-    }
-
-    void confirm({
-      message: t('settings.forms.removeConfirm', 'Remove the question "{{name}}"?', {
-        name: row.label,
-      }),
-    }).then(() => mutate(removedChange(row.key)));
-  };
+  const remove = () =>
+    openArchive({ kind: 'fields', keys: [row.key], label: `«${row.label}»` }, row.dependents);
 
   return (
     <DropdownMenu>
@@ -160,12 +139,64 @@ const FormFieldMoreCell = ({ row }: { row: FormFieldRow }) => {
   );
 };
 
-export const useFormsColumns = (): RecordTableColumnDef<FormFieldRow>[] => {
+const FormFieldCheckboxCell = ({ id }: { id: string }) => {
+  const [selected, setSelected] = useAtom(selectedFieldIdsState);
+
+  return (
+    <RecordTableInlineCell>
+      <div className="flex w-full items-center justify-center">
+        <Checkbox
+          checked={!!selected[id]}
+          onClick={(event) => event.stopPropagation()}
+          onCheckedChange={(checked) =>
+            setSelected((previous) => {
+              const { [id]: _, ...rest } = previous;
+
+              return checked ? { ...rest, [id]: true } : rest;
+            })
+          }
+        />
+      </div>
+    </RecordTableInlineCell>
+  );
+};
+
+const FormFieldHeaderCheckboxCell = ({ ids }: { ids: string[] }) => {
+  const [selected, setSelected] = useAtom(selectedFieldIdsState);
+  const all = ids.length > 0 && ids.every((id) => selected[id]);
+
+  return (
+    <div className="flex h-8 items-center justify-center">
+      <Checkbox
+        checked={all}
+        indeterminate={!all && ids.some((id) => selected[id])}
+        onCheckedChange={(checked) =>
+          setSelected((previous) => ({
+            ...Object.fromEntries(Object.entries(previous).filter(([id]) => !ids.includes(id))),
+            ...(checked ? Object.fromEntries(ids.map((id) => [id, true])) : {}),
+          }))
+        }
+      />
+    </div>
+  );
+};
+
+export const useFormsColumns = (selectable: string[]): RecordTableColumnDef<FormFieldRow>[] => {
   const { t } = useTranslation('mto');
   const required = t('settings.forms.required', 'Required');
   const shown = t('settings.forms.shown', 'Shown');
 
   return [
+    ...(selectable.length
+      ? [
+          {
+            id: 'checkbox',
+            header: () => <FormFieldHeaderCheckboxCell ids={selectable} />,
+            cell: ({ row }) => <FormFieldCheckboxCell id={row.original.id} />,
+            size: 33,
+          } satisfies RecordTableColumnDef<FormFieldRow>,
+        ]
+      : []),
     {
       id: 'name',
       accessorKey: 'label',
