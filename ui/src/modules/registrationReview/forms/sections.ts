@@ -218,23 +218,42 @@ export const registrationSections = (
   const changed = (tab: string) => (group: Section) =>
     form ? changedGroup(group, form, language, hidden, questionsAddable(tab, group)) : group;
 
+  const titleOf = (key: string, title: string) =>
+    labelFor(form?.tabs?.[key]?.label, language) ?? title;
+
+  const tabs = [
+    ...(layouts[type] ?? []).map((layout) => ({
+      key: layout.key,
+      title:
+        copy.tabs?.[layout.key] ?? (layout.key === 'other' ? bundle.forms.otherTab : layout.title),
+      groups: layout.groups.flatMap((group) => groupSections(group, source, copy, profile)),
+    })),
+    ...(form?.customTabs ?? [])
+      .filter(({ archivedAt }) => !archivedAt)
+      .map(({ key, label }) => ({ key, title: labelFor(label, language) ?? key, groups: [] })),
+  ];
+
+  const shownTab = ({ key }: { key: string }) => !form?.archivedTabs?.[key];
+  const shownGroup = ({ key }: Section) => !form?.archivedGroups?.[key];
+
   return [
     {
       key: 'general',
-      title: general,
-      groups: source.filter(({ key }) => key === 'branchAssociationAnswer').map(changed('general')),
+      title: titleOf('general', general),
+      groups: source
+        .filter(({ key }) => key === 'branchAssociationAnswer')
+        .filter(shownGroup)
+        .map(changed('general')),
     },
-    ...(layouts[type] ?? [])
-      .map((layout) => ({
-        key: layout.key,
-        title:
-          copy.tabs?.[layout.key] ??
-          (layout.key === 'other' ? bundle.forms.otherTab : layout.title),
+    ...tabs
+      .map((tab) => ({
+        key: tab.key,
+        title: titleOf(tab.key, tab.title),
         groups: [
-          ...layout.groups.flatMap((group) => groupSections(group, source, copy, profile)),
-          ...(groupsAddable(layout.key) ? customGroups(layout.key, form, language) : []),
+          ...tab.groups.filter(shownGroup),
+          ...(groupsAddable(tab.key) ? customGroups(tab.key, form, language) : []),
         ]
-          .map(changed(layout.key))
+          .map(changed(tab.key))
           .filter((group) => hidden || group.repeat === true || group.fields.length > 0)
           .map((group) =>
             group.repeat
@@ -247,7 +266,7 @@ export const registrationSections = (
                   }),
                 },
           )
-          .toSorted(byOrder(form?.groupOrder?.[layout.key])),
+          .toSorted(byOrder(form?.groupOrder?.[tab.key])),
       }))
       .filter(
         ({ groups }) =>
@@ -255,7 +274,9 @@ export const registrationSections = (
           hidden ||
           groups.some((group) => group.repeat === true || group.fields.length > 0),
       ),
-  ];
+  ]
+    .filter(shownTab)
+    .toSorted(byOrder(form?.tabOrder));
 };
 
 export const updateProfileAnswers = (

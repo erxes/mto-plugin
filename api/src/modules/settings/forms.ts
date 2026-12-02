@@ -56,6 +56,16 @@ const CustomGroup = z.strictObject({
   archivedAt: z.iso.datetime().optional(),
 });
 
+const TabChange = z.strictObject({ label: Label.partial() });
+
+const CustomTab = z.strictObject({
+  key: z.string().regex(/^tab_[a-f0-9]{8}$/),
+  label: Label,
+  archivedAt: z.iso.datetime().optional(),
+});
+
+const Archived = z.record(key, z.iso.datetime());
+
 export const RegistrationForm = z
   .strictObject({
     fields: z.record(key, FieldChange),
@@ -64,10 +74,17 @@ export const RegistrationForm = z
     groupOrder: z.record(key, z.array(key).max(250)).optional(),
     groups: z.record(key, GroupChange).optional(),
     customGroups: z.array(CustomGroup).max(20).optional(),
+    tabs: z.record(key, TabChange).optional(),
+    customTabs: z.array(CustomTab).max(10).optional(),
+    tabOrder: z.array(key).max(100).optional(),
+    archivedGroups: Archived.optional(),
+    archivedTabs: Archived.optional(),
   })
   .refine(
-    ({ fields, order, groupOrder = {}, groups = {} }) =>
-      [fields, order, groupOrder, groups].every((changes) => Object.keys(changes).length <= 250),
+    ({ fields, order, groupOrder = {}, groups = {}, tabs = {}, archivedGroups = {} }) =>
+      [fields, order, groupOrder, groups, tabs, archivedGroups].every(
+        (changes) => Object.keys(changes).length <= 250,
+      ),
     { message: 'The form has too many changes' },
   )
   .refine(({ custom }) => new Set(custom.map((field) => field.key)).size === custom.length, {
@@ -78,6 +95,10 @@ export const RegistrationForm = z
     ({ customGroups = [] }) =>
       new Set(customGroups.map((group) => group.key)).size === customGroups.length,
     { path: ['customGroups'], message: 'Each group needs its own key' },
+  )
+  .refine(
+    ({ customTabs = [] }) => new Set(customTabs.map((tab) => tab.key)).size === customTabs.length,
+    { path: ['customTabs'], message: 'Each tab needs its own key' },
   );
 
 export type RegistrationFormValue = z.infer<typeof RegistrationForm>;

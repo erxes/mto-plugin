@@ -60,10 +60,19 @@ const isEmptyForm = ({
   groupOrder = {},
   groups = {},
   customGroups = [],
+  tabs = {},
+  customTabs = [],
+  tabOrder = [],
+  archivedGroups = {},
+  archivedTabs = {},
 }: RegistrationFormValue) =>
   !custom.length &&
   !customGroups.length &&
-  [fields, order, groupOrder, groups].every((changes) => !Object.keys(changes).length);
+  !customTabs.length &&
+  !tabOrder.length &&
+  [fields, order, groupOrder, groups, tabs, archivedGroups, archivedTabs].every(
+    (changes) => !Object.keys(changes).length,
+  );
 
 const dropEmptyForms = async (tx: Tx, forms: Record<string, RegistrationFormValue>) => {
   const empty = Object.entries(forms)

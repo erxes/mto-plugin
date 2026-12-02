@@ -8,6 +8,7 @@ import {
 import { FORMS_PATH, SETTINGS_PATH } from './constants.ts';
 import { AddFormField } from './FormFieldAdd.tsx';
 import { AddFormFieldGroup } from './FormFieldGroupAdd.tsx';
+import { AddFormFieldTab } from './FormFieldTabAdd.tsx';
 import { useFields } from './useFields.ts';
 import { useCanManageFormFields } from './useFormFieldMutations.ts';
 
@@ -35,6 +36,7 @@ export const FormsHeader = ({ type }: { type: RegistrationMembershipTypeId }) =>
       <PageHeader.End>
         {manager && (
           <>
+            <AddFormFieldTab type={type} fields={fields} />
             <AddFormFieldGroup type={type} fields={fields} />
             <AddFormField type={type} fields={fields} />
           </>

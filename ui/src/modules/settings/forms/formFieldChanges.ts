@@ -125,14 +125,42 @@ export const archivedChange =
 
 type CustomGroup = NonNullable<RegistrationForm['customGroups']>[number];
 
+type CustomTab = NonNullable<RegistrationForm['customTabs']>[number];
+
+type Label = { mn: string; en: string };
+
+const labelChange = ({ mn, en }: Label) => ({ ...(mn ? { mn } : {}), ...(en ? { en } : {}) });
+
+export const tabChange =
+  (key: string, label: Label): FormChange =>
+  (form) => {
+    const tabs = Object.fromEntries(Object.entries(form.tabs ?? {}).filter(([tab]) => tab !== key));
+    const next = labelChange(label);
+
+    return { ...form, tabs: Object.keys(next).length ? { ...tabs, [key]: { label: next } } : tabs };
+  };
+
+export const customTabChange =
+  (tab: CustomTab): FormChange =>
+  (form) => {
+    const previous = form.customTabs ?? [];
+
+    return {
+      ...form,
+      customTabs: previous.some(({ key }) => key === tab.key)
+        ? previous.map((item) => (item.key === tab.key ? tab : item))
+        : [...previous, tab],
+    };
+  };
+
 export const groupChange =
-  (key: string, { mn, en }: { mn: string; en: string }): FormChange =>
+  (key: string, names: Label): FormChange =>
   (form) => {
     const groups = Object.fromEntries(
       Object.entries(form.groups ?? {}).filter(([group]) => group !== key),
     );
 
-    const label = { ...(mn ? { mn } : {}), ...(en ? { en } : {}) };
+    const label = labelChange(names);
 
     return {
       ...form,
@@ -153,14 +181,35 @@ export const customGroupChange =
     };
   };
 
+const stamped = (record: Record<string, string> | undefined, key: string, archive: boolean) => {
+  const rest = Object.fromEntries(Object.entries(record ?? {}).filter(([item]) => item !== key));
+
+  return archive ? { ...rest, [key]: new Date().toISOString() } : rest;
+};
+
 export const archivedGroupChange =
   (key: string, archive: boolean): FormChange =>
-  (form) => ({
-    ...form,
-    customGroups: (form.customGroups ?? []).map((group) =>
-      group.key === key ? archived(group, archive) : group,
-    ),
-  });
+  (form) =>
+    form.customGroups?.some((group) => group.key === key)
+      ? {
+          ...form,
+          customGroups: form.customGroups.map((group) =>
+            group.key === key ? archived(group, archive) : group,
+          ),
+        }
+      : { ...form, archivedGroups: stamped(form.archivedGroups, key, archive) };
+
+export const archivedTabChange =
+  (key: string, archive: boolean): FormChange =>
+  (form) =>
+    form.customTabs?.some((tab) => tab.key === key)
+      ? {
+          ...form,
+          customTabs: form.customTabs.map((tab) =>
+            tab.key === key ? archived(tab, archive) : tab,
+          ),
+        }
+      : { ...form, archivedTabs: stamped(form.archivedTabs, key, archive) };
 
 export const removedGroupChange =
   (key: string): FormChange =>
@@ -176,3 +225,21 @@ export const removedGroupChange =
       ]),
     ),
   });
+
+export const removedTabChange =
+  (key: string): FormChange =>
+  (form) => {
+    const next = (form.customGroups ?? [])
+      .filter((group) => group.tab === key)
+      .reduce((current, group) => removedGroupChange(group.key)(current), form);
+
+    return {
+      ...next,
+      customTabs: (next.customTabs ?? []).filter((tab) => tab.key !== key),
+      tabs: Object.fromEntries(Object.entries(next.tabs ?? {}).filter(([tab]) => tab !== key)),
+      tabOrder: (next.tabOrder ?? []).filter((tab) => tab !== key),
+      groupOrder: Object.fromEntries(
+        Object.entries(next.groupOrder ?? {}).filter(([tab]) => tab !== key),
+      ),
+    };
+  };

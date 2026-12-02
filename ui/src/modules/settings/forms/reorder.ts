@@ -19,6 +19,10 @@ export const groupOrderChange =
   (tab: string, keys: string[]): FormChange =>
   (form) => ({ ...form, groupOrder: { ...form.groupOrder, [tab]: keys } });
 
+export const tabOrderChange =
+  (keys: string[]): FormChange =>
+  (form) => ({ ...form, tabOrder: keys });
+
 export const moveChange = ({ group, key, siblings }: Movable, step: Step): FormChange => {
   const from = siblings.indexOf(key);
   const neighbour = siblings[from + step];

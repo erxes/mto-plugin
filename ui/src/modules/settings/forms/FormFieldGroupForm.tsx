@@ -90,6 +90,7 @@ const FormFieldGroupTabField = ({
 
 export const FormFieldGroupForm = ({
   mode,
+  title,
   description,
   defaultValues,
   loading,
@@ -97,6 +98,7 @@ export const FormFieldGroupForm = ({
   onCancel,
 }: {
   mode: FormFieldGroupMode;
+  title?: string;
   description: string;
   defaultValues: FormFieldGroupValues;
   loading: boolean;
@@ -107,6 +109,7 @@ export const FormFieldGroupForm = ({
   const form = useForm<FormFieldGroupValues>({ defaultValues });
   const builtIn = 'builtIn' in mode ? mode.builtIn : undefined;
   const adding = 'custom' in mode && !mode.custom.isEdit ? mode.custom : undefined;
+  const tabs = 'custom' in mode ? mode.custom.tabs : [];
 
   return (
     <Form {...form}>
@@ -117,9 +120,10 @@ export const FormFieldGroupForm = ({
       >
         <Sheet.Header>
           <Sheet.Title>
-            {adding
-              ? t('settings.forms.addGroup', 'Add group')
-              : t('settings.forms.editGroup', 'Edit group')}
+            {title ??
+              (adding
+                ? t('settings.forms.addGroup', 'Add group')
+                : t('settings.forms.editGroup', 'Edit group'))}
           </Sheet.Title>
           <Sheet.Description>{description}</Sheet.Description>
           <Sheet.Close />
@@ -127,7 +131,7 @@ export const FormFieldGroupForm = ({
         <Sheet.Content>
           <div className="flex flex-col gap-5">
             <FormFieldGroupLabels form={form} builtIn={builtIn} />
-            {adding && <FormFieldGroupTabField form={form} tabs={adding.tabs} />}
+            {tabs.length > 0 && <FormFieldGroupTabField form={form} tabs={tabs} />}
           </div>
         </Sheet.Content>
         <Sheet.Footer>

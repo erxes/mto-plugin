@@ -24,7 +24,14 @@ const FormFieldGroupEdit = ({ type, group, fields, loading, onSave, onCancel }: 
     <FormFieldGroupForm
       mode={
         custom
-          ? { custom: { isEdit: true, tabs: [] } }
+          ? {
+              custom: {
+                isEdit: true,
+                tabs: fields.tabs
+                  .filter(({ groupable }) => groupable)
+                  .map(({ key, title }) => ({ key, label: title })),
+              },
+            }
           : { builtIn: { labels: builtInGroupTitles(type, group.key) } }
       }
       description={group.path}

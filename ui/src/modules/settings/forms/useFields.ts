@@ -13,6 +13,7 @@ import {
   useRegistrationForms,
 } from '@/registrationReview/forms/useRegistrationForms.ts';
 import { CUSTOM_LIMIT, EMPTY_FORM } from './constants.ts';
+import { archivedItems } from './archivedItems.ts';
 import { type FieldType, fieldTypeOf } from './fieldTypes.ts';
 import { heldOptions, logicCandidates } from './formFieldSchema.ts';
 
@@ -47,37 +48,8 @@ export type FormFieldGroup = {
   custom: boolean;
   editable: boolean;
   dependents: string[];
+  block: string | undefined;
   rows: FormFieldRow[];
-};
-
-export type ArchivedFormItem = {
-  key: string;
-  kind: 'group' | 'field';
-  label: string;
-  archivedAt: string;
-  count: number;
-};
-
-const labelIn = (label: { mn: string; en: string }, language: string) =>
-  (language.startsWith('mn') ? label.mn : label.en) || label.mn;
-
-const archivedItems = (form: RegistrationForm, language: string): ArchivedFormItem[] => {
-  const groups = (form.customGroups ?? []).flatMap(({ key, label, archivedAt }) =>
-    archivedAt ? [{ key, archivedAt, label: labelIn(label, language) }] : [],
-  );
-
-  return [
-    ...groups.map((group) => ({
-      ...group,
-      kind: 'group' as const,
-      count: form.custom.filter((field) => field.group === group.key).length,
-    })),
-    ...form.custom.flatMap(({ key, label, archivedAt, group }) =>
-      archivedAt && !groups.some((item) => item.key === group)
-        ? [{ key, kind: 'field' as const, label: labelIn(label, language), archivedAt, count: 0 }]
-        : [],
-    ),
-  ];
 };
 
 type RowSource = {
@@ -87,6 +59,13 @@ type RowSource = {
   builtIn: Section[];
   editable: boolean;
   locks: { fee: string; dependents: string; branch: string };
+  blocks: { fee: string; branch: string };
+};
+
+const blockOf = (tab: string, keys: string[], blocks: RowSource['blocks']) => {
+  if (tab === 'general') return blocks.branch;
+
+  return keys.includes(FEE_QUESTION) ? blocks.fee : undefined;
 };
 
 const askedFields = (sections: RegistrationSection[]) =>
@@ -145,6 +124,48 @@ const groupRows = (group: Section, tab: string, source: RowSource): FormFieldRow
   });
 };
 
+const formGroup = (tab: RegistrationSection, group: Section, source: RowSource): FormFieldGroup => {
+  const addable = questionsAddable(tab.key, group);
+  const rows = groupRows(group, tab.key, source);
+  const keys = rows.map(({ key }) => key);
+
+  return {
+    membershipTypeId: source.type,
+    key: group.key,
+    tab: tab.key,
+    title: group.title,
+    path: `${tab.title} — ${group.title}`,
+    addable,
+    custom: addable && (source.form.customGroups ?? []).some(({ key }) => key === group.key),
+    editable: source.editable,
+    dependents: dependentsOf(source.asked, keys),
+    block: blockOf(tab.key, keys, source.blocks),
+    rows,
+  };
+};
+
+const formTabs = (sections: RegistrationSection[], source: RowSource) => {
+  const customTabs = new Set((source.form.customTabs ?? []).map(({ key }) => key));
+
+  return sections
+    .filter(({ key, groups }) => groups.length > 0 || customTabs.has(key))
+    .map((tab) => {
+      const groups = tab.groups.map((group) => formGroup(tab, group, source));
+      const keys = groups.flatMap(({ rows }) => rows.map(({ key }) => key));
+
+      return {
+        key: tab.key,
+        title: tab.title,
+        custom: customTabs.has(tab.key),
+        sortable: source.editable && tab.groups.length > 1,
+        groupable: source.editable && groupsAddable(tab.key),
+        dependents: dependentsOf(source.asked, keys),
+        block: blockOf(tab.key, keys, source.blocks),
+        groups,
+      };
+    });
+};
+
 export const builtInGroup = (
   { membershipTypeId, group }: Pick<FormFieldRow, 'membershipTypeId' | 'group'>,
   language: string,
@@ -166,6 +187,28 @@ export const builtInGroupTitles = (
   en: builtInGroup({ membershipTypeId, group }, 'en')?.title ?? '',
 });
 
+const builtInTab = (
+  membershipTypeId: RegistrationMembershipTypeId,
+  key: string,
+  language: string,
+  general: string,
+) =>
+  registrationSections(
+    membershipTypeId,
+    formForMembership(membershipTypeId)?.sections ?? [],
+    language,
+    general,
+  ).find((tab) => tab.key === key)?.title ?? '';
+
+export const builtInTabTitles = (
+  membershipTypeId: RegistrationMembershipTypeId,
+  key: string,
+  general: { mn: string; en: string },
+) => ({
+  mn: builtInTab(membershipTypeId, key, 'mn', general.mn),
+  en: builtInTab(membershipTypeId, key, 'en', general.en),
+});
+
 export const builtInField = (row: FormFieldRow, language: string) =>
   builtInGroup(row, language)?.fields.find((field) => field.key === row.key);
 
@@ -181,14 +224,13 @@ export const useFields = (type: RegistrationMembershipTypeId) => {
   const general = t('application.general', 'General');
   const form = data?.registrationForms[type] ?? EMPTY_FORM;
   const sections = registrationSections(type, definition, i18n.language, general, form, true);
+  const base = registrationSections(type, definition, i18n.language, general);
 
   const source: RowSource = {
     type,
     form,
     asked: askedFields(sections),
-    builtIn: registrationSections(type, definition, i18n.language, general).flatMap(
-      ({ groups }) => groups,
-    ),
+    builtIn: base.flatMap(({ groups }) => groups),
     editable: data?.canEditSettings ?? false,
     locks: {
       fee: t(
@@ -204,42 +246,21 @@ export const useFields = (type: RegistrationMembershipTypeId) => {
         'Branch association membership depends on this answer, so the question stays shown.',
       ),
     },
+    blocks: {
+      fee: t('settings.forms.removeFee', 'The registration fee depends on a question in it.'),
+      branch: t(
+        'settings.forms.removeBranch',
+        'Branch association membership depends on its questions.',
+      ),
+    },
   };
 
-  const tabs = sections
-    .filter(({ groups }) => groups.length > 0)
-    .map((tab) => ({
-      key: tab.key,
-      title: tab.title,
-      sortable: source.editable && tab.groups.length > 1,
-      groupable: source.editable && groupsAddable(tab.key),
-      groups: tab.groups.map((group): FormFieldGroup => {
-        const addable = questionsAddable(tab.key, group);
-        const rows = groupRows(group, tab.key, source);
-
-        return {
-          membershipTypeId: type,
-          key: group.key,
-          tab: tab.key,
-          title: group.title,
-          path: `${tab.title} — ${group.title}`,
-          addable,
-          custom: addable && (form.customGroups ?? []).some(({ key }) => key === group.key),
-          editable: source.editable,
-          dependents: dependentsOf(
-            source.asked,
-            rows.map(({ key }) => key),
-          ),
-          rows,
-        };
-      }),
-    }));
-
   return {
-    tabs,
+    tabs: formTabs(sections, source),
     sections,
     form,
-    archived: archivedItems(form, i18n.language),
+    archived: archivedItems(form, i18n.language, base),
+    editable: source.editable,
     full: form.custom.length >= CUSTOM_LIMIT,
     loading: isPending,
     error,

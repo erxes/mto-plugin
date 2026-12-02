@@ -102,8 +102,16 @@ const FormFieldMoreCell = ({ row }: { row: FormFieldRow }) => {
 
   if (!row.editable) return null;
 
+  const label = `«${row.label}»`;
+
   const remove = () =>
-    openArchive({ kind: 'fields', keys: [row.key], label: `«${row.label}»` }, row.dependents);
+    row.custom
+      ? openArchive({ kind: 'fields', keys: [row.key], label }, row.dependents)
+      : openArchive(
+          { kind: 'fields', keys: [row.key], rows: [row], label, builtIn: true },
+          [],
+          row.lock,
+        );
 
   return (
     <DropdownMenu>
@@ -128,12 +136,14 @@ const FormFieldMoreCell = ({ row }: { row: FormFieldRow }) => {
           <IconArrowDown />
           {t('settings.forms.moveDown', 'Move down')}
         </DropdownMenu.Item>
-        {row.custom && (
-          <DropdownMenu.Item variant="destructive" onClick={remove}>
-            <IconTrash />
-            {t('settings.forms.remove', 'Remove')}
-          </DropdownMenu.Item>
-        )}
+        <DropdownMenu.Item
+          variant="destructive"
+          disabled={!row.custom && row.hidden}
+          onClick={remove}
+        >
+          <IconTrash />
+          {t('settings.forms.remove', 'Remove')}
+        </DropdownMenu.Item>
       </DropdownMenu.Content>
     </DropdownMenu>
   );

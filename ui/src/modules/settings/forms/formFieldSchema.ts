@@ -157,6 +157,12 @@ export const newCustomGroupKey = (form: RegistrationForm): string => {
   return form.customGroups?.some((group) => group.key === key) ? newCustomGroupKey(form) : key;
 };
 
+export const newCustomTabKey = (form: RegistrationForm): string => {
+  const key = `tab_${crypto.randomUUID().slice(0, 8)}`;
+
+  return form.customTabs?.some((tab) => tab.key === key) ? newCustomTabKey(form) : key;
+};
+
 export const useLabelRule = () => {
   const { t } = useTranslation('mto');
 

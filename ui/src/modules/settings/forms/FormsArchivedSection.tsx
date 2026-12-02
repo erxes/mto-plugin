@@ -3,9 +3,15 @@ import { Badge, Button, Collapsible, useFormat } from 'erxes-ui';
 import { useSetAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 import type { RegistrationMembershipTypeId } from '@/contacts/useContacts.ts';
-import { archivedChange, archivedGroupChange } from './formFieldChanges.ts';
-import { archiveTargetState } from './states.ts';
-import type { ArchivedFormItem, FormFields } from './useFields.ts';
+import {
+  archivedChange,
+  archivedGroupChange,
+  archivedTabChange,
+  type FormChange,
+} from './formFieldChanges.ts';
+import { type ArchiveTarget, archiveTargetState } from './states.ts';
+import type { ArchivedFormItem } from './archivedItems.ts';
+import type { FormFields } from './useFields.ts';
 import { useEditFormField } from './useFormFieldMutations.ts';
 
 const ArchivedRow = ({
@@ -17,7 +23,7 @@ const ArchivedRow = ({
   item: ArchivedFormItem;
   disabled: boolean;
   onRestore: () => void;
-  onDelete: () => void;
+  onDelete?: () => void;
 }) => {
   const { t } = useTranslation('mto');
   const { date } = useFormat();
@@ -27,9 +33,20 @@ const ArchivedRow = ({
       <span className="font-medium">{item.label}</span>
       {item.kind === 'group' && (
         <span className="text-muted-foreground">
-          {t('settings.forms.archivedGroupDetail', 'Group · {{count}} questions', {
-            count: item.count,
-          })}
+          {item.builtIn
+            ? t('settings.forms.archivedBuiltInGroup', 'Group')
+            : t('settings.forms.archivedGroupDetail', 'Group · {{count}} questions', {
+                count: item.count,
+              })}
+        </span>
+      )}
+      {item.kind === 'tab' && (
+        <span className="text-muted-foreground">
+          {item.builtIn
+            ? t('settings.forms.archivedBuiltInTab', 'Tab')
+            : t('settings.forms.archivedTabDetail', 'Tab · {{count}} groups', {
+                count: item.count,
+              })}
         </span>
       )}
       <span className="ml-auto text-muted-foreground">
@@ -41,13 +58,29 @@ const ArchivedRow = ({
         <IconRestore />
         {t('settings.forms.restore', 'Restore')}
       </Button>
-      <Button variant="ghost" size="sm" tone="destructive" disabled={disabled} onClick={onDelete}>
-        <IconTrash />
-        {t('settings.forms.delete', 'Delete')}
-      </Button>
+      {onDelete && (
+        <Button variant="ghost" size="sm" tone="destructive" disabled={disabled} onClick={onDelete}>
+          <IconTrash />
+          {t('settings.forms.delete', 'Delete')}
+        </Button>
+      )}
     </div>
   );
 };
+
+const restoreOf = ({ kind, key }: ArchivedFormItem): FormChange => {
+  if (kind === 'tab') return archivedTabChange(key, false);
+
+  if (kind === 'group') return archivedGroupChange(key, false);
+
+  return archivedChange([key], false);
+};
+
+const deleteOf = ({ kind, key, label }: ArchivedFormItem): ArchiveTarget => ({
+  ...(kind === 'field' ? { kind: 'fields' as const, keys: [key] } : { kind, key }),
+  label: `«${label}»`,
+  archived: true,
+});
 
 export const FormsArchivedSection = ({
   type,
@@ -81,25 +114,11 @@ export const FormsArchivedSection = ({
         <div className="flex flex-col divide-y rounded-md border">
           {fields.archived.map((item) => (
             <ArchivedRow
-              key={item.key}
+              key={`${item.kind}:${item.key}`}
               item={item}
               disabled={isPending}
-              onRestore={() =>
-                mutate(
-                  item.kind === 'group'
-                    ? archivedGroupChange(item.key, false)
-                    : archivedChange([item.key], false),
-                )
-              }
-              onDelete={() =>
-                setTarget({
-                  ...(item.kind === 'group'
-                    ? { kind: 'group', key: item.key }
-                    : { kind: 'fields', keys: [item.key] }),
-                  label: `«${item.label}»`,
-                  archived: true,
-                })
-              }
+              onRestore={() => mutate(restoreOf(item))}
+              onDelete={item.builtIn ? undefined : () => setTarget(deleteOf(item))}
             />
           ))}
         </div>

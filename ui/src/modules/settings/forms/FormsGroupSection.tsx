@@ -65,20 +65,24 @@ const FormsGroupActions = ({ group, full }: { group: FormFieldGroup; full: boole
           <IconLayoutRows />
           {t('settings.forms.layout', 'Layout')}
         </DropdownMenu.Item>
-        {group.custom && (
-          <DropdownMenu.Item
-            variant="destructive"
-            onClick={() =>
-              openArchive(
-                { kind: 'group', key: group.key, label: `«${group.title}»` },
-                group.dependents,
-              )
-            }
-          >
-            <IconTrash />
-            {t('settings.forms.remove', 'Remove')}
-          </DropdownMenu.Item>
-        )}
+        <DropdownMenu.Item
+          variant="destructive"
+          onClick={() =>
+            openArchive(
+              {
+                kind: 'group',
+                key: group.key,
+                label: `«${group.title}»`,
+                builtIn: !group.custom,
+              },
+              group.dependents,
+              group.block,
+            )
+          }
+        >
+          <IconTrash />
+          {t('settings.forms.remove', 'Remove')}
+        </DropdownMenu.Item>
       </DropdownMenu.Content>
     </DropdownMenu>
   );
