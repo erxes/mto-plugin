@@ -226,6 +226,15 @@
       "dateRequired": "Огноо оруулна уу",
       "nameRequired": "Нэр оруулна уу",
       "orderInteger": "Дараалал бүхэл тоо байна"
+    },
+    "members": {
+      "title": "Гишүүдийн PMS, TMS — {{year}}",
+      "month": "Сар",
+      "connected": "{{count}} гишүүн холбогдсон",
+      "countries": "Гишүүдийн жуулчид улсаар — {{month}}",
+      "country": "Улс",
+      "total": "Нийт",
+      "empty": "Энэ сард гишүүдээс тоо ирээгүй байна."
     }
   },
   "Country": "Улс",
@@ -613,5 +622,24 @@
   "branch-managers": "Салбар холбооны менежерүүд",
   "branch-eligible-membership-types": "Элсэх боломжтой гишүүнчлэлийн төрөл",
   "organizations": "Байгууллага",
-  "individuals": "Хувь хүн"
+  "individuals": "Хувь хүн",
+  "link": {
+    "none": "Холбогдоогүй",
+    "issued": "Код үүссэн, систем холбогдохыг хүлээж байна",
+    "connected": "Холбогдсон",
+    "disconnected": "Гишүүн салгасан",
+    "reissue-confirm": "Шинэ код үүсгэх үү? Одоогийн код ажиллахаа болино.",
+    "remove-confirm": "Системийг салгаж, илгээсэн тоонуудыг устгах уу? Код нь ажиллахаа болино.",
+    "code-hint": "Зөвхөн нэг удаа харагдана. Гишүүн үүнийг PMS эсвэл TMS-ийнхээ Тохиргоо › Интеграц › MTO хэсэгт оруулна.",
+    "reissue": "Шинэ код",
+    "issue": "Код үүсгэх",
+    "remove": "Салгах",
+    "title": "PMS / TMS",
+    "status": "Төлөв",
+    "last-sent": "Сүүлд илгээсэн",
+    "tourists": "{{count}} жуулчин",
+    "settings-title": "PMS / TMS холболт",
+    "settings-description": "Гишүүн компанид холболтын код үүсгэнэ. Гишүүн PMS эсвэл TMS-ийнхээ Settings › Integrations › MTO хэсэгт буулгана.",
+    "search": "Компани хайх"
+  }
 }

@@ -29,6 +29,7 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { invalidateRegistrationQueries } from '@/registrationReview/cache.ts';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
+import { ContactLinkSection } from './ContactLinkSection.tsx';
 import { BranchSelect, NO_BRANCH, RegistrationTypeSelect } from './ContactPickers.tsx';
 import {
   type Contact,
@@ -282,5 +283,12 @@ export const ContactDetail = ({ contentType, contentId }: TRecordSlotProps) => {
     );
   }
 
-  return <ContactFields contact={contact.data} />;
+  return (
+    <>
+      <ContactFields contact={contact.data} />
+      {contact.data.contactType === 'company' && (
+        <ContactLinkSection contactId={contact.data.contactId} />
+      )}
+    </>
+  );
 };

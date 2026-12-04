@@ -1,11 +1,16 @@
+import { randomUUID } from 'node:crypto';
 import { isNull, sql } from 'drizzle-orm';
 import {
+  check,
+  date,
   foreignKey,
   index,
+  integer,
   jsonb,
   primaryKey,
   text,
   timestamp,
+  unique,
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import { branches } from '#/modules/branches/schema.ts';
@@ -65,6 +70,82 @@ export const contacts = table(
       t.contactId.desc(),
     ),
     index('mto_contacts_branch_idx').on(t.branchId),
+  ],
+);
+
+export const LINK_SOURCES = ['pms', 'tms'] as const;
+
+export const LINK_STATUSES = ['issued', 'connected', 'disconnected'] as const;
+
+/**
+ * A member's connection to its PMS or TMS: MTO makes a code for the member, the member pastes it
+ * into the plugin's MTO integration, and the plugin then sends its tourist counts with it.
+ */
+export const contactLinks = table(
+  'contact_links',
+  {
+    id: text()
+      .primaryKey()
+      .$defaultFn(() => randomUUID()),
+    orgId: text().notNull(),
+    contactType: text({ enum: CONTACT_TYPES }).notNull(),
+    contactId: text().notNull(),
+    codeHash: text(),
+    status: text({ enum: LINK_STATUSES }).notNull().default('issued'),
+    source: text({ enum: LINK_SOURCES }),
+    sourceOrgId: text(),
+    sourceName: text().notNull().default(''),
+    connectedAt: timestamp({ withTimezone: true }),
+    lastSentAt: timestamp({ withTimezone: true }),
+    createdBy: text().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [
+    unique('mto_contact_links_org_id_key').on(t.orgId, t.id),
+    uniqueIndex('mto_contact_links_contact_key').on(t.orgId, t.contactType, t.contactId),
+    foreignKey({
+      name: 'mto_contact_links_contact_fkey',
+      columns: [t.orgId, t.contactType, t.contactId],
+      foreignColumns: [contacts.orgId, contacts.contactType, contacts.contactId],
+    })
+      .onUpdate('cascade')
+      .onDelete('cascade'),
+  ],
+);
+
+/** What a linked member's PMS or TMS counted: tourists who arrived in a month, by country. */
+export const contactTouristCounts = table(
+  'contact_tourist_counts',
+  {
+    id: text()
+      .primaryKey()
+      .$defaultFn(() => randomUUID()),
+    orgId: text().notNull(),
+    linkId: text().notNull(),
+    month: date().notNull(),
+    countryCode: text().notNull().default(''),
+    countryName: text().notNull(),
+    count: integer().notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'mto_contact_tourist_counts_link_fkey',
+      columns: [t.orgId, t.linkId],
+      foreignColumns: [contactLinks.orgId, contactLinks.id],
+    }).onDelete('cascade'),
+    check('mto_contact_tourist_counts_count_check', sql`${t.count} >= 0`),
+    uniqueIndex('mto_contact_tourist_counts_key').on(
+      t.orgId,
+      t.linkId,
+      t.month,
+      t.countryCode,
+      t.countryName,
+    ),
+    index('mto_contact_tourist_counts_org_month_idx').on(t.orgId, t.month),
   ],
 );
 

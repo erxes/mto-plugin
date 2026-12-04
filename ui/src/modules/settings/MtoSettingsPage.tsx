@@ -4,6 +4,7 @@ import { Button, PageContainer, ScrollArea, Spinner } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
+import { ContactLinksSettings } from '@/contacts/ContactLinksSettings.tsx';
 import { orpc } from '~/orpc.ts';
 import { SettingsForm } from './SettingsForm.tsx';
 
@@ -30,6 +31,7 @@ export const MtoSettingsPage = () => {
             </div>
           )}
           {settings.data && <SettingsForm settings={settings.data} />}
+          {settings.data && <ContactLinksSettings />}
           {settings.data && canManagePayments && (
             <section className="grid gap-2 rounded-lg border p-4">
               <h2 className="font-semibold">{t('settings.payments.title', 'Payments')}</h2>

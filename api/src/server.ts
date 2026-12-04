@@ -10,6 +10,7 @@ import { config, PLUGIN } from '#/config.ts';
 import { manifest } from '#/manifest.ts';
 import { runJob } from '#/jobs.ts';
 import { logger } from '#/logger.ts';
+import { networkApi } from '#/modules/ingest/http.ts';
 import { MAX_FILE_BYTES } from '#/modules/registration/files.ts';
 import { registrationApi, registrationRouter } from '#/modules/registration/http.ts';
 import { eventsRouter } from '#/modules/sync/events.ts';
@@ -103,6 +104,9 @@ export const createApp = (log = logger) => {
   app.get('/api/openapi/portal.json', async (_req, res) => {
     res.json(await portalDoc);
   });
+  // Members' PMS and TMS send their tourist counts here with the member's connection code.
+  app.use('/api/network/v1', networkApi());
+
   app.use('/api/portal/v1/me', registrationApi());
   app.use('/api/portal/v1', websiteApi());
 

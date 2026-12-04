@@ -19,6 +19,7 @@ import { Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { orpc } from '~/orpc.ts';
 import { TouristBreadcrumb } from './listControls.tsx';
+import { MemberReport } from './memberReport.tsx';
 import { MONTHS, monthLabel, type TouristStatistic } from './records.ts';
 import { TouristCharts, TouristRangeCharts } from './touristCharts.tsx';
 
@@ -237,6 +238,9 @@ export const TouristStatisticsPage = () => {
               <TouristCharts statistic={summary.data} />
             </Suspense>
           </>
+        )}
+        {!range && summary.data && (
+          <MemberReport year={summary.data.year} month={summary.data.month} />
         )}
         {!range && summary.data && !summary.data.hasArrivals && (
           <Empty>
