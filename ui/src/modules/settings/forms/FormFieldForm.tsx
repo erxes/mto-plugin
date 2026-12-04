@@ -164,7 +164,9 @@ const CustomFields = ({ form, custom }: { form: FormFieldFormApi; custom: Custom
         name="required"
         label={t('settings.forms.required', 'Required')}
       />
-      {hasOptions(type) && <FormFieldOptionsField form={form} held={custom.held} />}
+      {hasOptions(type) && (
+        <FormFieldOptionsField form={form} held={custom.held} branching={type === 'branching'} />
+      )}
       {hasOptions(type) && <FormFieldOtherField form={form} />}
       <FormFieldLogicField form={form} candidates={custom.candidates} />
     </>

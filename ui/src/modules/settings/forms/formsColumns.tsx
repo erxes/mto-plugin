@@ -106,7 +106,7 @@ const FormFieldMoreCell = ({ row }: { row: FormFieldRow }) => {
 
   const remove = () =>
     row.custom
-      ? openArchive({ kind: 'fields', keys: [row.key], label }, row.dependents)
+      ? openArchive({ kind: 'fields', keys: row.keys, label }, row.dependents)
       : openArchive(
           { kind: 'fields', keys: [row.key], rows: [row], label, builtIn: true },
           [],

@@ -35,6 +35,7 @@ const CustomField = z
     showWhen: Condition.optional(),
     hideWhen: Condition.optional(),
     other: z.boolean().optional(),
+    branching: z.boolean().optional(),
     group: key,
     archivedAt: z.iso.datetime().optional(),
   })
@@ -45,6 +46,10 @@ const CustomField = z
   .refine(({ options, other }) => !other || !!options, {
     path: ['other'],
     message: 'Only a choice question has an Other answer',
+  })
+  .refine(({ kind, branching }) => !branching || kind === 'select', {
+    path: ['branching'],
+    message: 'Only a single choice question can branch',
   });
 
 const GroupChange = z.strictObject({ label: Label.partial() });

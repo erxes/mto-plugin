@@ -28,7 +28,7 @@ export const FormsCommandBar = ({
 
   const custom = rows.filter((row) => row.custom);
   const hideable = rows.filter((row) => !row.custom && !row.hidden && row.lock === undefined);
-  const keys = custom.map(({ key }) => key);
+  const keys = [...new Set(custom.flatMap((row) => row.keys))];
 
   const hide = () => mutate(hiddenChange(hideable), { onSuccess: () => setSelected({}) });
 

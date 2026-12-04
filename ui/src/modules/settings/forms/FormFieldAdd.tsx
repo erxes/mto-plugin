@@ -7,9 +7,9 @@ import {
   useRegistrationTypeLabels,
 } from '@/contacts/useContacts.ts';
 import { CUSTOM_LIMIT } from './constants.ts';
-import { customChange } from './formFieldChanges.ts';
 import { FormFieldForm } from './FormFieldForm.tsx';
-import { customFieldOf, EMPTY_VALUES, newCustomKey } from './formFieldSchema.ts';
+import { customFieldChange } from './formFieldBranches.ts';
+import { EMPTY_VALUES, newCustomKey } from './formFieldSchema.ts';
 import { addFormFieldState } from './states.ts';
 import { editableGroups, type FormFields, useLogicCandidates } from './useFields.ts';
 import { useEditFormField } from './useFormFieldMutations.ts';
@@ -74,7 +74,7 @@ export const AddFormField = ({
             defaultValues={{ ...EMPTY_VALUES, group: adding.group }}
             loading={isPending}
             onSubmit={(values) =>
-              mutate(customChange(customFieldOf(values, newCustomKey(fields.form), candidates)), {
+              mutate(customFieldChange(values, newCustomKey(fields.form), candidates), {
                 onSuccess: close,
               })
             }

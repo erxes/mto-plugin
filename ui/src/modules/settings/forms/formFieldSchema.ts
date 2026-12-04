@@ -11,7 +11,18 @@ import {
   YES_NO_OPTIONS,
 } from './fieldTypes.ts';
 
-export type FormFieldOption = { value: string; mn: string; en: string };
+export type FormFieldFollowUp = {
+  key: string;
+  mn: string;
+  en: string;
+  type: FieldType;
+  required: boolean;
+  options: FormFieldChoice[];
+};
+
+export type FormFieldChoice = { value: string; mn: string; en: string };
+
+export type FormFieldOption = FormFieldChoice & { follow: FormFieldFollowUp[] };
 
 export type FormFieldValues = {
   mn: string;
@@ -44,8 +55,27 @@ export const EMPTY_VALUES: FormFieldValues = {
   logic: { action: 'always', key: '', value: '' },
 };
 
-export const customValues = (field: CustomField): FormFieldValues => {
+const optionValuesOf = (field: CustomField): FormFieldChoice[] =>
+  (field.options ?? []).map(({ value, label }) => ({ value, ...label }));
+
+const followUpsOf = (custom: CustomField[], key: string, value: string): FormFieldFollowUp[] =>
+  custom
+    .filter(
+      ({ showWhen, archivedAt }) =>
+        !archivedAt && showWhen?.key === key && showWhen.value === value,
+    )
+    .map((field) => ({
+      key: field.key,
+      mn: field.label.mn,
+      en: field.label.en,
+      type: customTypeOf(field),
+      required: field.required,
+      options: optionValuesOf(field),
+    }));
+
+export const customValues = (field: CustomField, custom: CustomField[]): FormFieldValues => {
   const condition = field.showWhen ?? field.hideWhen;
+  const branching = field.branching === true;
 
   return {
     ...EMPTY_VALUES,
@@ -54,7 +84,10 @@ export const customValues = (field: CustomField): FormFieldValues => {
     required: field.required,
     type: customTypeOf(field),
     group: field.group,
-    options: (field.options ?? []).map(({ value, label }) => ({ value, ...label })),
+    options: optionValuesOf(field).map((option) => ({
+      ...option,
+      follow: branching ? followUpsOf(custom, field.key, option.value) : [],
+    })),
     other: field.other ?? false,
     logic: {
       action: field.showWhen ? 'show' : field.hideWhen ? 'hide' : 'always',
@@ -64,9 +97,9 @@ export const customValues = (field: CustomField): FormFieldValues => {
   };
 };
 
-const optionValue = ({ value, mn }: FormFieldOption) => value || mn.trim();
+export const optionValue = ({ value, mn }: FormFieldChoice) => value || mn.trim();
 
-export const sharesValue = (options: FormFieldOption[], index: number) => {
+export const sharesValue = (options: FormFieldChoice[], index: number) => {
   const own = options[index];
 
   return (
@@ -102,6 +135,7 @@ export const customFieldOf = (
     required: values.required,
     ...(type === 'yes_no' || hasOptions(type) ? { options } : {}),
     ...(hasOptions(type) && values.other ? { other: true } : {}),
+    ...(type === 'branching' ? { branching: true } : {}),
     ...(logic.action === 'show' ? { showWhen: condition } : {}),
     ...(logic.action === 'hide' ? { hideWhen: condition } : {}),
     group: values.group,

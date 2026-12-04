@@ -14,6 +14,7 @@ import {
 } from '@/registrationReview/forms/useRegistrationForms.ts';
 import { CUSTOM_LIMIT, EMPTY_FORM } from './constants.ts';
 import { archivedItems } from './archivedItems.ts';
+import { branchKeys } from './formFieldBranches.ts';
 import { customTypeOf, type FieldType, fieldTypeOf } from './fieldTypes.ts';
 import { heldOptions, logicCandidates } from './formFieldSchema.ts';
 
@@ -23,6 +24,7 @@ export type FormFieldRow = {
   id: string;
   membershipTypeId: RegistrationMembershipTypeId;
   key: string;
+  keys: string[];
   changeKey: string;
   group: string;
   limited: boolean;
@@ -102,12 +104,14 @@ const groupRows = (group: Section, tab: string, source: RowSource): FormFieldRow
     const changeKey = fieldChangeKey(group, field.key);
     const record = limited ? undefined : source.form.custom.find(({ key }) => key === field.key);
     const custom = record !== undefined;
-    const dependents = group.repeat ? [] : dependentsOf(source.asked, [field.key]);
+    const keys = custom ? branchKeys(source.form, field.key) : [field.key];
+    const dependents = group.repeat ? [] : dependentsOf(source.asked, keys);
 
     return {
       id: `${source.type}:${group.key}:${field.key}`,
       membershipTypeId: source.type,
       key: field.key,
+      keys,
       changeKey,
       group: group.key,
       limited,
@@ -288,5 +292,8 @@ export const useLogicCandidates = ({ sections, form }: FormFields, self?: string
 export const formDependents = ({ sections }: FormFields, keys: string[]) =>
   dependentsOf(askedFields(sections), keys);
 
-export const heldAnswers = ({ sections }: FormFields, key: string) =>
-  heldOptions(askedFields(sections), key);
+export const heldAnswers = ({ sections }: FormFields, key: string, skip: string[] = []) =>
+  heldOptions(
+    askedFields(sections).filter((field) => !skip.includes(field.key)),
+    key,
+  );

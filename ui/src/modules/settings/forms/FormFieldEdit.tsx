@@ -3,7 +3,8 @@ import { useAtom } from 'jotai';
 import type { RegistrationMembershipTypeId } from '@/contacts/useContacts.ts';
 import { type Field, otherAnswerKey } from '@/registrationReview/forms/model.ts';
 import { hasOptions } from './fieldTypes.ts';
-import { builtInChange, customChange, type FormChange } from './formFieldChanges.ts';
+import { branchKeys, customFieldChange } from './formFieldBranches.ts';
+import { builtInChange, type FormChange } from './formFieldChanges.ts';
 import { FormFieldForm } from './FormFieldForm.tsx';
 import {
   customFieldOf,
@@ -40,6 +41,7 @@ const optionsOf = (mn: Field | undefined, en: Field | undefined): FormFieldOptio
     value: option.value,
     mn: option.label,
     en: en?.options?.[index]?.label ?? '',
+    follow: [],
   }));
 
 const logicOf = (showWhen: Condition, hideWhen: Condition): FormFieldValues['logic'] => {
@@ -137,6 +139,7 @@ const BuiltInEdit = ({ row, fields, loading, onSave, onCancel }: EditProps) => {
             value,
             mn: label.mn,
             en: label.en,
+            follow: [],
           })) ?? baseOptions,
         other: change?.other ?? base?.other ?? false,
         logic: logicOf(showWhen ?? undefined, hideWhen ?? undefined),
@@ -161,13 +164,13 @@ const CustomEdit = ({ row, fields, loading, onSave, onCancel }: EditProps) => {
           isEdit: true,
           groups: editableGroups(fields),
           candidates,
-          held: heldAnswers(fields, row.key),
+          held: heldAnswers(fields, row.key, branchKeys(fields.form, row.key)),
         },
       }}
       description={row.label}
-      defaultValues={customValues(custom)}
+      defaultValues={customValues(custom, fields.form.custom)}
       loading={loading}
-      onSubmit={(values) => onSave(customChange(customFieldOf(values, row.key, candidates)))}
+      onSubmit={(values) => onSave(customFieldChange(values, row.key, candidates))}
       onCancel={onCancel}
     />
   );

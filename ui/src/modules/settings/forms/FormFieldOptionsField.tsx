@@ -3,6 +3,7 @@ import { Button, Form, InfoCard, Input } from 'erxes-ui';
 import { useFieldArray, useFormState } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { OPTION_LIMIT } from './constants.ts';
+import { FormFieldBranchesField } from './FormFieldBranchesField.tsx';
 import type { FormFieldFormApi } from './formFieldFormApi.ts';
 import { sharesValue, useLabelRule } from './formFieldSchema.ts';
 
@@ -87,9 +88,11 @@ const OptionRow = ({
 export const FormFieldOptionsField = ({
   form,
   held,
+  branching = false,
 }: {
   form: FormFieldFormApi;
   held: string[];
+  branching?: boolean;
 }) => {
   const { t } = useTranslation('mto');
 
@@ -111,19 +114,21 @@ export const FormFieldOptionsField = ({
       <InfoCard.Content>
         <div className="flex flex-col gap-3">
           {fields.map((option, index) => (
-            <OptionRow
-              key={option.id}
-              form={form}
-              index={index}
-              held={option.value !== '' && held.includes(option.value)}
-              onRemove={() => remove(index)}
-            />
+            <div key={option.id} className="flex flex-col gap-2">
+              <OptionRow
+                form={form}
+                index={index}
+                held={option.value !== '' && held.includes(option.value)}
+                onRemove={() => remove(index)}
+              />
+              {branching && <FormFieldBranchesField form={form} index={index} />}
+            </div>
           ))}
           <Button
             type="button"
             variant="secondary"
             disabled={full}
-            onClick={() => append({ value: '', mn: '', en: '' })}
+            onClick={() => append({ value: '', mn: '', en: '', follow: [] })}
           >
             <IconPlus /> {t('settings.forms.addOption', 'Add option')}
           </Button>

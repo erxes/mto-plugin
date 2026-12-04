@@ -4,6 +4,7 @@ import {
   IconChevronDown,
   IconFile,
   IconFiles,
+  IconGitBranch,
   IconSquareCheck,
   IconTextScan2,
   IconTextSize,
@@ -22,6 +23,7 @@ export const FIELD_TYPES = [
   'date',
   'yes_no',
   'select',
+  'branching',
   'checkbox_group',
   'file',
   'file_list',
@@ -35,6 +37,7 @@ export const FIELD_TYPE_ICONS: Record<FieldType, Icon> = {
   date: IconCalendarEvent,
   yes_no: IconCheck,
   select: IconChevronDown,
+  branching: IconGitBranch,
   checkbox_group: IconSquareCheck,
   file: IconFile,
   file_list: IconFiles,
@@ -45,18 +48,24 @@ export const YES_NO_OPTIONS = [
   { value: 'Үгүй', label: { mn: 'Үгүй', en: 'No' } },
 ];
 
-export const hasOptions = (type: FieldType) => type === 'select' || type === 'checkbox_group';
+export const hasOptions = (type: FieldType) =>
+  type === 'select' || type === 'branching' || type === 'checkbox_group';
 
 export const kindOf = (type: FieldType): CustomField['kind'] =>
-  type === 'yes_no' ? 'select' : type;
+  type === 'yes_no' || type === 'branching' ? 'select' : type;
 
-export const customTypeOf = ({ kind, options, other }: CustomField): FieldType =>
-  kind === 'select' &&
-  !other &&
-  options?.length === YES_NO_OPTIONS.length &&
-  options.every(({ value }, index) => value === YES_NO_OPTIONS[index]?.value)
+export const FOLLOW_UP_TYPES = FIELD_TYPES.filter((type) => type !== 'branching');
+
+export const customTypeOf = ({ kind, options, other, branching }: CustomField): FieldType => {
+  if (branching) return 'branching';
+
+  return kind === 'select' &&
+    !other &&
+    options?.length === YES_NO_OPTIONS.length &&
+    options.every(({ value }, index) => value === YES_NO_OPTIONS[index]?.value)
     ? 'yes_no'
     : kind;
+};
 
 export const fieldTypeOf = ({ kind, radio }: Pick<Field, 'kind' | 'radio'>): FieldType => {
   if (kind === 'boolean') return 'yes_no';
@@ -77,6 +86,7 @@ export const useFieldTypeLabels = (): Record<FieldType, string> => {
     date: t('settings.forms.types.date', 'Date'),
     yes_no: t('settings.forms.types.yesNo', 'Yes / No'),
     select: t('settings.forms.types.select', 'Single choice'),
+    branching: t('settings.forms.types.branching', 'Branching choice'),
     checkbox_group: t('settings.forms.types.checkboxGroup', 'Multiple choice'),
     file: t('settings.forms.types.file', 'File'),
     file_list: t('settings.forms.types.fileList', 'Several files'),
