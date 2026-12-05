@@ -1,5 +1,10 @@
 import type { PluginJobDelivery } from '@erxes/core-contract';
 import { seedBranches } from '#/modules/branches/seed.ts';
+import {
+  provisionJobName,
+  provisionLink,
+  ProvisionPayload,
+} from '#/modules/workspaces/provision.ts';
 import { runRegistrationUploadCleanup } from '#/modules/registrationReview/uploads.ts';
 import {
   openRegistrationInvoiceJob,
@@ -12,6 +17,7 @@ interface Job {
   /** A cron schedule in UTC: core runs the job for each organisation that has the plugin. */
   cron?: string;
   onInstall?: boolean;
+  retry?: { attempts: number; delay: number; maxDelay: number };
   /** Throws to retry. A job can run more than once, so make it safe to repeat. */
   run: (job: PluginJobDelivery) => Promise<void>;
 }
@@ -26,13 +32,18 @@ const JOBS: Record<string, Job> = {
   [registrationInvoiceJobName]: { run: openRegistrationInvoiceJob },
   [registrationRenewalJobName]: { cron: '0 1 * * *', run: queueRegistrationRenewals },
   'registrations.upload-cleanup': { cron: '20 * * * *', run: runRegistrationUploadCleanup },
+  [provisionJobName]: {
+    retry: { attempts: 25, delay: 60, maxDelay: 4800 },
+    run: (job) => provisionLink(job.orgId, ProvisionPayload.parse(job.payload).linkId),
+  },
 };
 
 /** The manifest's `jobs`. */
-export const manifestJobs = Object.entries(JOBS).map(([name, { cron, onInstall }]) => ({
+export const manifestJobs = Object.entries(JOBS).map(([name, { cron, onInstall, retry }]) => ({
   name,
   cron,
   onInstall,
+  retry,
 }));
 
 export const runJob = async (job: PluginJobDelivery) => {

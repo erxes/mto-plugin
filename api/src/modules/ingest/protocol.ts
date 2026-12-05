@@ -46,8 +46,11 @@ export const ConnectAnswer = z.object({ network: NetworkInfo, status: z.enum(LIN
 
 export const StatsAnswer = z.object({ status: z.enum(LINK_STATUSES), rows: z.number() });
 
+export const FormSessionAnswer = z.object({ url: z.url(), expiresIn: z.number().int() });
+
 export const StatusAnswer = z.object({
   network: NetworkInfo,
   status: z.enum(LINK_STATUSES),
   lastSentAt: z.string().nullable(),
+  expectedOrgId: z.string().nullable(),
 });

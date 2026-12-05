@@ -10,6 +10,7 @@ import {
   contactTouristCounts,
   LINK_SOURCES,
   LINK_STATUSES,
+  PROVISION_STATES,
 } from '#/db/schema.ts';
 import { reads, writes } from '#/orpc.ts';
 import { newCode } from './code.ts';
@@ -89,7 +90,16 @@ const issueCode = writes(PERMISSIONS.companies.manage)
 
     const id = (await linkOf(tx, input.contactId))?.id ?? crypto.randomUUID();
     const { code, hash } = newCode(member.orgId, id);
-    const reset = { codeHash: hash, status: 'issued' as const, sourceOrgId: null };
+
+    const reset = {
+      codeHash: hash,
+      status: 'issued' as const,
+      sourceOrgId: null,
+      expectedOrgId: null,
+      codeSecretId: null,
+      provisionState: null,
+      provisionError: null,
+    };
 
     await tx
       .insert(contactLinks)
@@ -128,6 +138,9 @@ const LinkRow = z.object({
   source: z.enum(LINK_SOURCES).nullable(),
   sourceName: z.string().nullable(),
   lastSentAt: z.date().nullable(),
+  workspaceUrl: z.string().nullable(),
+  provisionState: z.enum(PROVISION_STATES).nullable(),
+  provisionError: z.string().nullable(),
 });
 
 const links = reads(PERMISSIONS.companies.view)
@@ -144,6 +157,9 @@ const links = reads(PERMISSIONS.companies.view)
         source: contactLinks.source,
         sourceName: contactLinks.sourceName,
         lastSentAt: contactLinks.lastSentAt,
+        workspaceUrl: contactLinks.workspaceUrl,
+        provisionState: contactLinks.provisionState,
+        provisionError: contactLinks.provisionError,
       })
       .from(contacts)
       .leftJoin(

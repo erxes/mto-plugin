@@ -1,7 +1,9 @@
-import { and, eq, inArray, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { type Tx, withOrg } from '#/db/client.ts';
-import { contactLinks, contacts, contactTouristCounts } from '#/db/schema.ts';
+import { contactLinks, contacts, contactTouristCounts, websiteRegistrations } from '#/db/schema.ts';
+import { FORM_SESSION_SECONDS, newFormSession } from '#/modules/workspaces/formSession.ts';
+import { workspaceSettings } from '#/modules/workspaces/partner.ts';
 import type { Member, Stats } from './protocol.ts';
 
 /** What each call of the network protocol does, for the link its code named. */
@@ -16,6 +18,12 @@ export class WrongOrganization extends Error {}
 /** Counts arrive only after `connect`. */
 export class NotConnected extends Error {}
 
+/** The member company has no registration made on the website to fill in. */
+export class NoRegistration extends Error {}
+
+/** MTO has not said where its website is. */
+export class WebsiteNotSet extends Error {}
+
 const NETWORK_NAME = 'MTO';
 
 /** The link and its member's name, locked until the transaction ends, so its calls take turns. */
@@ -24,6 +32,7 @@ const lockedLink = async (tx: Tx, linkId: string) => {
     .select({
       status: contactLinks.status,
       sourceOrgId: contactLinks.sourceOrgId,
+      expectedOrgId: contactLinks.expectedOrgId,
       lastSentAt: contactLinks.lastSentAt,
       memberName: contacts.name,
     })
@@ -53,7 +62,9 @@ export const connectLink = (
   withOrg(orgId, async (tx) => {
     const link = await lockedLink(tx, linkId);
 
-    if (link.sourceOrgId && link.sourceOrgId !== member.sourceOrgId) throw new WrongOrganization();
+    const owner = link.sourceOrgId ?? link.expectedOrgId;
+
+    if (owner && owner !== member.sourceOrgId) throw new WrongOrganization();
 
     await tx
       .update(contactLinks)
@@ -125,6 +136,7 @@ export const linkStatus = ({ orgId, linkId }: Caller) =>
       network: networkOf(link.memberName),
       status: link.status,
       lastSentAt: link.lastSentAt?.toISOString() ?? null,
+      expectedOrgId: link.expectedOrgId,
     };
   });
 
@@ -137,3 +149,46 @@ export const disconnectLink = ({ orgId, linkId }: Caller) =>
       .set({ status: 'disconnected', codeHash: null })
       .where(eq(contactLinks.id, linkId));
   });
+
+/** Where the member's workspace opens its registration form, as its applicant, for a while. */
+export const formSession = async ({ orgId, linkId }: Caller) => {
+  const customerId = await withOrg(orgId, async (tx) => {
+    const [link] = await tx
+      .select({
+        status: contactLinks.status,
+        contactType: contactLinks.contactType,
+        contactId: contactLinks.contactId,
+      })
+      .from(contactLinks)
+      .where(eq(contactLinks.id, linkId));
+
+    if (link?.status !== 'connected') throw new NotConnected();
+
+    const [registration] = await tx
+      .select({ customerId: websiteRegistrations.customerId })
+      .from(websiteRegistrations)
+      .where(
+        and(
+          eq(websiteRegistrations.contactType, link.contactType),
+          eq(websiteRegistrations.contactId, link.contactId),
+          isNotNull(websiteRegistrations.customerId),
+          isNull(websiteRegistrations.archivedAt),
+        ),
+      );
+
+    return registration?.customerId ?? null;
+  });
+
+  if (!customerId) throw new NoRegistration();
+
+  const { websiteUrl } = await workspaceSettings(orgId);
+
+  if (!websiteUrl) throw new WebsiteNotSet();
+
+  const session = newFormSession(orgId, customerId);
+
+  return {
+    url: `${websiteUrl}/embed/registration#session=${session}`,
+    expiresIn: FORM_SESSION_SECONDS,
+  };
+};

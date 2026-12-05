@@ -33,6 +33,7 @@ export type FormFieldRow = {
   type: FieldType;
   required: boolean;
   builtInRequired: boolean;
+  builtInHidden: boolean;
   hidden: boolean;
   custom: boolean;
   editable: boolean;
@@ -102,6 +103,7 @@ const groupRows = (group: Section, tab: string, source: RowSource): FormFieldRow
 
   return asked.map((field) => {
     const changeKey = fieldChangeKey(group, field.key);
+    const builtInHidden = builtIn.find(({ key }) => key === field.key)?.hidden === true;
     const record = limited ? undefined : source.form.custom.find(({ key }) => key === field.key);
     const custom = record !== undefined;
     const keys = custom ? branchKeys(source.form, field.key) : [field.key];
@@ -120,7 +122,8 @@ const groupRows = (group: Section, tab: string, source: RowSource): FormFieldRow
       type: record ? customTypeOf(record) : fieldTypeOf(field),
       required: field.required,
       builtInRequired: builtIn.find(({ key }) => key === field.key)?.required ?? field.required,
-      hidden: source.form.fields[changeKey]?.hidden === true,
+      builtInHidden,
+      hidden: source.form.fields[changeKey]?.hidden ?? builtInHidden,
       custom,
       editable: source.editable,
       lock: custom ? undefined : lockOf(field.key, tab, dependents, source.locks),
@@ -229,7 +232,7 @@ export const useFields = (type: RegistrationMembershipTypeId) => {
   const general = t('application.general', 'General');
   const form = data?.registrationForms[type] ?? EMPTY_FORM;
   const sections = registrationSections(type, definition, i18n.language, general, form, true);
-  const base = registrationSections(type, definition, i18n.language, general);
+  const base = registrationSections(type, definition, i18n.language, general, undefined, true);
 
   const source: RowSource = {
     type,

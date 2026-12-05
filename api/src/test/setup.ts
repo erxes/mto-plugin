@@ -18,7 +18,7 @@ const database = `mto_test_${randomBytes(4).toString('hex')}`;
 
 // Core's tenant functions, which plugin migrations call, and the functions the plugin's code
 // calls with the core tables they write: a test reads its events back from core_events.
-const CORE_FUNCTIONS = ['./core-functions.sql', './core-calls.sql']
+const CORE_FUNCTIONS = ['./core-functions.sql', './core-calls.sql', './core-jobs.sql']
   .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8'))
   .join('\n');
 

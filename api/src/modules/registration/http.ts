@@ -10,6 +10,8 @@ import {
   customerPrivateEvents,
 } from '#/modules/website/privateEvents.ts';
 import { websiteCallOf } from '#/modules/website/portal.ts';
+import { workspaceRouter } from '#/modules/workspaces/customer.ts';
+import { readFormSession } from '#/modules/workspaces/formSession.ts';
 import { Registration, StartRegistration, SubmitRegistration } from './contracts.ts';
 import { CustomerReview, getCustomerReview } from './customerReview.ts';
 import { MAX_FILE_BYTES, registrationFileNames, uploadRegistrationFile } from './files.ts';
@@ -17,10 +19,31 @@ import { getRegistration, type RegistrationCustomer, startRegistration } from '.
 import { submitRegistration } from './submit.ts';
 
 const customerProcedure = os.$context<{ customer: RegistrationCustomer }>();
+
 const registration = z.object({ registration: Registration });
+
+/** What a form session from a member's workspace may reach: its registration and nothing else. */
+const FORM_PATHS = /^\/registration(\/review|\/files)?\/?$/;
 
 const customerOf = async (req: Request): Promise<RegistrationCustomer> => {
   const { orgId, customerId } = await websiteCallOf(req);
+  const sessionToken = req.get('x-mto-session');
+
+  if (sessionToken !== undefined) {
+    const session = readFormSession(sessionToken);
+
+    if (session?.orgId !== orgId) {
+      throw new ORPCError('UNAUTHORIZED', { message: 'Open the form again from your workspace' });
+    }
+
+    if (!FORM_PATHS.test(req.path)) {
+      throw new ORPCError('FORBIDDEN', {
+        message: 'A workspace form session reaches the form only',
+      });
+    }
+
+    return { orgId, customerId: session.customerId };
+  }
 
   if (!customerId) throw new ORPCError('UNAUTHORIZED', { message: 'Sign in to continue' });
 
@@ -28,6 +51,7 @@ const customerOf = async (req: Request): Promise<RegistrationCustomer> => {
 };
 
 export const registrationRouter = {
+  ...workspaceRouter,
   events: customerEvents,
   eventImage: customerEventImage,
   privateEvents: customerPrivateEvents,
@@ -114,7 +138,7 @@ export const registrationApi = () => {
 
     const { matched } = await handler.handle(req, res, {
       prefix: '/api/portal/v1',
-      context: { customer },
+      context: { customer, ownerToken: req.get('x-owner-token') || undefined },
     });
 
     if (!matched) next();

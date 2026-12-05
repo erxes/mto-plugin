@@ -7,12 +7,39 @@ import { orpc } from '~/orpc.ts';
 import { LinkActions, useLinkStatusLabels } from './ContactLinkSection.tsx';
 import { useRegistrationTypeLabels } from './useContacts.ts';
 
+interface WorkspaceRow {
+  workspaceUrl: string | null;
+  provisionState: 'provisioning' | 'provisioned' | 'failed' | null;
+  provisionError: string | null;
+}
+
+const WorkspaceLine = ({ row }: { row: WorkspaceRow }) => {
+  const { t } = useTranslation('mto');
+
+  if (!row.workspaceUrl) return null;
+
+  const states = {
+    provisioning: t('workspace.provisioning', 'Workspace being connected'),
+    provisioned: t('workspace.provisioned', 'Workspace connected'),
+    failed: t('workspace.failed', 'Workspace not connected'),
+  };
+
+  return (
+    <p className="text-xs text-muted-foreground">
+      {row.workspaceUrl}
+      {row.provisionState && ` · ${states[row.provisionState]}`}
+      {row.provisionState === 'failed' && row.provisionError && `: ${row.provisionError}`}
+    </p>
+  );
+};
+
 export const ContactLinksSettings = () => {
   const { t } = useTranslation('mto');
   const format = useFormat();
   const can = useMtoCan();
   const statuses = useLinkStatusLabels();
   const types = useRegistrationTypeLabels();
+
   const [search, setSearch] = useState('');
   const deferred = useDeferredValue(search.trim());
 
@@ -65,6 +92,7 @@ export const ContactLinksSettings = () => {
                   {row.lastSentAt &&
                     ` · ${t('link.last-sent', 'Last sent')} ${format.dateTime(row.lastSentAt)}`}
                 </p>
+                <WorkspaceLine row={row} />
               </div>
               {can('company.manage') && (
                 <LinkActions contactId={row.contactId} linked={!!row.status} />

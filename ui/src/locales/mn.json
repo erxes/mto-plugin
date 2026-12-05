@@ -135,6 +135,7 @@
   "type-teacher": "Багш, судлаачид",
   "type-tourism-service-org": "Аялал жуулчлалын үйлчилгээний байгууллага",
   "type-tourist-transport-driver": "Жуулчин тээврийн жолооч",
+  "type-cook": "Тогооч",
   "tourist-statistics": "Жуулчдын статистик",
   "tourist-counts": "Жуулчдын тоо",
   "countries": "Улс",
@@ -532,6 +533,57 @@
   },
   "membership-statistics": "Гишүүнчлэлийн статистик",
   "Membership": "Гишүүнчлэл",
+  "membershipReport": {
+    "cards": {
+      "joined": "{{year}} онд элссэн гишүүд",
+      "joining": "{{year}} оны элсэлтийн хураамж",
+      "paid": "{{year}} онд төлсөн хураамж"
+    },
+    "columns": {
+      "amount": "Дүн",
+      "amountDue": "Төлөх дүн",
+      "approved": "Баталгаажсан",
+      "approvedAmount": "Баталгаажсан дүн",
+      "approvedCount": "Баталгаажсан тоо",
+      "count": "Тоо",
+      "issueCount": "Татгалзсан, түдгэлзсэн",
+      "issues": "Татгалзсан, түдгэлзсэн",
+      "kind": "Сунгалт эсвэл шинэ",
+      "membershipType": "Гишүүнчлэлийн төрөл",
+      "pending": "Хүлээгдэж байгаа",
+      "pendingCount": "Хүлээгдэж буй тоо",
+      "reasons": "Шалтгаан",
+      "unitFee": "Хураамж"
+    },
+    "export": "CSV татах",
+    "filters": {
+      "allBranches": "Бүх салбар холбоо",
+      "allContacts": "Байгууллага, хувь хүн",
+      "allMonths": "Бүх сар",
+      "allTypes": "Бүх төрөл",
+      "branch": "Салбар холбоо",
+      "clear": "Цэвэрлэх",
+      "contactType": "Байгууллага эсвэл хувь хүн",
+      "membershipType": "Гишүүнчлэлийн төрөл",
+      "month": "Сар",
+      "monthOption": "{{month}}-р сар",
+      "year": "Он"
+    },
+    "heading": "Гишүүнчлэлийн тайлан",
+    "kinds": {
+      "new": "Шинэ",
+      "renewal": "Сунгалт"
+    },
+    "statuses": {
+      "note": "Бүх бүртгэлийг өнөөдрийн төлөвөөр тоолно.",
+      "title": "Одоогийн төлөв"
+    },
+    "title": {
+      "month": "Гишүүнчлэлийн тайлан, {{year}} оны {{month}}-р сар",
+      "year": "Гишүүнчлэлийн тайлан, {{year}} он"
+    },
+    "total": "Нийт"
+  },
   "membershipStatistic": {
     "branches": {
       "branch": "Салбар холбоо",
@@ -641,5 +693,20 @@
     "settings-title": "PMS / TMS холболт",
     "settings-description": "Гишүүн компанид холболтын код үүсгэнэ. Гишүүн PMS эсвэл TMS-ийнхээ Settings › Integrations › MTO хэсэгт буулгана.",
     "search": "Компани хайх"
+  },
+  "workspace": {
+    "none": "Үүсгэхгүй",
+    "settings-title": "erxes.io workspace",
+    "settings-description": "Гишүүн компани вэб сайт дээр erxes.io данс руугаа нэвтэрч PMS эсвэл TMS-тэй workspace авна. Код хуулахгүйгээр MTO-той автоматаар холбогдоно.",
+    "partner-api": "Partner API",
+    "partner-key": "Partner нууц түлхүүр",
+    "key-saved": "хадгалсан",
+    "pms-api": "PMS API",
+    "tms-api": "TMS API",
+    "website": "Вэбсайт (workspace-ээс бүртгэлийн анкет нээгдэх хаяг)",
+    "systems": "Гишүүнчлэлийн төрөл бүрийн систем",
+    "provisioning": "Workspace холбогдож байна",
+    "provisioned": "Workspace холбогдсон",
+    "failed": "Workspace холбогдоогүй"
   }
 }

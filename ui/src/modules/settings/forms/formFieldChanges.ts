@@ -11,16 +11,19 @@ type BuiltInState = { mn: string; en: string; required: boolean; hidden: boolean
   'options' | 'showWhen' | 'hideWhen' | 'other'
 >;
 
-type BuiltInTarget = Pick<FormFieldRow, 'changeKey' | 'builtInRequired'>;
+type BuiltInTarget = Pick<FormFieldRow, 'changeKey' | 'builtInRequired' | 'builtInHidden'>;
 
-const builtInState = (form: RegistrationForm, { changeKey, builtInRequired }: BuiltInTarget) => {
+const builtInState = (
+  form: RegistrationForm,
+  { changeKey, builtInRequired, builtInHidden }: BuiltInTarget,
+) => {
   const change = form.fields[changeKey];
 
   return {
     mn: change?.label?.mn ?? '',
     en: change?.label?.en ?? '',
     required: change?.required ?? builtInRequired,
-    hidden: change?.hidden ?? false,
+    hidden: change?.hidden ?? builtInHidden,
     options: change?.options,
     showWhen: change?.showWhen,
     hideWhen: change?.hideWhen,
@@ -30,11 +33,11 @@ const builtInState = (form: RegistrationForm, { changeKey, builtInRequired }: Bu
 
 const fieldChange = (
   { mn, en, required, hidden, options, showWhen, hideWhen, other }: BuiltInState,
-  builtInRequired: boolean,
+  { builtInRequired, builtInHidden }: Omit<BuiltInTarget, 'changeKey'>,
 ): FieldChange => ({
   ...(mn || en ? { label: { ...(mn ? { mn } : {}), ...(en ? { en } : {}) } } : {}),
   ...(required === builtInRequired ? {} : { required }),
-  ...(hidden ? { hidden } : {}),
+  ...(hidden === builtInHidden ? {} : { hidden }),
   ...(options ? { options } : {}),
   ...(showWhen === undefined ? {} : { showWhen }),
   ...(hideWhen === undefined ? {} : { hideWhen }),
@@ -44,7 +47,7 @@ const fieldChange = (
 export const builtInChange =
   (target: BuiltInTarget, patch: Partial<BuiltInState>): FormChange =>
   (form) => {
-    const change = fieldChange({ ...builtInState(form, target), ...patch }, target.builtInRequired);
+    const change = fieldChange({ ...builtInState(form, target), ...patch }, target);
 
     const fields = Object.fromEntries(
       Object.entries(form.fields).filter(([key]) => key !== target.changeKey),

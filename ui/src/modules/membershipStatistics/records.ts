@@ -12,3 +12,5 @@ export const STATISTIC_PATH = '/mto/membership-statistics';
 
 export const sumOf = (months: MembershipMonth[], key: Exclude<keyof MembershipMonth, 'month'>) =>
   months.reduce((total, month) => total + month[key], 0);
+
+export type MembershipReport = Awaited<ReturnType<ClientProcedures['report']>>;

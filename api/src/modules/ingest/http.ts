@@ -8,13 +8,23 @@ import {
   type Caller,
   connectLink,
   disconnectLink,
+  formSession,
   linkStatus,
+  NoRegistration,
   NotConnected,
   takeStats,
+  WebsiteNotSet,
   WrongOrganization,
 } from './calls.ts';
 import { readCode, secretMatches } from './code.ts';
-import { ConnectAnswer, ConnectBody, Stats, StatsAnswer, StatusAnswer } from './protocol.ts';
+import {
+  ConnectAnswer,
+  ConnectBody,
+  FormSessionAnswer,
+  Stats,
+  StatsAnswer,
+  StatusAnswer,
+} from './protocol.ts';
 
 /**
  * The network protocol (`docs/network.md`) at `/api/network/v1`: a member's PMS or TMS calls it
@@ -94,6 +104,14 @@ const failed = (error: unknown, _req: Request, res: Response, next: NextFunction
     return refuse(res, 409, 'NOT_CONNECTED', 'Call connect before sending counts');
   }
 
+  if (error instanceof NoRegistration) {
+    return refuse(res, 404, 'NO_REGISTRATION', 'This member has no registration from the website');
+  }
+
+  if (error instanceof WebsiteNotSet) {
+    return refuse(res, 409, 'WEBSITE_NOT_SET', 'MTO has not set its website address yet');
+  }
+
   if (status(error) === 413) return refuse(res, 413, 'TOO_LARGE', 'Send at most 2 MB');
 
   if (status(error) === 400) return refuse(res, 400, 'INVALID_JSON', 'The body is not JSON');
@@ -120,6 +138,10 @@ export const networkApi = () => {
 
   router.get('/status', async (req, res) => {
     res.json(StatusAnswer.parse(await linkStatus(callerOf(req))));
+  });
+
+  router.post('/form-session', async (req, res) => {
+    res.json(FormSessionAnswer.parse(await formSession(callerOf(req))));
   });
 
   router.post('/disconnect', async (req, res) => {

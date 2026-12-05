@@ -3,6 +3,7 @@ import {
   type Icon,
   IconBed,
   IconBuildingStore,
+  IconChefHat,
   IconMap2,
   IconRoute,
   IconSchool,
@@ -35,7 +36,7 @@ export const REGISTRATION_MEMBERSHIP_TYPE_IDS: Record<ContactType, RegistrationM
       'travel_agent',
       'tourism_service_org',
     ],
-    customer: ['tour_guide', 'teacher', 'tourist_transport_driver'],
+    customer: ['tour_guide', 'teacher', 'tourist_transport_driver', 'cook'],
   };
 
 export const REGISTRATION_TYPE_ICONS = {
@@ -48,6 +49,7 @@ export const REGISTRATION_TYPE_ICONS = {
   teacher: IconSchool,
   tourism_service_org: IconBuildingStore,
   tourist_transport_driver: IconSteeringWheel,
+  cook: IconChefHat,
 } satisfies Record<RegistrationMembershipTypeId, Icon>;
 
 export const CONTACT_RECORD_TYPES = {
@@ -106,6 +108,7 @@ export const useRegistrationTypeLabels = () => {
     teacher: t('type-teacher', 'Teachers and researchers'),
     tourism_service_org: t('type-tourism-service-org', 'Tourism service organization'),
     tourist_transport_driver: t('type-tourist-transport-driver', 'Tourist transport driver'),
+    cook: t('type-cook', 'Cook'),
   } satisfies Record<RegistrationMembershipTypeId, string>;
 };
 

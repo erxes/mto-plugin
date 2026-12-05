@@ -13,12 +13,15 @@ export const joiningAmount = (amount: number, yearlyProration: boolean, date: Da
 
 export const validThroughJoiningYear = (date: Date) => endOfYear(localDate(date).getUTCFullYear());
 
-export const renewalIsDue = (expiresAt: Date, now: Date) => {
+/** Terms ending by this moment are due for renewal now; December opens next year's renewals. */
+export const renewalDueBy = (now: Date) => {
   const localNow = localDate(now);
   const previousYear = localNow.getUTCMonth() === 11 ? 0 : 1;
 
-  return expiresAt <= endOfYear(localNow.getUTCFullYear() - previousYear);
+  return endOfYear(localNow.getUTCFullYear() - previousYear);
 };
+
+export const renewalIsDue = (expiresAt: Date, now: Date) => expiresAt <= renewalDueBy(now);
 
 export const validThroughRenewalYear = (previousExpiry: Date, date: Date) =>
   endOfYear(

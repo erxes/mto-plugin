@@ -10,6 +10,7 @@ import { callsCore, reads, writes } from '#/orpc.ts';
 import { listRegistrationFees, RegistrationFee, RegistrationFeeChange } from './fees.ts';
 import { RegistrationForm, type RegistrationFormValue } from './forms.ts';
 import { mtoSettings } from './schema.ts';
+import { workspaceSettingsProcedures } from '#/modules/workspaces/settings.ts';
 
 const SettingsFields = createSelectSchema(mtoSettings).pick({
   instanceId: true,
@@ -247,4 +248,5 @@ export const settingsProcedures = {
   saveRegistrationFees,
   registrationForms,
   saveRegistrationForm,
+  ...workspaceSettingsProcedures,
 };

@@ -28,6 +28,8 @@ export interface Field {
   hideWhen?: Condition;
   other?: boolean;
   otherOf?: string;
+  /** The form no longer asks this; stored answers stay and staff can show it again. */
+  hidden?: boolean;
 }
 
 export interface Section {

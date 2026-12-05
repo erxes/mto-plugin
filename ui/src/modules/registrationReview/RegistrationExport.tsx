@@ -12,7 +12,7 @@ import { orpc } from '~/orpc.ts';
 import type { useRegistrationQueueFilters } from './queueLinks.ts';
 import { usePaymentStatusLabels, useStaffStatusLabels, useStatusLabels } from './types.ts';
 
-type CsvValue = string | number | Date | null;
+export type CsvValue = string | number | Date | null;
 
 const localDateTime = (date: Date) =>
   new Date(date.getTime() - date.getTimezoneOffset() * 60_000)
@@ -65,7 +65,7 @@ const collectRows = async <T,>(
   return rows;
 };
 
-const CsvExportButton = ({
+export const CsvExportButton = ({
   filename,
   label,
   headings,

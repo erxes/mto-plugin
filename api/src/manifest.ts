@@ -46,6 +46,7 @@ export const manifest = {
     'payments:read',
     'payments:write',
     'portals:write',
+    'secrets:write',
   ],
   permissions: [
     { action: PERMISSIONS.companies.view, label: 'View companies', group: 'MTO' },

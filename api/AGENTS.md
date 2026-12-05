@@ -95,6 +95,9 @@ Node 26 runs the TypeScript directly; imports carry `.ts` and `#/` is `src/`.
 - `membershipStatistics` (`mto.registration.view`) counts a current member (staff status
   Active, as on the public member list) once overall and
   once per branch (`branch_ids`, else the contact's branch), by year in Asia/Ulaanbaatar.
+  `membershipStatistics.report` splits each membership type into new (joining fee) and
+  renewal rows by month: settled fees, registrations still owing a first payment or a due
+  renewal, rejections and holds with their reasons, and today's staff status counts.
 - Branch editors can assign team members and configure accepted membership
   types. `mto.event.branch_manage` scopes event access to assigned branches.
   Only `mto.event.review` sets an event's status. Another editor's new event waits for

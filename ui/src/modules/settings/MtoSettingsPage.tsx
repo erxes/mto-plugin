@@ -7,6 +7,7 @@ import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
 import { ContactLinksSettings } from '@/contacts/ContactLinksSettings.tsx';
 import { orpc } from '~/orpc.ts';
 import { SettingsForm } from './SettingsForm.tsx';
+import { WorkspaceSettings } from './WorkspaceSettings.tsx';
 
 export const MtoSettingsPage = () => {
   const { t } = useTranslation('mto');
@@ -32,6 +33,7 @@ export const MtoSettingsPage = () => {
           )}
           {settings.data && <SettingsForm settings={settings.data} />}
           {settings.data && <ContactLinksSettings />}
+          {settings.data && <WorkspaceSettings />}
           {settings.data && canManagePayments && (
             <section className="grid gap-2 rounded-lg border p-4">
               <h2 className="font-semibold">{t('settings.payments.title', 'Payments')}</h2>

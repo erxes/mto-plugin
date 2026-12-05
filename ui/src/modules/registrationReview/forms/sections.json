@@ -53,7 +53,22 @@
         "groups": [
           {
             "title": "Холбоо барих ажилтан",
-            "keys": ["contactIsDirector", "contactName", "contactPosition", "contactPhone"]
+            "keys": [
+              "contactIsDirector",
+              "contactName",
+              "contactPosition",
+              "contactPhone",
+              "contactPersonEmail"
+            ]
+          },
+          {
+            "title": "Хоёр дахь холбоо барих ажилтан",
+            "keys": [
+              "secondContactName",
+              "secondContactPosition",
+              "secondContactPhone",
+              "secondContactEmail"
+            ]
           }
         ]
       },
@@ -112,7 +127,7 @@
         "groups": [
           {
             "title": "Гишүүнээр элсэх хүсэлт",
-            "keys": ["membershipRequest"]
+            "keys": ["membershipRequest", "contactEmail"]
           },
           {
             "title": "Гишүүний хураамж",
@@ -195,7 +210,22 @@
         "groups": [
           {
             "title": "Холбоо барих ажилтан",
-            "keys": ["contactIsDirector", "contactName", "contactPosition", "contactPhone"]
+            "keys": [
+              "contactIsDirector",
+              "contactName",
+              "contactPosition",
+              "contactPhone",
+              "contactPersonEmail"
+            ]
+          },
+          {
+            "title": "Хоёр дахь холбоо барих ажилтан",
+            "keys": [
+              "secondContactName",
+              "secondContactPosition",
+              "secondContactPhone",
+              "secondContactEmail"
+            ]
           }
         ]
       },
@@ -204,8 +234,32 @@
         "title": "Үйл ажиллагаа",
         "groups": [
           {
+            "title": "Үйл ажиллагааны төрөл",
+            "keys": ["accommodationType"]
+          },
+          {
             "title": "Хүчин чадал",
             "keys": ["summerCapacity", "autumnCapacity", "springCapacity", "winterCapacity"]
+          },
+          {
+            "title": "Гэр, байшин",
+            "keys": ["gerTypes", "houseTypes"]
+          },
+          {
+            "title": "Ресторан",
+            "keys": ["restaurantCuisine", "restaurantCapacity"]
+          },
+          {
+            "title": "Хурлын өрөө",
+            "keys": ["meetingRoomCount", "meetingRoomEquipment", "meetingRoomCapacity"]
+          },
+          {
+            "title": "Нэмэлт үйлчилгээ",
+            "keys": ["additionalServices", "dayTripTypes"]
+          },
+          {
+            "title": "Ажилладаг сарууд",
+            "keys": ["operatingMonths"]
           }
         ]
       },
@@ -239,6 +293,10 @@
           {
             "title": "Тохирлын гэрчилгээ",
             "keys": ["conformityCertificateNumber", "conformityCertificate"]
+          },
+          {
+            "title": "Одны зэрэглэлтэй эсэх",
+            "keys": ["starRating"]
           },
           {
             "title": "Одны зэрэглэл",
@@ -331,7 +389,22 @@
         "groups": [
           {
             "title": "Холбоо барих ажилтан",
-            "keys": ["contactIsDirector", "contactName", "contactPosition", "contactPhone"]
+            "keys": [
+              "contactIsDirector",
+              "contactName",
+              "contactPosition",
+              "contactPhone",
+              "contactPersonEmail"
+            ]
+          },
+          {
+            "title": "Хоёр дахь холбоо барих ажилтан",
+            "keys": [
+              "secondContactName",
+              "secondContactPosition",
+              "secondContactPhone",
+              "secondContactEmail"
+            ]
           }
         ]
       },
@@ -340,8 +413,32 @@
         "title": "Үйл ажиллагаа",
         "groups": [
           {
+            "title": "Үйл ажиллагааны төрөл",
+            "keys": ["accommodationType"]
+          },
+          {
             "title": "Хүчин чадал",
             "keys": ["summerCapacity", "autumnCapacity", "springCapacity", "winterCapacity"]
+          },
+          {
+            "title": "Өрөө",
+            "keys": ["roomCategories"]
+          },
+          {
+            "title": "Ресторан",
+            "keys": ["restaurantCuisine", "restaurantCapacity"]
+          },
+          {
+            "title": "Хурлын өрөө",
+            "keys": ["meetingRoomCount", "meetingRoomEquipment", "meetingRoomCapacity"]
+          },
+          {
+            "title": "Нэмэлт үйлчилгээ",
+            "keys": ["additionalServices"]
+          },
+          {
+            "title": "Ажилладаг сарууд",
+            "keys": ["operatingMonths"]
           }
         ]
       },
@@ -377,8 +474,12 @@
             "keys": ["conformityCertificateNumber", "conformityCertificate"]
           },
           {
+            "title": "Одны зэрэглэлтэй эсэх",
+            "keys": ["starRating"]
+          },
+          {
             "title": "Одны зэрэглэл",
-            "keys": ["starCertificateNumber", "ratingStartDate", "ratingEndDate"]
+            "keys": ["starCertificateNumber", "ratingStartDate", "ratingEndDate", "starCertificate"]
           }
         ]
       },
@@ -427,7 +528,7 @@
           },
           {
             "title": "Хариуцсан иргэн",
-            "keys": ["lastName", "firstName", "citizenIdCopy"]
+            "keys": ["lastName", "firstName", "lastNameEn", "firstNameEn", "citizenIdCopy"]
           },
           {
             "title": "ТББ, хоршооны бүртгэл",
@@ -563,7 +664,22 @@
         "groups": [
           {
             "title": "Холбоо барих ажилтан",
-            "keys": ["contactIsDirector", "contactName", "contactPosition", "contactPhone"]
+            "keys": [
+              "contactIsDirector",
+              "contactName",
+              "contactPosition",
+              "contactPhone",
+              "contactPersonEmail"
+            ]
+          },
+          {
+            "title": "Хоёр дахь холбоо барих ажилтан",
+            "keys": [
+              "secondContactName",
+              "secondContactPosition",
+              "secondContactPhone",
+              "secondContactEmail"
+            ]
           }
         ]
       },
@@ -670,6 +786,8 @@
             "keys": [
               "lastName",
               "firstName",
+              "lastNameEn",
+              "firstNameEn",
               "registerNumber",
               "ageGroup",
               "educationLevel",
@@ -694,6 +812,10 @@
             "keys": ["examPurpose", "examLanguages"]
           },
           {
+            "title": "Мэргэжлийн үнэмлэхтэй эсэх",
+            "keys": ["hasProfessionalLicense"]
+          },
+          {
             "title": "Мэргэжлийн үнэмлэх",
             "keys": ["professionalLicenseNumber", "professionalLicense"]
           },
@@ -713,6 +835,7 @@
               "primaryLanguage",
               "primaryLanguageLevel",
               "guideLanguages",
+              "otherLanguagesLevel",
               "hasLanguageCertificate",
               "languageCertificates"
             ]
@@ -820,12 +943,26 @@
         "title": "Байгууллага",
         "groups": [
           {
+            "title": "Бүртгүүлэх хэлбэр",
+            "keys": ["applicantType"]
+          },
+          {
+            "title": "Хувь хүн",
+            "keys": ["lastName", "firstName", "lastNameEn", "firstNameEn", "citizenIdCopy"]
+          },
+          {
             "title": "Нэр",
             "keys": ["orgName", "businessNameEn"]
           },
           {
             "title": "Улсын бүртгэл",
-            "keys": ["registrationNumber", "activityStartedAt", "hasForeignInvestment", "country"]
+            "keys": [
+              "registrationNumber",
+              "activityStartedAt",
+              "establishedDate",
+              "hasForeignInvestment",
+              "country"
+            ]
           },
           {
             "title": "Улсын бүртгэлийн гэрчилгээн дээрх хаяг",
@@ -859,6 +996,10 @@
         "key": "activity",
         "title": "Үйл ажиллагаа",
         "groups": [
+          {
+            "title": "Бүтээгдэхүүн, үйлчилгээ",
+            "keys": ["activityCategory", "joinReasons"]
+          },
           {
             "title": "Байгууллагын төрөл",
             "keys": ["orgCategories"]
@@ -905,6 +1046,10 @@
             "title": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
             "section": "profile",
             "keys": []
+          },
+          {
+            "title": "Цахим хуудас",
+            "keys": ["website", "facebook", "instagram", "wechat", "other"]
           }
         ]
       }
@@ -916,19 +1061,56 @@
         "groups": [
           {
             "title": "Хувийн мэдээлэл",
-            "keys": ["lastName", "firstName", "contactPhone", "bloodType", "docPhoto"]
+            "keys": [
+              "lastName",
+              "firstName",
+              "lastNameEn",
+              "firstNameEn",
+              "ageGroup",
+              "contactPhone",
+              "contactEmail",
+              "citizenIdCopy",
+              "bloodType",
+              "docPhoto",
+              "contactSharingConsent"
+            ]
+          },
+          {
+            "title": "Оршин суугаа хаяг",
+            "keys": ["residenceCity", "residenceDistrict", "residenceKhoroo"]
           },
           {
             "title": "Тээврийн хэрэгсэл",
-            "keys": ["vehicleMakeType", "vehicleYear", "steeringPosition", "docVehicleRegistration"]
+            "keys": [
+              "vehicleMakeType",
+              "vehicleOwnership",
+              "vehicleType",
+              "vehicleModel",
+              "vehicleYear",
+              "seatCount",
+              "plateNumber",
+              "yellowSticker",
+              "steeringPosition",
+              "docVehicleRegistration"
+            ]
           },
           {
             "title": "Туршлага",
-            "keys": ["touristDrivingYears", "tourOperatorNames"]
+            "keys": [
+              "touristDrivingYears",
+              "totalDrivingYears",
+              "touristDrivingExperience",
+              "licenseCategories",
+              "tourTypes",
+              "foreignLanguages",
+              "foreignLanguageLevel",
+              "completedTrainings",
+              "tourOperatorNames"
+            ]
           },
           {
             "title": "Ажлын байр",
-            "keys": ["notSeekingJob", "showOnWeb"]
+            "keys": ["notSeekingJob", "employmentStatus", "showOnWeb"]
           }
         ]
       },
@@ -944,6 +1126,60 @@
               "docTrainingCertificate",
               "docOperatorStatement"
             ]
+          },
+          {
+            "title": "Төлбөрийн баримт",
+            "keys": ["docMembershipFee"]
+          },
+          {
+            "title": "Баталгаажуулалт",
+            "keys": ["ethicsAcknowledged", "registeredBy"]
+          }
+        ]
+      }
+    ],
+    "cook": [
+      {
+        "key": "personal",
+        "title": "Тогооч",
+        "groups": [
+          {
+            "title": "Хувийн мэдээлэл",
+            "keys": [
+              "lastName",
+              "firstName",
+              "lastNameEn",
+              "firstNameEn",
+              "registerNumber",
+              "ageGroup",
+              "contactPhone",
+              "contactEmail",
+              "citizenIdCopy",
+              "docPhoto",
+              "contactSharingConsent"
+            ]
+          },
+          {
+            "title": "Оршин суугаа хаяг",
+            "keys": ["residenceCity", "residenceDistrict", "residenceKhoroo"]
+          },
+          {
+            "title": "Боловсрол, туршлага",
+            "keys": ["educationLevel", "cookingSchool", "cookingExperience"]
+          },
+          {
+            "title": "Ажлын байр",
+            "keys": ["notSeekingJob", "employmentStatus", "currentWorkplace", "showOnWeb"]
+          }
+        ]
+      },
+      {
+        "key": "documents",
+        "title": "Баримт бичиг",
+        "groups": [
+          {
+            "title": "Үнэмлэх, гэрчилгээ",
+            "keys": ["docCookCertificate"]
           },
           {
             "title": "Төлбөрийн баримт",
@@ -1044,7 +1280,15 @@
             "associationRulesAcknowledged": "I have read the rules of the Tourism Professional Association",
             "branchAssociationJoin": "Join a branch association",
             "branchAssociationDeclineReason": "Reason for not joining a branch association",
-            "branchAssociationDeclineOther": "Other reason"
+            "branchAssociationDeclineOther": "Other reason",
+            "ageRange": "Age",
+            "gender": "Gender",
+            "contactEmail": "Email address for receiving MTO information",
+            "contactPersonEmail": "Email address",
+            "secondContactName": "Second contact name",
+            "secondContactPosition": "Second contact position",
+            "secondContactPhone": "Second contact phone number",
+            "secondContactEmail": "Second contact email address"
           },
           "options": {
             "specialPermit": ["No", "Yes"],
@@ -1095,7 +1339,10 @@
               "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
               "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
               "Other"
-            ]
+            ],
+            "shareholderCount": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "More than 10"],
+            "ageRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65 and over"],
+            "gender": ["Male", "Female"]
           },
           "tabs": {
             "organization": "Organization",
@@ -1123,7 +1370,8 @@
             "feePaidDate": "Membership fee",
             "ethicsAcknowledged": "Confirmation",
             "profile": "Information publicly displayed on the Tourism Professional Association website",
-            "website": "Website"
+            "website": "Website",
+            "secondContactName": "Second contact person"
           }
         },
         "tourist_camp": {
@@ -1216,7 +1464,26 @@
             "associationRulesAcknowledged": "I have read the rules of the Tourism Professional Association",
             "branchAssociationJoin": "Join a branch association",
             "branchAssociationDeclineReason": "Reason for not joining a branch association",
-            "branchAssociationDeclineOther": "Other reason"
+            "branchAssociationDeclineOther": "Other reason",
+            "accommodationType": "Type of business",
+            "ageRange": "Age",
+            "gender": "Gender",
+            "starRating": "Star rating",
+            "gerTypes": "Gers",
+            "houseTypes": "Houses",
+            "restaurantCuisine": "Restaurant",
+            "restaurantCapacity": "Restaurant guests served at once",
+            "meetingRoomCount": "Number of meeting rooms",
+            "meetingRoomEquipment": "Meeting room equipment",
+            "meetingRoomCapacity": "Meeting room guests served at once",
+            "additionalServices": "Additional services",
+            "dayTripTypes": "Day trip types",
+            "operatingMonths": "Operating months",
+            "contactPersonEmail": "Email address",
+            "secondContactName": "Second contact name",
+            "secondContactPosition": "Second contact position",
+            "secondContactPhone": "Second contact phone number",
+            "secondContactEmail": "Second contact email address"
           },
           "options": {
             "foreignInvestment": ["Yes", "No"],
@@ -1230,6 +1497,55 @@
               "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
               "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
               "Other"
+            ],
+            "accommodationType": [
+              "Resort",
+              "Lodge",
+              "Tourist camp",
+              "Ger camp",
+              "Holiday resort",
+              "Tourism complex",
+              "Hot spring sanatorium"
+            ],
+            "shareholderCount": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "More than 10"],
+            "ageRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65 and over"],
+            "gender": ["Male", "Female"],
+            "starRating": ["No star rating", "Star rated"],
+            "gerTypes": ["Traditional", "Compact", "Other"],
+            "houseTypes": ["A-frame", "House", "Other"],
+            "restaurantCuisine": ["Mongolian", "Asian", "European", "Other"],
+            "meetingRoomEquipment": ["Screen", "Microphone", "Projector"],
+            "additionalServices": [
+              "Day trips",
+              "Airport pick-up and drop-off",
+              "Spa",
+              "Swimming pool",
+              "Fitness room",
+              "Sports hall",
+              "Karaoke",
+              "Luggage carrying from the parking lot to the gers",
+              "Other"
+            ],
+            "dayTripTypes": [
+              "Horse riding",
+              "Boat trip",
+              "Hiking",
+              "Ox cart trip",
+              "Quad bike trip"
+            ],
+            "operatingMonths": [
+              "Month 1",
+              "Month 2",
+              "Month 3",
+              "Month 4",
+              "Month 5",
+              "Month 6",
+              "Month 7",
+              "Month 8",
+              "Month 9",
+              "Month 10",
+              "Month 11",
+              "Month 12"
             ]
           },
           "tabs": {
@@ -1260,7 +1576,15 @@
             "feePaidDate": "Membership fee",
             "ethicsAcknowledged": "Confirmation",
             "profile": "Information publicly displayed on the Tourism Professional Association website",
-            "website": "Website"
+            "website": "Website",
+            "secondContactName": "Second contact person",
+            "accommodationType": "Type of business",
+            "gerTypes": "Gers and houses",
+            "restaurantCuisine": "Restaurant",
+            "meetingRoomCount": "Meeting room",
+            "additionalServices": "Additional services",
+            "operatingMonths": "Operating months",
+            "starRating": "Star rating"
           }
         },
         "hotel": {
@@ -1350,7 +1674,26 @@
             "associationRulesAcknowledged": "I have read the rules of the Tourism Professional Association",
             "branchAssociationJoin": "Join a branch association",
             "branchAssociationDeclineReason": "Reason for not joining a branch association",
-            "branchAssociationDeclineOther": "Other reason"
+            "branchAssociationDeclineOther": "Other reason",
+            "accommodationType": "Type of business",
+            "years": "Years worked in the tourism sector",
+            "ageRange": "Age",
+            "gender": "Gender",
+            "starRating": "Star rating",
+            "starCertificate": "PDF",
+            "roomCategories": "Room categories",
+            "restaurantCuisine": "Restaurant",
+            "restaurantCapacity": "Restaurant guests served at once",
+            "meetingRoomCount": "Number of meeting rooms",
+            "meetingRoomEquipment": "Meeting room equipment",
+            "meetingRoomCapacity": "Meeting room guests served at once",
+            "additionalServices": "Additional services",
+            "operatingMonths": "Operating months",
+            "contactPersonEmail": "Email address",
+            "secondContactName": "Second contact name",
+            "secondContactPosition": "Second contact position",
+            "secondContactPhone": "Second contact phone number",
+            "secondContactEmail": "Second contact email address"
           },
           "options": {
             "foreignInvestment": ["Yes", "No"],
@@ -1363,6 +1706,41 @@
               "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
               "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
               "Other"
+            ],
+            "accommodationType": ["Hotel", "Inn", "Guest house", "Tourism complex"],
+            "shareholderCount": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "More than 10"],
+            "years": ["1–2 years", "3–5 years", "6–10 years", "More than 10"],
+            "ageRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65 and over"],
+            "gender": ["Male", "Female"],
+            "starRating": ["No star rating", "Star rated"],
+            "restaurantCuisine": ["Mongolian", "Asian", "European", "Other"],
+            "meetingRoomEquipment": ["Screen", "Microphone", "Projector"],
+            "additionalServices": [
+              "Airport pick-up and drop-off",
+              "Spa",
+              "Swimming pool",
+              "Fitness room",
+              "Sports hall",
+              "Karaoke",
+              "Sauna",
+              "Linen laundry",
+              "Guest laundry",
+              "Terrace",
+              "Other"
+            ],
+            "operatingMonths": [
+              "Month 1",
+              "Month 2",
+              "Month 3",
+              "Month 4",
+              "Month 5",
+              "Month 6",
+              "Month 7",
+              "Month 8",
+              "Month 9",
+              "Month 10",
+              "Month 11",
+              "Month 12"
             ]
           },
           "tabs": {
@@ -1392,7 +1770,15 @@
             "feePaidDate": "Membership fee",
             "ethicsAcknowledged": "Confirmation",
             "profile": "Information publicly displayed on the Tourism Professional Association website",
-            "website": "Website"
+            "website": "Website",
+            "secondContactName": "Second contact person",
+            "accommodationType": "Type of business",
+            "roomCategories": "Rooms",
+            "restaurantCuisine": "Restaurant",
+            "meetingRoomCount": "Meeting room",
+            "additionalServices": "Additional services",
+            "operatingMonths": "Operating months",
+            "starRating": "Star rating"
           }
         },
         "local_community": {
@@ -1453,7 +1839,9 @@
             "operatingMonths": "Which months do you operate?",
             "guestCapacity": "How many tourists can you host at once?",
             "guestChannels": "Through which channels do you mainly receive tourists?",
-            "aimagAssociationMember": "Registered with a provincial tourism association"
+            "aimagAssociationMember": "Registered with a provincial tourism association",
+            "lastNameEn": "Family name (in English)",
+            "firstNameEn": "First name (in English)"
           },
           "options": {
             "applicantType": ["Individual", "Non-governmental organization"],
@@ -1637,7 +2025,14 @@
             "associationRulesAcknowledged": "I have read the rules of the Tourism Professional Association",
             "branchAssociationJoin": "Join a branch association",
             "branchAssociationDeclineReason": "Reason for not joining a branch association",
-            "branchAssociationDeclineOther": "Other reason"
+            "branchAssociationDeclineOther": "Other reason",
+            "ageRange": "Age",
+            "gender": "Gender",
+            "contactPersonEmail": "Email address",
+            "secondContactName": "Second contact name",
+            "secondContactPosition": "Second contact position",
+            "secondContactPhone": "Second contact phone number",
+            "secondContactEmail": "Second contact email address"
           },
           "options": {
             "specialPermit": ["No", "Yes"],
@@ -1684,7 +2079,10 @@
               "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
               "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
               "Other"
-            ]
+            ],
+            "shareholderCount": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "More than 10"],
+            "ageRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65 and over"],
+            "gender": ["Male", "Female"]
           },
           "tabs": {
             "organization": "Organization",
@@ -1712,7 +2110,8 @@
             "feePaidDate": "Membership fee",
             "ethicsAcknowledged": "Confirmation",
             "profile": "Information publicly displayed on the Tourism Professional Association website",
-            "website": "Website"
+            "website": "Website",
+            "secondContactName": "Second contact person"
           }
         },
         "tour_guide": {
@@ -1771,7 +2170,11 @@
             "residenceKhoroo": "Khoroo / Bag",
             "contactEmail": "Email for receiving MTO information",
             "primaryLanguage": "First language",
-            "primaryLanguageLevel": "First language level"
+            "primaryLanguageLevel": "First language level",
+            "lastNameEn": "Family name (in English)",
+            "firstNameEn": "First name (in English)",
+            "otherLanguagesLevel": "Level of other languages",
+            "hasProfessionalLicense": "Professional licence"
           },
           "options": {
             "guideLanguages": [
@@ -1860,7 +2263,9 @@
               "Thai",
               "Other"
             ],
-            "primaryLanguageLevel": ["A1", "A2", "B1", "B2", "C1", "C2"]
+            "primaryLanguageLevel": ["A1", "A2", "B1", "B2", "C1", "C2"],
+            "otherLanguagesLevel": ["A1", "A2", "B1", "B2", "C1", "C2"],
+            "hasProfessionalLicense": ["No professional licence", "Has a professional licence"]
           },
           "tabs": {
             "registration": "Registration type",
@@ -1881,7 +2286,8 @@
             "completedTrainings": "Training",
             "employmentStatus": "Workplace",
             "docMembershipFee": "Payment receipt",
-            "licenseRulesAcknowledged": "Confirmation"
+            "licenseRulesAcknowledged": "Confirmation",
+            "hasProfessionalLicense": "Professional licence"
           }
         },
         "teacher": {
@@ -1982,7 +2388,9 @@
             "documents": "Documents to upload",
             "contact": "Contact information",
             "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "I confirm that I have filled out the above questionnaire accurately and agree to become a member",
-            "branchAssociationAnswer": "Branch association"
+            "branchAssociationAnswer": "Branch association",
+            "activityCategory": "Products and services under article 11 of the Law on Tourism",
+            "tsakhimKhuudasAjtkhuuliin727DZaasan": "Website (per Law on Tourism, article 7.2.7)"
           },
           "fields": {
             "certificateCity": "City / Province",
@@ -2017,7 +2425,21 @@
             "registeredBy": "I confirm that I have filled out the above questionnaire accurately and agree to become a member (name of the person registering)",
             "branchAssociationJoin": "Join a branch association",
             "branchAssociationDeclineReason": "Reason for not joining a branch association",
-            "branchAssociationDeclineOther": "Other reason"
+            "branchAssociationDeclineOther": "Other reason",
+            "applicantType": "Register as an individual or an organization?",
+            "lastName": "Family name",
+            "firstName": "First name",
+            "lastNameEn": "Family name (in English)",
+            "firstNameEn": "First name (in English)",
+            "citizenIdCopy": "Copy of citizen ID (front and back)",
+            "establishedDate": "Date of establishment",
+            "activityCategory": "Products and services under article 11 of the Law on Tourism",
+            "joinReasons": "Reasons for joining",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Website",
+            "wechat": "Wechat",
+            "other": "Other (attach link)"
           },
           "options": {
             "orgCategories": [
@@ -2050,6 +2472,28 @@
               "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
               "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
               "Other"
+            ],
+            "applicantType": ["Individual", "Organization"],
+            "activityCategory": [
+              "Souvenir production and sale",
+              "Software and digital system development",
+              "Handicrafts and traditional national products",
+              "Museums, exhibits and cultural heritage services",
+              "Arts and cultural performances",
+              "Photography, video and content production",
+              "Rental and sale of travel equipment",
+              "Food production and catering",
+              "Events, exhibitions and conference organization",
+              "National wool, cashmere and textile products",
+              "National beverages and food products",
+              "Felt craft and felt products"
+            ],
+            "joinReasons": [
+              "Cooperate with tourism organizations and expand our business",
+              "Find new partners and supply our products and services to the tourism market",
+              "Take part in sector information, trainings and events",
+              "Take part in tourism policy and decisions and pass our proposals to government through the Association",
+              "Other"
             ]
           },
           "tabs": {
@@ -2075,7 +2519,10 @@
             "docRegistration": "Documents",
             "docMembershipRequest": "Join as a member",
             "ethicsAcknowledged": "Confirmation",
-            "profile": "Information publicly displayed on the Tourism Professional Association website"
+            "profile": "Information publicly displayed on the Tourism Professional Association website",
+            "applicantType": "Registering as",
+            "lastName": "Individual",
+            "activityCategory": "Products and services"
           },
           "description": "Membership fee: 1,200,000 ₮ / year"
         },
@@ -2114,7 +2561,30 @@
             "registeredBy": "I confirm that I have filled out the above questionnaire accurately and agree to become a member (name of the person registering)",
             "branchAssociationJoin": "Join a branch association",
             "branchAssociationDeclineReason": "Reason for not joining a branch association",
-            "branchAssociationDeclineOther": "Other reason"
+            "branchAssociationDeclineOther": "Other reason",
+            "lastNameEn": "Family name (in English)",
+            "firstNameEn": "First name (in English)",
+            "contactEmail": "Email address for receiving MTO information",
+            "ageGroup": "Age group",
+            "residenceCity": "City / aimag of residence",
+            "residenceDistrict": "District / soum",
+            "residenceKhoroo": "Khoroo / bag",
+            "citizenIdCopy": "Copy of citizen ID (front and back)",
+            "contactSharingConsent": "Consent to share contact details for cooperation",
+            "vehicleOwnership": "Vehicle ownership",
+            "vehicleType": "Vehicle type",
+            "vehicleModel": "Vehicle make and model",
+            "seatCount": "Passenger seats (besides the driver)",
+            "plateNumber": "Vehicle licence plate number",
+            "yellowSticker": "Has the yellow tourist transport sticker",
+            "totalDrivingYears": "Total driving experience",
+            "touristDrivingExperience": "Years as a tourist transport driver",
+            "licenseCategories": "Driver's licence categories",
+            "tourTypes": "Types of trips served",
+            "foreignLanguages": "Foreign languages",
+            "foreignLanguageLevel": "Foreign language level",
+            "completedTrainings": "Trainings completed",
+            "employmentStatus": "Current employment"
           },
           "options": {
             "bloodType": ["Type I (O)", "Type II (A)", "Type III (B)", "Type IV (AB)"],
@@ -2140,6 +2610,78 @@
               "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
               "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
               "Other"
+            ],
+            "ageGroup": ["18–24", "25–34", "35–44", "45–54", "55–64", "65+"],
+            "contactSharingConsent": ["I agree", "I do not agree"],
+            "vehicleOwnership": ["Own", "Employer's", "Rented", "No vehicle"],
+            "vehicleType": ["Passenger car", "SUV", "Minibus", "Bus", "Other"],
+            "vehicleYear": [
+              "2026",
+              "2025",
+              "2024",
+              "2023",
+              "2022",
+              "2021",
+              "2020",
+              "2019",
+              "2018",
+              "2017",
+              "2016",
+              "2015",
+              "2014",
+              "2013",
+              "2012",
+              "2011",
+              "2010",
+              "Before 2010"
+            ],
+            "yellowSticker": ["Yes", "No"],
+            "totalDrivingYears": [
+              "Up to 1 year",
+              "1–3 years",
+              "4–5 years",
+              "6–10 years",
+              "11–15 years",
+              "16+ years"
+            ],
+            "touristDrivingExperience": [
+              "Never worked",
+              "Up to 1 year",
+              "1–3 years",
+              "4–5 years",
+              "6–10 years",
+              "11+ years"
+            ],
+            "licenseCategories": ["B", "C", "D", "BE", "CE", "DE", "Other"],
+            "tourTypes": [
+              "Within the city",
+              "Around the city",
+              "Countryside",
+              "Off-road",
+              "Special interest",
+              "Airport pick-up and drop-off",
+              "Other"
+            ],
+            "foreignLanguages": [
+              "English",
+              "Russian",
+              "Chinese",
+              "Korean",
+              "Japanese",
+              "German",
+              "French",
+              "No foreign language",
+              "Other"
+            ],
+            "foreignLanguageLevel": ["Beginner", "Intermediate", "Advanced"],
+            "completedTrainings": ["Tourist transport training", "First aid training", "Other"],
+            "employmentStatus": [
+              "At a tour operator",
+              "At a transport company",
+              "Self-employed",
+              "Seasonal",
+              "Not employed",
+              "Other"
             ]
           },
           "tabs": {
@@ -2153,13 +2695,105 @@
             "notSeekingJob": "Workplace",
             "docRegularLicense": "IDs and certificates",
             "docMembershipFee": "Payment receipt",
-            "ethicsAcknowledged": "Confirmation"
+            "ethicsAcknowledged": "Confirmation",
+            "residenceCity": "Residential address"
           },
           "description": "Membership fee: 300,000 ₮"
         },
         "otherTab": "Other",
         "otherOption": "Other",
-        "otherAnswer": "Other (please specify)"
+        "otherAnswer": "Other (please specify)",
+        "cook": {
+          "title": "Cook",
+          "sections": {
+            "personal": "Personal information",
+            "experience": "Education and experience",
+            "ajliinBair": "Workplace",
+            "documents": "Documents to upload",
+            "ethics": "Tourism code of ethics",
+            "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "I confirm that I have filled out the above questionnaire accurately and agree to become a member",
+            "branchAssociationAnswer": "Branch association"
+          },
+          "fields": {
+            "branchAssociationJoin": "Join a branch association",
+            "branchAssociationDeclineReason": "Reason for not joining a branch association",
+            "branchAssociationDeclineOther": "Other reason",
+            "lastName": "Family name",
+            "firstName": "First name",
+            "lastNameEn": "Family name (in English)",
+            "firstNameEn": "First name (in English)",
+            "registerNumber": "Register number",
+            "ageGroup": "Age group",
+            "contactPhone": "Phone number",
+            "contactEmail": "Email address for receiving MTO information",
+            "residenceCity": "City / aimag of residence",
+            "residenceDistrict": "District / soum",
+            "residenceKhoroo": "Khoroo / bag",
+            "contactSharingConsent": "Consent to share contact details for cooperation",
+            "educationLevel": "Education level",
+            "cookingSchool": "School or professional training completed",
+            "cookingExperience": "Years worked as a cook",
+            "notSeekingJob": "Not looking for work",
+            "employmentStatus": "Current employment",
+            "currentWorkplace": "Current workplace",
+            "showOnWeb": "Show on website",
+            "docPhoto": "Photo (profile photo)",
+            "citizenIdCopy": "Copy of citizen ID (front and back)",
+            "docCookCertificate": "Cook's diploma, professional licence or certificate",
+            "docMembershipFee": "Membership fee payment receipt",
+            "ethicsAcknowledged": "I have read the code of ethics of the tourism sector",
+            "registeredBy": "I confirm that I have filled out the above questionnaire accurately and agree to become a member (name of the person registering)"
+          },
+          "options": {
+            "branchAssociationJoin": ["Will join", "Will not join"],
+            "branchAssociationDeclineReason": [
+              "Researching – will join after reviewing the branch association's activities, membership terms, benefits and cooperation opportunities.",
+              "Not needed at this time – given the nature and needs of our organization's operations, there is currently no need to join a branch association.",
+              "Other"
+            ],
+            "ageGroup": ["18–24", "25–34", "35–44", "45–54", "55–64", "65+"],
+            "contactSharingConsent": ["I agree", "I do not agree"],
+            "educationLevel": [
+              "Complete secondary",
+              "Vocational secondary",
+              "Diploma",
+              "Bachelor's",
+              "Master's",
+              "Doctorate"
+            ],
+            "cookingExperience": [
+              "Up to 1 year",
+              "1–3 years",
+              "4–5 years",
+              "6–10 years",
+              "11+ years"
+            ],
+            "employmentStatus": [
+              "At a tourist camp or resort",
+              "At a hotel",
+              "At a restaurant",
+              "At a tour operator",
+              "Self-employed",
+              "Seasonal",
+              "Not employed",
+              "Other"
+            ]
+          },
+          "tabs": {
+            "personal": "Cook",
+            "documents": "Documents"
+          },
+          "groups": {
+            "lastName": "Personal information",
+            "residenceCity": "Residential address",
+            "educationLevel": "Education and experience",
+            "notSeekingJob": "Workplace",
+            "docCookCertificate": "IDs and certificates",
+            "docMembershipFee": "Payment receipt",
+            "ethicsAcknowledged": "Confirmation"
+          },
+          "description": "Membership fee: 300,000 ₮"
+        }
       },
       "profile": {
         "active": "Active",
@@ -2273,7 +2907,15 @@
             "associationRulesAcknowledged": "АЖМХ-ны дүрэмтэй танилцсан",
             "branchAssociationJoin": "Салбар холбоонд орох эсэх",
             "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
-            "branchAssociationDeclineOther": "Бусад шалтгаан"
+            "branchAssociationDeclineOther": "Бусад шалтгаан",
+            "ageRange": "Нас",
+            "gender": "Хүйс",
+            "contactEmail": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+            "contactPersonEmail": "Мэйл хаяг",
+            "secondContactName": "Хоёр дахь ажилтны нэр",
+            "secondContactPosition": "Хоёр дахь ажилтны албан тушаал",
+            "secondContactPhone": "Хоёр дахь ажилтны утасны дугаар",
+            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг"
           },
           "options": {
             "specialPermit": ["Үгүй", "Тийм"],
@@ -2324,7 +2966,10 @@
               "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
               "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
               "Бусад"
-            ]
+            ],
+            "shareholderCount": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "10-с дээш"],
+            "ageRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65-аас дээш"],
+            "gender": ["Эрэгтэй", "Эмэгтэй"]
           },
           "tabs": {
             "organization": "Байгууллага",
@@ -2352,7 +2997,8 @@
             "feePaidDate": "Гишүүний хураамж",
             "ethicsAcknowledged": "Баталгаажуулалт",
             "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
-            "website": "Цахим хуудас"
+            "website": "Цахим хуудас",
+            "secondContactName": "Хоёр дахь холбоо барих ажилтан"
           }
         },
         "tourist_camp": {
@@ -2445,7 +3091,26 @@
             "associationRulesAcknowledged": "АЖМХ-ны дүрэмтэй танилцсан",
             "branchAssociationJoin": "Салбар холбоонд орох эсэх",
             "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
-            "branchAssociationDeclineOther": "Бусад шалтгаан"
+            "branchAssociationDeclineOther": "Бусад шалтгаан",
+            "accommodationType": "Үйл ажиллагааны төрөл",
+            "ageRange": "Нас",
+            "gender": "Хүйс",
+            "starRating": "Одны зэрэглэл",
+            "gerTypes": "Гэр",
+            "houseTypes": "Байшин",
+            "restaurantCuisine": "Ресторан",
+            "restaurantCapacity": "Рестораны нэг дор хүлээн авах боломжтой зочны тоо",
+            "meetingRoomCount": "Хурлын өрөөний тоо",
+            "meetingRoomEquipment": "Хурлын өрөөний тоног төхөөрөмж",
+            "meetingRoomCapacity": "Хурлын өрөөнд нэг дор хүлээн авах боломжтой зочны тоо",
+            "additionalServices": "Нэмэлт үйлчилгээ",
+            "dayTripTypes": "Өдрийн аяллын төрөл",
+            "operatingMonths": "Ажилладаг сарууд",
+            "contactPersonEmail": "Мэйл хаяг",
+            "secondContactName": "Хоёр дахь ажилтны нэр",
+            "secondContactPosition": "Хоёр дахь ажилтны албан тушаал",
+            "secondContactPhone": "Хоёр дахь ажилтны утасны дугаар",
+            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг"
           },
           "options": {
             "foreignInvestment": ["Тийм", "Үгүй"],
@@ -2459,6 +3124,55 @@
               "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
               "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
               "Бусад"
+            ],
+            "accommodationType": [
+              "Ресорт",
+              "Лож (Lodge)",
+              "Жуулчны бааз",
+              "Гэр буудал",
+              "Амралтын газар",
+              "Аялал жуулчлалын цогцолбор",
+              "Рашаан сувилал"
+            ],
+            "shareholderCount": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "10-с дээш"],
+            "ageRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65-аас дээш"],
+            "gender": ["Эрэгтэй", "Эмэгтэй"],
+            "starRating": ["Одны зэрэглэлгүй", "Одны зэрэглэлтэй"],
+            "gerTypes": ["Уламжлалт", "Цомцог", "Бусад"],
+            "houseTypes": ["Шовгор", "Хаус", "Бусад"],
+            "restaurantCuisine": ["Монгол", "Ази", "Европ", "Бусад"],
+            "meetingRoomEquipment": ["Дэлгэц", "Микрофон", "Проектор"],
+            "additionalServices": [
+              "Өдрийн аялал",
+              "Онгоцны буудлаас тосох, үдэх",
+              "СПА",
+              "Бассейн",
+              "Бялдаржуулах өрөө",
+              "Спорт заал, танхим",
+              "Караоке",
+              "Зогсоол дээрээс гэр хоорнод ачаа зөөх",
+              "Бусад"
+            ],
+            "dayTripTypes": [
+              "Морин аялал",
+              "Завиар аялах",
+              "Явган аялал",
+              "Үхэр тэрэгтэй аялал",
+              "4 дугуйт аялал"
+            ],
+            "operatingMonths": [
+              "1 сар",
+              "2 сар",
+              "3 сар",
+              "4 сар",
+              "5 сар",
+              "6 сар",
+              "7 сар",
+              "8 сар",
+              "9 сар",
+              "10 сар",
+              "11 сар",
+              "12 сар"
             ]
           },
           "tabs": {
@@ -2489,7 +3203,15 @@
             "feePaidDate": "Гишүүний хураамж",
             "ethicsAcknowledged": "Баталгаажуулалт",
             "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
-            "website": "Цахим хуудас"
+            "website": "Цахим хуудас",
+            "secondContactName": "Хоёр дахь холбоо барих ажилтан",
+            "accommodationType": "Үйл ажиллагааны төрөл",
+            "gerTypes": "Гэр, байшин",
+            "restaurantCuisine": "Ресторан",
+            "meetingRoomCount": "Хурлын өрөө",
+            "additionalServices": "Нэмэлт үйлчилгээ",
+            "operatingMonths": "Ажилладаг сарууд",
+            "starRating": "Одны зэрэглэлтэй эсэх"
           }
         },
         "hotel": {
@@ -2579,7 +3301,26 @@
             "associationRulesAcknowledged": "АЖМХ-ны дүрэмтэй танилцсан",
             "branchAssociationJoin": "Салбар холбоонд орох эсэх",
             "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
-            "branchAssociationDeclineOther": "Бусад шалтгаан"
+            "branchAssociationDeclineOther": "Бусад шалтгаан",
+            "accommodationType": "Үйл ажиллагааны төрөл",
+            "years": "АЖ салбарт ажилласан жил",
+            "ageRange": "Нас",
+            "gender": "Хүйс",
+            "starRating": "Одны зэрэглэл",
+            "starCertificate": "PDF",
+            "roomCategories": "Өрөөний ангилал",
+            "restaurantCuisine": "Ресторан",
+            "restaurantCapacity": "Рестораны нэг дор хүлээн авах боломжтой зочны тоо",
+            "meetingRoomCount": "Хурлын өрөөний тоо",
+            "meetingRoomEquipment": "Хурлын өрөөний тоног төхөөрөмж",
+            "meetingRoomCapacity": "Хурлын өрөөнд нэг дор хүлээн авах боломжтой зочны тоо",
+            "additionalServices": "Нэмэлт үйлчилгээ",
+            "operatingMonths": "Ажилладаг сарууд",
+            "contactPersonEmail": "Мэйл хаяг",
+            "secondContactName": "Хоёр дахь ажилтны нэр",
+            "secondContactPosition": "Хоёр дахь ажилтны албан тушаал",
+            "secondContactPhone": "Хоёр дахь ажилтны утасны дугаар",
+            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг"
           },
           "options": {
             "foreignInvestment": ["Тийм", "Үгүй"],
@@ -2592,6 +3333,46 @@
               "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
               "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
               "Бусад"
+            ],
+            "accommodationType": [
+              "Зочид буудал",
+              "Дэн буудал",
+              "Гэст хаус",
+              "Аялал жуулчлалын цогцолбор"
+            ],
+            "shareholderCount": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "10-с дээш"],
+            "years": ["1–2 жил", "3–5 жил", "6–10 жил", "10-с дээш"],
+            "ageRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65-аас дээш"],
+            "gender": ["Эрэгтэй", "Эмэгтэй"],
+            "starRating": ["Одны зэрэглэлгүй", "Одны зэрэглэлтэй"],
+            "restaurantCuisine": ["Монгол", "Ази", "Европ", "Бусад"],
+            "meetingRoomEquipment": ["Дэлгэц", "Микрофон", "Проектор"],
+            "additionalServices": [
+              "Онгоцны буудлаас тосох, үдэх",
+              "СПА",
+              "Бассейн",
+              "Бялдаржуулах өрөө",
+              "Спорт заал, танхим",
+              "Караоке",
+              "Саун",
+              "Цагаан хэрэглэлийн угаалга",
+              "Зочны хувцасны угаалга",
+              "Террас",
+              "Бусад"
+            ],
+            "operatingMonths": [
+              "1 сар",
+              "2 сар",
+              "3 сар",
+              "4 сар",
+              "5 сар",
+              "6 сар",
+              "7 сар",
+              "8 сар",
+              "9 сар",
+              "10 сар",
+              "11 сар",
+              "12 сар"
             ]
           },
           "tabs": {
@@ -2621,7 +3402,15 @@
             "feePaidDate": "Гишүүний хураамж",
             "ethicsAcknowledged": "Баталгаажуулалт",
             "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
-            "website": "Цахим хуудас"
+            "website": "Цахим хуудас",
+            "secondContactName": "Хоёр дахь холбоо барих ажилтан",
+            "accommodationType": "Үйл ажиллагааны төрөл",
+            "roomCategories": "Өрөө",
+            "restaurantCuisine": "Ресторан",
+            "meetingRoomCount": "Хурлын өрөө",
+            "additionalServices": "Нэмэлт үйлчилгээ",
+            "operatingMonths": "Ажилладаг сарууд",
+            "starRating": "Одны зэрэглэлтэй эсэх"
           }
         },
         "local_community": {
@@ -2682,7 +3471,9 @@
             "operatingMonths": "Танай үйлчилгээний үйл ажиллагааны улирал аль вэ?",
             "guestCapacity": "Та нэг удаад хэдэн жуулчин хүлээн авах боломжтой вэ?",
             "guestChannels": "Та жуулчдыг голчлон ямар сувгаар хүлээн авдаг вэ?",
-            "aimagAssociationMember": "Аймгийн аялал жуулчлалын холбоонд бүртгэлтэй эсэх"
+            "aimagAssociationMember": "Аймгийн аялал жуулчлалын холбоонд бүртгэлтэй эсэх",
+            "lastNameEn": "Овог (англиар)",
+            "firstNameEn": "Нэр (англиар)"
           },
           "options": {
             "applicantType": ["Хувь хүн", "Төрийн бус байгууллага"],
@@ -2866,7 +3657,14 @@
             "associationRulesAcknowledged": "АЖМХ-ны дүрэмтэй танилцсан",
             "branchAssociationJoin": "Салбар холбоонд орох эсэх",
             "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
-            "branchAssociationDeclineOther": "Бусад шалтгаан"
+            "branchAssociationDeclineOther": "Бусад шалтгаан",
+            "ageRange": "Нас",
+            "gender": "Хүйс",
+            "contactPersonEmail": "Мэйл хаяг",
+            "secondContactName": "Хоёр дахь ажилтны нэр",
+            "secondContactPosition": "Хоёр дахь ажилтны албан тушаал",
+            "secondContactPhone": "Хоёр дахь ажилтны утасны дугаар",
+            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг"
           },
           "options": {
             "specialPermit": ["Үгүй", "Тийм"],
@@ -2913,7 +3711,10 @@
               "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
               "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
               "Бусад"
-            ]
+            ],
+            "shareholderCount": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "10-с дээш"],
+            "ageRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65-аас дээш"],
+            "gender": ["Эрэгтэй", "Эмэгтэй"]
           },
           "tabs": {
             "organization": "Байгууллага",
@@ -2941,7 +3742,8 @@
             "feePaidDate": "Гишүүний хураамж",
             "ethicsAcknowledged": "Баталгаажуулалт",
             "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
-            "website": "Цахим хуудас"
+            "website": "Цахим хуудас",
+            "secondContactName": "Хоёр дахь холбоо барих ажилтан"
           }
         },
         "tour_guide": {
@@ -3000,7 +3802,11 @@
             "residenceKhoroo": "Хороо / Баг",
             "contactEmail": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
             "primaryLanguage": "Нэгдүгээр хэл",
-            "primaryLanguageLevel": "Нэгдүгээр хэлний түвшин"
+            "primaryLanguageLevel": "Нэгдүгээр хэлний түвшин",
+            "lastNameEn": "Овог (англиар)",
+            "firstNameEn": "Нэр (англиар)",
+            "otherLanguagesLevel": "Бусад хэлний түвшин",
+            "hasProfessionalLicense": "Мэргэжлийн үнэмлэхтэй эсэх"
           },
           "options": {
             "guideLanguages": [
@@ -3093,7 +3899,9 @@
               "Тайланд",
               "Бусад"
             ],
-            "primaryLanguageLevel": ["A1", "A2", "B1", "B2", "C1", "C2"]
+            "primaryLanguageLevel": ["A1", "A2", "B1", "B2", "C1", "C2"],
+            "otherLanguagesLevel": ["A1", "A2", "B1", "B2", "C1", "C2"],
+            "hasProfessionalLicense": ["Мэргэжлийн үнэмлэхгүй", "Мэргэжлийн үнэмлэхтэй"]
           },
           "tabs": {
             "registration": "Бүртгэлийн хэлбэр",
@@ -3114,7 +3922,8 @@
             "completedTrainings": "Сургалт",
             "employmentStatus": "Ажлын байр",
             "docMembershipFee": "Төлбөрийн баримт",
-            "licenseRulesAcknowledged": "Баталгаажуулалт"
+            "licenseRulesAcknowledged": "Баталгаажуулалт",
+            "hasProfessionalLicense": "Мэргэжлийн үнэмлэхтэй эсэх"
           }
         },
         "teacher": {
@@ -3215,7 +4024,9 @@
             "documents": "Байршуулах баримт бичгүүд",
             "contact": "Холбоо барих мэдээлэл",
             "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн",
-            "branchAssociationAnswer": "Салбар холбоо"
+            "branchAssociationAnswer": "Салбар холбоо",
+            "activityCategory": "Аялал жуулчлалын тухай хуулийн 11-д заасан бүтээгдэхүүн үйлчилгээ",
+            "tsakhimKhuudasAjtkhuuliin727DZaasan": "Цахим хуудас (АЖТХуулийн 7.2.7-д заасан)"
           },
           "fields": {
             "certificateCity": "Хот / Аймаг",
@@ -3250,7 +4061,21 @@
             "registeredBy": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн (бүртгэл хийлгэсэн хүний нэр)",
             "branchAssociationJoin": "Салбар холбоонд орох эсэх",
             "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
-            "branchAssociationDeclineOther": "Бусад шалтгаан"
+            "branchAssociationDeclineOther": "Бусад шалтгаан",
+            "applicantType": "Хувь хүнээр эсвэл байгууллагаар бүртгүүлэх үү?",
+            "lastName": "Овог",
+            "firstName": "Нэр",
+            "lastNameEn": "Овог (англиар)",
+            "firstNameEn": "Нэр (англиар)",
+            "citizenIdCopy": "Иргэний үнэмлэхний хуулбар (ар, өвөргүй)",
+            "establishedDate": "Үүсгэн байгуулагдсан огноо",
+            "activityCategory": "Аялал жуулчлалын тухай хуулийн 11-д заасан бүтээгдэхүүн үйлчилгээ",
+            "joinReasons": "Гишүүнээр бүртгүүлж буй үндэслэл",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "website": "Вэбсайт",
+            "wechat": "Wechat",
+            "other": "Бусад /линк холбох/"
           },
           "options": {
             "orgCategories": [
@@ -3283,6 +4108,28 @@
               "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
               "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
               "Бусад"
+            ],
+            "applicantType": ["Хувь хүн", "Байгууллага"],
+            "activityCategory": [
+              "Бэлэг дурсгалын бүтээгдэхүүний үйлдвэрлэл, худалдаа",
+              "Программ хангамж, цахим системийн хөгжүүлэлт",
+              "Гар урлал, үндэсний уламжлалт бүтээгдэхүүний үйлдвэрлэл",
+              "Музей, үзмэр, соёлын өвийн үйлчилгээ",
+              "Урлаг, соёлын тоглолт, үзүүлбэрийн үйлчилгээ",
+              "Гэрэл зураг, дүрс бичлэг, контент үйлдвэрлэл",
+              "Аяллын тоног төхөөрөмж, хэрэгслийн түрээс, худалдаа",
+              "Хоол үйлдвэрлэл, катерингийн үйлчилгээ",
+              "Арга хэмжээ, үзэсгэлэн, хурал зохион байгуулалтын үйлчилгээ",
+              "Үндэсний ноос, ноолуур, нэхмэл бүтээгдэхүүний үйлдвэрлэл, худалдаа",
+              "Үндэсний шингэн хүнс, хүнсний бүтээгдэхүүний үйлдвэрлэл, худалдаа",
+              "Эсгий урлал, эсгий бүтээгдэхүүний үйлдвэрлэл, худалдаа"
+            ],
+            "joinReasons": [
+              "Аялал жуулчлалын байгууллагуудтай хамтран ажиллаж, үйл ажиллагаагаа өргөжүүлэх",
+              "Шинэ харилцагчтай болж, бүтээгдэхүүн, үйлчилгээгээ аялал жуулчлалын зах зээлд нийлүүлэх",
+              "Салбарын мэдээлэл, сургалт, үйл ажиллагаанд хамрагдах",
+              "Аялал жуулчлалын салбарын бодлого, шийдвэр гаргалтад оролцож, санал хүсэлтээ Холбоогоор дамжуулан төрийн байгууллагад хүргүүлэх",
+              "Бусад"
             ]
           },
           "tabs": {
@@ -3308,7 +4155,10 @@
             "docRegistration": "Баримт бичиг",
             "docMembershipRequest": "Гишүүнээр элсэх",
             "ethicsAcknowledged": "Баталгаажуулалт",
-            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл"
+            "profile": "Аялал жуулчлалын мэргэжлийн холбооны вебсайт дээр нийтэд нээлттэй харагдах мэдээлэл",
+            "applicantType": "Бүртгүүлэх хэлбэр",
+            "lastName": "Хувь хүн",
+            "activityCategory": "Бүтээгдэхүүн, үйлчилгээ"
           },
           "description": "Гишүүний татвар: 1,200,000 ₮ / жил"
         },
@@ -3347,7 +4197,30 @@
             "registeredBy": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн (бүртгэл хийлгэсэн хүний нэр)",
             "branchAssociationJoin": "Салбар холбоонд орох эсэх",
             "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
-            "branchAssociationDeclineOther": "Бусад шалтгаан"
+            "branchAssociationDeclineOther": "Бусад шалтгаан",
+            "lastNameEn": "Овог (англиар)",
+            "firstNameEn": "Нэр (англиар)",
+            "contactEmail": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+            "ageGroup": "Насны бүлэг",
+            "residenceCity": "Оршин суугаа хот / аймаг",
+            "residenceDistrict": "Дүүрэг / Сум",
+            "residenceKhoroo": "Хороо / Баг",
+            "citizenIdCopy": "Иргэний үнэмлэхний хуулбар (ар, өвөргүй)",
+            "contactSharingConsent": "Холбоо барих мэдээллийг хамтын ажиллагааны зорилгоор дамжуулах зөвшөөрөл",
+            "vehicleOwnership": "Тээврийн хэрэгслийн эзэмшил",
+            "vehicleType": "Тээврийн хэрэгслийн төрөл",
+            "vehicleModel": "Тээврийн хэрэгслийн марк, загвар",
+            "seatCount": "Зорчигчийн суудлын тоо (жолоочоос бусад)",
+            "plateNumber": "Тээврийн хэрэгслийн улсын дугаар",
+            "yellowSticker": "Жуулчин тээврийн шар наалттай эсэх",
+            "totalDrivingYears": "Жолоо барьсан нийт хугацаа",
+            "touristDrivingExperience": "Жуулчин тээврийн жолоочоор ажилласан хугацаа",
+            "licenseCategories": "Жолооны үнэмлэхийн ангилал",
+            "tourTypes": "Үйлчилгээ үзүүлдэг аяллын төрөл",
+            "foreignLanguages": "Гадаад хэлний мэдлэг",
+            "foreignLanguageLevel": "Гадаад хэлний түвшин",
+            "completedTrainings": "Сургалтад хамрагдсан байдал",
+            "employmentStatus": "Одоогийн ажил эрхлэлтийн хэлбэр"
           },
           "options": {
             "bloodType": ["I бүлэг (O)", "II бүлэг (A)", "III бүлэг (B)", "IV бүлэг (AB)"],
@@ -3367,6 +4240,82 @@
               "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
               "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
               "Бусад"
+            ],
+            "ageGroup": ["18–24", "25–34", "35–44", "45–54", "55–64", "65+"],
+            "contactSharingConsent": ["Зөвшөөрч байна", "Зөвшөөрөхгүй"],
+            "vehicleOwnership": ["Өөрийн", "Байгууллагын", "Түрээсийн", "Тээврийн хэрэгсэлгүй"],
+            "vehicleType": ["Суудлын автомашин", "Жийп/SUV", "Микроавтобус", "Автобус", "Бусад"],
+            "vehicleYear": [
+              "2026",
+              "2025",
+              "2024",
+              "2023",
+              "2022",
+              "2021",
+              "2020",
+              "2019",
+              "2018",
+              "2017",
+              "2016",
+              "2015",
+              "2014",
+              "2013",
+              "2012",
+              "2011",
+              "2010",
+              "2010 оноос өмнө"
+            ],
+            "yellowSticker": ["Тийм", "Үгүй"],
+            "totalDrivingYears": [
+              "1 жил хүртэл",
+              "1–3 жил",
+              "4–5 жил",
+              "6–10 жил",
+              "11–15 жил",
+              "16+ жил"
+            ],
+            "touristDrivingExperience": [
+              "Ажиллаж байгаагүй",
+              "1 жил хүртэл",
+              "1–3 жил",
+              "4–5 жил",
+              "6–10 жил",
+              "11+ жил"
+            ],
+            "licenseCategories": ["B", "C", "D", "BE", "CE", "DE", "Бусад"],
+            "tourTypes": [
+              "Хот дотор",
+              "Хот орчим",
+              "Орон нутаг",
+              "Бартаат зам",
+              "Тусгай сонирхол",
+              "Нисэх буудлын тосох, хүргэх",
+              "Бусад"
+            ],
+            "foreignLanguages": [
+              "Англи",
+              "Орос",
+              "Хятад",
+              "Солонгос",
+              "Япон",
+              "Герман",
+              "Франц",
+              "Гадаад хэлгүй",
+              "Бусад"
+            ],
+            "foreignLanguageLevel": ["Анхан шат", "Дунд шат", "Ахисан шат"],
+            "completedTrainings": [
+              "Жуулчин тээврийн сургалт",
+              "Анхны тусламж үзүүлэх сургалт",
+              "Бусад"
+            ],
+            "employmentStatus": [
+              "Тур операторт",
+              "Тээврийн байгууллагад",
+              "Хувиараа",
+              "Улирлын",
+              "Ажил эрхлээгүй",
+              "Бусад"
             ]
           },
           "tabs": {
@@ -3380,13 +4329,99 @@
             "notSeekingJob": "Ажлын байр",
             "docRegularLicense": "Үнэмлэх, гэрчилгээ",
             "docMembershipFee": "Төлбөрийн баримт",
-            "ethicsAcknowledged": "Баталгаажуулалт"
+            "ethicsAcknowledged": "Баталгаажуулалт",
+            "residenceCity": "Оршин суугаа хаяг"
           },
           "description": "Гишүүний татвар: 300,000 ₮"
         },
         "otherTab": "Бусад",
         "otherOption": "Бусад",
-        "otherAnswer": "Бусад (тодруулна уу)"
+        "otherAnswer": "Бусад (тодруулна уу)",
+        "cook": {
+          "title": "Тогооч",
+          "sections": {
+            "personal": "Хувийн мэдээлэл",
+            "experience": "Боловсрол, туршлага",
+            "ajliinBair": "Ажлын байр",
+            "documents": "Байршуулах баримт бичгүүд",
+            "ethics": "Аялал жуулчлалын ёс зүйн дүрэм",
+            "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн",
+            "branchAssociationAnswer": "Салбар холбоо"
+          },
+          "fields": {
+            "branchAssociationJoin": "Салбар холбоонд орох эсэх",
+            "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
+            "branchAssociationDeclineOther": "Бусад шалтгаан",
+            "lastName": "Овог",
+            "firstName": "Нэр",
+            "lastNameEn": "Овог (англиар)",
+            "firstNameEn": "Нэр (англиар)",
+            "registerNumber": "Регистрийн дугаар",
+            "ageGroup": "Насны бүлэг",
+            "contactPhone": "Утасны дугаар",
+            "contactEmail": "АЖМХ-ны мэдээлэл хүлээн авах и-мэйл хаяг",
+            "residenceCity": "Оршин суугаа хот / аймаг",
+            "residenceDistrict": "Дүүрэг / Сум",
+            "residenceKhoroo": "Хороо / Баг",
+            "contactSharingConsent": "Холбоо барих мэдээллийг хамтын ажиллагааны зорилгоор дамжуулах зөвшөөрөл",
+            "educationLevel": "Боловсролын түвшин",
+            "cookingSchool": "Төгссөн сургууль, мэргэжлийн сургалт",
+            "cookingExperience": "Тогоочоор ажилласан хугацаа",
+            "notSeekingJob": "Ажил хайхгүй байгаа",
+            "employmentStatus": "Одоогийн ажил эрхлэлтийн хэлбэр",
+            "currentWorkplace": "Одоогийн ажлын газар",
+            "showOnWeb": "Вэб дээр харуулах",
+            "docPhoto": "Зураг (профайл зураг)",
+            "citizenIdCopy": "Иргэний үнэмлэхний хуулбар (ар, өвөргүй)",
+            "docCookCertificate": "Тогоочийн диплом, мэргэжлийн үнэмлэх эсвэл сертификат",
+            "docMembershipFee": "Гишүүний татвар төлсөн баримт",
+            "ethicsAcknowledged": "Аялал жуулчлалын салбарын ёс зүйн дүрэмтэй танилцсан",
+            "registeredBy": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн (бүртгэл хийлгэсэн хүний нэр)"
+          },
+          "options": {
+            "branchAssociationJoin": ["Орно", "Орохгүй"],
+            "branchAssociationDeclineReason": [
+              "Мэдээлэл судалж байгаа – Салбар холбооны үйл ажиллагаа, гишүүнчлэлийн нөхцөл, давуу тал болон хамтын ажиллагааны боломжуудыг судалж байгаад орно.",
+              "Одоогоор шаардлагагүй гэж үзэж байгаа – Байгууллагын үйл ажиллагааны онцлог, хэрэгцээ шаардлагатай уялдуулан салбар холбоонд элсэх шаардлага одоогоор үүсээгүй.",
+              "Бусад"
+            ],
+            "ageGroup": ["18–24", "25–34", "35–44", "45–54", "55–64", "65+"],
+            "contactSharingConsent": ["Зөвшөөрч байна", "Зөвшөөрөхгүй"],
+            "educationLevel": [
+              "Бүрэн дунд",
+              "Тусгай мэргэжлийн дунд",
+              "Дипломын",
+              "Бакалавр",
+              "Магистр",
+              "Доктор"
+            ],
+            "cookingExperience": ["1 жил хүртэл", "1–3 жил", "4–5 жил", "6–10 жил", "11+ жил"],
+            "employmentStatus": [
+              "Жуулчны бааз, амралтын газарт",
+              "Зочид буудалд",
+              "Ресторанд",
+              "Тур операторт",
+              "Хувиараа",
+              "Улирлын",
+              "Ажил эрхлээгүй",
+              "Бусад"
+            ]
+          },
+          "tabs": {
+            "personal": "Тогооч",
+            "documents": "Баримт бичиг"
+          },
+          "groups": {
+            "lastName": "Хувийн мэдээлэл",
+            "residenceCity": "Оршин суугаа хаяг",
+            "educationLevel": "Боловсрол, туршлага",
+            "notSeekingJob": "Ажлын байр",
+            "docCookCertificate": "Үнэмлэх, гэрчилгээ",
+            "docMembershipFee": "Төлбөрийн баримт",
+            "ethicsAcknowledged": "Баталгаажуулалт"
+          },
+          "description": "Гишүүний татвар: 300,000 ₮"
+        }
       },
       "profile": {
         "active": "Идэвхтэй",

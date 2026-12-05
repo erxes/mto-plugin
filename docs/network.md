@@ -77,3 +77,50 @@ What counts:
 - `connect` and `stats` right after the code is saved.
 - `stats` every hour when the counts changed since the last one sent.
 - `disconnect` when the member removes the code.
+
+## Provisioning (a workspace MTO makes on erxes.io)
+
+Like erxes.education's centers (`education-network-plugin` docs/protocol.md, "Provisioning"):
+
+1. A member company's owner, signed in on MTO's website, signs in with their erxes.io account
+   (the partner API `POST /customers/auth/code`, `POST /customers/auth/verify`) and asks for a
+   workspace. MTO calls the partner API `POST /organizations {name, subdomain, plugins: [code]}`,
+   where `code` is the PMS or TMS plugin code MTO's settings give the company's membership type.
+   The answer's `coreOrganizationId` becomes the link's `expectedOrgId`; MTO makes a new code for
+   the link (sealed in core's vault) and queues `links.provision`.
+2. `links.provision` calls the member's plugin, at the PMS or TMS API address in MTO's settings:
+
+   ```
+   POST <PMS or TMS API>/mto-in/v1/provision
+   { "orgId": "<coreOrganizationId>", "code": "mto1_…", "member": { "name": "<company name>" } }
+   ```
+
+3. The PMS or TMS accepts it only when the code's `u` is in `MTO_URLS` (else
+   `403 UNTRUSTED_MTO`, before any call), MTO answers `GET /network/v1/status` for that code with
+   `expectedOrgId` equal to `orgId` (`401 INVALID_CODE` for an unknown code, `403
+   WRONG_ORGANIZATION` for another organisation), and the organisation is not linked to another
+   MTO code (`409 ALREADY_LINKED`; the same code again is accepted, so a retry is safe). It then
+   saves the code and connects as a member pasting it would, and sends its stats.
+   Answers: `202 { "accepted": true }`; `409 NOT_READY` while the plugin is not installed in that
+   organisation or its scopes are not granted yet (MTO retries); `502 MTO_UNREACHABLE`.
+   `links.provision` retries `NOT_READY` and network errors with backoff for 24 hours.
+4. `status` answers gain `expectedOrgId` (null for a code staff made by hand). `connect` from an
+   organisation other than `expectedOrgId` answers `403 WRONG_ORGANIZATION`.
+
+## Registration form (opened from the member's workspace)
+
+A member company fills its MTO registration inside its PMS or TMS, never on the website. The
+workspace shows MTO's website form in a frame:
+
+1. A workspace user with the plugin's MTO registration permission opens the MTO page. The plugin
+   calls `POST <u>/network/v1/form-session` with the saved code as the bearer token.
+2. MTO answers `{ url, expiresIn }`: `<website>/embed/registration#session=<token>`, valid for two
+   hours. The website address is the `websiteUrl` MTO setting. Refusals: `409 NOT_CONNECTED`,
+   `404 NO_REGISTRATION` (the company did not register on the website), `409 WEBSITE_NOT_SET`.
+3. The plugin shows `url` in an iframe and asks for a new one when it expires. The token never
+   leaves the URL fragment, so it reaches no server log.
+4. The website sends the token as `X-MTO-Session` on the portal registration routes, instead of a
+   signed-in customer. MTO lets it read and submit that registration, read its review and upload
+   its files; every other portal route answers `403`.
+
+The applicant edits a draft, or a registration staff rejected; a submitted one is read-only.

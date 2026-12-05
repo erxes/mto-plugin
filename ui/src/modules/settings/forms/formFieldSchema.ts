@@ -150,9 +150,9 @@ export const logicCandidates = (
 ): LogicCandidate[] =>
   asked
     .filter(
-      ({ key }, index) =>
+      ({ key, hidden }, index) =>
         key !== self &&
-        form.fields[key]?.hidden !== true &&
+        (form.fields[key]?.hidden ?? hidden) !== true &&
         asked.findIndex((field) => field.key === key) === index,
     )
     .flatMap(({ key, label, kind, options }): LogicCandidate[] => {

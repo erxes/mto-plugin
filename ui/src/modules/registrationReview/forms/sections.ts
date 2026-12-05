@@ -166,7 +166,7 @@ const changedGroup = (
     ...group.fields.flatMap((field) => {
       const change = form.fields[fieldChangeKey(group, field.key)];
 
-      if (change?.hidden && !hidden) return [];
+      if ((change?.hidden ?? field.hidden === true) && !hidden) return [];
 
       return [changedField(field, change, language)];
     }),
@@ -216,7 +216,9 @@ export const registrationSections = (
   const source = sections.map((section) => localized(section, copy, profile));
 
   const changed = (tab: string) => (group: Section) =>
-    form ? changedGroup(group, form, language, hidden, questionsAddable(tab, group)) : group;
+    form
+      ? changedGroup(group, form, language, hidden, questionsAddable(tab, group))
+      : { ...group, fields: group.fields.filter((field) => hidden || field.hidden !== true) };
 
   const titleOf = (key: string, title: string) =>
     labelFor(form?.tabs?.[key]?.label, language) ?? title;

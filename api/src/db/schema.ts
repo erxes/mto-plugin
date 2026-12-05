@@ -34,7 +34,7 @@ export const REGISTRATION_MEMBERSHIP_TYPE_IDS = {
     'travel_agent',
     'tourism_service_org',
   ],
-  customer: ['tour_guide', 'teacher', 'tourist_transport_driver'],
+  customer: ['tour_guide', 'teacher', 'tourist_transport_driver', 'cook'],
 } as const;
 
 export const contacts = table(
@@ -75,6 +75,8 @@ export const contacts = table(
 
 export const LINK_SOURCES = ['pms', 'tms'] as const;
 
+export const PROVISION_STATES = ['provisioning', 'provisioned', 'failed'] as const;
+
 export const LINK_STATUSES = ['issued', 'connected', 'disconnected'] as const;
 
 /**
@@ -97,6 +99,15 @@ export const contactLinks = table(
     sourceName: text().notNull().default(''),
     connectedAt: timestamp({ withTimezone: true }),
     lastSentAt: timestamp({ withTimezone: true }),
+    /** The erxes.io workspace MTO made for the member: only it may connect with the code. */
+    expectedOrgId: text(),
+    partnerOrgId: text(),
+    workspaceUrl: text(),
+    /** The code `links.provision` hands the workspace, sealed in core's vault. */
+    codeSecretId: text(),
+    provisionState: text({ enum: PROVISION_STATES }),
+    provisionError: text(),
+    provisionStartedAt: timestamp({ withTimezone: true }),
     createdBy: text().notNull(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true })

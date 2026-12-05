@@ -8,6 +8,7 @@ import {
   type RegistrationMembershipTypeId,
   useRegistrationTypeLabels,
 } from '@/contacts/useContacts.ts';
+import { MembershipReport } from '@/membershipStatistics/membershipReport.tsx';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
 import { orpc } from '~/orpc.ts';
 import { useRegistrationEditor } from './RegistrationEditor.tsx';
@@ -163,6 +164,7 @@ export const RegistrationOverview = () => {
                   </div>
                 </section>
               ))}
+              <MembershipReport />
             </>
           )}
         </div>

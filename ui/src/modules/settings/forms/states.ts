@@ -14,7 +14,11 @@ export const addFormFieldState = atom<{ group: string } | null>(null);
 export const selectedFieldIdsState = atom<Record<string, boolean>>({});
 
 export type ArchiveTarget = (
-  | { kind: 'fields'; keys: string[]; rows?: Pick<FormFieldRow, 'changeKey' | 'builtInRequired'>[] }
+  | {
+      kind: 'fields';
+      keys: string[];
+      rows?: Pick<FormFieldRow, 'changeKey' | 'builtInRequired' | 'builtInHidden'>[];
+    }
   | { kind: 'group'; key: string }
   | { kind: 'tab'; key: string }
 ) & {
