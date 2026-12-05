@@ -34,7 +34,7 @@ export const REGISTRATION_MEMBERSHIP_TYPE_IDS = {
     'travel_agent',
     'tourism_service_org',
   ],
-  customer: ['tour_guide', 'teacher', 'tourist_transport_driver', 'cook'],
+  customer: ['tour_guide', 'teacher', 'tourist_transport_driver', 'chef'],
 } as const;
 
 export const contacts = table(

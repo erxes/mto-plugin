@@ -1138,7 +1138,7 @@
         ]
       }
     ],
-    "cook": [
+    "chef": [
       {
         "key": "personal",
         "title": "Тогооч",
@@ -1179,7 +1179,7 @@
         "groups": [
           {
             "title": "Үнэмлэх, гэрчилгээ",
-            "keys": ["docCookCertificate"]
+            "keys": ["docChefCertificate"]
           },
           {
             "title": "Төлбөрийн баримт",
@@ -1251,7 +1251,7 @@
             "employmentType": "Employee type",
             "position": "Position",
             "name": "Full name",
-            "professionalLicensePhoto": "Professional ID card photos of drivers, cooks and guides",
+            "professionalLicensePhoto": "Professional ID card photos of drivers, chefs and guides",
             "professionalLicenseNumber": "Professional ID card number",
             "taxNumber": "Taxpayer number",
             "years": "Years in the tourism sector",
@@ -1431,7 +1431,7 @@
             "employmentType": "Employee type",
             "position": "Position",
             "name": "Full name",
-            "professionalLicensePhoto": "Professional ID card photos of drivers, cooks and guides",
+            "professionalLicensePhoto": "Professional ID card photos of drivers, chefs and guides",
             "professionalLicenseNumber": "Professional ID card number",
             "taxNumber": "Taxpayer number",
             "years": "Years in the tourism sector",
@@ -1645,7 +1645,7 @@
             "employmentType": "Employee type",
             "position": "Position",
             "name": "Full name",
-            "professionalLicensePhoto": "Professional ID card photos of drivers, cooks and guides",
+            "professionalLicensePhoto": "Professional ID card photos of drivers, chefs and guides",
             "professionalLicenseNumber": "Professional ID card number",
             "taxPayerCode": "Taxpayer code",
             "taxCertificate": "Certificate PDF",
@@ -1996,7 +1996,7 @@
             "employmentType": "Employee type",
             "position": "Position",
             "name": "Full name",
-            "professionalLicensePhoto": "Professional ID card photos of drivers, cooks and guides",
+            "professionalLicensePhoto": "Professional ID card photos of drivers, chefs and guides",
             "professionalLicenseNumber": "Professional ID card number",
             "taxNumber": "Taxpayer number",
             "years": "Years in the tourism sector",
@@ -2703,8 +2703,8 @@
         "otherTab": "Other",
         "otherOption": "Other",
         "otherAnswer": "Other (please specify)",
-        "cook": {
-          "title": "Cook",
+        "chef": {
+          "title": "Chef",
           "sections": {
             "personal": "Personal information",
             "experience": "Education and experience",
@@ -2732,14 +2732,14 @@
             "contactSharingConsent": "Consent to share contact details for cooperation",
             "educationLevel": "Education level",
             "cookingSchool": "School or professional training completed",
-            "cookingExperience": "Years worked as a cook",
+            "cookingExperience": "Years worked as a chef",
             "notSeekingJob": "Not looking for work",
             "employmentStatus": "Current employment",
             "currentWorkplace": "Current workplace",
             "showOnWeb": "Show on website",
             "docPhoto": "Photo (profile photo)",
             "citizenIdCopy": "Copy of citizen ID (front and back)",
-            "docCookCertificate": "Cook's diploma, professional licence or certificate",
+            "docChefCertificate": "Chef's diploma, professional licence or certificate",
             "docMembershipFee": "Membership fee payment receipt",
             "ethicsAcknowledged": "I have read the code of ethics of the tourism sector",
             "registeredBy": "I confirm that I have filled out the above questionnaire accurately and agree to become a member (name of the person registering)"
@@ -2780,7 +2780,7 @@
             ]
           },
           "tabs": {
-            "personal": "Cook",
+            "personal": "Chef",
             "documents": "Documents"
           },
           "groups": {
@@ -2788,7 +2788,7 @@
             "residenceCity": "Residential address",
             "educationLevel": "Education and experience",
             "notSeekingJob": "Workplace",
-            "docCookCertificate": "IDs and certificates",
+            "docChefCertificate": "IDs and certificates",
             "docMembershipFee": "Payment receipt",
             "ethicsAcknowledged": "Confirmation"
           },
@@ -4337,7 +4337,7 @@
         "otherTab": "Бусад",
         "otherOption": "Бусад",
         "otherAnswer": "Бусад (тодруулна уу)",
-        "cook": {
+        "chef": {
           "title": "Тогооч",
           "sections": {
             "personal": "Хувийн мэдээлэл",
@@ -4373,7 +4373,7 @@
             "showOnWeb": "Вэб дээр харуулах",
             "docPhoto": "Зураг (профайл зураг)",
             "citizenIdCopy": "Иргэний үнэмлэхний хуулбар (ар, өвөргүй)",
-            "docCookCertificate": "Тогоочийн диплом, мэргэжлийн үнэмлэх эсвэл сертификат",
+            "docChefCertificate": "Тогоочийн диплом, мэргэжлийн үнэмлэх эсвэл сертификат",
             "docMembershipFee": "Гишүүний татвар төлсөн баримт",
             "ethicsAcknowledged": "Аялал жуулчлалын салбарын ёс зүйн дүрэмтэй танилцсан",
             "registeredBy": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн (бүртгэл хийлгэсэн хүний нэр)"
@@ -4416,7 +4416,7 @@
             "residenceCity": "Оршин суугаа хаяг",
             "educationLevel": "Боловсрол, туршлага",
             "notSeekingJob": "Ажлын байр",
-            "docCookCertificate": "Үнэмлэх, гэрчилгээ",
+            "docChefCertificate": "Үнэмлэх, гэрчилгээ",
             "docMembershipFee": "Төлбөрийн баримт",
             "ethicsAcknowledged": "Баталгаажуулалт"
           },

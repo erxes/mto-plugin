@@ -8112,7 +8112,7 @@
       ]
     },
     {
-      "membershipTypeId": "cook",
+      "membershipTypeId": "chef",
       "title": "Тогооч",
       "description": "Гишүүний татвар: 300,000 ₮",
       "paymentProofKey": "docMembershipFee",
@@ -8397,7 +8397,7 @@
               "required": true
             },
             {
-              "key": "docCookCertificate",
+              "key": "docChefCertificate",
               "kind": "file",
               "label": "Тогоочийн диплом, мэргэжлийн үнэмлэх эсвэл сертификат",
               "required": true
