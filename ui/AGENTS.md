@@ -77,6 +77,11 @@ and renders `./mto` (the `Mto` export) under `/mto/*`.
   the recorded result. Approval and payment actions are in the General section.
   `/mto/membership-statistics` reports members, payments and branches by year; a
   branch record's Membership tab shows that branch's figures from the same API.
+- `/mto/settings/branch-managers` invites each branch's manager: core's `users.invite` with the
+  custom role that holds the manifest's `branch_manager` set (made or extended with
+  `roles.create` or `roles.update` when missing), then `branches.addManager`. A taken email adds
+  that team member without changing their role. `/mto/my-branch` shows a manager without
+  `mto.registration.view` their branches' membership report, members and event statistics.
 - `/mto/private-events` lists the branch members events, which `/mto/events` leaves out. A
   private event's panel lists its collaborating members, and each opens that member's
   application. Only event reviewers get the Status control in the event form and list.

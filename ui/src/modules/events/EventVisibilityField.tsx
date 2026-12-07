@@ -8,6 +8,7 @@ import { type Event, useEventLabels } from './useEvents.ts';
 export const EventVisibilityField = ({
   event,
   initial,
+  privateOnly,
   branchIds,
   setBranchIds,
   branchesError,
@@ -15,6 +16,7 @@ export const EventVisibilityField = ({
 }: {
   event?: Event;
   initial?: Event['visibility'];
+  privateOnly: boolean;
   branchIds: string[];
   setBranchIds: (value: string[]) => void;
   branchesError?: string;
@@ -23,7 +25,14 @@ export const EventVisibilityField = ({
   const { t } = useTranslation('mto');
   const labels = useEventLabels();
   const id = useId();
-  const [visibility, setVisibility] = useState(event?.visibility ?? initial ?? 'public');
+
+  const [visibility, setVisibility] = useState(
+    event?.visibility ?? initial ?? (privateOnly ? 'branch_members' : 'public'),
+  );
+
+  const options = Object.entries(labels.visibility).filter(
+    ([key]) => !privateOnly || key === 'branch_members',
+  );
 
   return (
     <>
@@ -37,7 +46,7 @@ export const EventVisibilityField = ({
             <Select.Value />
           </Select.Trigger>
           <Select.Content>
-            {Object.entries(labels.visibility).map(([key, label]) => (
+            {options.map(([key, label]) => (
               <Select.Item key={key} value={key}>
                 {label}
               </Select.Item>

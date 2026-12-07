@@ -18,7 +18,7 @@ import {
   type WebsiteProfile,
 } from './branchWebsiteProfile.ts';
 
-const socialLabels = {
+export const socialLabels = {
   facebook: 'Facebook',
   instagram: 'Instagram',
   twitter: 'X (Twitter)',

@@ -229,6 +229,7 @@ export const EventPublicationFields = ({
       <EventVisibilityField
         event={event}
         initial={visibility}
+        privateOnly={!access.canManageAll}
         branches={access.audienceBranches}
         branchIds={branchIds}
         setBranchIds={setBranchIds}

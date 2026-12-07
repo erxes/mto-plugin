@@ -20,6 +20,9 @@ import { PLUGIN } from '~/orpc.ts';
 
 getI18n().addResourceBundle('mn', PLUGIN, { ...partnersMn, ...jobOffersMn, ...mn }, true, true);
 
+// Core names the app tab by looking up the capitalised name ("Mto") in our words: an acronym.
+getI18n().addResourceBundle('en', PLUGIN, { Mto: 'MTO' }, true, false);
+
 // Loaded when a record first opens: web loads `./config` for every page.
 const contactPanel = () => import('@/contacts/ContactPanel.tsx');
 const ContactTitle = lazy(async () => ({ default: (await contactPanel()).ContactTitle }));

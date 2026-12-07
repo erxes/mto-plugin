@@ -7,6 +7,7 @@ import {
   IconChartPie,
   IconChevronDown,
   IconHeartHandshake,
+  IconHome,
   IconLayoutGrid,
   IconLock,
   IconSitemap,
@@ -52,17 +53,21 @@ const isIn = (pathname: string, section: string) =>
 const EventNavigation = ({
   name,
   canEvents,
+  canPublicEvents,
   canCategories,
 }: {
   name: string;
   canEvents: boolean;
+  canPublicEvents: boolean;
   canCategories: boolean;
 }) => {
   const { t } = useTranslation('mto');
 
   return (
     <NavigationMenuGroup name={name}>
-      {canEvents && <NavigationMenuLinkItem to={EVENTS} name={name} icon={IconCalendarEvent} />}
+      {canPublicEvents && (
+        <NavigationMenuLinkItem to={EVENTS} name={name} icon={IconCalendarEvent} />
+      )}
       {canEvents && (
         <NavigationMenuLinkItem
           to={PRIVATE_EVENTS}
@@ -81,26 +86,34 @@ const EventNavigation = ({
   );
 };
 
-const ContentNavigation = ({ hasRegistrations }: { hasRegistrations: boolean }) => {
+const useContentLinks = ({
+  canEvents,
+  canPublicEvents,
+  canCategories,
+  isEvents,
+}: {
+  canEvents: boolean;
+  canPublicEvents: boolean;
+  canCategories: boolean;
+  isEvents: boolean;
+}) => {
   const { t } = useTranslation('mto');
-  const { pathname } = useLocation();
   const can = useMtoCan();
-
-  const isEvents =
-    isIn(pathname, EVENTS) || isIn(pathname, PRIVATE_EVENTS) || isIn(pathname, CATEGORIES);
-
-  const canEvents = can('event.view') || can('event.branch_manage');
-  const canCategories = can('category.view');
-  const canStatistics = can('tourist_statistics.view');
   const events = t('events', 'Events');
   const statistics = t('tourist-statistics', 'Tourist statistics');
 
-  const links = [
+  return [
+    {
+      to: `/${PLUGIN}/my-branch`,
+      name: t('my-branch', 'My branch'),
+      icon: IconHome,
+      visible: can('branch_statistics.view') && !can('registration.view'),
+    },
     {
       to: `/${PLUGIN}/branches`,
       name: t('branches', 'Branch associations'),
       icon: IconSitemap,
-      visible: can('branch.view'),
+      visible: can('branch.view') || can('branch_statistics.view'),
     },
     {
       to: `/${PLUGIN}/partners`,
@@ -114,15 +127,39 @@ const ContentNavigation = ({ hasRegistrations }: { hasRegistrations: boolean }) 
       icon: IconBriefcase,
       visible: can('job_offer.view'),
     },
-    { to: STATISTICS, name: statistics, icon: IconChartBar, visible: canStatistics },
     {
-      to: canEvents ? EVENTS : CATEGORIES,
+      to: STATISTICS,
+      name: statistics,
+      icon: IconChartBar,
+      visible: can('tourist_statistics.view'),
+    },
+    {
+      to: canPublicEvents ? EVENTS : canEvents ? PRIVATE_EVENTS : CATEGORIES,
       name: events,
       icon: IconCalendarEvent,
       isActive: isEvents,
       visible: canEvents || canCategories,
     },
   ].filter((link) => link.visible);
+};
+
+const ContentNavigation = ({ hasRegistrations }: { hasRegistrations: boolean }) => {
+  const { t } = useTranslation('mto');
+  const { pathname } = useLocation();
+  const can = useMtoCan();
+
+  const isEvents =
+    isIn(pathname, EVENTS) || isIn(pathname, PRIVATE_EVENTS) || isIn(pathname, CATEGORIES);
+
+  // Branch managers (no `event.view`) only have their private events.
+  const canPublicEvents = can('event.view');
+  const canEvents = canPublicEvents || can('event.branch_manage');
+  const canCategories = can('category.view');
+  const canStatistics = can('tourist_statistics.view');
+  const events = t('events', 'Events');
+  const statistics = t('tourist-statistics', 'Tourist statistics');
+
+  const links = useContentLinks({ canEvents, canPublicEvents, canCategories, isEvents });
 
   if (!links.length) return null;
 
@@ -141,7 +178,12 @@ const ContentNavigation = ({ hasRegistrations }: { hasRegistrations: boolean }) 
         ))}
       </NavigationMenuGroup>
       {isEvents && (canEvents || canCategories) && (
-        <EventNavigation name={events} canEvents={canEvents} canCategories={canCategories} />
+        <EventNavigation
+          name={events}
+          canEvents={canEvents}
+          canPublicEvents={canPublicEvents}
+          canCategories={canCategories}
+        />
       )}
       {canStatistics && isIn(pathname, STATISTICS) && (
         <NavigationMenuGroup name={statistics}>

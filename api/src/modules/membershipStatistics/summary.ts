@@ -1,6 +1,5 @@
 import { and, count, eq, isNotNull, ne, type SQL, sql, type SQLWrapper } from 'drizzle-orm';
 import { z } from 'zod';
-import { PERMISSIONS } from '#/core.ts';
 import type { Tx } from '#/db/client.ts';
 import {
   registrationReviews as reviews,
@@ -20,6 +19,8 @@ import {
   MembershipTypeId,
   monthOf,
   registrationsOf,
+  statisticsBranchIds,
+  statisticsPermissions,
   SummaryInput,
   yearOf,
 } from './contracts.ts';
@@ -119,13 +120,14 @@ const joinedByYear = async (tx: Tx, filter: SQL | undefined, lastYear: number) =
   });
 };
 
-export const summary = reads(PERMISSIONS.registrations.view)
+export const summary = reads(statisticsPermissions)
   .route({ method: 'GET' })
   .input(SummaryInput)
   .output(Statistic)
-  .handler(async ({ input, context: { tx } }) => {
+  .handler(async ({ input, context: { tx, member } }) => {
     const year = input.year ?? currentYear();
-    const filter = registrationsOf(input);
+    const branchIds = await statisticsBranchIds(tx, member, input.branchId);
+    const filter = registrationsOf({ ...input, branchIds });
     const byMembershipType = await membersByType(tx, filter);
 
     const joining = await paymentMonths(

@@ -132,7 +132,7 @@ export const EventsPage = ({ visibility }: { visibility?: Event['visibility'] })
       <ContentPageHeader
         items={[{ to: `/mto/${list.id}`, label: list.label, icon: list.icon }]}
         add={
-          canManage
+          canManage && (access.data?.canManageAll || visibility === 'branch_members')
             ? {
                 label: t('add-event', 'Add event'),
                 onClick: () => openNew(EVENT_TYPE, { visibility }),

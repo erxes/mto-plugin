@@ -14,6 +14,7 @@ import {
   inArray,
   ne,
   or,
+  type SQL,
   type SQLWrapper,
   sql,
 } from 'drizzle-orm';
@@ -30,6 +31,7 @@ import {
   REGISTRATION_MEMBERSHIP_TYPE_IDS,
 } from '#/db/schema.ts';
 import { reads, writes } from '#/orpc.ts';
+import { branchManagerProcedures, branchReadPermissions, branchReadScope } from './managers.ts';
 import { BranchWebsiteProfile } from './website-profile.ts';
 
 /** What a procedure returns: the row without `org_id`, which the caller already knows. */
@@ -111,7 +113,7 @@ const nameTaken =
  * Newest first, in keyset pages: `nextCursor` is the id to pass for the next page. `filter` and
  * `search` are what the list's filter bar holds (erxes-ui's `useListFilterParams()`).
  */
-const list = reads(PERMISSIONS.branches.view)
+const list = reads(branchReadPermissions)
   .route({ method: 'GET' })
   .input(
     z.object({
@@ -128,6 +130,7 @@ const list = reads(PERMISSIONS.branches.view)
     const condition = and(
       input.search ? ilike(branches.name, `%${escapeLike(input.search)}%`) : undefined,
       compileFilter(FILTER_FIELDS, input.filter, { me: member.userId }),
+      branchReadScope(member),
     );
 
     const after = input.cursor
@@ -182,8 +185,12 @@ export const assertBranchEligibility = async (
   }
 };
 
-const findBranch = async (tx: Tx, id: string) => {
-  const [branch] = await tx.select(columns).from(branches).where(eq(branches.id, id)).limit(1);
+const findBranch = async (tx: Tx, id: string, scope?: SQL) => {
+  const [branch] = await tx
+    .select(columns)
+    .from(branches)
+    .where(and(eq(branches.id, id), scope))
+    .limit(1);
 
   if (!branch) throw new ORPCError('NOT_FOUND', { message: 'No such branch' });
 
@@ -191,11 +198,13 @@ const findBranch = async (tx: Tx, id: string) => {
 };
 
 /** One branch, for its panel in core's side panel and its own page. */
-const get = reads(PERMISSIONS.branches.view)
+const get = reads(branchReadPermissions)
   .route({ method: 'GET' })
   .input(z.object({ id: z.string() }))
   .output(Branch)
-  .handler(({ input, context: { tx } }) => findBranch(tx, input.id));
+  .handler(({ input, context: { tx, member } }) =>
+    findBranch(tx, input.id, branchReadScope(member)),
+  );
 
 const create = writes(PERMISSIONS.branches.manage)
   .errors(branchErrors)
@@ -300,4 +309,4 @@ const remove = writes(PERMISSIONS.branches.manage)
     return { id: branch.id };
   });
 
-export const branchProcedures = { list, get, create, update, remove };
+export const branchProcedures = { list, get, create, update, remove, ...branchManagerProcedures };

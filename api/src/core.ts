@@ -32,4 +32,5 @@ export const PERMISSIONS = {
     branchManage: 'mto.event.branch_manage',
   },
   categories: { view: 'mto.category.view', manage: 'mto.category.manage' },
+  branchStatistics: { view: 'mto.branch_statistics.view' },
 } as const;

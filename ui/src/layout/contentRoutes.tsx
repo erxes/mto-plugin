@@ -35,6 +35,10 @@ const CategoriesPage = lazy(async () => ({
   default: (await import('@/categories/CategoriesPage.tsx')).CategoriesPage,
 }));
 
+const MyBranchPage = lazy(async () => ({
+  default: (await import('@/membershipStatistics/myBranch.tsx')).MyBranchPage,
+}));
+
 const MembershipStatisticsPage = lazy(async () => ({
   default: (await import('@/membershipStatistics/membershipSummary.tsx')).MembershipStatisticsPage,
 }));
@@ -54,7 +58,18 @@ const TouristCountriesPage = lazy(async () => ({
 }));
 
 export const contentRoutes = [
-  { path: 'branches', Page: BranchesPage, contentType: BRANCH_TYPE, permission: 'branch.view' },
+  {
+    path: 'my-branch',
+    Page: MyBranchPage,
+    contentType: null,
+    permission: 'branch_statistics.view',
+  },
+  {
+    path: 'branches',
+    Page: BranchesPage,
+    contentType: BRANCH_TYPE,
+    permission: ['branch.view', 'branch_statistics.view'],
+  },
   { path: 'partners', Page: PartnersPage, contentType: PARTNER_TYPE, permission: 'partner.view' },
   {
     path: 'job-offers',

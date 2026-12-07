@@ -10,6 +10,8 @@ const BranchMembership = ({ branchId }: { branchId: string }) => {
   const { t } = useTranslation('mto', { keyPrefix: 'membershipStatistic' });
   const { t: tMto } = useTranslation('mto');
   const format = useFormat();
+  // Branch managers see the names; only staff who review registrations open them.
+  const canOpen = useMtoCan()('registration.view');
 
   const summary = useQuery(
     orpc.membershipStatistics.branchSummary.queryOptions({ input: { branchId } }),
@@ -50,11 +52,20 @@ const BranchMembership = ({ branchId }: { branchId: string }) => {
       <PanelSection title={t('panel.memberList', 'Current members')}>
         {members.length ? (
           <div className="flex flex-col">
-            {members.map((member) => (
-              <RecordLinkCell key={member.id} contentType={APPLICATION_TYPE} id={member.id}>
-                {member.displayName || tMto('application.title', 'Membership application')}
-              </RecordLinkCell>
-            ))}
+            {members.map((member) => {
+              const name =
+                member.displayName || tMto('application.title', 'Membership application');
+
+              return canOpen ? (
+                <RecordLinkCell key={member.id} contentType={APPLICATION_TYPE} id={member.id}>
+                  {name}
+                </RecordLinkCell>
+              ) : (
+                <span key={member.id} className="px-2 py-1 text-sm">
+                  {name}
+                </span>
+              );
+            })}
           </div>
         ) : (
           <p className="px-2 text-sm text-muted-foreground">
@@ -68,9 +79,9 @@ const BranchMembership = ({ branchId }: { branchId: string }) => {
 
 export const BranchMembershipTab = ({ contentId }: TRecordSlotProps) => {
   const { t } = useTranslation('mto', { keyPrefix: 'membershipStatistic' });
-  const canView = useMtoCan()('registration.view');
+  const can = useMtoCan();
 
-  if (!canView) {
+  if (!can('registration.view') && !can('branch_statistics.view')) {
     return (
       <p role="alert" className="p-3 text-xs text-destructive">
         {t('panel.forbidden', 'You do not have permission to view membership figures.')}

@@ -1,4 +1,10 @@
-import { IconArrowLeft, IconForms, IconLock, IconSettings } from '@tabler/icons-react';
+import {
+  IconArrowLeft,
+  IconForms,
+  IconLock,
+  IconSettings,
+  IconUserShield,
+} from '@tabler/icons-react';
 import {
   AppLayout,
   AppLayoutFooterLink,
@@ -31,7 +37,7 @@ import {
 } from '@/registrationReview/queueLinks.ts';
 import { RegistrationEditor } from '@/registrationReview/RegistrationEditor.tsx';
 import { APPLICATION_TYPE } from '@/registrationReview/types.ts';
-import { FORMS_PATH, SETTINGS_PATH } from '@/settings/forms/constants.ts';
+import { BRANCH_MANAGERS_PATH, FORMS_PATH, SETTINGS_PATH } from '@/settings/forms/constants.ts';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { contentRoutes } from '~/layout/contentRoutes.tsx';
 import { MtoSidebar } from '~/layout/Sidebar.tsx';
@@ -60,6 +66,10 @@ const REGISTRATION_ROUTES = (
 
 const MtoSettingsPage = lazy(async () => ({
   default: (await import('@/settings/MtoSettingsPage.tsx')).MtoSettingsPage,
+}));
+
+const BranchManagersSettings = lazy(async () => ({
+  default: (await import('@/settings/BranchManagersSettings.tsx')).BranchManagersSettings,
 }));
 
 const FormsSettingsRoutes = lazy(async () => ({
@@ -195,6 +205,11 @@ const SettingsNavigation = () => {
             name={t('settings.forms.title', 'Registration forms')}
             icon={IconForms}
           />
+          <NavigationMenuLinkItem
+            to={BRANCH_MANAGERS_PATH}
+            name={t('settings.branch-managers.title', 'Branch managers')}
+            icon={IconUserShield}
+          />
         </Sidebar.Menu>
       </Sidebar.GroupContent>
     </Sidebar.Group>
@@ -207,6 +222,7 @@ const MtoRoutes = () => (
     <Route element={<MtoRouteGuard permission="settings.view" />}>
       <Route path="settings" element={<MtoSettingsPage />} />
       <Route path="settings/forms/*" element={<FormsSettingsRoutes />} />
+      <Route path="settings/branch-managers" element={<BranchManagersSettings />} />
     </Route>
     <Route element={<MtoRouteGuard permission="registration.view" />}>
       {REGISTRATION_REVIEW_ROUTES.map(({ path, element }) => (

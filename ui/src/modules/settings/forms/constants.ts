@@ -7,6 +7,7 @@ import { PLUGIN } from '~/orpc.ts';
 
 export const SETTINGS_PATH = `/${PLUGIN}/settings`;
 export const FORMS_PATH = `${SETTINGS_PATH}/forms`;
+export const BRANCH_MANAGERS_PATH = `${SETTINGS_PATH}/branch-managers`;
 
 export const FORM_TYPES = [
   ...REGISTRATION_MEMBERSHIP_TYPE_IDS.company,

@@ -71,19 +71,24 @@ const FilterSelect = ({
   </Select>
 );
 
+type BranchOption = { value: string; label: string };
+
 const ReportFilters = ({
   year,
   filters,
+  branchOptions,
   onChange,
 }: {
   year: number;
   filters: Filters;
+  branchOptions?: BranchOption[];
   onChange: (next: Partial<Filters>) => void;
 }) => {
   const { t } = useTranslation('mto', { keyPrefix: 'membershipReport' });
   const { t: tMto } = useTranslation('mto');
   const typeLabels = useRegistrationTypeLabels();
-  const branches = useBranchOptions();
+  const allBranches = useBranchOptions();
+  const branches = branchOptions ?? allBranches;
   const years = Array.from({ length: 6 }, (_, index) => String(year - index));
 
   const types = filters.reportContact
@@ -232,7 +237,7 @@ const ReportExport = ({ report, title }: { report: Report; title: string }) => {
   );
 };
 
-export const MembershipReport = () => {
+export const MembershipReport = ({ branchOptions }: { branchOptions?: BranchOption[] }) => {
   const { t } = useTranslation('mto', { keyPrefix: 'membershipReport' });
   const [filters, setFilters] = useQueryStates(reportParams);
   const [thisYear] = useState(() => new Date().getFullYear());
@@ -263,7 +268,12 @@ export const MembershipReport = () => {
         </h2>
         {data && <ReportExport report={data} title={title} />}
       </div>
-      <ReportFilters year={thisYear} filters={filters} onChange={(next) => void setFilters(next)} />
+      <ReportFilters
+        year={thisYear}
+        filters={filters}
+        branchOptions={branchOptions}
+        onChange={(next) => void setFilters(next)}
+      />
       {report.isError && (
         <p role="alert" className="text-sm text-destructive-text">
           {report.error.message}

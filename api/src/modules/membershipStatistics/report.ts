@@ -1,6 +1,5 @@
 import { and, count, eq, inArray, isNotNull, isNull, lte, ne, type SQL, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { PERMISSIONS } from '#/core.ts';
 import type { Tx } from '#/db/client.ts';
 import {
   CONTACT_TYPES,
@@ -27,6 +26,8 @@ import {
   MembershipTypeId,
   monthOf,
   registrationsOf,
+  statisticsBranchIds,
+  statisticsPermissions,
   SummaryInput,
   yearOf,
 } from './contracts.ts';
@@ -301,16 +302,17 @@ const totalsOf = (rows: Row[]) => {
   };
 };
 
-export const report = reads(PERMISSIONS.registrations.view)
+export const report = reads(statisticsPermissions)
   .route({ method: 'GET', summary: 'Membership status report by type, new and renewal' })
   .input(ReportInput)
   .output(Report)
-  .handler(async ({ input, context: { tx } }) => {
+  .handler(async ({ input, context: { tx, member } }) => {
     const year = input.year ?? currentYear();
     const month = input.month ?? null;
+    const branchIds = await statisticsBranchIds(tx, member, input.branchId);
 
     const filter = and(
-      registrationsOf(input),
+      registrationsOf({ ...input, branchIds }),
       input.contactType ? eq(applications.contactType, input.contactType) : undefined,
     );
 

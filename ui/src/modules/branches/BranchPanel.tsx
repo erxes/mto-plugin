@@ -29,6 +29,7 @@ import { useTranslation } from 'react-i18next';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { orpc } from '~/orpc.ts';
 import { BranchAccessFields, branchMembershipTypes } from './BranchAccessFields.tsx';
+import { BranchReadOnly } from './BranchReadOnlyFields.tsx';
 import { BranchWebsiteFields } from './BranchWebsiteFields.tsx';
 import { branchProfileOf } from './branchWebsiteProfile.ts';
 import {
@@ -288,7 +289,6 @@ export const BranchTitle = ({ contentId }: TRecordSlotProps) => {
 export const BranchDetail = ({ contentId }: TRecordSlotProps) => {
   const { t } = useTranslation('mto');
   const branch = useBranch(contentId);
-  const labels = useBranchLabels();
   const canManage = useMtoCan()('branch.manage');
 
   if (branch.isPending) return <Spinner area="lg" />;
@@ -301,27 +301,18 @@ export const BranchDetail = ({ contentId }: TRecordSlotProps) => {
     );
   }
 
-  return (
-    <PanelSection title={t('branch', 'Branch')}>
-      {canManage ? (
+  if (canManage) {
+    return (
+      <PanelSection title={t('branch', 'Branch')}>
         <BranchForm
           key={`${branch.data.id}:${branch.data.updatedAt.toISOString()}`}
           branch={branch.data}
         />
-      ) : (
-        <>
-          <PanelField label={t('name', 'Name')} icon={IconLetterCase}>
-            {branch.data.name}
-          </PanelField>
-          <PanelField label={t('category', 'Category')} icon={IconCategory}>
-            {labels.category[branch.data.category]}
-          </PanelField>
-          <PanelField label={t('rights', 'Rights')} icon={IconShieldCheck}>
-            {labels.rights[branch.data.rights]}
-          </PanelField>
-          <ContactRows branch={branch.data} readOnly />
-        </>
-      )}
-    </PanelSection>
+      </PanelSection>
+    );
+  }
+
+  return (
+    <BranchReadOnly branch={branch.data} contacts={<ContactRows branch={branch.data} readOnly />} />
   );
 };

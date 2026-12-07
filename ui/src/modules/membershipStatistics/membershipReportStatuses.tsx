@@ -13,6 +13,30 @@ const statuses: StaffRegistrationStatus[] = [
   'suspended',
 ];
 
+const statusCount = (
+  report: MembershipReport,
+  status: StaffRegistrationStatus | null,
+  typeId: string | null,
+) =>
+  report.statuses.reduce(
+    (total, row) =>
+      (status === null || row.status === status) &&
+      (typeId === null || row.membershipTypeId === typeId)
+        ? total + row.count
+        : total,
+    0,
+  );
+
+/** Renewals paid in the report's period: not a status, so outside the total. */
+const renewalCount = (report: MembershipReport, typeId: string | null) =>
+  report.rows.reduce(
+    (total, row) =>
+      row.kind === 'renewal' && (typeId === null || row.membershipTypeId === typeId)
+        ? total + row.approvedCount
+        : total,
+    0,
+  );
+
 export const ReportStatuses = ({ report }: { report: MembershipReport }) => {
   const { t } = useTranslation('mto', { keyPrefix: 'membershipReport' });
   const format = useFormat();
@@ -20,21 +44,19 @@ export const ReportStatuses = ({ report }: { report: MembershipReport }) => {
   const typeLabels = useRegistrationTypeLabels();
 
   const countOf = (status: StaffRegistrationStatus | null, typeId: string | null) =>
-    report.statuses.reduce(
-      (total, row) =>
-        (status === null || row.status === status) &&
-        (typeId === null || row.membershipTypeId === typeId)
-          ? total + row.count
-          : total,
-      0,
-    );
+    statusCount(report, status, typeId);
+
+  const renewalsOf = (typeId: string | null) => renewalCount(report, typeId);
 
   return (
     <Card className="min-w-0">
       <Card.Header>
         <Card.Title>{t('statuses.title', 'Current status')}</Card.Title>
         <Card.Description>
-          {t('statuses.note', 'Counts every registration by its status today.')}
+          {t(
+            'statuses.note',
+            'Counts every registration by its status today. Renewals are those paid in the chosen period.',
+          )}
         </Card.Description>
       </Card.Header>
       <Card.Content className="overflow-x-auto">
@@ -49,6 +71,10 @@ export const ReportStatuses = ({ report }: { report: MembershipReport }) => {
                 </span>
               </div>
             ))}
+            <div className="flex items-center gap-2 text-sm">
+              <span>{t('statuses.renewals', 'Renewals')}</span>
+              <span className="font-semibold tabular-nums">{format.number(renewalsOf(null))}</span>
+            </div>
           </div>
           <Table className="table-auto">
             <Table.Header>
@@ -60,6 +86,7 @@ export const ReportStatuses = ({ report }: { report: MembershipReport }) => {
                   </Table.Head>
                 ))}
                 <Table.Head className="text-right">{t('total', 'Total')}</Table.Head>
+                <Table.Head className="text-right">{t('statuses.renewals', 'Renewals')}</Table.Head>
               </Table.Row>
             </Table.Header>
             <Table.Body>
@@ -71,6 +98,9 @@ export const ReportStatuses = ({ report }: { report: MembershipReport }) => {
                       {format.number(countOf(status, membershipTypeId))}
                     </Table.Cell>
                   ))}
+                  <Table.Cell inset="x" numeric className="text-right">
+                    {format.number(renewalsOf(membershipTypeId))}
+                  </Table.Cell>
                 </Table.Row>
               ))}
             </Table.Body>

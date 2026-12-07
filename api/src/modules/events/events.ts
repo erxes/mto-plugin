@@ -6,12 +6,14 @@ import { recordActivity } from '#/activity.ts';
 import { PERMISSIONS } from '#/core.ts';
 import { reads, writes } from '#/orpc.ts';
 import {
+  assertManagedAudience,
   assertManagedBranch,
   branchForNewEvent,
   eventAccess,
   eventReadScope,
   eventWriteBranches,
   eventWriteScope,
+  readPermissions,
   writePermissions,
 } from './event-access.ts';
 import {
@@ -28,10 +30,9 @@ import {
   selectEvents,
 } from './event-data.ts';
 import { approve, reject, submit } from './event-review.ts';
+import { branchSummary } from './event-summary.ts';
 import { enforceStatus, sameCategories, statusAfterEdit } from './event-status.ts';
 import { events } from './schema.ts';
-
-const readPermissions = [PERMISSIONS.events.view, PERMISSIONS.events.branchManage];
 
 const list = reads(readPermissions)
   .route({ method: 'GET' })
@@ -120,6 +121,7 @@ const create = writes(writePermissions)
     const branchAssociationId = branchForNewEvent(branchIds, fields.branchAssociationId ?? null);
 
     if (status !== initialStatus) enforceStatus(canReview, status);
+    assertManagedAudience(branchIds, visibility, audienceBranchIds);
     assertEventDetails({
       ...fields,
       branchAssociationId,
@@ -178,6 +180,7 @@ const update = writes(writePermissions)
     const audienceBranchIds =
       visibility === 'branch_members' ? (requested ?? currentBranchIds) : [];
 
+    assertManagedAudience(branchIds, visibility, audienceBranchIds);
     assertEventDetails({
       branchAssociationId,
       startDate: fields.startDate ?? existing.startDate,
@@ -276,4 +279,5 @@ export const eventProcedures = {
   submit,
   approve,
   reject,
+  branchSummary,
 };

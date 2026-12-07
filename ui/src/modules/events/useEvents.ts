@@ -19,7 +19,8 @@ export const canManageEvent = (access: EventAccess | undefined, event: Event) =>
   Boolean(
     access?.canManage &&
     (access.canManageAll ||
-      access.managedBranches.some(({ id }) => id === event.branchAssociationId)),
+      (event.visibility === 'branch_members' &&
+        access.managedBranches.some(({ id }) => id === event.branchAssociationId))),
   );
 
 export const EVENT_TYPE = `${PLUGIN}:event`;

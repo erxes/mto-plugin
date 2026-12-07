@@ -1,7 +1,7 @@
-import { and, eq, type SQL, sql, type SQLWrapper } from 'drizzle-orm';
+import { textArray } from '@erxes/plugin-sdk/filter';
+import { and, inArray, type SQL, sql, type SQLWrapper } from 'drizzle-orm';
 import { createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
-import { PERMISSIONS } from '#/core.ts';
 import type { Tx } from '#/db/client.ts';
 import {
   branches,
@@ -21,6 +21,8 @@ import {
   currentYear,
   memberBranchIds,
   registrationsOf,
+  statisticsBranchIds,
+  statisticsPermissions,
   SummaryInput,
   yearOf,
 } from './contracts.ts';
@@ -68,7 +70,7 @@ const registrationRows = (tx: Tx, filter: SQL | undefined, year: number) =>
 const counted = (condition: SQLWrapper) =>
   sql<number>`count(*) filter (where ${condition})`.mapWith(Number);
 
-const branchRows = (tx: Tx, filter: SQL | undefined, year: number, branchId?: string) => {
+const branchRows = (tx: Tx, filter: SQL | undefined, year: number, branchIds?: string[]) => {
   const rows = registrationRows(tx, filter, year);
 
   return tx
@@ -88,12 +90,12 @@ const branchRows = (tx: Tx, filter: SQL | undefined, year: number, branchId?: st
     })
     .from(branches)
     .leftJoin(rows, sql`${branches.id} = any(${rows.branchIds})`)
-    .where(branchId ? eq(branches.id, branchId) : undefined)
+    .where(branchIds ? inArray(branches.id, branchIds) : undefined)
     .groupBy(branches.id, branches.name)
     .orderBy(branches.name);
 };
 
-const memberRows = (tx: Tx, filter: SQL | undefined, branchId?: string) =>
+const memberRows = (tx: Tx, filter: SQL | undefined, branchIds?: string[]) =>
   tx
     .select({
       id: applications.id,
@@ -105,21 +107,26 @@ const memberRows = (tx: Tx, filter: SQL | undefined, branchId?: string) =>
     .leftJoin(reviews, registrationReviewLink)
     .leftJoin(contacts, contactApplicationLink)
     .where(
-      and(filter, currentMember, branchId ? sql`${branchId} = any(${memberBranchIds})` : undefined),
+      and(
+        filter,
+        currentMember,
+        branchIds ? sql`${memberBranchIds} && ${textArray(branchIds)}` : undefined,
+      ),
     )
     .orderBy(registrationDisplayName, applications.id);
 
-export const branchSummary = reads(PERMISSIONS.registrations.view)
+export const branchSummary = reads(statisticsPermissions)
   .route({ method: 'GET' })
   .input(SummaryInput)
   .output(BranchStatistic)
-  .handler(async ({ input, context: { tx } }) => {
+  .handler(async ({ input, context: { tx, member } }) => {
     const year = input.year ?? currentYear();
-    const filter = registrationsOf(input);
+    const branchIds = await statisticsBranchIds(tx, member, input.branchId);
+    const filter = registrationsOf({ ...input, branchIds });
 
     return {
       year,
-      branches: await branchRows(tx, filter, year, input.branchId),
-      members: await memberRows(tx, filter, input.branchId),
+      branches: await branchRows(tx, filter, year, branchIds),
+      members: await memberRows(tx, filter, branchIds),
     };
   });

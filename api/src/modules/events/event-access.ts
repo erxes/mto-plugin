@@ -1,19 +1,15 @@
 import type { PluginMember } from '@erxes/plugin-sdk';
 import { ORPCError } from '@orpc/server';
-import { arrayContains, inArray, sql } from 'drizzle-orm';
+import { and, arrayContains, eq, inArray, sql } from 'drizzle-orm';
 import { PERMISSIONS } from '#/core.ts';
 import type { Tx } from '#/db/client.ts';
+import { managedBranches as assignments } from '#/modules/branches/managers.ts';
 import { branches } from '#/modules/branches/schema.ts';
 import { events } from './schema.ts';
 
-export const writePermissions = [PERMISSIONS.events.manage, PERMISSIONS.events.branchManage];
+export const readPermissions = [PERMISSIONS.events.view, PERMISSIONS.events.branchManage];
 
-const assignments = (tx: Tx, userId: string) =>
-  tx
-    .select({ id: branches.id, name: branches.name })
-    .from(branches)
-    .where(arrayContains(branches.managerUserIds, [userId]))
-    .orderBy(branches.id);
+export const writePermissions = [PERMISSIONS.events.manage, PERMISSIONS.events.branchManage];
 
 export const eventReadScope = (tx: Tx, member: PluginMember) => {
   if (member.can(PERMISSIONS.events.view)) return undefined;
@@ -42,12 +38,14 @@ export const eventAccess = async (tx: Tx, member: PluginMember) => {
 
   const canManage = member.canChange() && (canManageAll || managedBranches.length > 0);
 
-  const audienceBranches = canManage
-    ? await tx
-        .select({ id: branches.id, name: branches.name })
-        .from(branches)
-        .orderBy(branches.name, branches.id)
-    : [];
+  const audienceBranches = !canManage
+    ? []
+    : canManageAll
+      ? await tx
+          .select({ id: branches.id, name: branches.name })
+          .from(branches)
+          .orderBy(branches.name, branches.id)
+      : managedBranches.toSorted((a, b) => a.name.localeCompare(b.name));
 
   return {
     canManage,
@@ -69,8 +67,26 @@ export const eventWriteScope = (branchIds: string[] | null) =>
   branchIds === null
     ? undefined
     : branchIds.length
-      ? inArray(events.branchAssociationId, branchIds)
+      ? and(inArray(events.branchAssociationId, branchIds), eq(events.visibility, 'branch_members'))
       : sql`false`;
+
+export const assertManagedAudience = (
+  branchIds: string[] | null,
+  visibility: (typeof events.visibility.enumValues)[number],
+  audienceBranchIds: string[],
+) => {
+  if (branchIds === null) return;
+
+  if (visibility !== 'branch_members')
+    throw new ORPCError('FORBIDDEN', {
+      message: 'Branch association managers can only create branch members events',
+    });
+
+  if (audienceBranchIds.some((id) => !branchIds.includes(id)))
+    throw new ORPCError('FORBIDDEN', {
+      message: 'Show the event only to branch associations you manage',
+    });
+};
 
 export const assertManagedBranch = (branchIds: string[] | null, branchId: string | null) => {
   if (branchIds !== null && (branchId === null || !branchIds.includes(branchId)))
