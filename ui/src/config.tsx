@@ -1,4 +1,10 @@
-import { IconBuilding, IconChartPie, IconSitemap, IconUsers } from '@tabler/icons-react';
+import {
+  IconBuilding,
+  IconChartPie,
+  IconClipboardList,
+  IconSitemap,
+  IconUsers,
+} from '@tabler/icons-react';
 import type { IUIConfig } from 'erxes-ui';
 import { lazy } from 'react';
 import { getI18n } from 'react-i18next';
@@ -29,6 +35,10 @@ const ContactTitle = lazy(async () => ({ default: (await contactPanel()).Contact
 const ContactDetail = lazy(async () => ({ default: (await contactPanel()).ContactDetail }));
 const CompanyNew = lazy(async () => ({ default: (await contactPanel()).CompanyNew }));
 const CustomerNew = lazy(async () => ({ default: (await contactPanel()).CustomerNew }));
+
+const ContactFormsTab = lazy(async () => ({
+  default: (await import('@/contacts/ContactFormsTab.tsx')).ContactFormsTab,
+}));
 
 const branchPanel = () => import('@/branches/BranchPanel.tsx');
 const BranchTitle = lazy(async () => ({ default: (await branchPanel()).BranchTitle }));
@@ -61,6 +71,14 @@ export const CONFIG: IUIConfig = {
       Title: ContactTitle,
       Detail: ContactDetail,
       New: CompanyNew,
+      tabs: [
+        {
+          value: 'forms',
+          label: 'Forms',
+          icon: IconClipboardList,
+          component: ContactFormsTab,
+        },
+      ],
     },
     {
       contentType: CONTACT_RECORD_TYPES.customer,
@@ -71,6 +89,14 @@ export const CONFIG: IUIConfig = {
       Title: ContactTitle,
       Detail: ContactDetail,
       New: CustomerNew,
+      tabs: [
+        {
+          value: 'forms',
+          label: 'Forms',
+          icon: IconClipboardList,
+          component: ContactFormsTab,
+        },
+      ],
     },
     {
       contentType: BRANCH_TYPE,

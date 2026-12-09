@@ -44,6 +44,7 @@ export const registrationStaffStatus = sql<z.infer<typeof RegistrationStaffStatu
   when ${reviews.manualStatus} is not null then ${reviews.manualStatus}
   else case ${registrationStatus}
     when 'active' then 'active'
+    when 'payment_pending' then 'active'
     when 'expired' then 'expired'
     else 'pending'
   end

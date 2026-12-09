@@ -63,6 +63,7 @@ const organization = [
 
 const accommodation = [
   ...organization,
+  'guestCapacity',
   'summerCapacity',
   'autumnCapacity',
   'springCapacity',
@@ -80,6 +81,7 @@ const answerKeys: Record<z.infer<typeof MemberType>, string[]> = {
     'aimagTourismAssociation',
     'foreignInvestment',
     'activityCategory',
+    'individualActivityCategory',
   ],
   tourism_service_org: [
     ...location,

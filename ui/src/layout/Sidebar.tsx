@@ -13,6 +13,7 @@ import {
   IconSitemap,
   IconUser,
   IconUsers,
+  IconUsersGroup,
   IconWorld,
 } from '@tabler/icons-react';
 import {
@@ -108,6 +109,12 @@ const useContentLinks = ({
       name: t('my-branch', 'My branch'),
       icon: IconHome,
       visible: can('branch_statistics.view') && !can('registration.view'),
+    },
+    {
+      to: `/${PLUGIN}/members`,
+      name: t('members', 'Members'),
+      icon: IconUsersGroup,
+      visible: can('company.view'),
     },
     {
       to: `/${PLUGIN}/branches`,

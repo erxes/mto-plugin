@@ -88,6 +88,11 @@ export const manifest = {
       label: 'View assigned branch statistics',
       group: 'MTO',
     },
+    {
+      action: PERMISSIONS.branches.manageOwn,
+      label: 'Change assigned branch details',
+      group: 'MTO',
+    },
   ],
   // Ready-made sets owners add to roles; core gives Members this one when the plugin is installed.
   permissionSets: [
@@ -118,8 +123,13 @@ export const manifest = {
     {
       key: 'branch_manager',
       label: 'MTO Branch Association Manager',
-      description: 'See assigned branches’ statistics and manage their private events',
-      permissions: [PERMISSIONS.events.branchManage, PERMISSIONS.branchStatistics.view],
+      description:
+        'See assigned branches’ statistics, change their details and manage their private events',
+      permissions: [
+        PERMISSIONS.events.branchManage,
+        PERMISSIONS.branchStatistics.view,
+        PERMISSIONS.branches.manageOwn,
+      ],
     },
     {
       key: 'member',

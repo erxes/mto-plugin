@@ -30,7 +30,7 @@ const Url = ({ href, children }: { href?: string | null; children?: string }) =>
   ) : null;
 
 /** The branch's name, category and rights, for those who may only read it. */
-const BranchKindView = ({ branch }: { branch: Branch }) => {
+export const BranchKindView = ({ branch }: { branch: Branch }) => {
   const { t } = useTranslation('mto');
   const labels = useBranchLabels();
 
@@ -50,7 +50,7 @@ const BranchKindView = ({ branch }: { branch: Branch }) => {
 };
 
 /** Which membership types may join the branch, for those who may only read it. */
-const BranchEligibilityField = ({ branch }: { branch: Branch }) => {
+export const BranchEligibilityField = ({ branch }: { branch: Branch }) => {
   const { t } = useTranslation('mto');
   const typeLabels = useRegistrationTypeLabels();
   const eligible = branchMembershipTypes(branch.allowedMembershipTypeIds);

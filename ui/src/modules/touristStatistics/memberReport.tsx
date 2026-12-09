@@ -54,6 +54,7 @@ export const MemberReport = ({ year, month }: { year: number; month: number }) =
   return (
     <div className="grid gap-3 xl:grid-cols-2">
       <TableSection
+        id="member-tourists"
         title={t('members.title', "Members' PMS and TMS, {{year}}", { year })}
         heads={[
           { key: 'month', label: t('members.month', 'Month') },
@@ -81,6 +82,7 @@ export const MemberReport = ({ year, month }: { year: number; month: number }) =
         ]}
       />
       <TableSection
+        id="member-tourist-countries"
         title={t('members.countries', "Members' tourists by country, {{month}}", {
           month: monthLabel(month),
         })}

@@ -1,6 +1,6 @@
 import { passCoreError } from '@erxes/plugin-sdk';
 import { ORPCError } from '@orpc/server';
-import { and, eq, isNotNull, isNull } from 'drizzle-orm';
+import { and, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 import { recordActivity } from '#/activity.ts';
 import { core } from '#/core.ts';
 import { type Tx, withOrg } from '#/db/client.ts';
@@ -12,6 +12,7 @@ import type { StartRegistration } from './contracts.ts';
 export interface RegistrationCustomer {
   orgId: string;
   customerId: string;
+  registrationId?: string;
 }
 
 type RegistrationRow = typeof websiteRegistrations.$inferSelect;
@@ -22,18 +23,47 @@ export const isReady = (
   contactId: string;
 } => row?.contactId != null;
 
-export const ownedRegistration = async (tx: Tx, customerId: string, lock = false) => {
+const ownedBy = (customerId: string) =>
+  and(eq(websiteRegistrations.customerId, customerId), isNull(websiteRegistrations.archivedAt));
+
+export const ownedRegistrations = (tx: Tx, customerId: string) =>
+  tx
+    .select()
+    .from(websiteRegistrations)
+    .where(ownedBy(customerId))
+    .orderBy(desc(websiteRegistrations.createdAt), desc(websiteRegistrations.id));
+
+export const ownedRegistration = async (
+  tx: Tx,
+  customerId: string,
+  lock = false,
+  registrationId?: string,
+) => {
   const query = tx
     .select()
     .from(websiteRegistrations)
     .where(
-      and(eq(websiteRegistrations.customerId, customerId), isNull(websiteRegistrations.archivedAt)),
-    );
+      registrationId
+        ? and(ownedBy(customerId), eq(websiteRegistrations.id, registrationId))
+        : ownedBy(customerId),
+    )
+    .orderBy(desc(websiteRegistrations.createdAt), desc(websiteRegistrations.id))
+    .limit(1);
 
   const [row] = await (lock ? query.for('update') : query);
 
   return row;
 };
+
+export const personalRegistrationId = (orgId: string, customerId: string) =>
+  withOrg(orgId, async (tx) => {
+    const [row] = await tx
+      .select({ id: websiteRegistrations.id })
+      .from(websiteRegistrations)
+      .where(and(ownedBy(customerId), eq(websiteRegistrations.contactType, 'customer')));
+
+    return row?.id;
+  });
 
 /** Staff rejected the submitted registration and placed no hold: its applicant may send it again. */
 export const isRejected = async (tx: Tx, id: string) => {
@@ -55,9 +85,9 @@ export const isRejected = async (tx: Tx, id: string) => {
 export const applicantMayEdit = async (tx: Tx, row: RegistrationRow) =>
   row.status === 'draft' || isRejected(tx, row.id);
 
-export const getRegistration = ({ orgId, customerId }: RegistrationCustomer) =>
+export const getRegistration = ({ orgId, customerId, registrationId }: RegistrationCustomer) =>
   withOrg(orgId, async (tx) => {
-    const row = await ownedRegistration(tx, customerId);
+    const row = await ownedRegistration(tx, customerId, false, registrationId);
 
     return { registration: isReady(row) ? row : null };
   });
@@ -67,8 +97,24 @@ const reservationOf = async (
   input: StartRegistration,
 ) => {
   const companyName = 'companyName' in input ? input.companyName : null;
+  const contactType = companyName === null ? 'customer' : 'company';
 
-  const findOwned = () => withOrg(orgId, (tx) => ownedRegistration(tx, customerId));
+  const findOwned = () =>
+    withOrg(orgId, async (tx) => {
+      const [row] = await tx
+        .select()
+        .from(websiteRegistrations)
+        .where(
+          and(
+            ownedBy(customerId),
+            eq(websiteRegistrations.contactType, contactType),
+            sql`lower(coalesce(${websiteRegistrations.companyName}, '')) = lower(${companyName ?? ''})`,
+          ),
+        );
+
+      return row;
+    });
+
   let existing = await findOwned();
 
   if (!existing && companyName && (await companyNameInUse(orgId, companyName))) {
@@ -77,37 +123,33 @@ const reservationOf = async (
     if (!existing) throw companyNameTaken();
   }
 
-  const reserved =
-    existing ??
-    (await withOrg(orgId, async (tx) => {
-      await tx
+  if (!existing) {
+    await withOrg(orgId, (tx) =>
+      tx
         .insert(websiteRegistrations)
         .values({
           id: crypto.randomUUID(),
           orgId,
           customerId,
           membershipTypeId: input.membershipTypeId,
-          contactType: companyName === null ? 'customer' : 'company',
+          contactType,
           companyName,
           firstName: 'firstName' in input ? input.firstName : undefined,
           lastName: 'lastName' in input ? input.lastName : undefined,
         })
-        .onConflictDoNothing({
-          target: [websiteRegistrations.orgId, websiteRegistrations.customerId],
-          where: isNull(websiteRegistrations.archivedAt),
-        });
+        .onConflictDoNothing(),
+    );
+  }
 
-      return ownedRegistration(tx, customerId);
-    }));
+  const reserved = existing ?? (await findOwned());
 
   if (!reserved) throw new ORPCError('CONFLICT', { message: 'Start registration again' });
 
-  if (
-    reserved.membershipTypeId !== input.membershipTypeId ||
-    reserved.companyName?.toLowerCase() !== companyName?.toLowerCase()
-  ) {
-    throw new ORPCError('CONFLICT', {
+  if (reserved.membershipTypeId !== input.membershipTypeId) {
+    throw new ORPCError('ALREADY_REGISTERED', {
+      status: 409,
       message: 'You already chose a registration type or company',
+      data: { membershipTypeId: reserved.membershipTypeId, companyName: reserved.companyName },
     });
   }
 
@@ -142,7 +184,7 @@ const linkRegistration = async (
   { id, copy }: { id: string; copy: ContactCopy },
 ) =>
   withOrg(orgId, async (tx) => {
-    const current = await ownedRegistration(tx, customerId);
+    const current = await ownedRegistration(tx, customerId, false, reserved.id);
 
     if (current?.id !== reserved.id) {
       throw new ORPCError('CONFLICT', { message: 'Start registration again' });
@@ -177,7 +219,7 @@ const linkRegistration = async (
       }
     }
 
-    const locked = await ownedRegistration(tx, customerId, true);
+    const locked = await ownedRegistration(tx, customerId, true, reserved.id);
 
     if (locked?.id !== reserved.id || (locked.contactId && locked.contactId !== id)) {
       throw new ORPCError('CONFLICT', { message: 'Start registration again' });

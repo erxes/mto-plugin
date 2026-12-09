@@ -1,7 +1,7 @@
 import { IconHome } from '@tabler/icons-react';
 import { useQuery } from '@tanstack/react-query';
 import { Empty, PageContainer, Spinner, useFormat, useOpenRecord } from 'erxes-ui';
-import { parseAsInteger, useQueryState } from 'nuqs';
+import { useQueryStates } from 'nuqs';
 import { useTranslation } from 'react-i18next';
 import { BranchEventTable } from '@/events/BranchEventTable.tsx';
 import { EVENT_TYPE, useEventAccess } from '@/events/useEvents.ts';
@@ -9,6 +9,7 @@ import { useRegistrationTypeLabels } from '@/contacts/useContacts.ts';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
 import { orpc } from '~/orpc.ts';
 import { MembershipReport } from './membershipReport.tsx';
+import { reportDays } from './membershipReportDate.tsx';
 import { TableSection } from './membershipTables.tsx';
 
 const MY_BRANCH_PATH = '/mto/my-branch';
@@ -36,6 +37,7 @@ const BranchMembers = ({ year }: { year?: number }) => {
   return (
     <div className="grid items-start gap-4 xl:grid-cols-2">
       <TableSection
+        id="my-branches"
         title={t('branches.title', 'Branches in {{year}}', { year: summary.data.year })}
         heads={[
           { key: 'branch', label: t('branches.branch', 'Branch') },
@@ -56,6 +58,7 @@ const BranchMembers = ({ year }: { year?: number }) => {
         }))}
       />
       <TableSection
+        id="my-branch-members"
         title={t('panel.memberList', 'Current members')}
         numeric={false}
         heads={[
@@ -76,7 +79,9 @@ export const MyBranchPage = () => {
   const { t } = useTranslation('mto');
   const { openNew } = useOpenRecord();
   const access = useEventAccess();
-  const [year] = useQueryState('reportYear', parseAsInteger);
+  const [{ reportFrom, reportTo }] = useQueryStates(reportDays);
+  const day = reportFrom ?? reportTo;
+  const year = day ? Number(day.slice(0, 4)) : null;
   const branches = access.data?.managedBranches ?? [];
 
   return (

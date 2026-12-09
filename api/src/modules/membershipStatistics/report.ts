@@ -18,18 +18,23 @@ import {
   registrationStatus,
 } from '#/modules/registrationReview/listFields.ts';
 import { renewalDueBy } from '#/modules/registrationReview/membershipTerm.ts';
-import { listRegistrationFees } from '#/modules/settings/fees.ts';
-import { mtoSettings } from '#/modules/settings/schema.ts';
 import { reads } from '#/orpc.ts';
+import { annualFees, feeOf } from './reportFees.ts';
+import {
+  inPeriod,
+  ofKind,
+  reportBranchIds,
+  ReportFilters,
+  type ReportPeriod,
+  staffStatusIs,
+} from './reportFilters.ts';
 import {
   currentYear,
   MembershipTypeId,
   monthOf,
   registrationsOf,
-  statisticsBranchIds,
   statisticsPermissions,
   SummaryInput,
-  yearOf,
 } from './contracts.ts';
 
 const ContactType = z.enum(CONTACT_TYPES);
@@ -43,6 +48,7 @@ type Kind = z.infer<typeof Kind>;
 const ReportInput = SummaryInput.extend({
   month: z.coerce.number().int().min(1).max(12).optional(),
   contactType: ContactType.optional(),
+  ...ReportFilters,
 });
 
 const Tally = z.object({
@@ -56,6 +62,8 @@ const Tally = z.object({
 const Report = z.object({
   year: z.number(),
   month: z.number().nullable(),
+  from: z.string().nullable(),
+  to: z.string().nullable(),
   membershipTypes: z.array(
     z.object({ membershipTypeId: MembershipTypeId, contactType: ContactType, unitFee: z.number() }),
   ),
@@ -106,25 +114,6 @@ const membershipTypesOf = (input: z.infer<typeof ReportInput>, fees: Map<string,
       })),
   );
 
-const annualFees = async (tx: Tx) => {
-  const [settings] = await tx
-    .select({ registrationFees: mtoSettings.registrationFees })
-    .from(mtoSettings)
-    .limit(1);
-
-  return new Map(
-    listRegistrationFees(settings?.registrationFees ?? {})
-      .filter(({ oneTime }) => !oneTime)
-      .map(({ membershipTypeId, amount }) => [membershipTypeId, amount]),
-  );
-};
-
-const feeOf = (fees: Map<string, number>) =>
-  sql<number>`case ${applications.membershipTypeId} ${sql.join(
-    [...fees].map(([type, amount]) => sql`when ${type} then ${amount}::integer`),
-    sql` `,
-  )} else 0 end`;
-
 type Stage = 'approved' | 'pending';
 
 interface TallySpec {
@@ -135,7 +124,7 @@ interface TallySpec {
   amount: SQL;
 }
 
-const tally = (tx: Tx, { where, at, amount }: TallySpec, year: number) => {
+const tally = (tx: Tx, { where, at, amount }: TallySpec, period: ReportPeriod) => {
   const month = monthOf(at);
 
   return tx
@@ -147,7 +136,7 @@ const tally = (tx: Tx, { where, at, amount }: TallySpec, year: number) => {
     })
     .from(applications)
     .leftJoin(reviews, registrationReviewLink)
-    .where(and(where, eq(yearOf(at), year)))
+    .where(and(where, inPeriod(at, period)))
     .groupBy(month, applications.membershipTypeId);
 };
 
@@ -217,7 +206,7 @@ const emptyRow = (month: number, membershipTypeId: MembershipType, kind: Kind): 
 const tallies = async (
   tx: Tx,
   filter: SQL | undefined,
-  year: number,
+  period: ReportPeriod,
   fees: Map<string, number>,
 ) => {
   const rows = new Map<string, Row>();
@@ -232,7 +221,7 @@ const tallies = async (
   };
 
   const specs = tallySpecs(filter, feeOf(fees));
-  const results = await Promise.all(specs.map((spec) => tally(tx, spec, year)));
+  const results = await Promise.all(specs.map((spec) => tally(tx, spec, period)));
 
   for (const [index, spec] of specs.entries()) {
     for (const group of results[index] ?? []) {
@@ -246,7 +235,7 @@ const tallies = async (
   return { rows, rowOf };
 };
 
-const issueRows = (tx: Tx, filter: SQL | undefined, year: number) => {
+const issueRows = (tx: Tx, filter: SQL | undefined, period: ReportPeriod) => {
   const at = sql`case when ${reviews.rejectedAt} is not null then ${reviews.rejectedAt} else ${reviews.updatedAt} end`;
 
   return tx
@@ -267,7 +256,7 @@ const issueRows = (tx: Tx, filter: SQL | undefined, year: number) => {
         filter,
         eq(applications.status, 'submitted'),
         sql`(${reviews.rejectedAt} is not null or ${reviews.holdStatus} is not null)`,
-        eq(yearOf(at), year),
+        inPeriod(at, period),
       ),
     )
     .orderBy(monthOf(at), registrationDisplayName, applications.id);
@@ -307,29 +296,35 @@ export const report = reads(statisticsPermissions)
   .input(ReportInput)
   .output(Report)
   .handler(async ({ input, context: { tx, member } }) => {
-    const year = input.year ?? currentYear();
-    const month = input.month ?? null;
-    const branchIds = await statisticsBranchIds(tx, member, input.branchId);
+    const { from, to } = input;
+    const year = input.year ?? (from ? Number(from.slice(0, 4)) : currentYear());
+    const period = { year, from, to };
+    const month = from || to ? null : (input.month ?? null);
+    const branchIds = await reportBranchIds(tx, member, input);
+    const kept = ofKind(input.kind);
 
     const filter = and(
       registrationsOf({ ...input, branchIds }),
       input.contactType ? eq(applications.contactType, input.contactType) : undefined,
+      staffStatusIs(input.status),
     );
 
     const fees = await annualFees(tx);
-    const { rows, rowOf } = await tallies(tx, filter, year, fees);
-    const issues = await issueRows(tx, filter, year);
+    const { rows, rowOf } = await tallies(tx, filter, period, fees);
+    const issues = kept(await issueRows(tx, filter, period));
 
     for (const issue of issues) rowOf(issue.month, issue.membershipTypeId, issue.kind).issueCount++;
 
     const inMonth = <T extends { month: number }>(items: T[]) =>
       month ? items.filter((item) => item.month === month) : items;
 
-    const yearRows = [...rows.values()].toSorted((a, b) => a.month - b.month);
+    const yearRows = kept([...rows.values()]).toSorted((a, b) => a.month - b.month);
 
     return {
       year,
       month,
+      from: from ?? null,
+      to: to ?? null,
       membershipTypes: membershipTypesOf(input, fees),
       rows: inMonth(yearRows),
       issues: inMonth(issues),

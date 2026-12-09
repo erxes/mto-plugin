@@ -52,7 +52,7 @@ export const contactApplicationStatus = sql<z.infer<
   typeof RegistrationStatus
 > | null>`case when ${applications.id} is not null then ${registrationStatus} end`;
 
-const contactPaymentStatus = sql<z.infer<
+export const contactPaymentStatus = sql<z.infer<
   typeof RegistrationPaymentStatus
 > | null>`case when ${applications.id} is not null then ${paymentStatus} end`;
 

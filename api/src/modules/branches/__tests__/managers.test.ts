@@ -26,7 +26,11 @@ const client = (userId: string, permissions: string[]) =>
     },
   });
 
-const BRANCH_MANAGER = [PERMISSIONS.events.branchManage, PERMISSIONS.branchStatistics.view];
+const BRANCH_MANAGER = [
+  PERMISSIONS.events.branchManage,
+  PERMISSIONS.branchStatistics.view,
+  PERMISSIONS.branches.manageOwn,
+];
 
 const settingsManager = client('staff-1', [
   PERMISSIONS.settings.view,
@@ -214,9 +218,106 @@ describe('branch associations a manager reads', () => {
     await expect(managerA.branches.get({ id: 'branch-b' })).rejects.toThrow('No such branch');
   });
 
-  it('still refuses a branch manager changing a branch', async () => {
+  it('lets a branch manager change their own branch’s contacts and website profile', async () => {
+    const saved = await managerA.branches.update({
+      id: 'branch-a',
+      leaderName: 'Leader A',
+      email: 'a@branch.test',
+      websiteProfile: { foundDate: '2020-01-02' },
+    });
+
+    expect(saved).toMatchObject({
+      name: 'Branch A',
+      leaderName: 'Leader A',
+      email: 'a@branch.test',
+      websiteProfile: { foundDate: '2020-01-02' },
+    });
+  });
+
+  it('keeps a branch’s name, kind, eligibility and managers and other branches from managers', async () => {
     await expect(managerA.branches.update({ id: 'branch-a', name: 'Renamed' })).rejects.toThrow(
-      'mto.branch.manage',
+      'only the contacts and the website profile',
     );
+    await expect(
+      managerA.branches.update({ id: 'branch-a', category: 'province' }),
+    ).rejects.toThrow('only the contacts and the website profile');
+    await expect(
+      managerA.branches.update({ id: 'branch-a', managerUserIds: ['manager-a', 'someone'] }),
+    ).rejects.toThrow('only the contacts and the website profile');
+    await expect(
+      managerA.branches.update({ id: 'branch-b', leaderName: 'Not mine' }),
+    ).rejects.toThrow('No such branch');
+    await expect(
+      client('viewer', [PERMISSIONS.branchStatistics.view]).branches.update({
+        id: 'branch-a',
+        leaderName: 'No permission',
+      }),
+    ).rejects.toThrow('mto.branch.manage');
+  });
+});
+
+const paidIn = async (from: string, to: string) =>
+  (await settingsManager.membershipStatistics.report({ from, to })).totals.paidAmount;
+
+describe('membership report filters', () => {
+  it('narrows to a branch category, within a manager’s own branches', async () => {
+    expect(
+      (await settingsManager.membershipStatistics.report({ year: 2025, branchCategory: 'market' }))
+        .totals.paidAmount,
+    ).toBe(2_100_000);
+    expect(
+      (
+        await settingsManager.membershipStatistics.report({
+          year: 2025,
+          branchCategory: 'province',
+        })
+      ).totals.paidAmount,
+    ).toBe(0);
+    expect(
+      (await managerA.membershipStatistics.report({ year: 2025, branchCategory: 'market' })).totals
+        .paidAmount,
+    ).toBe(900_000);
+  });
+
+  it('keeps only new members or only renewals', async () => {
+    const renewals = await settingsManager.membershipStatistics.report({
+      year: 2025,
+      kind: 'renewal',
+    });
+
+    expect(renewals.rows.every(({ kind }) => kind === 'renewal')).toBe(true);
+    expect(renewals.totals.joinedCount).toBe(0);
+    expect(
+      (await settingsManager.membershipStatistics.report({ year: 2025, kind: 'new' })).totals
+        .joinedCount,
+    ).toBe(2);
+  });
+
+  it('counts the chosen days, both ends included, in place of the year', async () => {
+    expect(await paidIn('2025-02-15', '2025-03-31')).toBe(900_000);
+    expect(await paidIn('2025-03-05', '2025-04-05')).toBe(2_100_000);
+    expect(await paidIn('2025-03-06', '2025-04-04')).toBe(0);
+    expect(await paidIn('2024-12-01', '2025-12-31')).toBe(2_100_000);
+
+    const report = await managerA.membershipStatistics.report({
+      from: '2025-02-15',
+      to: '2025-03-02',
+    });
+
+    expect(report).toMatchObject({ year: 2025, from: '2025-02-15', to: '2025-03-02' });
+    expect(report.totals.paidAmount).toBe(0);
+  });
+
+  it('counts only registrations in the chosen status', async () => {
+    const active = await settingsManager.membershipStatistics.report({
+      year: 2025,
+      status: 'active',
+    });
+
+    expect(active.statuses.every(({ status }) => status === 'active')).toBe(true);
+    expect(
+      (await settingsManager.membershipStatistics.report({ year: 2025, status: 'suspended' }))
+        .totals.paidAmount,
+    ).toBe(0);
   });
 });

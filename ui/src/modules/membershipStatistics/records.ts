@@ -14,3 +14,5 @@ export const sumOf = (months: MembershipMonth[], key: Exclude<keyof MembershipMo
   months.reduce((total, month) => total + month[key], 0);
 
 export type MembershipReport = Awaited<ReturnType<ClientProcedures['report']>>;
+
+export type StatisticCount = Parameters<ClientProcedures['registrations']>[0]['count'];

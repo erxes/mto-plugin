@@ -4,6 +4,7 @@ import { BRANCH_TYPE } from '@/branches/useBranches.ts';
 import { useRegistrationTypeLabels } from '@/contacts/useContacts.ts';
 import { APPLICATION_TYPE } from '@/registrationReview/types.ts';
 import { RecordLinkCell } from '~/components/RecordLinkCell.tsx';
+import { CountButton, STATISTIC_DAY } from './membershipRegistrationsSheet.tsx';
 import { TableSection } from './membershipTables.tsx';
 import type { MembershipBranchStatistic } from './records.ts';
 
@@ -11,15 +12,20 @@ export const BranchTable = ({ statistic }: { statistic: MembershipBranchStatisti
   const { t } = useTranslation('mto', { keyPrefix: 'membershipStatistic' });
   const format = useFormat();
 
+  const measures = [
+    { key: 'registrations', label: t('branches.registrations', 'Registrations') },
+    { key: 'members', label: t('branches.members', 'Current members') },
+    { key: 'newMembers', label: t('branches.newMembers', 'New members') },
+    { key: 'renewals', label: t('branches.renewals', 'Renewals') },
+  ] as const;
+
   return (
     <TableSection
+      id="branches"
       title={t('branches.title', 'Branches in {{year}}', { year: statistic.year })}
       heads={[
         { key: 'branch', label: t('branches.branch', 'Branch') },
-        { key: 'registrations', label: t('branches.registrations', 'Registrations') },
-        { key: 'members', label: t('branches.members', 'Current members') },
-        { key: 'newMembers', label: t('branches.newMembers', 'New members') },
-        { key: 'renewals', label: t('branches.renewals', 'Renewals') },
+        ...measures,
         { key: 'paidAmount', label: t('branches.paidAmount', 'Paid') },
         { key: 'lastPaidAt', label: t('branches.lastPaidAt', 'Last payment') },
       ]}
@@ -29,12 +35,16 @@ export const BranchTable = ({ statistic }: { statistic: MembershipBranchStatisti
           <RecordLinkCell key="branch" contentType={BRANCH_TYPE} id={branch.id}>
             {branch.name}
           </RecordLinkCell>,
-          format.number(branch.registrations),
-          format.number(branch.members),
-          format.number(branch.newMembers),
-          format.number(branch.renewals),
+          ...measures.map(({ key, label }) => (
+            <CountButton
+              key={key}
+              value={branch[key]}
+              title={`${label} · ${branch.name}`}
+              count={{ kind: 'branch', branchId: branch.id, measure: key }}
+            />
+          )),
           `${format.number(branch.paidAmount)} ₮`,
-          branch.lastPaidAt ? format.date(branch.lastPaidAt) : '—',
+          branch.lastPaidAt ? format.date(branch.lastPaidAt, STATISTIC_DAY) : '—',
         ],
       }))}
       empty={t('branches.empty', 'No branches yet.')}
@@ -81,6 +91,7 @@ export const OverlapTable = ({ statistic }: { statistic: MembershipBranchStatist
 
   return (
     <TableSection
+      id="branch-overlap"
       title={t('overlaps.title', 'Members in more than one branch')}
       heads={[
         { key: 'member', label: t('overlaps.member', 'Member') },
@@ -114,6 +125,7 @@ export const CoverageTable = ({ statistic }: { statistic: MembershipBranchStatis
 
   return (
     <TableSection
+      id="branch-coverage"
       title={t('coverage.title', 'Branch coverage of current members')}
       heads={[
         { key: 'member', label: t('coverage.member', 'Member') },

@@ -14,6 +14,7 @@ import {
   ownedRegistration,
   type RegistrationCustomer,
 } from './registrations.ts';
+import { openRenewalFor } from './renewalWindow.ts';
 
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
@@ -84,7 +85,7 @@ const editableForUpload = async (tx: Tx, row: Awaited<ReturnType<typeof ownedReg
     throw new ORPCError('NOT_FOUND', { message: 'Start a registration before uploading' });
   }
 
-  if (!(await applicantMayEdit(tx, row))) {
+  if (!(await applicantMayEdit(tx, row)) && !(await openRenewalFor(tx, row))) {
     throw new ORPCError('CONFLICT', { message: 'This registration was already submitted' });
   }
 
@@ -96,7 +97,7 @@ const editableForUpload = async (tx: Tx, row: Awaited<ReturnType<typeof ownedReg
 };
 
 export const uploadRegistrationFile = async (
-  { orgId, customerId }: RegistrationCustomer,
+  { orgId, customerId, registrationId }: RegistrationCustomer,
   encodedName: string | undefined,
   type: string | undefined,
   rawBody: unknown,
@@ -104,13 +105,16 @@ export const uploadRegistrationFile = async (
   const input = checkRegistrationUpload(decode(encodedName ?? ''), type, rawBody);
 
   const editable = await withOrg(orgId, async (tx) =>
-    editableForUpload(tx, await ownedRegistration(tx, customerId)),
+    editableForUpload(tx, await ownedRegistration(tx, customerId, false, registrationId)),
   );
 
   const { file, discard } = await storeRegistrationFile(orgId, input);
 
   await withOrg(orgId, async (tx) => {
-    const current = await editableForUpload(tx, await ownedRegistration(tx, customerId, true));
+    const current = await editableForUpload(
+      tx,
+      await ownedRegistration(tx, customerId, true, editable.id),
+    );
 
     if (editable.id !== current.id) {
       throw new ORPCError('CONFLICT', { message: 'Start registration again' });

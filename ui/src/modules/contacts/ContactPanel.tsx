@@ -42,6 +42,14 @@ import {
   useRegistrationTypeLabels,
 } from './useContacts.ts';
 
+const ContactCreatedBy = ({ createdBy }: { createdBy: string }) => {
+  const { t } = useTranslation('mto');
+
+  if (createdBy === 'website') return <span className="px-2">{t('website', 'Website')}</span>;
+
+  return <MemberInline memberId={createdBy} members={memberQueries} />;
+};
+
 const ContactNewFields = ({
   contactType,
   membershipTypeId,
@@ -256,7 +264,7 @@ const ContactFields = ({ contact }: { contact: Contact }) => {
         )}
       </PanelField>
       <PanelField label={t('added-by', 'Added by')} icon={IconUserPlus}>
-        <MemberInline memberId={contact.createdBy} members={memberQueries} />
+        <ContactCreatedBy createdBy={contact.createdBy} />
       </PanelField>
       <PanelField label={t('added', 'Added')} icon={IconCalendarPlus}>
         <span className="px-2">{format.dateTime(contact.createdAt)}</span>

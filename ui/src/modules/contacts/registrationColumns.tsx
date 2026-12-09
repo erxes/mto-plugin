@@ -15,7 +15,11 @@ import {
 } from '@/registrationReview/RegistrationDateCells.tsx';
 import { RegistrationPaymentCell } from '@/registrationReview/RegistrationPaymentCell.tsx';
 import { RegistrationStatusCell } from '@/registrationReview/RegistrationStatusCell.tsx';
-import { useStaffStatusLabels, useStatusLabels } from '@/registrationReview/types.ts';
+import {
+  usePaymentStatusLabels,
+  useStaffStatusLabels,
+  useStatusLabels,
+} from '@/registrationReview/types.ts';
 import type { ContactListItem } from './useContacts.ts';
 
 export type ContactRow = ContactListItem & { id: string };
@@ -121,6 +125,7 @@ export const useContactRegistrationFilters = (): TListFilterField[] => {
   const { t } = useTranslation('mto');
   const staffStatuses = useStaffStatusLabels();
   const statuses = useStatusLabels();
+  const payments = usePaymentStatusLabels();
 
   return [
     {
@@ -136,6 +141,31 @@ export const useContactRegistrationFilters = (): TListFilterField[] => {
       type: 'select',
       icon: IconProgress,
       options: Object.entries(statuses).map(([value, label]) => ({ value, label })),
+    },
+    {
+      path: 'subject.paymentStatus',
+      label: t('application.payment-status', 'Payment status'),
+      type: 'select',
+      icon: IconCoin,
+      options: Object.entries(payments).map(([value, label]) => ({ value, label })),
+    },
+    {
+      path: 'subject.membershipValidUntil',
+      label: t('application.valid-through', 'Valid through'),
+      type: 'date',
+      icon: IconCalendarDue,
+    },
+    {
+      path: 'subject.paidAt',
+      label: t('application.paid-at', 'Paid on'),
+      type: 'date',
+      icon: IconCalendar,
+    },
+    {
+      path: 'subject.applicationCreatedAt',
+      label: t('application.columns.date', 'Date'),
+      type: 'date',
+      icon: IconCalendar,
     },
   ];
 };

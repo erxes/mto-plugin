@@ -115,6 +115,8 @@
               "liabilityInsurance",
               "liabilityInsuranceOther",
               "insuranceContractPeriod",
+              "insuranceStartDate",
+              "insuranceEndDate",
               "insuranceValuation",
               "insuranceContract"
             ]
@@ -239,7 +241,13 @@
           },
           {
             "title": "Хүчин чадал",
-            "keys": ["summerCapacity", "autumnCapacity", "springCapacity", "winterCapacity"]
+            "keys": [
+              "guestCapacity",
+              "summerCapacity",
+              "autumnCapacity",
+              "springCapacity",
+              "winterCapacity"
+            ]
           },
           {
             "title": "Гэр, байшин",
@@ -418,7 +426,13 @@
           },
           {
             "title": "Хүчин чадал",
-            "keys": ["summerCapacity", "autumnCapacity", "springCapacity", "winterCapacity"]
+            "keys": [
+              "guestCapacity",
+              "summerCapacity",
+              "autumnCapacity",
+              "springCapacity",
+              "winterCapacity"
+            ]
           },
           {
             "title": "Өрөө",
@@ -434,7 +448,7 @@
           },
           {
             "title": "Нэмэлт үйлчилгээ",
-            "keys": ["additionalServices"]
+            "keys": ["additionalServices", "terraceCapacity"]
           },
           {
             "title": "Ажилладаг сарууд",
@@ -548,7 +562,7 @@
           },
           {
             "title": "Хөрөнгө оруулалт",
-            "keys": ["foreignInvestment", "country"]
+            "keys": ["foreignInvestment", "country", "shareholderCount"]
           }
         ]
       },
@@ -568,7 +582,12 @@
         "groups": [
           {
             "title": "Бүтээгдэхүүн, үйлчилгээ",
-            "keys": ["activityCategory", "communityServices", "communityServicesOther"]
+            "keys": [
+              "activityCategory",
+              "individualActivityCategory",
+              "communityServices",
+              "communityServicesOther"
+            ]
           },
           {
             "title": "Үйл ажиллагааны мэдээлэл",
@@ -590,7 +609,7 @@
           },
           {
             "title": "Баталгаажуулалт",
-            "keys": ["ethicsAcknowledged", "registeredBy"]
+            "keys": ["ethicsAcknowledged", "associationRulesAcknowledged", "registeredBy"]
           }
         ]
       },
@@ -724,6 +743,8 @@
             "title": "Хариуцлагын даатгал",
             "keys": [
               "insuranceCompany",
+              "liabilityInsurance",
+              "liabilityInsuranceOther",
               "insuranceStartDate",
               "insuranceEndDate",
               "insuranceValuation",
@@ -868,7 +889,11 @@
           },
           {
             "title": "Баталгаажуулалт",
-            "keys": ["licenseRulesAcknowledged", "ethicsAcknowledged"]
+            "keys": [
+              "licenseRulesAcknowledged",
+              "ethicsAcknowledged",
+              "associationRulesAcknowledged"
+            ]
           }
         ]
       }
@@ -932,7 +957,7 @@
           },
           {
             "title": "Баталгаажуулалт",
-            "keys": ["ethicsAcknowledged"]
+            "keys": ["ethicsAcknowledged", "associationRulesAcknowledged"]
           }
         ]
       }
@@ -961,7 +986,8 @@
               "activityStartedAt",
               "establishedDate",
               "hasForeignInvestment",
-              "country"
+              "country",
+              "shareholderCount"
             ]
           },
           {
@@ -1034,7 +1060,7 @@
           },
           {
             "title": "Баталгаажуулалт",
-            "keys": ["ethicsAcknowledged", "registeredBy"]
+            "keys": ["ethicsAcknowledged", "associationRulesAcknowledged", "registeredBy"]
           }
         ]
       },
@@ -1133,7 +1159,7 @@
           },
           {
             "title": "Баталгаажуулалт",
-            "keys": ["ethicsAcknowledged", "registeredBy"]
+            "keys": ["ethicsAcknowledged", "associationRulesAcknowledged", "registeredBy"]
           }
         ]
       }
@@ -1187,7 +1213,7 @@
           },
           {
             "title": "Баталгаажуулалт",
-            "keys": ["ethicsAcknowledged", "registeredBy"]
+            "keys": ["ethicsAcknowledged", "associationRulesAcknowledged", "registeredBy"]
           }
         ]
       }
@@ -1288,7 +1314,11 @@
             "secondContactName": "Second contact name",
             "secondContactPosition": "Second contact position",
             "secondContactPhone": "Second contact phone number",
-            "secondContactEmail": "Second contact email address"
+            "secondContactEmail": "Second contact email address",
+            "insuranceStartDate": "Contract start date",
+            "insuranceEndDate": "Contract end date",
+            "lastName": "Family name",
+            "firstName": "First name"
           },
           "options": {
             "specialPermit": ["No", "Yes"],
@@ -1483,7 +1513,10 @@
             "secondContactName": "Second contact name",
             "secondContactPosition": "Second contact position",
             "secondContactPhone": "Second contact phone number",
-            "secondContactEmail": "Second contact email address"
+            "secondContactEmail": "Second contact email address",
+            "lastName": "Family name",
+            "firstName": "First name",
+            "guestCapacity": "Guests hosted at once"
           },
           "options": {
             "foreignInvestment": ["Yes", "No"],
@@ -1693,7 +1726,11 @@
             "secondContactName": "Second contact name",
             "secondContactPosition": "Second contact position",
             "secondContactPhone": "Second contact phone number",
-            "secondContactEmail": "Second contact email address"
+            "secondContactEmail": "Second contact email address",
+            "terraceCapacity": "Terrace capacity",
+            "lastName": "Family name",
+            "firstName": "First name",
+            "guestCapacity": "Guests hosted at once"
           },
           "options": {
             "foreignInvestment": ["Yes", "No"],
@@ -1797,7 +1834,8 @@
             "gishuuniiTatvarTolsonBarimt": "Membership fee payment receipt",
             "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "I confirm that I have filled out the above questionnaire accurately and agree to become a member",
             "ethics": "Tourism code of ethics",
-            "branchAssociationAnswer": "Branch association"
+            "branchAssociationAnswer": "Branch association",
+            "associationRules": "Tourism Professional Association rules"
           },
           "fields": {
             "certificateCity": "City / Province",
@@ -1841,22 +1879,17 @@
             "guestChannels": "Through which channels do you mainly receive tourists?",
             "aimagAssociationMember": "Registered with a provincial tourism association",
             "lastNameEn": "Family name (in English)",
-            "firstNameEn": "First name (in English)"
+            "firstNameEn": "First name (in English)",
+            "associationRulesAcknowledged": "I have read the rules of the Tourism Professional Association",
+            "individualActivityCategory": "Products and services per Law on Tourism, article 11"
           },
           "options": {
             "applicantType": ["Individual", "Non-governmental organization"],
             "activityCategory": [
               "Member-serving NGO",
               "Public-serving NGO",
-              "Member organization or individual of a provincial tourism association",
-              "Introduces nomadic culture, lifestyle and customs",
-              "Guest ger",
-              "Traditional caravan",
-              "Ancillary products",
-              "Herder household",
               "Partnership",
-              "Cooperative",
-              "Other"
+              "Cooperative"
             ],
             "foreignInvestment": ["Yes", "No"],
             "branchAssociationJoin": ["Will join", "Will not join"],
@@ -1910,7 +1943,13 @@
               "Through local tourism organizations",
               "Other"
             ],
-            "aimagAssociationMember": ["Yes", "No"]
+            "aimagAssociationMember": ["Yes", "No"],
+            "individualActivityCategory": [
+              "Herder household",
+              "Partnership",
+              "Cooperative",
+              "Other"
+            ]
           },
           "tabs": {
             "organization": "Organization",
@@ -2032,7 +2071,11 @@
             "secondContactName": "Second contact name",
             "secondContactPosition": "Second contact position",
             "secondContactPhone": "Second contact phone number",
-            "secondContactEmail": "Second contact email address"
+            "secondContactEmail": "Second contact email address",
+            "liabilityInsurance": "Insurance company",
+            "liabilityInsuranceOther": "Other insurance company",
+            "lastName": "Family name",
+            "firstName": "First name"
           },
           "options": {
             "specialPermit": ["No", "Yes"],
@@ -2082,7 +2125,20 @@
             ],
             "shareholderCount": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "More than 10"],
             "ageRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65 and over"],
-            "gender": ["Male", "Female"]
+            "gender": ["Male", "Female"],
+            "liabilityInsurance": [
+              "Mig Insurance",
+              "Bodi Insurance",
+              "Nomin Insurance",
+              "Ard Insurance",
+              "Mongol Insurance",
+              "Khaan Insurance",
+              "Munkh Insurance",
+              "Practical Insurance",
+              "Mandal Insurance",
+              "Agula Insurance",
+              "Other"
+            ]
           },
           "tabs": {
             "organization": "Organization",
@@ -2129,7 +2185,8 @@
             "memberGuide": "Member guide",
             "licenseExam": "Professional license exam",
             "ethics": "Tourism code of ethics",
-            "branchAssociationAnswer": "Branch association"
+            "branchAssociationAnswer": "Branch association",
+            "associationRules": "Tourism Professional Association rules"
           },
           "fields": {
             "lastName": "Family name",
@@ -2174,7 +2231,8 @@
             "lastNameEn": "Family name (in English)",
             "firstNameEn": "First name (in English)",
             "otherLanguagesLevel": "Level of other languages",
-            "hasProfessionalLicense": "Professional licence"
+            "hasProfessionalLicense": "Professional licence",
+            "associationRulesAcknowledged": "I have read the rules of the Tourism Professional Association"
           },
           "options": {
             "guideLanguages": [
@@ -2295,7 +2353,8 @@
           "sections": {
             "basicInformation": "Basic information",
             "ethics": "Tourism code of ethics",
-            "branchAssociationAnswer": "Branch association"
+            "branchAssociationAnswer": "Branch association",
+            "associationRules": "Tourism Professional Association rules"
           },
           "fields": {
             "lastName": "Family name",
@@ -2323,7 +2382,8 @@
             "ethicsAcknowledged": "I have read the code of ethics of the tourism sector",
             "branchAssociationJoin": "Join a branch association",
             "branchAssociationDeclineReason": "Reason for not joining a branch association",
-            "branchAssociationDeclineOther": "Other reason"
+            "branchAssociationDeclineOther": "Other reason",
+            "associationRulesAcknowledged": "I have read the rules of the Tourism Professional Association"
           },
           "options": {
             "gender": ["Male", "Female"],
@@ -2390,7 +2450,8 @@
             "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "I confirm that I have filled out the above questionnaire accurately and agree to become a member",
             "branchAssociationAnswer": "Branch association",
             "activityCategory": "Products and services under article 11 of the Law on Tourism",
-            "tsakhimKhuudasAjtkhuuliin727DZaasan": "Website (per Law on Tourism, article 7.2.7)"
+            "tsakhimKhuudasAjtkhuuliin727DZaasan": "Website (per Law on Tourism, article 7.2.7)",
+            "associationRules": "Tourism Professional Association rules"
           },
           "fields": {
             "certificateCity": "City / Province",
@@ -2439,7 +2500,8 @@
             "facebook": "Facebook",
             "website": "Website",
             "wechat": "Wechat",
-            "other": "Other (attach link)"
+            "other": "Other (attach link)",
+            "associationRulesAcknowledged": "I have read the rules of the Tourism Professional Association"
           },
           "options": {
             "orgCategories": [
@@ -2536,7 +2598,8 @@
             "ajliinBair": "Workplace",
             "ethics": "Tourism code of ethics",
             "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "I confirm that I have filled out the above questionnaire accurately and agree to become a member",
-            "branchAssociationAnswer": "Branch association"
+            "branchAssociationAnswer": "Branch association",
+            "associationRules": "Tourism Professional Association rules"
           },
           "fields": {
             "lastName": "Family name",
@@ -2584,7 +2647,8 @@
             "foreignLanguages": "Foreign languages",
             "foreignLanguageLevel": "Foreign language level",
             "completedTrainings": "Trainings completed",
-            "employmentStatus": "Current employment"
+            "employmentStatus": "Current employment",
+            "associationRulesAcknowledged": "I have read the rules of the Tourism Professional Association"
           },
           "options": {
             "bloodType": ["Type I (O)", "Type II (A)", "Type III (B)", "Type IV (AB)"],
@@ -2712,7 +2776,8 @@
             "documents": "Documents to upload",
             "ethics": "Tourism code of ethics",
             "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "I confirm that I have filled out the above questionnaire accurately and agree to become a member",
-            "branchAssociationAnswer": "Branch association"
+            "branchAssociationAnswer": "Branch association",
+            "associationRules": "Tourism Professional Association rules"
           },
           "fields": {
             "branchAssociationJoin": "Join a branch association",
@@ -2742,7 +2807,8 @@
             "docChefCertificate": "Chef's diploma, professional licence or certificate",
             "docMembershipFee": "Membership fee payment receipt",
             "ethicsAcknowledged": "I have read the code of ethics of the tourism sector",
-            "registeredBy": "I confirm that I have filled out the above questionnaire accurately and agree to become a member (name of the person registering)"
+            "registeredBy": "I confirm that I have filled out the above questionnaire accurately and agree to become a member (name of the person registering)",
+            "associationRulesAcknowledged": "I have read the rules of the Tourism Professional Association"
           },
           "options": {
             "branchAssociationJoin": ["Will join", "Will not join"],
@@ -2915,7 +2981,11 @@
             "secondContactName": "Хоёр дахь ажилтны нэр",
             "secondContactPosition": "Хоёр дахь ажилтны албан тушаал",
             "secondContactPhone": "Хоёр дахь ажилтны утасны дугаар",
-            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг"
+            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг",
+            "insuranceStartDate": "Гэрээний эхлэх хугацаа",
+            "insuranceEndDate": "Гэрээний дуусах хугацаа",
+            "lastName": "Овог",
+            "firstName": "Нэр"
           },
           "options": {
             "specialPermit": ["Үгүй", "Тийм"],
@@ -3110,7 +3180,10 @@
             "secondContactName": "Хоёр дахь ажилтны нэр",
             "secondContactPosition": "Хоёр дахь ажилтны албан тушаал",
             "secondContactPhone": "Хоёр дахь ажилтны утасны дугаар",
-            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг"
+            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг",
+            "lastName": "Овог",
+            "firstName": "Нэр",
+            "guestCapacity": "Нэг дор хүлээн авах зочны тоо"
           },
           "options": {
             "foreignInvestment": ["Тийм", "Үгүй"],
@@ -3320,7 +3393,11 @@
             "secondContactName": "Хоёр дахь ажилтны нэр",
             "secondContactPosition": "Хоёр дахь ажилтны албан тушаал",
             "secondContactPhone": "Хоёр дахь ажилтны утасны дугаар",
-            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг"
+            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг",
+            "terraceCapacity": "Террасын багтаамж",
+            "lastName": "Овог",
+            "firstName": "Нэр",
+            "guestCapacity": "Нэг дор хүлээн авах зочны тоо"
           },
           "options": {
             "foreignInvestment": ["Тийм", "Үгүй"],
@@ -3429,7 +3506,8 @@
             "gishuuniiTatvarTolsonBarimt": "Гишүүний татвар төлсөн баримт",
             "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болхыг зөвшөөрсөн",
             "ethics": "Аялал жуулчлалын ёс зүйн дүрэм",
-            "branchAssociationAnswer": "Салбар холбоо"
+            "branchAssociationAnswer": "Салбар холбоо",
+            "associationRules": "АЖМХ-ны дүрэм"
           },
           "fields": {
             "certificateCity": "Хот / Аймаг",
@@ -3473,22 +3551,17 @@
             "guestChannels": "Та жуулчдыг голчлон ямар сувгаар хүлээн авдаг вэ?",
             "aimagAssociationMember": "Аймгийн аялал жуулчлалын холбоонд бүртгэлтэй эсэх",
             "lastNameEn": "Овог (англиар)",
-            "firstNameEn": "Нэр (англиар)"
+            "firstNameEn": "Нэр (англиар)",
+            "associationRulesAcknowledged": "АЖМХ-ны дүрэмтэй танилцсан",
+            "individualActivityCategory": "Аялал жуулчлалын тухай хуулийн 11-д заасан бүтээгдэхүүн үйлчилгээ"
           },
           "options": {
             "applicantType": ["Хувь хүн", "Төрийн бус байгууллага"],
             "activityCategory": [
               "Гишүүддээ үйлчилдэг ТББ",
               "Нийтэд үйлчилдэг ТББ",
-              "Аймгийн аялал жуулчлалын холбооны гишүүн байгууллага, хувь хүн ",
-              "Нүүдэлчин соёл, ахуй, зан заншлил танилцууладаг ",
-              "Зочны гэр ",
-              "Ердийн хөсөг ",
-              "Дагалдах бүтээгдэхүүн ",
-              "Малчин өрх",
               "Нөхөрлөл",
-              "Хоршоо",
-              "Бусад"
+              "Хоршоо"
             ],
             "foreignInvestment": ["Тийм", "Үгүй"],
             "branchAssociationJoin": ["Орно", "Орохгүй"],
@@ -3542,7 +3615,8 @@
               "Орон нутгийн аялал жуулчлалын байгууллагаар дамжуулан",
               "Бусад"
             ],
-            "aimagAssociationMember": ["Тийм", "Үгүй"]
+            "aimagAssociationMember": ["Тийм", "Үгүй"],
+            "individualActivityCategory": ["Малчин өрх", "Нөхөрлөл", "Хоршоо", "Бусад"]
           },
           "tabs": {
             "organization": "Байгууллага",
@@ -3664,7 +3738,11 @@
             "secondContactName": "Хоёр дахь ажилтны нэр",
             "secondContactPosition": "Хоёр дахь ажилтны албан тушаал",
             "secondContactPhone": "Хоёр дахь ажилтны утасны дугаар",
-            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг"
+            "secondContactEmail": "Хоёр дахь ажилтны мэйл хаяг",
+            "liabilityInsurance": "Даатгалын газрын нэр",
+            "liabilityInsuranceOther": "Бусад даатгалын компани",
+            "lastName": "Овог",
+            "firstName": "Нэр"
           },
           "options": {
             "specialPermit": ["Үгүй", "Тийм"],
@@ -3714,7 +3792,20 @@
             ],
             "shareholderCount": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "10-с дээш"],
             "ageRange": ["18-24", "25-34", "35-44", "45-54", "55-64", "65-аас дээш"],
-            "gender": ["Эрэгтэй", "Эмэгтэй"]
+            "gender": ["Эрэгтэй", "Эмэгтэй"],
+            "liabilityInsurance": [
+              "Миг даатгал ",
+              "Бодь даатгал ",
+              "Номин даатгал",
+              "Ард даатгал ",
+              "Монгол даатгал ",
+              "Хаан даатгал ",
+              "Мөнх даатгал ",
+              "Практикал даатгал ",
+              "Мандал даатгал ",
+              "Агула даатгал ",
+              "Бусад "
+            ]
           },
           "tabs": {
             "organization": "Байгууллага",
@@ -3761,7 +3852,8 @@
             "memberGuide": "Гишүүн хөтөч",
             "licenseExam": "Мэргэжлийн үнэмлэхний шалгалт",
             "ethics": "Аялал жуулчлалын ёс зүйн дүрэм",
-            "branchAssociationAnswer": "Салбар холбоо"
+            "branchAssociationAnswer": "Салбар холбоо",
+            "associationRules": "АЖМХ-ны дүрэм"
           },
           "fields": {
             "lastName": "Овог",
@@ -3806,7 +3898,8 @@
             "lastNameEn": "Овог (англиар)",
             "firstNameEn": "Нэр (англиар)",
             "otherLanguagesLevel": "Бусад хэлний түвшин",
-            "hasProfessionalLicense": "Мэргэжлийн үнэмлэхтэй эсэх"
+            "hasProfessionalLicense": "Мэргэжлийн үнэмлэхтэй эсэх",
+            "associationRulesAcknowledged": "АЖМХ-ны дүрэмтэй танилцсан"
           },
           "options": {
             "guideLanguages": [
@@ -3931,7 +4024,8 @@
           "sections": {
             "basicInformation": "Үндсэн мэдээлэл",
             "ethics": "Аялал жуулчлалын ёс зүйн дүрэм",
-            "branchAssociationAnswer": "Салбар холбоо"
+            "branchAssociationAnswer": "Салбар холбоо",
+            "associationRules": "АЖМХ-ны дүрэм"
           },
           "fields": {
             "lastName": "Овог",
@@ -3959,7 +4053,8 @@
             "ethicsAcknowledged": "Аялал жуулчлалын салбарын ёс зүйн дүрэмтэй танилцсан",
             "branchAssociationJoin": "Салбар холбоонд орох эсэх",
             "branchAssociationDeclineReason": "Салбар холбоонд орохгүй шалтгаан",
-            "branchAssociationDeclineOther": "Бусад шалтгаан"
+            "branchAssociationDeclineOther": "Бусад шалтгаан",
+            "associationRulesAcknowledged": "АЖМХ-ны дүрэмтэй танилцсан"
           },
           "options": {
             "gender": ["Эрэгтэй", "Эмэгтэй"],
@@ -4026,7 +4121,8 @@
             "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн",
             "branchAssociationAnswer": "Салбар холбоо",
             "activityCategory": "Аялал жуулчлалын тухай хуулийн 11-д заасан бүтээгдэхүүн үйлчилгээ",
-            "tsakhimKhuudasAjtkhuuliin727DZaasan": "Цахим хуудас (АЖТХуулийн 7.2.7-д заасан)"
+            "tsakhimKhuudasAjtkhuuliin727DZaasan": "Цахим хуудас (АЖТХуулийн 7.2.7-д заасан)",
+            "associationRules": "АЖМХ-ны дүрэм"
           },
           "fields": {
             "certificateCity": "Хот / Аймаг",
@@ -4075,7 +4171,8 @@
             "facebook": "Facebook",
             "website": "Вэбсайт",
             "wechat": "Wechat",
-            "other": "Бусад /линк холбох/"
+            "other": "Бусад /линк холбох/",
+            "associationRulesAcknowledged": "АЖМХ-ны дүрэмтэй танилцсан"
           },
           "options": {
             "orgCategories": [
@@ -4172,7 +4269,8 @@
             "ajliinBair": "Ажлын байр",
             "ethics": "Аялал жуулчлалын ёс зүйн дүрэм",
             "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн",
-            "branchAssociationAnswer": "Салбар холбоо"
+            "branchAssociationAnswer": "Салбар холбоо",
+            "associationRules": "АЖМХ-ны дүрэм"
           },
           "fields": {
             "lastName": "Овог",
@@ -4220,7 +4318,8 @@
             "foreignLanguages": "Гадаад хэлний мэдлэг",
             "foreignLanguageLevel": "Гадаад хэлний түвшин",
             "completedTrainings": "Сургалтад хамрагдсан байдал",
-            "employmentStatus": "Одоогийн ажил эрхлэлтийн хэлбэр"
+            "employmentStatus": "Одоогийн ажил эрхлэлтийн хэлбэр",
+            "associationRulesAcknowledged": "АЖМХ-ны дүрэмтэй танилцсан"
           },
           "options": {
             "bloodType": ["I бүлэг (O)", "II бүлэг (A)", "III бүлэг (B)", "IV бүлэг (AB)"],
@@ -4346,7 +4445,8 @@
             "documents": "Байршуулах баримт бичгүүд",
             "ethics": "Аялал жуулчлалын ёс зүйн дүрэм",
             "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн",
-            "branchAssociationAnswer": "Салбар холбоо"
+            "branchAssociationAnswer": "Салбар холбоо",
+            "associationRules": "АЖМХ-ны дүрэм"
           },
           "fields": {
             "branchAssociationJoin": "Салбар холбоонд орох эсэх",
@@ -4376,7 +4476,8 @@
             "docChefCertificate": "Тогоочийн диплом, мэргэжлийн үнэмлэх эсвэл сертификат",
             "docMembershipFee": "Гишүүний татвар төлсөн баримт",
             "ethicsAcknowledged": "Аялал жуулчлалын салбарын ёс зүйн дүрэмтэй танилцсан",
-            "registeredBy": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн (бүртгэл хийлгэсэн хүний нэр)"
+            "registeredBy": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн (бүртгэл хийлгэсэн хүний нэр)",
+            "associationRulesAcknowledged": "АЖМХ-ны дүрэмтэй танилцсан"
           },
           "options": {
             "branchAssociationJoin": ["Орно", "Орохгүй"],

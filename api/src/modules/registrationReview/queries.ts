@@ -39,7 +39,7 @@ const registrationNumber = answer('registrationNumber');
 
 const activityCategory = sql<
   string | null
->`coalesce(${applications.answers} ->> 'activityCategory', ${applications.answers} ->> 'orgCategories')`;
+>`coalesce(${applications.answers} ->> 'activityCategory', ${applications.answers} ->> 'individualActivityCategory', ${applications.answers} ->> 'orgCategories')`;
 
 const RegistrationRow = z.object({
   id: z.string(),
@@ -214,6 +214,8 @@ const detailColumns = {
   renewalFee: reviews.renewalFee,
   renewalReference: reviews.renewalReference,
   renewedAt: reviews.renewedAt,
+  renewalAnswers: applications.renewalAnswers,
+  renewalSubmittedAt: applications.renewalSubmittedAt,
 };
 
 const get = reads(PERMISSIONS.registrations.view)
@@ -241,6 +243,8 @@ const get = reads(PERMISSIONS.registrations.view)
       renewalReference: z.string().nullable(),
       renewedAt: z.date().nullable(),
       renewalDue: z.boolean(),
+      renewalAnswers: z.record(z.string(), z.unknown()).nullable(),
+      renewalSubmittedAt: z.date().nullable(),
     }),
   )
   .handler(async ({ input, context: { tx } }) => {

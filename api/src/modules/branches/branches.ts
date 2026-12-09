@@ -31,7 +31,13 @@ import {
   REGISTRATION_MEMBERSHIP_TYPE_IDS,
 } from '#/db/schema.ts';
 import { reads, writes } from '#/orpc.ts';
-import { branchManagerProcedures, branchReadPermissions, branchReadScope } from './managers.ts';
+import {
+  branchManagerProcedures,
+  branchReadPermissions,
+  branchReadScope,
+  branchWritePermissions,
+  branchWriteScope,
+} from './managers.ts';
 import { BranchWebsiteProfile } from './website-profile.ts';
 
 /** What a procedure returns: the row without `org_id`, which the caller already knows. */
@@ -229,20 +235,22 @@ const create = writes(PERMISSIONS.branches.manage)
     return branch;
   });
 
-const update = writes(PERMISSIONS.branches.manage)
+const update = writes(branchWritePermissions)
   .errors(branchErrors)
   .input(
     BranchDetails.extend({
       id: z.string(),
-      name: Name,
+      name: Name.optional(),
       category: Category.optional(),
       rights: Rights.optional(),
     }),
   )
   .output(Branch)
   .handler(async ({ input: { id, ...fields }, context: { tx, member }, errors }) => {
+    const scope = branchWriteScope(member, fields);
+
     const changes = or(
-      ne(branches.name, fields.name),
+      differs(branches.name, fields.name),
       differs(branches.category, fields.category),
       differs(branches.rights, fields.rights),
       differs(branches.email, fields.email),
@@ -262,14 +270,16 @@ const update = writes(PERMISSIONS.branches.manage)
         : sql`${branches.websiteProfile} is distinct from ${fields.websiteProfile === null ? null : JSON.stringify(fields.websiteProfile)}::jsonb`,
     );
 
+    if (!changes) return findBranch(tx, id, scope);
+
     const [branch] = await tx
       .update(branches)
       .set(fields)
-      .where(and(eq(branches.id, id), changes))
+      .where(and(eq(branches.id, id), scope, changes))
       .returning(columns)
-      .catch(nameTaken(errors, fields.name));
+      .catch(nameTaken(errors, fields.name ?? ''));
 
-    if (!branch) return findBranch(tx, id);
+    if (!branch) return findBranch(tx, id, scope);
 
     await recordActivity(tx, member.userId, {
       record: 'branch',

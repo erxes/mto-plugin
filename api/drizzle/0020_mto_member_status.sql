@@ -1,0 +1,1 @@
+ALTER TABLE "mto_contact_links" ADD COLUMN "member_status" text DEFAULT 'approved' NOT NULL;

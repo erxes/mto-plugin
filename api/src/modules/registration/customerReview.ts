@@ -15,6 +15,7 @@ import {
 } from '#/modules/registrationReview/paymentState.ts';
 import { webUrl } from '#/modules/website/media.ts';
 import { isReady, ownedRegistration, type RegistrationCustomer } from './registrations.ts';
+import { openRenewalFor, RENEWAL_FORM_TYPES } from './renewalWindow.ts';
 
 const Status = z.enum([
   'admin_pending',
@@ -41,6 +42,7 @@ export const CustomerReview = z.object({
   renewalFee: z.number().nullable(),
   membershipValidUntil: z.iso.datetime().nullable(),
   rejectionReason: z.string().nullable(),
+  renewalForm: z.enum(['due', 'sent']).nullable(),
   payment: Payment.nullable(),
 });
 
@@ -87,9 +89,9 @@ const availableAttempt = async (tx: Tx, application: Application, review: Review
     : null;
 };
 
-const readOwnedReview = ({ orgId, customerId }: RegistrationCustomer) =>
+const readOwnedReview = ({ orgId, customerId, registrationId }: RegistrationCustomer) =>
   withOrg(orgId, async (tx) => {
-    const application = await ownedRegistration(tx, customerId);
+    const application = await ownedRegistration(tx, customerId, false, registrationId);
 
     if (!isReady(application) || application.status !== 'submitted') return null;
 
@@ -100,6 +102,21 @@ const readOwnedReview = ({ orgId, customerId }: RegistrationCustomer) =>
 
     const now = new Date();
 
+    const renewalSent =
+      RENEWAL_FORM_TYPES.includes(application.membershipTypeId) &&
+      Boolean(current?.membershipValidUntil) &&
+      application.renewalFor?.getTime() === current?.membershipValidUntil?.getTime();
+
+    const renewalForm: z.infer<typeof CustomerReview>['renewalForm'] = (await openRenewalFor(
+      tx,
+      application,
+      now,
+    ))
+      ? 'due'
+      : renewalSent
+        ? 'sent'
+        : null;
+
     return {
       review: {
         status: statusOf(current, now),
@@ -108,6 +125,7 @@ const readOwnedReview = ({ orgId, customerId }: RegistrationCustomer) =>
         renewalFee: current?.renewalFee ?? null,
         membershipValidUntil: current?.membershipValidUntil?.toISOString() ?? null,
         rejectionReason: current?.rejectedAt ? current.rejectionReason : null,
+        renewalForm,
         payment: null,
       },
       attempt: current ? await availableAttempt(tx, application, current, now) : null,

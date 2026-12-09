@@ -152,7 +152,7 @@ export const disconnectLink = ({ orgId, linkId }: Caller) =>
 
 /** Where the member's workspace opens its registration form, as its applicant, for a while. */
 export const formSession = async ({ orgId, linkId }: Caller) => {
-  const customerId = await withOrg(orgId, async (tx) => {
+  const registration = await withOrg(orgId, async (tx) => {
     const [link] = await tx
       .select({
         status: contactLinks.status,
@@ -164,8 +164,8 @@ export const formSession = async ({ orgId, linkId }: Caller) => {
 
     if (link?.status !== 'connected') throw new NotConnected();
 
-    const [registration] = await tx
-      .select({ customerId: websiteRegistrations.customerId })
+    const [row] = await tx
+      .select({ id: websiteRegistrations.id, customerId: websiteRegistrations.customerId })
       .from(websiteRegistrations)
       .where(
         and(
@@ -176,16 +176,16 @@ export const formSession = async ({ orgId, linkId }: Caller) => {
         ),
       );
 
-    return registration?.customerId ?? null;
+    return row ?? null;
   });
 
-  if (!customerId) throw new NoRegistration();
+  if (!registration?.customerId) throw new NoRegistration();
 
   const { websiteUrl } = await workspaceSettings(orgId);
 
   if (!websiteUrl) throw new WebsiteNotSet();
 
-  const session = newFormSession(orgId, customerId);
+  const session = newFormSession(orgId, registration.customerId, registration.id);
 
   return {
     url: `${websiteUrl}/embed/registration#session=${session}`,

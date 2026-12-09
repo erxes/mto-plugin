@@ -4,6 +4,7 @@ import { categoryProcedures } from '#/modules/categories/categories.ts';
 import { contactProcedures } from '#/modules/contacts/contacts.ts';
 import { eventProcedures } from '#/modules/events/events.ts';
 import { linkProcedures } from '#/modules/ingest/links.ts';
+import { memberProcedures } from '#/modules/ingest/members.ts';
 import { jobOfferProcedures } from '#/modules/jobOffers/jobOffers.ts';
 import { membershipStatisticProcedures } from '#/modules/membershipStatistics/membershipStatistics.ts';
 import { partnerProcedures } from '#/modules/partners/partners.ts';
@@ -13,7 +14,7 @@ import { touristStatisticProcedures } from '#/modules/touristStatistics/touristS
 
 /** Every procedure, served at `/api/rpc/<group>/<name>`. */
 export const router = {
-  companies: { ...contactProcedures('company'), ...linkProcedures },
+  companies: { ...contactProcedures('company'), ...linkProcedures, ...memberProcedures },
   customers: contactProcedures('customer'),
   registrations: registrationReviewProcedures,
   membershipStatistics: membershipStatisticProcedures,

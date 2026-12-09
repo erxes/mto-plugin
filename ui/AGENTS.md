@@ -82,6 +82,13 @@ and renders `./mto` (the `Mto` export) under `/mto/*`.
   `roles.create` or `roles.update` when missing), then `branches.addManager`. A taken email adds
   that team member without changing their role. `/mto/my-branch` shows a manager without
   `mto.registration.view` their branches' membership report, members and event statistics.
+  With `mto.branch.manage_own` a manager edits their own branches' contacts and website profile
+  in the branch panel; name, kind, eligibility and managers stay staff-only. The branch Activity
+  tab asks the API (`/api/timelines/access`) instead of a permission, so managers see their own.
+- Statistics tables are `TableSection` (`membershipStatistics/membershipTables.tsx`): erxes-ui's
+  `RecordTable`, its columns moved, hidden and resized per table `id`, the total as the last row.
+  The membership report filters by a start and an end day (`reportFrom`, `reportTo`), each
+  picked on a calendar.
 - `/mto/private-events` lists the branch members events, which `/mto/events` leaves out. A
   private event's panel lists its collaborating members, and each opens that member's
   application. Only event reviewers get the Status control in the event form and list.

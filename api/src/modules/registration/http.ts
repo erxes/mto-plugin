@@ -15,7 +15,13 @@ import { readFormSession } from '#/modules/workspaces/formSession.ts';
 import { Registration, StartRegistration, SubmitRegistration } from './contracts.ts';
 import { CustomerReview, getCustomerReview } from './customerReview.ts';
 import { MAX_FILE_BYTES, registrationFileNames, uploadRegistrationFile } from './files.ts';
-import { getRegistration, type RegistrationCustomer, startRegistration } from './registrations.ts';
+import {
+  getRegistration,
+  personalRegistrationId,
+  type RegistrationCustomer,
+  startRegistration,
+} from './registrations.ts';
+import { SubmitRenewal, submitRenewal } from './renewal.ts';
 import { submitRegistration } from './submit.ts';
 
 const customerProcedure = os.$context<{ customer: RegistrationCustomer }>();
@@ -23,7 +29,7 @@ const customerProcedure = os.$context<{ customer: RegistrationCustomer }>();
 const registration = z.object({ registration: Registration });
 
 /** What a form session from a member's workspace may reach: its registration and nothing else. */
-const FORM_PATHS = /^\/registration(\/review|\/files)?\/?$/;
+const FORM_PATHS = /^\/registration(\/review|\/files|\/renewal)?\/?$/;
 
 const customerOf = async (req: Request): Promise<RegistrationCustomer> => {
   const { orgId, customerId } = await websiteCallOf(req);
@@ -42,12 +48,12 @@ const customerOf = async (req: Request): Promise<RegistrationCustomer> => {
       });
     }
 
-    return { orgId, customerId: session.customerId };
+    return { orgId, customerId: session.customerId, registrationId: session.registrationId };
   }
 
   if (!customerId) throw new ORPCError('UNAUTHORIZED', { message: 'Sign in to continue' });
 
-  return { orgId, customerId };
+  return { orgId, customerId, registrationId: await personalRegistrationId(orgId, customerId) };
 };
 
 export const registrationRouter = {
@@ -88,6 +94,15 @@ export const registrationRouter = {
     .input(SubmitRegistration)
     .output(registration)
     .handler(({ context, input }) => submitRegistration(context.customer, input)),
+  renewal: customerProcedure
+    .route({
+      method: 'PUT',
+      path: '/me/registration/renewal',
+      summary: 'Send my membership renewal form',
+    })
+    .input(SubmitRenewal)
+    .output(registration)
+    .handler(({ context, input }) => submitRenewal(context.customer, input)),
 };
 
 export const registrationApi = () => {

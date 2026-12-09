@@ -107,6 +107,24 @@ Like erxes.education's centers (`education-network-plugin` docs/protocol.md, "Pr
 4. `status` answers gain `expectedOrgId` (null for a code staff made by hand). `connect` from an
    organisation other than `expectedOrgId` answers `403 WRONG_ORGANIZATION`.
 
+A company can also sign up with the erxes.io code alone, as education's centers do, with no MTO
+website account: the website's server calls `/api/portal/v1/company-signup` (`/code`, `/verify`,
+then `POST /company-signup` with the owner token in `X-Owner-Token`; `GET /me` and `/open` serve the
+website's "my company" page). MTO reads the owner's address from the partner API `GET
+/customers/me`, finds or makes the core customer with that address, starts its registration and
+makes the workspace in one call. Like education's centers, one owner may register several
+companies: each company is its own registration (one per company name), `GET /me` lists them as
+`companies`, and `/open` and `/form-session` take the chosen company's `registrationId` (the newest
+when it is left out). The same company name can't be registered twice, or as two types. A later MTO
+website sign-in with the same address reaches the same customer and its own (non-company)
+registration. The website's one login form asks `POST /company-signup/login-code`
+first: for an address with a company registration it emails erxes.io's code and answers `company:
+true`, so the owner signs in with erxes.io and lands on the "my company" page; any other address
+answers `company: false` and signs in with core's portal code. On that page `POST
+/company-signup/form-session` gives the website the same form session a workspace gets (see below),
+so the owner fills the registration form, with up to three branch associations, on the website; the
+workspace opens in a new tab.
+
 ## Registration form (opened from the member's workspace)
 
 A member company fills its MTO registration inside its PMS or TMS, never on the website. The

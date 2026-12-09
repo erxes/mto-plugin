@@ -23,7 +23,7 @@ import { categories } from '#/modules/categories/schema.ts';
 import { eventBranches, eventCategories, events as eventRows } from '#/modules/events/schema.ts';
 import {
   isReady,
-  ownedRegistration,
+  ownedRegistrations,
   type RegistrationCustomer,
 } from '#/modules/registration/registrations.ts';
 import {
@@ -74,17 +74,18 @@ const publicAudience = eq(eventRows.visibility, 'public');
 
 export const publicEvent = and(publishedEvent, publicAudience);
 
-export const memberRegistration = async (tx: Tx, customerId: string) => {
-  const application = await ownedRegistration(tx, customerId);
-
-  if (!isReady(application) || application.status !== 'submitted') return undefined;
+const isActiveMember = async (
+  tx: Tx,
+  application: Awaited<ReturnType<typeof ownedRegistrations>>[number],
+) => {
+  if (!isReady(application) || application.status !== 'submitted') return false;
 
   const [review] = await tx
     .select()
     .from(registrationReviews)
     .where(eq(registrationReviews.id, application.id));
 
-  if (
+  return !(
     !review?.adminApprovedAt ||
     !review.ceoApprovedAt ||
     review.paymentStatus === 'unpaid' ||
@@ -93,10 +94,14 @@ export const memberRegistration = async (tx: Tx, customerId: string) => {
     review.holdStatus ||
     review.manualStatus === 'expired' ||
     review.rejectedAt
-  )
-    return undefined;
+  );
+};
 
-  return application;
+export const memberRegistration = async (tx: Tx, customerId: string) => {
+  const applications = await ownedRegistrations(tx, customerId);
+  const active = await Promise.all(applications.map((row) => isActiveMember(tx, row)));
+
+  return applications.find((_, index) => active[index]);
 };
 
 const customerVisibility = async (tx: Tx, customerId: string) => {

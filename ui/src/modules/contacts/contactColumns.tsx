@@ -130,7 +130,11 @@ const useContactDetails = (): RecordTableColumnDef<ContactRow>[] => {
       header: () => <RecordTable.InlineHead icon={IconUser} label={t('added-by', 'Added by')} />,
       cell: ({ row }) => (
         <RecordTableInlineCell>
-          <MemberInline memberId={row.original.createdBy} members={memberQueries} />
+          {row.original.createdBy === 'website' ? (
+            t('website', 'Website')
+          ) : (
+            <MemberInline memberId={row.original.createdBy} members={memberQueries} />
+          )}
         </RecordTableInlineCell>
       ),
     },

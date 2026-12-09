@@ -9,7 +9,11 @@ import { and, desc, eq, ilike, isNotNull, ne, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { recordActivity } from '#/activity.ts';
 import { PERMISSIONS } from '#/core.ts';
-import { contacts, websiteRegistrations as applications } from '#/db/schema.ts';
+import {
+  contacts,
+  registrationReviews as reviews,
+  websiteRegistrations as applications,
+} from '#/db/schema.ts';
 import { assertBranchEligibility } from '#/modules/branches/branches.ts';
 import {
   registrationEmails,
@@ -24,6 +28,7 @@ import {
   Contact,
   contactApplicationStatus,
   ContactListRow,
+  contactPaymentStatus,
   contactPermissions,
   contactRegistrationName,
   findContact,
@@ -42,6 +47,10 @@ const REGISTRATION_FILTER_FIELDS = {
   ...FILTER_FIELDS,
   'subject.applicationStatus': { type: 'select', expr: contactApplicationStatus },
   'subject.applicationStaffStatus': { type: 'select', expr: registrationStaffStatus },
+  'subject.paymentStatus': { type: 'select', expr: contactPaymentStatus },
+  'subject.membershipValidUntil': { type: 'date', expr: reviews.membershipValidUntil },
+  'subject.paidAt': { type: 'date', expr: reviews.paidAt },
+  'subject.applicationCreatedAt': { type: 'date', expr: applications.createdAt },
 } satisfies FilterFields;
 
 const ContactId = z.object({ contactId: z.string() });
@@ -202,9 +211,30 @@ const remove = (contactType: ContactType) =>
       return { contactId: removed.contactId };
     });
 
+const registration = (contactType: ContactType) =>
+  reads(PERMISSIONS.registrations.view)
+    .route({ method: 'GET', summary: "The contact's membership registration, if it has one" })
+    .input(ContactId)
+    .output(z.object({ id: z.string().nullable() }))
+    .handler(async ({ input, context: { tx } }) => {
+      const [row] = await tx
+        .select({ id: applications.id })
+        .from(applications)
+        .where(
+          and(
+            eq(applications.contactType, contactType),
+            eq(applications.contactId, input.contactId),
+          ),
+        )
+        .limit(1);
+
+      return { id: row?.id ?? null };
+    });
+
 export const contactProcedures = (contactType: ContactType) => ({
   list: list(contactType),
   get: get(contactType),
+  registration: registration(contactType),
   add: addContact(contactType),
   update: update(contactType),
   remove: remove(contactType),

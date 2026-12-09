@@ -1,0 +1,349 @@
+{
+  "forms": [
+    {
+      "membershipTypeId": "tour_operator",
+      "title": "Тур операторын сунгалт",
+      "sections": [
+        {
+          "key": "renewalEvents",
+          "title": "Аялал жуулчлалын мэргэжлийн холбооны үйл ажиллагаанд хамрагдсан байдал",
+          "fields": [
+            {
+              "key": "mtoEvents",
+              "kind": "checkbox_group",
+              "label": "Аялал жуулчлалын мэргэжлийн холбооны үйл ажиллагаанд хамрагдсан байдал",
+              "required": false,
+              "options": [
+                {
+                  "value": "Олон улсын үзэсгэлэн",
+                  "label": "Олон улсын үзэсгэлэн"
+                },
+                {
+                  "value": "Туризм вийк",
+                  "label": "Туризм вийк"
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "mtoEventsOther",
+              "kind": "text",
+              "label": "Бусад (тодруулна уу)",
+              "required": true,
+              "showWhen": {
+                "key": "mtoEvents",
+                "value": "Бусад"
+              }
+            }
+          ]
+        },
+        {
+          "key": "renewalTaxDiscount",
+          "title": "Татварын хөнгөлөлт",
+          "fields": [
+            {
+              "key": "taxDiscountReceived",
+              "kind": "checkbox_group",
+              "label": "Татварын хөнгөлөлтөд хамрагдаж чадсан эсэх",
+              "required": true,
+              "radio": true,
+              "options": [
+                {
+                  "value": "Тийм",
+                  "label": "Тийм"
+                },
+                {
+                  "value": "Үгүй",
+                  "label": "Үгүй"
+                }
+              ]
+            },
+            {
+              "key": "taxDiscountNote",
+              "kind": "textarea",
+              "label": "Тайлбар",
+              "required": false,
+              "showWhen": {
+                "key": "taxDiscountReceived",
+                "value": "Үгүй"
+              }
+            }
+          ]
+        },
+        {
+          "key": "renewalInsurance",
+          "title": "Байгууллагын хариуцлагын даатгал (тухайн онд хүчинтэй)",
+          "fields": [
+            {
+              "key": "insuranceStartDate",
+              "kind": "date",
+              "label": "Гэрээний эхлэх хугацаа",
+              "required": true
+            },
+            {
+              "key": "insuranceEndDate",
+              "kind": "date",
+              "label": "Гэрээний дуусах хугацаа",
+              "required": true
+            },
+            {
+              "key": "liabilityInsurance",
+              "kind": "checkbox_group",
+              "label": "Даатгалын газрын нэр",
+              "required": true,
+              "radio": true,
+              "options": [
+                {
+                  "value": "Миг даатгал",
+                  "label": "Миг даатгал"
+                },
+                {
+                  "value": "Бодь даатгал",
+                  "label": "Бодь даатгал"
+                },
+                {
+                  "value": "Номин даатгал",
+                  "label": "Номин даатгал"
+                },
+                {
+                  "value": "Ард даатгал",
+                  "label": "Ард даатгал"
+                },
+                {
+                  "value": "Монгол даатгал",
+                  "label": "Монгол даатгал"
+                },
+                {
+                  "value": "Хаан даатгал",
+                  "label": "Хаан даатгал"
+                },
+                {
+                  "value": "Мөнх даатгал",
+                  "label": "Мөнх даатгал"
+                },
+                {
+                  "value": "Практикал даатгал",
+                  "label": "Практикал даатгал"
+                },
+                {
+                  "value": "Мандал даатгал",
+                  "label": "Мандал даатгал"
+                },
+                {
+                  "value": "Агула даатгал",
+                  "label": "Агула даатгал"
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "liabilityInsuranceOther",
+              "kind": "textarea",
+              "label": "Бусад даатгалын компани",
+              "required": true,
+              "showWhen": {
+                "key": "liabilityInsurance",
+                "value": "Бусад"
+              }
+            },
+            {
+              "key": "insuranceValuation",
+              "kind": "checkbox_group",
+              "label": "Байгууллагын даатгалын үнэлгээний дүн",
+              "required": true,
+              "radio": true,
+              "options": [
+                {
+                  "value": "50 саяаас доош",
+                  "label": "50 саяаас доош"
+                },
+                {
+                  "value": "50-100 сая хүртэл",
+                  "label": "50-100 сая хүртэл"
+                },
+                {
+                  "value": "100 саяас дээш",
+                  "label": "100 саяас дээш"
+                }
+              ]
+            },
+            {
+              "key": "insuranceContract",
+              "kind": "file",
+              "label": "Хариуцлагын даатгалын гэрчилгээний хуулбар PDF",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "renewalTax",
+          "title": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
+          "fields": [
+            {
+              "key": "taxPayerCode",
+              "kind": "text",
+              "label": "Татвар төлөгчийн код",
+              "required": true
+            },
+            {
+              "key": "taxCertificate",
+              "kind": "file",
+              "label": "Татвар төлөгчийн тодорхойлолт PDF",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "renewalRequest",
+          "title": "Ангиллын гэрчилгээний сунгалт хийлгэх тухай албан хүсэлт",
+          "fields": [
+            {
+              "key": "classificationRenewalRequest",
+              "kind": "file",
+              "label": "Албан хүсэлт (Arial 12 форматаар)",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "renewalReceipt",
+          "title": "Гишүүний татвар төлсөн баримт",
+          "fields": [
+            {
+              "key": "feePaidDate",
+              "kind": "date",
+              "label": "Гишүүний татвар төлсөн огноо",
+              "required": false
+            },
+            {
+              "key": "receipt",
+              "kind": "file",
+              "label": "Баримтаа PDF-ээр хавсаргах",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "membershipTypeId": "tourist_camp",
+      "title": "Жуулчны баазын сунгалт",
+      "sections": [
+        {
+          "key": "renewalEvents",
+          "title": "Аялал жуулчлалын мэргэжлийн холбооны үйл ажиллагаанд хамрагдсан байдал",
+          "fields": [
+            {
+              "key": "mtoEvents",
+              "kind": "checkbox_group",
+              "label": "Аялал жуулчлалын мэргэжлийн холбооны үйл ажиллагаанд хамрагдсан байдал",
+              "required": false,
+              "options": [
+                {
+                  "value": "Олон улсын үзэсгэлэн",
+                  "label": "Олон улсын үзэсгэлэн"
+                },
+                {
+                  "value": "Туризм вийк",
+                  "label": "Туризм вийк"
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "mtoEventsOther",
+              "kind": "text",
+              "label": "Бусад (тодруулна уу)",
+              "required": true,
+              "showWhen": {
+                "key": "mtoEvents",
+                "value": "Бусад"
+              }
+            }
+          ]
+        },
+        {
+          "key": "renewalTax",
+          "title": "А.А.Н-ийн Татвар төлөгчийн тодорхойлолт",
+          "fields": [
+            {
+              "key": "taxPayerCode",
+              "kind": "text",
+              "label": "Татвар төлөгчийн код",
+              "required": true
+            },
+            {
+              "key": "taxCertificate",
+              "kind": "file",
+              "label": "Татвар төлөгчийн тодорхойлолт PDF",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "renewalRequest",
+          "title": "Ангиллын гэрчилгээний сунгалт хийлгэх тухай албан хүсэлт",
+          "fields": [
+            {
+              "key": "classificationRenewalRequest",
+              "kind": "file",
+              "label": "Албан хүсэлт (Arial 12 форматаар)",
+              "required": true
+            }
+          ]
+        },
+        {
+          "key": "renewalFeedback",
+          "title": "Санал хүсэлт",
+          "fields": [
+            {
+              "key": "trainingSuggestions",
+              "kind": "textarea",
+              "label": "Нэмэлтээр авах сургалтын санал",
+              "required": false
+            },
+            {
+              "key": "feedback",
+              "kind": "textarea",
+              "label": "Санал хүсэлт",
+              "required": false
+            },
+            {
+              "key": "thanks",
+              "kind": "textarea",
+              "label": "Талархал",
+              "required": false
+            }
+          ]
+        },
+        {
+          "key": "renewalReceipt",
+          "title": "Гишүүний татвар төлсөн баримт",
+          "fields": [
+            {
+              "key": "feePaidDate",
+              "kind": "date",
+              "label": "Гишүүний татвар төлсөн огноо",
+              "required": false
+            },
+            {
+              "key": "receipt",
+              "kind": "file",
+              "label": "Баримтаа PDF-ээр хавсаргах",
+              "required": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

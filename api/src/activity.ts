@@ -57,11 +57,16 @@ interface ActivityEntry {
   summary?: string;
 }
 
-const timelines = Object.entries(RECORDS).map(([id, record]) => ({
-  type: `${PLUGIN}.${id}`,
-  label: record.label,
-  permission: `${PLUGIN}.${record.scope}.view`,
-}));
+/** A branch's managers see its Activity tab too, so core asks `timelineAccess` for branches. */
+const timelines = Object.entries(RECORDS).map(([id, record]) =>
+  id === 'branch'
+    ? { type: `${PLUGIN}.${id}`, label: record.label, recordAccess: true }
+    : {
+        type: `${PLUGIN}.${id}`,
+        label: record.label,
+        permission: `${PLUGIN}.${record.scope}.view`,
+      },
+);
 
 const activityDefinitions = Object.entries(RECORDS).flatMap(([id, record]) =>
   (id === 'event' ? [...ACTIONS, ...EVENT_ACTIONS] : ACTIONS).map((action) => ({

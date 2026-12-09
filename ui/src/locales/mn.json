@@ -241,6 +241,7 @@
   "Country": "Улс",
   "Tourist count": "Жуулчдын тоо",
   "manage-permission-required": "Танд энэ өөрчлөлтийг хийх эрх байхгүй.",
+  "view-permission-required": "Танд үүнийг харах эрх байхгүй.",
   "records-selected": "{{count}} сонгосон",
   "settings": {
     "title": "MTO тохиргоо",
@@ -434,6 +435,7 @@
     }
   },
   "application": {
+    "no-forms": "Бүртгэлийн анкет хараахан бөглөөгүй байна.",
     "title": "Гишүүнчлэлийн өргөдөл",
     "list-title": "Гишүүнчлэлийн өргөдлүүд",
     "add": "Өргөдөл нэмэх",
@@ -469,7 +471,7 @@
     "ceo-pending": "Гүйцэтгэх захирлын зөвшөөрөл хүлээж байна",
     "payment-pending": "Төлбөр хүлээж байна",
     "expired": "Хугацаа дууссан",
-    "materials-ended": "Материал дууссан",
+    "materials-ended": "Материал дутуу",
     "change-registration-status": "Бүртгэлийн төлөв солих",
     "suspended": "Түдгэлзүүлсэн",
     "archived": "Архивласан",
@@ -526,6 +528,7 @@
     "membership-fee": "Гишүүнчлэлийн хураамж",
     "valid-until": "Хүчинтэй хугацаа",
     "renewal-fee": "Сунгалтын хураамж",
+    "renewal-form": "Сунгалтын анкет",
     "renewed-at": "Сунгасан огноо",
     "renewal-reference": "Сунгалтын лавлагаа",
     "approve-creates-invoice": "Гүйцэтгэх захирал зөвшөөрөхөд онлайн нэхэмжлэх үүснэ.",
@@ -554,11 +557,15 @@
   },
   "membership-statistics": "Гишүүнчлэлийн статистик",
   "Membership": "Гишүүнчлэл",
+  "Forms": "Анкет",
   "membershipReport": {
     "cards": {
       "joined": "{{year}} онд элссэн гишүүд",
       "joining": "{{year}} оны элсэлтийн хураамж",
-      "paid": "{{year}} онд төлсөн хураамж"
+      "paid": "{{year}} онд төлсөн хураамж",
+      "paidRange": "{{from}} – {{to}} хооронд төлсөн хураамж",
+      "joiningRange": "{{from}} – {{to}} хоорондох элсэлтийн хураамж",
+      "joinedRange": "{{from}} – {{to}} хооронд элссэн гишүүд"
     },
     "columns": {
       "amount": "Дүн",
@@ -580,15 +587,17 @@
     "filters": {
       "allBranches": "Бүх салбар холбоо",
       "allContacts": "Байгууллага, хувь хүн",
-      "allMonths": "Бүх сар",
       "allTypes": "Бүх төрөл",
       "branch": "Салбар холбоо",
       "clear": "Цэвэрлэх",
       "contactType": "Байгууллага эсвэл хувь хүн",
       "membershipType": "Гишүүнчлэлийн төрөл",
-      "month": "Сар",
-      "monthOption": "{{month}}-р сар",
-      "year": "Он"
+      "status": "Төлөв",
+      "kind": "Шинэ эсвэл сунгалт",
+      "branchCategory": "Салбар холбооны ангилал",
+      "label": "Шүүлтүүр",
+      "none": "Олдсонгүй",
+      "period": "Хугацаа"
     },
     "heading": "Гишүүнчлэлийн тайлан",
     "kinds": {
@@ -602,7 +611,8 @@
     },
     "title": {
       "month": "Гишүүнчлэлийн тайлан, {{year}} оны {{month}}-р сар",
-      "year": "Гишүүнчлэлийн тайлан, {{year}} он"
+      "year": "Гишүүнчлэлийн тайлан, {{year}} он",
+      "range": "Гишүүнчлэлийн тайлан, {{from}} – {{to}}"
     },
     "total": "Нийт"
   },
@@ -673,6 +683,9 @@
       "renewals": "Сунгалт",
       "title": "{{year}} оны гишүүнчлэл"
     },
+    "records": {
+      "truncated": "Эхний {{count}}-г харуулж байна."
+    },
     "tables": {
       "joiningAmount": "Элсэлтийн хураамж",
       "joiningCount": "Элсэлтийн төлбөр",
@@ -697,6 +710,22 @@
   "branch-eligible-membership-types": "Элсэх боломжтой гишүүнчлэлийн төрөл",
   "organizations": "Байгууллага",
   "individuals": "Хувь хүн",
+  "members": "Гишүүд",
+  "member": {
+    "pending": "Хянагдаж байна",
+    "approved": "Баталгаажсан",
+    "suspended": "Түдгэлзүүлсэн",
+    "approved-toast": "Гишүүнийг баталгаажууллаа",
+    "suspended-toast": "Гишүүнийг түдгэлзүүллээ",
+    "save-failed": "Гишүүний төлөвийг өөрчилж чадсангүй",
+    "actions": "Гишүүний үйлдлүүд",
+    "type": "Гишүүнчлэлийн төрөл",
+    "workspace": "Ажлын орчин",
+    "empty": "Одоогоор гишүүн байгууллага алга",
+    "approve": "Баталгаажуулах",
+    "suspend": "Түдгэлзүүлэх",
+    "change-status": "Гишүүний төлөв солих"
+  },
   "link": {
     "none": "Холбогдоогүй",
     "issued": "Код үүссэн, систем холбогдохыг хүлээж байна",

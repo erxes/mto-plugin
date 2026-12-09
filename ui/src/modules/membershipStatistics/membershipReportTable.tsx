@@ -1,8 +1,8 @@
-import { Card, Table, useFormat } from 'erxes-ui';
-import { Fragment } from 'react';
+import { useFormat } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
 import { useRegistrationTypeLabels } from '@/contacts/useContacts.ts';
 import { useStaffStatusLabels, useStatusLabels } from '@/registrationReview/types.ts';
+import { TableSection } from './membershipTables.tsx';
 import type { MembershipReport } from './records.ts';
 
 type Kind = MembershipReport['rows'][number]['kind'];
@@ -77,72 +77,6 @@ export const useReportLabels = () => {
   };
 };
 
-const ReportHeader = () => {
-  const { t } = useTranslation('mto', { keyPrefix: 'membershipReport' });
-
-  return (
-    <Table.Header ruled>
-      <Table.Row>
-        <Table.Head rowSpan={2} colSpan={2}>
-          {t('columns.membershipType', 'Membership type')}
-        </Table.Head>
-        <Table.Head colSpan={3} className="text-center">
-          {t('columns.approved', 'Approved')}
-        </Table.Head>
-        <Table.Head colSpan={2} className="text-center">
-          {t('columns.pending', 'Pending')}
-        </Table.Head>
-        <Table.Head colSpan={2} className="text-center">
-          {t('columns.issues', 'Rejected or held')}
-        </Table.Head>
-      </Table.Row>
-      <Table.Row>
-        <Table.Head className="text-right">{t('columns.count', 'Count')}</Table.Head>
-        <Table.Head className="text-right">{t('columns.unitFee', 'Fee')}</Table.Head>
-        <Table.Head className="text-right">{t('columns.amount', 'Amount')}</Table.Head>
-        <Table.Head className="text-right">{t('columns.count', 'Count')}</Table.Head>
-        <Table.Head className="text-right">{t('columns.amountDue', 'Amount due')}</Table.Head>
-        <Table.Head className="text-right">{t('columns.count', 'Count')}</Table.Head>
-        <Table.Head>{t('columns.reasons', 'Reasons')}</Table.Head>
-      </Table.Row>
-    </Table.Header>
-  );
-};
-
-const LineCells = ({ line }: { line: ReportLine }) => {
-  const format = useFormat();
-  const { issueText } = useReportLabels();
-  const money = (value: number) => `${format.number(value)} ₮`;
-
-  return (
-    <>
-      <Table.Cell numeric className="text-right">
-        {format.number(line.approvedCount)}
-      </Table.Cell>
-      <Table.Cell numeric tone="muted" className="text-right">
-        {money(line.unitFee)}
-      </Table.Cell>
-      <Table.Cell numeric className="text-right">
-        {money(line.approvedAmount)}
-      </Table.Cell>
-      <Table.Cell numeric className="text-right">
-        {format.number(line.pendingCount)}
-      </Table.Cell>
-      <Table.Cell numeric className="text-right">
-        {money(line.pendingAmount)}
-      </Table.Cell>
-      <Table.Cell numeric className="text-right">
-        {format.number(line.issueCount)}
-      </Table.Cell>
-      <Table.Cell text="sm" className="max-w-96 whitespace-normal">
-        {line.issues.map((issue) => (
-          <p key={issue.id}>{issueText(issue)}</p>
-        ))}
-      </Table.Cell>
-    </>
-  );
-};
-
 export const MembershipReportTable = ({
   title,
   report,
@@ -153,63 +87,52 @@ export const MembershipReportTable = ({
   const { t } = useTranslation('mto', { keyPrefix: 'membershipReport' });
   const format = useFormat();
   const typeLabels = useRegistrationTypeLabels();
-  const { kinds: kindLabels } = useReportLabels();
+  const { kinds: kindLabels, issueText } = useReportLabels();
   const lines = reportLines(report);
   const money = (value: number) => `${format.number(value)} ₮`;
 
   return (
-    <Card className="min-w-0">
-      <Card.Header>
-        <Card.Title>{title}</Card.Title>
-      </Card.Header>
-      <Card.Content className="overflow-x-auto">
-        <Table variant="grid" className="table-auto">
-          <ReportHeader />
-          <Table.Body>
-            {report.membershipTypes.map((type) => (
-              <Fragment key={type.membershipTypeId}>
-                {kinds.map((kind, index) => {
-                  const line = lines.find(
-                    (item) => item.membershipTypeId === type.membershipTypeId && item.kind === kind,
-                  );
-
-                  return (
-                    <Table.Row key={kind} groupStart={index === 0}>
-                      {index === 0 && (
-                        <Table.Cell rowSpan={kinds.length}>
-                          {typeLabels[type.membershipTypeId]}
-                        </Table.Cell>
-                      )}
-                      <Table.Cell tone="muted">{kindLabels[kind]}</Table.Cell>
-                      {line && <LineCells line={line} />}
-                    </Table.Row>
-                  );
-                })}
-              </Fragment>
-            ))}
-            <Table.Row variant="total">
-              <Table.Cell colSpan={2}>{t('total', 'Total')}</Table.Cell>
-              <Table.Cell className="text-right">
-                {format.number(totalOf(lines, 'approvedCount'))}
-              </Table.Cell>
-              <Table.Cell />
-              <Table.Cell className="text-right">
-                {money(totalOf(lines, 'approvedAmount'))}
-              </Table.Cell>
-              <Table.Cell className="text-right">
-                {format.number(totalOf(lines, 'pendingCount'))}
-              </Table.Cell>
-              <Table.Cell className="text-right">
-                {money(totalOf(lines, 'pendingAmount'))}
-              </Table.Cell>
-              <Table.Cell className="text-right">
-                {format.number(totalOf(lines, 'issueCount'))}
-              </Table.Cell>
-              <Table.Cell />
-            </Table.Row>
-          </Table.Body>
-        </Table>
-      </Card.Content>
-    </Card>
+    <TableSection
+      id="membership-report"
+      title={title}
+      heads={[
+        { key: 'membershipType', label: t('columns.membershipType', 'Membership type') },
+        { key: 'kind', label: t('columns.kind', 'New or renewal'), numeric: false },
+        { key: 'approvedCount', label: t('columns.approvedCount', 'Approved') },
+        { key: 'unitFee', label: t('columns.unitFee', 'Fee') },
+        { key: 'approvedAmount', label: t('columns.approvedAmount', 'Approved amount') },
+        { key: 'pendingCount', label: t('columns.pendingCount', 'Pending') },
+        { key: 'amountDue', label: t('columns.amountDue', 'Amount due') },
+        { key: 'issueCount', label: t('columns.issueCount', 'Rejected or held') },
+        { key: 'reasons', label: t('columns.reasons', 'Reasons'), numeric: false, size: 360 },
+      ]}
+      rows={lines.map((line) => ({
+        key: `${line.membershipTypeId}:${line.kind}`,
+        cells: [
+          typeLabels[line.membershipTypeId],
+          kindLabels[line.kind],
+          format.number(line.approvedCount),
+          money(line.unitFee),
+          money(line.approvedAmount),
+          format.number(line.pendingCount),
+          money(line.pendingAmount),
+          format.number(line.issueCount),
+          <span key="reasons" className="truncate" title={line.issues.map(issueText).join('\n')}>
+            {line.issues.map(issueText).join('; ')}
+          </span>,
+        ],
+      }))}
+      total={[
+        t('total', 'Total'),
+        '',
+        format.number(totalOf(lines, 'approvedCount')),
+        '',
+        money(totalOf(lines, 'approvedAmount')),
+        format.number(totalOf(lines, 'pendingCount')),
+        money(totalOf(lines, 'pendingAmount')),
+        format.number(totalOf(lines, 'issueCount')),
+        '',
+      ]}
+    />
   );
 };

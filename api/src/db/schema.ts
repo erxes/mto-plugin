@@ -79,6 +79,9 @@ export const PROVISION_STATES = ['provisioning', 'provisioned', 'failed'] as con
 
 export const LINK_STATUSES = ['issued', 'connected', 'disconnected'] as const;
 
+/** Staff review of a member company on the network: one made by sign-up waits for approval. */
+export const MEMBER_STATUSES = ['pending', 'approved', 'suspended'] as const;
+
 /**
  * A member's connection to its PMS or TMS: MTO makes a code for the member, the member pastes it
  * into the plugin's MTO integration, and the plugin then sends its tourist counts with it.
@@ -108,6 +111,7 @@ export const contactLinks = table(
     provisionState: text({ enum: PROVISION_STATES }),
     provisionError: text(),
     provisionStartedAt: timestamp({ withTimezone: true }),
+    memberStatus: text({ enum: MEMBER_STATUSES }).notNull().default('approved'),
     createdBy: text().notNull(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true })
@@ -191,10 +195,13 @@ export const websiteRegistrations = table(
       .$onUpdate(() => new Date()),
     archivedAt: timestamp({ withTimezone: true }),
     archivedContactId: text(),
+    renewalAnswers: jsonb().$type<Record<string, unknown>>(),
+    renewalFor: timestamp({ withTimezone: true }),
+    renewalSubmittedAt: timestamp({ withTimezone: true }),
   },
   (t) => [
     uniqueIndex('mto_website_registrations_customer_key')
-      .on(t.orgId, t.customerId)
+      .on(t.orgId, t.customerId, t.contactType, sql`lower(coalesce(${t.companyName}, ''))`)
       .where(isNull(t.archivedAt)),
     uniqueIndex('mto_website_registrations_contact_key').on(t.orgId, t.contactType, t.contactId),
     foreignKey({

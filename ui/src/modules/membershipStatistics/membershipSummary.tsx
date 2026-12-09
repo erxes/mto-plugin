@@ -2,7 +2,7 @@ import { IconChartPie } from '@tabler/icons-react';
 import { useQuery } from '@tanstack/react-query';
 import { Button, Card, PageContainer, PageSubHeader, Select, Spinner, useFormat } from 'erxes-ui';
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
-import { Suspense, useState } from 'react';
+import { type ReactNode, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   REGISTRATION_MEMBERSHIP_TYPE_IDS,
@@ -14,9 +14,10 @@ import { REGISTRATION_QUEUES } from '@/registrationReview/queueLinks.ts';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
 import { orpc } from '~/orpc.ts';
 import { MembershipCharts } from './membershipCharts.tsx';
+import { CountButton, MembershipRegistrationsSheet } from './membershipRegistrationsSheet.tsx';
 import { BranchTable, CoverageTable, OverlapCards, OverlapTable } from './membershipLists.tsx';
 import { MembershipTypeTable, PaymentTable, StatusTable } from './membershipTables.tsx';
-import { type MembershipStatistic, STATISTIC_PATH, sumOf } from './records.ts';
+import { type MembershipStatistic, STATISTIC_PATH, type StatisticCount, sumOf } from './records.ts';
 
 const ALL_TYPES = 'all';
 const ALL_BRANCHES = 'all';
@@ -128,18 +129,28 @@ const PeriodPicker = ({
   );
 };
 
+interface SummaryCard {
+  label: string;
+  value: ReactNode;
+  note?: string;
+}
+
+const counted = (label: string, value: number, count: StatisticCount): SummaryCard => ({
+  label,
+  value: <CountButton value={value} title={label} count={count} />,
+});
+
 const SummaryCards = ({ statistic }: { statistic: MembershipStatistic }) => {
   const { t } = useTranslation('mto', { keyPrefix: 'membershipStatistic' });
   const format = useFormat();
   const { year, months } = statistic;
 
-  const cards = [
-    { label: t('cards.members', 'Current members'), value: format.number(statistic.members) },
-    { label: t('cards.expired', 'Expired members'), value: format.number(statistic.expired) },
-    {
-      label: t('cards.registrations', 'All registrations'),
-      value: format.number(statistic.registrations),
-    },
+  const cards: SummaryCard[] = [
+    counted(t('cards.members', 'Current members'), statistic.members, { kind: 'members' }),
+    counted(t('cards.expired', 'Expired members'), statistic.expired, { kind: 'expired' }),
+    counted(t('cards.registrations', 'All registrations'), statistic.registrations, {
+      kind: 'registrations',
+    }),
     {
       label: t('cards.joining', 'Joining fees in {{year}}', { year }),
       value: `${format.number(sumOf(months, 'joiningAmount'))} ₮`,
@@ -244,6 +255,7 @@ export const MembershipStatisticsPage = () => {
           </>
         )}
       </div>
+      <MembershipRegistrationsSheet period={input} />
     </PageContainer>
   );
 };

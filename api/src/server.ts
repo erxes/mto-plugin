@@ -1,4 +1,10 @@
-import { bearerOf, verifyCoreJob, verifyPluginCall, verifyPluginSession } from '@erxes/plugin-sdk';
+import {
+  bearerOf,
+  verifyCoreAccessCheck,
+  verifyCoreJob,
+  verifyPluginCall,
+  verifyPluginSession,
+} from '@erxes/plugin-sdk';
 import { pluginOpenApi } from '@erxes/plugin-sdk/openapi';
 import { OpenAPIHandler } from '@orpc/openapi/node';
 import { onError, ORPCError } from '@orpc/server';
@@ -15,7 +21,9 @@ import { MAX_FILE_BYTES } from '#/modules/registration/files.ts';
 import { registrationApi, registrationRouter } from '#/modules/registration/http.ts';
 import { eventsRouter } from '#/modules/sync/events.ts';
 import { websiteApi, websiteRouter } from '#/modules/website/public.ts';
+import { companySignupApi, companySignupRouter } from '#/modules/workspaces/signup.ts';
 import { router } from '#/router.ts';
+import { timelineAccess } from '#/timelineAccess.ts';
 
 const logFailure = (error: unknown) => {
   if (!(error instanceof ORPCError) || error.status >= 500) logger.error(error);
@@ -49,7 +57,7 @@ const memberDoc = pluginOpenApi(router, {
 });
 
 const portalDoc = pluginOpenApi(
-  { ...websiteRouter, me: registrationRouter },
+  { ...websiteRouter, me: registrationRouter, companySignup: companySignupRouter },
   {
     plugin: PLUGIN,
     audience: 'portal',
@@ -108,6 +116,7 @@ export const createApp = (log = logger) => {
   app.use('/api/network/v1', networkApi());
 
   app.use('/api/portal/v1/me', registrationApi());
+  app.use('/api/portal/v1/company-signup', companySignupApi());
   app.use('/api/portal/v1', websiteApi());
 
   // A 5-minute session token core issued for this member and plugin: erxes-ui's pluginFetch
@@ -152,6 +161,30 @@ export const createApp = (log = logger) => {
     // A throw answers 500 and core retries it.
     await runJob(job);
     res.sendStatus(204);
+  });
+
+  // Core asks whether a member may see a branch's Activity tab (`timelineAccess.ts`).
+  app.post('/api/timelines/access', express.text({ type: '*/*' }), async (req, res) => {
+    const body = typeof req.body === 'string' ? req.body : '';
+
+    const check = await verifyCoreAccessCheck(req.headers.authorization, body, {
+      coreUrl: config.coreUrl,
+      plugin: PLUGIN,
+    }).catch(() => null);
+
+    if (!check) {
+      res.sendStatus(401);
+
+      return;
+    }
+
+    const allowed = await timelineAccess(check).catch((error: unknown) => {
+      logger.warn({ err: error, type: check.type, id: check.id }, 'no timeline access answer');
+
+      return false;
+    });
+
+    res.json({ allowed });
   });
 
   if (config.uiDir) app.use('/ui', express.static(config.uiDir));

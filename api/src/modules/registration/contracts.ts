@@ -61,7 +61,10 @@ export const SubmitRegistration = z
 
 export type SubmitRegistration = z.infer<typeof SubmitRegistration>;
 
-export const Registration = createSelectSchema(websiteRegistrations, { createdAt: isoDate })
+export const Registration = createSelectSchema(websiteRegistrations, {
+  createdAt: isoDate,
+  renewalSubmittedAt: () => isoDate().nullable(),
+})
   .pick({
     id: true,
     membershipTypeId: true,
@@ -72,9 +75,11 @@ export const Registration = createSelectSchema(websiteRegistrations, { createdAt
     createdAt: true,
     answers: true,
     branchIds: true,
+    renewalSubmittedAt: true,
   })
   .extend({
     contactId: z.string(),
     answers: RegistrationAnswers.nullable(),
+    renewalAnswers: RegistrationAnswers.nullable(),
     fileNames: z.record(z.string(), z.string()).optional(),
   });

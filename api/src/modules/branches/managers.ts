@@ -25,6 +25,35 @@ export const branchReadScope = (member: PluginMember) =>
     ? undefined
     : arrayContains(branches.managerUserIds, [member.userId]);
 
+/** Who may change a branch: staff with `branch.manage` any, branch managers their own. */
+export const branchWritePermissions = [PERMISSIONS.branches.manage, PERMISSIONS.branches.manageOwn];
+
+const STAFF_ONLY_FIELDS = [
+  'name',
+  'category',
+  'rights',
+  'managerUserIds',
+  'allowedMembershipTypeIds',
+] as const;
+
+/**
+ * A branch manager without `branch.manage` changes only the branches they manage, and only their
+ * contacts and website profile.
+ */
+export const branchWriteScope = (
+  member: PluginMember,
+  fields: Partial<Record<(typeof STAFF_ONLY_FIELDS)[number], unknown>>,
+) => {
+  if (member.can(PERMISSIONS.branches.manage)) return undefined;
+
+  if (STAFF_ONLY_FIELDS.some((key) => fields[key] !== undefined))
+    throw new ORPCError('FORBIDDEN', {
+      message: 'Branch managers change only the contacts and the website profile',
+    });
+
+  return arrayContains(branches.managerUserIds, [member.userId]);
+};
+
 const BranchManagers = createSelectSchema(branches).pick({
   id: true,
   name: true,

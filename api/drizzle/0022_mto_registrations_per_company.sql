@@ -1,0 +1,2 @@
+DROP INDEX "mto_website_registrations_customer_key";--> statement-breakpoint
+CREATE UNIQUE INDEX "mto_website_registrations_customer_key" ON "mto_website_registrations" USING btree ("org_id","customer_id","contact_type",lower(coalesce("company_name", ''))) WHERE "mto_website_registrations"."archived_at" is null;

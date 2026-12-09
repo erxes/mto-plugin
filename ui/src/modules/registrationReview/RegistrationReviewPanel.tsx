@@ -10,6 +10,7 @@ import {
   registrationApprovalStage,
 } from './RegistrationApprovalCard.tsx';
 import { RegistrationPaymentBadge } from './RegistrationPaymentCell.tsx';
+import { RegistrationRenewalAnswers } from './RegistrationRenewalAnswers.tsx';
 import { RegistrationAnswers } from './RegistrationAnswerForm.tsx';
 import { RegistrationArchive, RegistrationPaymentActions } from './ReviewActions.tsx';
 import { APPLICATION_TYPE, type Application } from './types.ts';
@@ -236,6 +237,7 @@ export const RegistrationDetail = ({
         isCeo={Boolean(access.data?.isCeo)}
       />
       <ApplicationSummary application={data} canManage={Boolean(access.data?.canManage)} />
+      <RegistrationRenewalAnswers application={data} />
     </RegistrationAnswers>
   );
 };

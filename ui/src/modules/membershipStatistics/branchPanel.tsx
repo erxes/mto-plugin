@@ -5,6 +5,7 @@ import { APPLICATION_TYPE } from '@/registrationReview/types.ts';
 import { RecordLinkCell } from '~/components/RecordLinkCell.tsx';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { orpc } from '~/orpc.ts';
+import { STATISTIC_DAY } from './membershipRegistrationsSheet.tsx';
 
 const BranchMembership = ({ branchId }: { branchId: string }) => {
   const { t } = useTranslation('mto', { keyPrefix: 'membershipStatistic' });
@@ -46,7 +47,7 @@ const BranchMembership = ({ branchId }: { branchId: string }) => {
           {`${format.number(branch?.paidAmount ?? 0)} ₮`}
         </PanelField>
         <PanelField label={t('panel.lastPaidAt', 'Last payment')}>
-          {branch?.lastPaidAt ? format.date(branch.lastPaidAt) : '—'}
+          {branch?.lastPaidAt ? format.date(branch.lastPaidAt, STATISTIC_DAY) : '—'}
         </PanelField>
       </PanelSection>
       <PanelSection title={t('panel.memberList', 'Current members')}>

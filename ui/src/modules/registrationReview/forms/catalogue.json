@@ -515,6 +515,19 @@
               "key": "name",
               "kind": "text",
               "label": "Овог, нэр",
+              "required": false,
+              "hidden": true
+            },
+            {
+              "key": "lastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": false
+            },
+            {
+              "key": "firstName",
+              "kind": "text",
+              "label": "Нэр",
               "required": false
             },
             {
@@ -673,6 +686,19 @@
               "key": "insuranceContractPeriod",
               "kind": "date",
               "label": " Гэрээний хугацаа эхлэх болон дуусах хугацаа",
+              "required": true,
+              "hidden": true
+            },
+            {
+              "key": "insuranceStartDate",
+              "kind": "date",
+              "label": "Гэрээний эхлэх хугацаа",
+              "required": true
+            },
+            {
+              "key": "insuranceEndDate",
+              "kind": "date",
+              "label": "Гэрээний дуусах хугацаа",
               "required": true
             },
             {
@@ -725,7 +751,8 @@
                   "value": "Бусад",
                   "label": "Бусад "
                 }
-              ]
+              ],
+              "radio": true
             },
             {
               "key": "liabilityInsuranceOther",
@@ -755,7 +782,8 @@
                   "value": "100 саяас дээш",
                   "label": "100 саяас дээш "
                 }
-              ]
+              ],
+              "radio": true
             },
             {
               "key": "insuranceContract",
@@ -1582,6 +1610,19 @@
               "key": "name",
               "kind": "text",
               "label": "Овог, нэр",
+              "required": false,
+              "hidden": true
+            },
+            {
+              "key": "lastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": false
+            },
+            {
+              "key": "firstName",
+              "kind": "text",
+              "label": "Нэр",
               "required": false
             },
             {
@@ -1817,28 +1858,38 @@
           "title": "Хүчин чадал",
           "fields": [
             {
+              "key": "guestCapacity",
+              "kind": "text",
+              "label": "Нэг дор хүлээн авах зочны тоо",
+              "required": true
+            },
+            {
               "key": "summerCapacity",
               "kind": "text",
               "label": "Зун",
-              "required": true
+              "required": true,
+              "hidden": true
             },
             {
               "key": "autumnCapacity",
               "kind": "text",
               "label": "Намар",
-              "required": true
+              "required": true,
+              "hidden": true
             },
             {
               "key": "springCapacity",
               "kind": "text",
               "label": "Хавар",
-              "required": true
+              "required": true,
+              "hidden": true
             },
             {
               "key": "winterCapacity",
               "kind": "text",
               "label": "Өвөл",
-              "required": true
+              "required": true,
+              "hidden": true
             },
             {
               "key": "gerTypes",
@@ -2803,6 +2854,19 @@
               "key": "name",
               "kind": "text",
               "label": "Овог, нэр",
+              "required": false,
+              "hidden": true
+            },
+            {
+              "key": "lastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": false
+            },
+            {
+              "key": "firstName",
+              "kind": "text",
+              "label": "Нэр",
               "required": false
             },
             {
@@ -3024,28 +3088,38 @@
           "title": "Хүчин чадал",
           "fields": [
             {
+              "key": "guestCapacity",
+              "kind": "text",
+              "label": "Нэг дор хүлээн авах зочны тоо",
+              "required": true
+            },
+            {
               "key": "summerCapacity",
               "kind": "text",
               "label": "Зун",
-              "required": true
+              "required": true,
+              "hidden": true
             },
             {
               "key": "autumnCapacity",
               "kind": "text",
               "label": "Намар",
-              "required": true
+              "required": true,
+              "hidden": true
             },
             {
               "key": "springCapacity",
               "kind": "text",
               "label": "Хавар",
-              "required": true
+              "required": true,
+              "hidden": true
             },
             {
               "key": "winterCapacity",
               "kind": "text",
               "label": "Өвөл",
-              "required": true
+              "required": true,
+              "hidden": true
             },
             {
               "key": "roomCategories",
@@ -3168,6 +3242,16 @@
                   "label": "Бусад"
                 }
               ]
+            },
+            {
+              "key": "terraceCapacity",
+              "kind": "text",
+              "label": "Террасын багтаамж",
+              "required": false,
+              "showWhen": {
+                "key": "additionalServices",
+                "value": "Террас"
+              }
             },
             {
               "key": "operatingMonths",
@@ -3670,25 +3754,30 @@
                   "label": "Нийтэд үйлчилдэг ТББ"
                 },
                 {
-                  "value": "Аймгийн аялал жуулчлалын холбооны гишүүн байгууллага, хувь хүн",
-                  "label": "Аймгийн аялал жуулчлалын холбооны гишүүн байгууллага, хувь хүн "
+                  "value": "Нөхөрлөл",
+                  "label": "Нөхөрлөл"
                 },
                 {
-                  "value": "Нүүдэлчин соёл, ахуй, зан заншлил танилцууладаг",
-                  "label": "Нүүдэлчин соёл, ахуй, зан заншлил танилцууладаг "
-                },
-                {
-                  "value": "Зочны гэр",
-                  "label": "Зочны гэр "
-                },
-                {
-                  "value": "Ердийн хөсөг",
-                  "label": "Ердийн хөсөг "
-                },
-                {
-                  "value": "Дагалдах бүтээгдэхүүн",
-                  "label": "Дагалдах бүтээгдэхүүн "
-                },
+                  "value": "Хоршоо",
+                  "label": "Хоршоо"
+                }
+              ],
+              "showWhen": {
+                "key": "applicantType",
+                "value": "Төрийн бус байгууллага"
+              }
+            },
+            {
+              "key": "individualActivityCategory",
+              "kind": "select",
+              "label": "Аялал жуулчлалын тухай хуулийн 11-д заасан бүтээгдэхүүн үйлчилгээ",
+              "required": true,
+              "other": true,
+              "showWhen": {
+                "key": "applicantType",
+                "value": "Хувь хүн"
+              },
+              "options": [
                 {
                   "value": "Малчин өрх",
                   "label": "Малчин өрх"
@@ -3705,8 +3794,7 @@
                   "value": "Бусад",
                   "label": "Бусад"
                 }
-              ],
-              "other": true
+              ]
             },
             {
               "key": "communityServices",
@@ -3992,6 +4080,62 @@
                 "key": "applicantType",
                 "value": "Хувь хүн"
               }
+            },
+            {
+              "key": "shareholderCount",
+              "kind": "select",
+              "label": "Хувь эзэмшигчийн тоо",
+              "required": true,
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1"
+                },
+                {
+                  "value": "2",
+                  "label": "2"
+                },
+                {
+                  "value": "3",
+                  "label": "3"
+                },
+                {
+                  "value": "4",
+                  "label": "4"
+                },
+                {
+                  "value": "5",
+                  "label": "5"
+                },
+                {
+                  "value": "6",
+                  "label": "6"
+                },
+                {
+                  "value": "7",
+                  "label": "7"
+                },
+                {
+                  "value": "8",
+                  "label": "8"
+                },
+                {
+                  "value": "9",
+                  "label": "9"
+                },
+                {
+                  "value": "10",
+                  "label": "10"
+                },
+                {
+                  "value": "10-с дээш",
+                  "label": "10-с дээш"
+                }
+              ],
+              "hideWhen": {
+                "key": "applicantType",
+                "value": "Хувь хүн"
+              }
             }
           ]
         },
@@ -4151,6 +4295,19 @@
               "key": "ethicsAcknowledged",
               "kind": "boolean",
               "label": "Аялал жуулчлалын салбарын ёс зүйн дүрэмтэй танилцсан",
+              "required": true,
+              "acknowledgment": true
+            }
+          ]
+        },
+        {
+          "key": "associationRules",
+          "title": "АЖМХ-ны дүрэм",
+          "fields": [
+            {
+              "key": "associationRulesAcknowledged",
+              "kind": "boolean",
+              "label": "АЖМХ-ны дүрэмтэй танилцсан",
               "required": true,
               "acknowledgment": true
             }
@@ -4787,6 +4944,19 @@
               "key": "name",
               "kind": "text",
               "label": "Овог, нэр",
+              "required": false,
+              "hidden": true
+            },
+            {
+              "key": "lastName",
+              "kind": "text",
+              "label": "Овог",
+              "required": false
+            },
+            {
+              "key": "firstName",
+              "kind": "text",
+              "label": "Нэр",
               "required": false
             },
             {
@@ -4957,7 +5127,71 @@
               "key": "insuranceCompany",
               "kind": "text",
               "label": "Даатгалын газрын нэр ",
-              "required": true
+              "required": true,
+              "hidden": true
+            },
+            {
+              "key": "liabilityInsurance",
+              "kind": "checkbox_group",
+              "radio": true,
+              "label": "Даатгалын газрын нэр",
+              "required": true,
+              "options": [
+                {
+                  "value": "Миг даатгал",
+                  "label": "Миг даатгал"
+                },
+                {
+                  "value": "Бодь даатгал",
+                  "label": "Бодь даатгал"
+                },
+                {
+                  "value": "Номин даатгал",
+                  "label": "Номин даатгал"
+                },
+                {
+                  "value": "Ард даатгал",
+                  "label": "Ард даатгал"
+                },
+                {
+                  "value": "Монгол даатгал",
+                  "label": "Монгол даатгал"
+                },
+                {
+                  "value": "Хаан даатгал",
+                  "label": "Хаан даатгал"
+                },
+                {
+                  "value": "Мөнх даатгал",
+                  "label": "Мөнх даатгал"
+                },
+                {
+                  "value": "Практикал даатгал",
+                  "label": "Практикал даатгал"
+                },
+                {
+                  "value": "Мандал даатгал",
+                  "label": "Мандал даатгал"
+                },
+                {
+                  "value": "Агула даатгал",
+                  "label": "Агула даатгал"
+                },
+                {
+                  "value": "Бусад",
+                  "label": "Бусад"
+                }
+              ]
+            },
+            {
+              "key": "liabilityInsuranceOther",
+              "kind": "textarea",
+              "label": "Бусад даатгалын компани",
+              "required": true,
+              "showWhen": {
+                "key": "liabilityInsurance",
+                "value": "Бусад"
+              }
             },
             {
               "key": "insuranceValuation",
@@ -4977,7 +5211,8 @@
                   "value": "100 саяас дээш",
                   "label": "100 саяас дээш "
                 }
-              ]
+              ],
+              "radio": true
             },
             {
               "key": "insuranceContract",
@@ -5658,7 +5893,8 @@
               "hideWhen": {
                 "key": "guideRegistrationOption",
                 "value": "Гишүүн хөтөч"
-              }
+              },
+              "radio": true
             }
           ]
         },
@@ -5686,7 +5922,7 @@
               "key": "professionalLicenseNumber",
               "kind": "text",
               "label": "Мэргэжлийн үнэмлэхний дугаар ",
-              "required": false,
+              "required": true,
               "hideWhen": {
                 "key": "hasProfessionalLicense",
                 "value": "Мэргэжлийн үнэмлэхгүй"
@@ -5696,7 +5932,7 @@
               "key": "professionalLicense",
               "kind": "file",
               "label": "Мэргэжлийн үнэмлэхний PDF",
-              "required": false,
+              "required": true,
               "hideWhen": {
                 "key": "hasProfessionalLicense",
                 "value": "Мэргэжлийн үнэмлэхгүй"
@@ -5734,7 +5970,8 @@
                   "value": "10+ жил",
                   "label": "10+ жил"
                 }
-              ]
+              ],
+              "radio": true
             }
           ]
         },
@@ -6116,6 +6353,19 @@
           ]
         },
         {
+          "key": "associationRules",
+          "title": "АЖМХ-ны дүрэм",
+          "fields": [
+            {
+              "key": "associationRulesAcknowledged",
+              "kind": "boolean",
+              "label": "АЖМХ-ны дүрэмтэй танилцсан",
+              "required": true,
+              "acknowledgment": true
+            }
+          ]
+        },
+        {
           "key": "branchAssociationAnswer",
           "title": "Салбар холбоо",
           "leading": true,
@@ -6423,6 +6673,19 @@
               "key": "ethicsAcknowledged",
               "kind": "boolean",
               "label": "Аялал жуулчлалын салбарын ёс зүйн дүрэмтэй танилцсан",
+              "required": true,
+              "acknowledgment": true
+            }
+          ]
+        },
+        {
+          "key": "associationRules",
+          "title": "АЖМХ-ны дүрэм",
+          "fields": [
+            {
+              "key": "associationRulesAcknowledged",
+              "kind": "boolean",
+              "label": "АЖМХ-ны дүрэмтэй танилцсан",
               "required": true,
               "acknowledgment": true
             }
@@ -6737,7 +7000,7 @@
               "key": "orgName",
               "kind": "text",
               "label": "Байгууллагын нэр",
-              "required": true,
+              "required": false,
               "hideWhen": {
                 "key": "applicantType",
                 "value": "Хувь хүн"
@@ -6789,6 +7052,62 @@
                 "key": "hasForeignInvestment",
                 "value": true
               },
+              "hideWhen": {
+                "key": "applicantType",
+                "value": "Хувь хүн"
+              }
+            },
+            {
+              "key": "shareholderCount",
+              "kind": "select",
+              "label": "Хувь эзэмшигчийн тоо",
+              "required": true,
+              "options": [
+                {
+                  "value": "1",
+                  "label": "1"
+                },
+                {
+                  "value": "2",
+                  "label": "2"
+                },
+                {
+                  "value": "3",
+                  "label": "3"
+                },
+                {
+                  "value": "4",
+                  "label": "4"
+                },
+                {
+                  "value": "5",
+                  "label": "5"
+                },
+                {
+                  "value": "6",
+                  "label": "6"
+                },
+                {
+                  "value": "7",
+                  "label": "7"
+                },
+                {
+                  "value": "8",
+                  "label": "8"
+                },
+                {
+                  "value": "9",
+                  "label": "9"
+                },
+                {
+                  "value": "10",
+                  "label": "10"
+                },
+                {
+                  "value": "10-с дээш",
+                  "label": "10-с дээш"
+                }
+              ],
               "hideWhen": {
                 "key": "applicantType",
                 "value": "Хувь хүн"
@@ -7087,6 +7406,19 @@
               "key": "ethicsAcknowledged",
               "kind": "boolean",
               "label": "Ёс зүйн дүрэмтэй танилцсан",
+              "required": true,
+              "acknowledgment": true
+            }
+          ]
+        },
+        {
+          "key": "associationRules",
+          "title": "АЖМХ-ны дүрэм",
+          "fields": [
+            {
+              "key": "associationRulesAcknowledged",
+              "kind": "boolean",
+              "label": "АЖМХ-ны дүрэмтэй танилцсан",
               "required": true,
               "acknowledgment": true
             }
@@ -8035,6 +8367,19 @@
           ]
         },
         {
+          "key": "associationRules",
+          "title": "АЖМХ-ны дүрэм",
+          "fields": [
+            {
+              "key": "associationRulesAcknowledged",
+              "kind": "boolean",
+              "label": "АЖМХ-ны дүрэмтэй танилцсан",
+              "required": true,
+              "acknowledgment": true
+            }
+          ]
+        },
+        {
           "key": "deerkhAsuulgiigUnenZovBoglonGishuunBolkhigZovshoorson",
           "title": "Дээрх асуулгийг үнэн зөв бөглөн гишүүн болохыг зөвшөөрсөн",
           "fields": [
@@ -8418,6 +8763,19 @@
               "key": "ethicsAcknowledged",
               "kind": "boolean",
               "label": "Аялал жуулчлалын салбарын ёс зүйн дүрэмтэй танилцсан",
+              "required": true,
+              "acknowledgment": true
+            }
+          ]
+        },
+        {
+          "key": "associationRules",
+          "title": "АЖМХ-ны дүрэм",
+          "fields": [
+            {
+              "key": "associationRulesAcknowledged",
+              "kind": "boolean",
+              "label": "АЖМХ-ны дүрэмтэй танилцсан",
               "required": true,
               "acknowledgment": true
             }

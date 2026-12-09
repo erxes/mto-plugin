@@ -217,7 +217,7 @@ describe('membership report', () => {
       expect.arrayContaining([
         { membershipTypeId: 'tour_operator', status: 'expired', count: 2 },
         { membershipTypeId: 'tour_operator', status: 'pending', count: 2 },
-        { membershipTypeId: 'tour_guide', status: 'pending', count: 1 },
+        { membershipTypeId: 'tour_guide', status: 'active', count: 1 },
         { membershipTypeId: 'travel_agent', status: 'materials_ended', count: 1 },
       ]),
     );

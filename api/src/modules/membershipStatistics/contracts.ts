@@ -31,6 +31,9 @@ const local = (column: SQLWrapper) => sql`(${column} at time zone ${sql.raw(`'${
 export const yearOf = (column: SQLWrapper) =>
   sql<number>`extract(year from ${local(column)})`.mapWith(Number);
 
+/** The day `column` falls on in Ulaanbaatar. */
+export const dateOf = (column: SQLWrapper) => sql`${local(column)}::date`;
+
 export const monthOf = (column: SQLWrapper) =>
   sql<number>`extract(month from ${local(column)})`.mapWith(Number);
 

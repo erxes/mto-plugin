@@ -27,9 +27,9 @@ import {
 
 const FIRST_GROWTH_YEAR = 2023;
 
-const ListStatus = z.enum([...RegistrationStaffStatus.options, 'draft']);
+export const ListStatus = z.enum([...RegistrationStaffStatus.options, 'draft']);
 
-const listStatus = sql<
+export const listStatus = sql<
   z.infer<typeof ListStatus>
 >`coalesce(${registrationStaffStatus}, ${registrationStatus})`;
 
@@ -52,7 +52,7 @@ const Statistic = z.object({
   years: z.array(z.object({ year: z.number(), newMembers: z.number(), totalMembers: z.number() })),
 });
 
-const joiningPaid = ne(paymentStatus, 'unpaid');
+export const joiningPaid = ne(paymentStatus, 'unpaid');
 
 const registrationMonth = monthOf(applications.createdAt);
 

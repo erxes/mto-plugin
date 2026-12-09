@@ -20,11 +20,11 @@ const noRegistration = () =>
   new ORPCError('NOT_FOUND', { message: 'Start a registration before submitting' });
 
 export const submitRegistration = (
-  { orgId, customerId }: RegistrationCustomer,
+  { orgId, customerId, registrationId }: RegistrationCustomer,
   input: SubmitRegistration,
 ) =>
   withOrg(orgId, async (tx) => {
-    const current = await ownedRegistration(tx, customerId);
+    const current = await ownedRegistration(tx, customerId, false, registrationId);
 
     if (!isReady(current)) throw noRegistration();
 
@@ -36,7 +36,7 @@ export const submitRegistration = (
       .where(contactWhere)
       .for('update');
 
-    const row = await ownedRegistration(tx, customerId, true);
+    const row = await ownedRegistration(tx, customerId, true, current.id);
 
     if (!contact || !isReady(row) || current.contactId !== row.contactId || current.id !== row.id) {
       throw noRegistration();

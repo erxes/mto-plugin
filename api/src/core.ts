@@ -18,7 +18,11 @@ export const PERMISSIONS = {
   customers: { view: 'mto.customer.view', manage: 'mto.customer.manage' },
   registrations: { view: 'mto.registration.view', manage: 'mto.registration.manage' },
   settings: { view: 'mto.settings.view', manage: 'mto.settings.manage' },
-  branches: { view: 'mto.branch.view', manage: 'mto.branch.manage' },
+  branches: {
+    view: 'mto.branch.view',
+    manage: 'mto.branch.manage',
+    manageOwn: 'mto.branch.manage_own',
+  },
   partners: { view: 'mto.partner.view', manage: 'mto.partner.manage' },
   jobOffers: { view: 'mto.job_offer.view', manage: 'mto.job_offer.manage' },
   touristStatistics: {

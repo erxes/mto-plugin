@@ -141,6 +141,27 @@
       "when": 1796388243532,
       "tag": "0019_mto_workspaces",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796719971665,
+      "tag": "0020_mto_member_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796724499394,
+      "tag": "0021_mto_registration_renewal",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796796141661,
+      "tag": "0022_mto_registrations_per_company",
+      "breakpoints": true
     }
   ]
 }

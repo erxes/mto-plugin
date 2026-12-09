@@ -269,7 +269,11 @@ describe('member workspaces', () => {
     const [page, session] = url.split('#session=');
 
     expect(page).toBe('https://mto.example/embed/registration');
-    expect(readFormSession(session)).toEqual({ orgId: ORG, customerId: 'customer-1' });
+    expect(readFormSession(session)).toEqual({
+      orgId: ORG,
+      customerId: 'customer-1',
+      registrationId: 'registration-1',
+    });
     expect(readFormSession(`${session?.slice(0, -2)}xx`)).toBeNull();
   });
 

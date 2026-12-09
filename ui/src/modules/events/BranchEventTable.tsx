@@ -25,6 +25,7 @@ export const BranchEventTable = ({ year }: { year?: number }) => {
 
   return (
     <TableSection
+      id="branch-events"
       title={t('branch-events.title', 'Events in {{year}}', { year: summary.data.year })}
       heads={[
         { key: 'event', label: t('event', 'Event') },

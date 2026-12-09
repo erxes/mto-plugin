@@ -10,17 +10,23 @@ const PREFIX = 'mtos1.';
 
 export const FORM_SESSION_SECONDS = 2 * 60 * 60;
 
-const Claims = z.object({ o: z.string().min(1), c: z.string().min(1), e: z.number().int() });
+const Claims = z.object({
+  o: z.string().min(1),
+  c: z.string().min(1),
+  r: z.string().min(1).optional(),
+  e: z.number().int(),
+});
 
 const key = createHash('sha256').update(`mto-form-session:${config.pluginSecret}`).digest();
 
 const signatureOf = (claims: string) => createHmac('sha256', key).update(claims).digest();
 
-export const newFormSession = (orgId: string, customerId: string) => {
+export const newFormSession = (orgId: string, customerId: string, registrationId?: string) => {
   const claims = Buffer.from(
     JSON.stringify({
       o: orgId,
       c: customerId,
+      r: registrationId,
       e: Math.floor(Date.now() / 1000) + FORM_SESSION_SECONDS,
     }),
   ).toString('base64url');
@@ -53,5 +59,5 @@ export const readFormSession = (token: string | undefined) => {
 
   if (!parsed.success || parsed.data.e * 1000 <= Date.now()) return null;
 
-  return { orgId: parsed.data.o, customerId: parsed.data.c };
+  return { orgId: parsed.data.o, customerId: parsed.data.c, registrationId: parsed.data.r };
 };
