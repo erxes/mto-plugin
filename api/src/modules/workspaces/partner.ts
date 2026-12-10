@@ -143,3 +143,27 @@ export const Owner = z.object({
   email: z.string(),
   name: z.string().nullable(),
 });
+
+const PortalOrganizations = z.object({ organizations: z.array(z.object({ id: z.string() })) });
+
+const listed = new Map<string, { ids: Set<string>; until: number }>();
+
+export const organizationExists = async (orgId: string, partnerOrgId: string) => {
+  const cached = listed.get(orgId);
+
+  if (cached && cached.until > Date.now() && cached.ids.has(partnerOrgId)) return true;
+
+  const answer = await partnerCall(orgId, {
+    method: 'GET',
+    path: '/subscriptions',
+    answer: PortalOrganizations,
+  }).catch(() => null);
+
+  if (!answer) return true;
+
+  const ids = new Set(answer.organizations.map(({ id }) => id));
+
+  listed.set(orgId, { ids, until: Date.now() + 60_000 });
+
+  return ids.has(partnerOrgId);
+};

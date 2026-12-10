@@ -1,11 +1,8 @@
-import type { RecordFilter } from '@erxes/core-contract';
-import { passCoreError } from '@erxes/plugin-sdk';
 import { OpenAPIHandler } from '@orpc/openapi/node';
 import { onError, ORPCError, os } from '@orpc/server';
 import { BodyLimitPlugin } from '@orpc/server/node';
 import express from 'express';
 import { z } from 'zod';
-import { core } from '#/core.ts';
 import { REGISTRATION_MEMBERSHIP_TYPE_IDS } from '#/db/schema.ts';
 import { logger } from '#/logger.ts';
 import { withOrg } from '#/db/client.ts';
@@ -19,6 +16,7 @@ import {
 import { websiteCallOf } from '#/modules/website/portal.ts';
 import { FORM_SESSION_SECONDS, newFormSession } from './formSession.ts';
 import { companyOf, makeWorkspace, Subdomain, Workspace, workspaceOf } from './make.ts';
+import { customerOfOwner, findCustomerOfOwner, ownerOf } from './owner.ts';
 import { Owner, partnerCall } from './partner.ts';
 
 const signupProcedure = os.$context<{ orgId: string; ownerToken?: string }>();
@@ -54,64 +52,6 @@ const ownerCompany = async (orgId: string, ownerToken: string, registrationId?: 
   }
 
   return { customer: { ...customer, registrationId: registration.id }, registration };
-};
-
-const splitName = (name: string | null) => {
-  const [firstName = '', ...rest] = (name ?? '').trim().split(/\s+/);
-
-  return {
-    ...(firstName && { firstName }),
-    ...(rest.length > 0 && { lastName: rest.join(' ') }),
-  };
-};
-
-/** The erxes.io customer the owner token signs in, with the address erxes.io verified. */
-const ownerOf = async (orgId: string, ownerToken: string) => {
-  const { customer } = await partnerCall(orgId, {
-    method: 'GET',
-    path: '/customers/me',
-    ownerToken,
-    answer: z.object({ customer: Owner }),
-  });
-
-  return { ...customer, email: customer.email.trim().toLowerCase() };
-};
-
-/** The MTO customer with the owner's address, when there is one. */
-const findCustomerOfOwner = async (
-  orgId: string,
-  email: string,
-): Promise<RegistrationCustomer | null> => {
-  const byEmail = {
-    match: 'all',
-    rules: [{ path: 'subject.primaryEmail', op: 'eq', value: email }],
-  } satisfies z.infer<typeof RecordFilter>;
-
-  const { data } = await core
-    .forOrg(orgId)
-    .customers.list({ filter: JSON.stringify(byEmail), limit: 1 })
-    .catch(passCoreError('customers'));
-
-  return data[0] ? { orgId, customerId: data[0].id } : null;
-};
-
-/** The MTO customer behind an erxes.io owner: found or made from the address erxes.io verified. */
-const customerOfOwner = async (
-  orgId: string,
-  ownerToken: string,
-): Promise<RegistrationCustomer> => {
-  const owner = await ownerOf(orgId, ownerToken);
-
-  const { customer } = await core
-    .forOrg(orgId)
-    .customers.findOrCreate({
-      ...splitName(owner.name),
-      primaryEmail: owner.email,
-      state: 'customer',
-    })
-    .catch(passCoreError('customers'));
-
-  return { orgId, customerId: customer.id };
 };
 
 const sendCode = signupProcedure
@@ -228,6 +168,7 @@ const Company = z.object({
   companyName: z.string().nullable(),
   membershipTypeId: z.string(),
   status: z.string(),
+  createdAt: z.string(),
   workspace: Workspace,
 });
 
@@ -251,12 +192,22 @@ const me = signupProcedure
         companyName: registration.companyName,
         membershipTypeId: registration.membershipTypeId,
         status: registration.status,
+        createdAt: registration.createdAt.toISOString(),
         workspace: await workspaceOf({ ...customer, registrationId: registration.id }),
       })),
     );
 
     return { email, companies };
   });
+
+const owner = signupProcedure
+  .route({
+    method: 'GET',
+    path: '/company-signup/owner',
+    summary: 'The signed-in erxes.io owner, for the website header',
+  })
+  .output(Owner)
+  .handler(({ context }) => ownerOf(context.orgId, ownerTokenOf(context.ownerToken)));
 
 const open = signupProcedure
   .route({
@@ -309,7 +260,16 @@ const formSession = signupProcedure
     };
   });
 
-export const companySignupRouter = { sendCode, loginCode, verify, create, me, open, formSession };
+export const companySignupRouter = {
+  sendCode,
+  loginCode,
+  verify,
+  create,
+  me,
+  owner,
+  open,
+  formSession,
+};
 
 /** Company sign-up for the MTO website's server: one erxes.io code, no MTO website account. */
 export const companySignupApi = () => {

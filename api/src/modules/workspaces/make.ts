@@ -9,7 +9,12 @@ import {
   getRegistration,
   type RegistrationCustomer,
 } from '#/modules/registration/registrations.ts';
-import { PartnerOrganization, partnerCall, workspaceSettings } from './partner.ts';
+import {
+  organizationExists,
+  PartnerOrganization,
+  partnerCall,
+  workspaceSettings,
+} from './partner.ts';
 import { provisionJobName } from './provision.ts';
 import { seal } from './vault.ts';
 
@@ -63,10 +68,23 @@ export const companyOf = async (customer: RegistrationCustomer) => {
     return row ?? null;
   });
 
+  const removed =
+    !!link?.partnerOrgId && !(await organizationExists(customer.orgId, link.partnerOrgId));
+
   return {
     registration,
     system,
-    link,
+    link:
+      link && removed
+        ? {
+            ...link,
+            partnerOrgId: null,
+            workspaceUrl: null,
+            provisionState: null,
+            provisionError: null,
+            status: 'disconnected' as const,
+          }
+        : link,
     ready: !!(system && apiUrl && settings.partnerApiUrl && settings.partnerKeySecretId),
   };
 };
