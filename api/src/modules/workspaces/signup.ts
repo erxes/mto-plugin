@@ -15,9 +15,16 @@ import {
 } from '#/modules/registration/registrations.ts';
 import { websiteCallOf } from '#/modules/website/portal.ts';
 import { FORM_SESSION_SECONDS, newFormSession } from './formSession.ts';
-import { companyOf, makeWorkspace, Subdomain, Workspace, workspaceOf } from './make.ts';
+import {
+  companyOf,
+  makeWorkspace,
+  Subdomain,
+  Workspace,
+  workspaceOf,
+  workspaceState,
+} from './make.ts';
 import { customerOfOwner, findCustomerOfOwner, ownerOf } from './owner.ts';
-import { Owner, partnerCall } from './partner.ts';
+import { Owner, PartnerOrganization, partnerCall } from './partner.ts';
 
 const signupProcedure = os.$context<{ orgId: string; ownerToken?: string }>();
 
@@ -38,6 +45,16 @@ const companiesOf = async ({ orgId, customerId }: RegistrationCustomer) =>
   (await withOrg(orgId, (tx) => ownedRegistrations(tx, customerId))).filter(
     (row) => isReady(row) && row.contactType === 'company',
   );
+
+const organizationsOf = async (orgId: string, ownerToken: string) =>
+  (
+    await partnerCall(orgId, {
+      method: 'GET',
+      path: '/organizations',
+      ownerToken,
+      answer: z.object({ organizations: z.array(PartnerOrganization) }),
+    })
+  ).organizations;
 
 const RegistrationChoice = z.object({ registrationId: z.string().min(1).max(100).optional() });
 
@@ -181,23 +198,38 @@ const me = signupProcedure
   .output(z.object({ email: z.string(), companies: z.array(Company) }))
   .handler(async ({ context }) => {
     const ownerToken = ownerTokenOf(context.ownerToken);
-    const { email } = await ownerOf(context.orgId, ownerToken);
+
+    const [{ email }, organizations] = await Promise.all([
+      ownerOf(context.orgId, ownerToken),
+      organizationsOf(context.orgId, ownerToken),
+    ]);
+
     const customer = await findCustomerOfOwner(context.orgId, email);
 
     if (!customer) return { email, companies: [] };
 
-    const companies = await Promise.all(
+    const owned = await Promise.all(
       (await companiesOf(customer)).map(async (registration) => ({
-        id: registration.id,
-        companyName: registration.companyName,
-        membershipTypeId: registration.membershipTypeId,
-        status: registration.status,
-        createdAt: registration.createdAt.toISOString(),
-        workspace: await workspaceOf({ ...customer, registrationId: registration.id }),
+        registration,
+        company: await companyOf({ ...customer, registrationId: registration.id }),
       })),
     );
 
-    return { email, companies };
+    return {
+      email,
+      companies: organizations.flatMap((organization) =>
+        owned
+          .filter(({ company }) => company.link?.partnerOrgId === organization.id)
+          .map(({ registration, company }) => ({
+            id: registration.id,
+            companyName: registration.companyName,
+            membershipTypeId: registration.membershipTypeId,
+            status: registration.status,
+            createdAt: registration.createdAt.toISOString(),
+            workspace: workspaceState(company),
+          })),
+      ),
+    };
   });
 
 const owner = signupProcedure

@@ -91,24 +91,28 @@ export const companyOf = async (customer: RegistrationCustomer) => {
 
 export type WorkspaceState = z.infer<typeof Workspace>;
 
-/** The company's workspace so far, and whether MTO can make one for it. */
-export const workspaceOf = async (customer: RegistrationCustomer): Promise<WorkspaceState> => {
-  const { registration, system, link, ready } = await companyOf(customer);
+export const workspaceState = ({
+  registration,
+  system,
+  link,
+  ready,
+}: Awaited<ReturnType<typeof companyOf>>): WorkspaceState => ({
+  available: ready && !link?.partnerOrgId && link?.status !== 'connected',
+  system,
+  companyName: registration?.companyName ?? null,
+  workspace: link?.partnerOrgId
+    ? {
+        workspaceUrl: link.workspaceUrl,
+        provisionState: link.provisionState,
+        provisionError: link.provisionError,
+        status: link.status,
+      }
+    : null,
+});
 
-  return {
-    available: ready && !link?.partnerOrgId && link?.status !== 'connected',
-    system,
-    companyName: registration?.companyName ?? null,
-    workspace: link?.partnerOrgId
-      ? {
-          workspaceUrl: link.workspaceUrl,
-          provisionState: link.provisionState,
-          provisionError: link.provisionError,
-          status: link.status,
-        }
-      : null,
-  };
-};
+/** The company's workspace so far, and whether MTO can make one for it. */
+export const workspaceOf = async (customer: RegistrationCustomer): Promise<WorkspaceState> =>
+  workspaceState(await companyOf(customer));
 
 export const Subdomain = z
   .string()
