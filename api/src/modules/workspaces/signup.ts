@@ -15,14 +15,7 @@ import {
 } from '#/modules/registration/registrations.ts';
 import { websiteCallOf } from '#/modules/website/portal.ts';
 import { FORM_SESSION_SECONDS, newFormSession } from './formSession.ts';
-import {
-  companyOf,
-  makeWorkspace,
-  Subdomain,
-  Workspace,
-  workspaceOf,
-  workspaceState,
-} from './make.ts';
+import { companyOf, makeWorkspace, Subdomain, Workspace, workspaceState } from './make.ts';
 import { customerOfOwner, findCustomerOfOwner, ownerOf } from './owner.ts';
 import { Owner, PartnerOrganization, partnerCall } from './partner.ts';
 
@@ -170,9 +163,12 @@ const create = signupProcedure
     });
 
     const customer = { ...owner, registrationId: registration.id };
-    const current = await workspaceOf(customer);
+    const company = await companyOf(customer);
+    const current = workspaceState(company);
 
-    if (!current.available) return { ...current, registrationId: registration.id };
+    if (!current.available && !company.removed) {
+      return { ...current, registrationId: registration.id };
+    }
 
     return {
       ...(await makeWorkspace(customer, ownerToken, input.subdomain)),

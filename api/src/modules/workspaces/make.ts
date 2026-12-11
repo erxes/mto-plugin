@@ -39,7 +39,7 @@ export const companyOf = async (customer: RegistrationCustomer) => {
   const { registration } = await getRegistration(customer);
 
   if (!registration || registration.contactType !== 'company') {
-    return { registration: null, system: null, link: null, ready: false };
+    return { registration: null, system: null, link: null, ready: false, removed: false };
   }
 
   const settings = await workspaceSettings(customer.orgId);
@@ -86,6 +86,7 @@ export const companyOf = async (customer: RegistrationCustomer) => {
           }
         : link,
     ready: !!(system && apiUrl && settings.partnerApiUrl && settings.partnerKeySecretId),
+    removed,
   };
 };
 
@@ -96,8 +97,9 @@ export const workspaceState = ({
   system,
   link,
   ready,
+  removed,
 }: Awaited<ReturnType<typeof companyOf>>): WorkspaceState => ({
-  available: ready && !link?.partnerOrgId && link?.status !== 'connected',
+  available: ready && !removed && !link?.partnerOrgId && link?.status !== 'connected',
   system,
   companyName: registration?.companyName ?? null,
   workspace: link?.partnerOrgId
