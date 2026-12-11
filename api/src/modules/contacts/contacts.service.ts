@@ -13,6 +13,8 @@ import {
 } from '#/db/schema.ts';
 import {
   contactApplicationLink,
+  contactPersonEmail,
+  contactPersonPhone,
   paymentStatus,
   profileBundleTitle,
   profileDomain,
@@ -46,6 +48,8 @@ export const ContactListRow = Contact.extend({
   membershipValidUntil: z.date().nullable(),
   profileBundleTitle: z.string().nullable(),
   profileDomain: z.string().nullable(),
+  contactPersonPhone: z.string().nullable(),
+  contactPersonEmail: z.string().nullable(),
 });
 
 export const contactApplicationStatus = sql<z.infer<
@@ -102,6 +106,8 @@ export const selectContactList = (tx: Tx, canViewRegistrations: boolean) =>
       membershipValidUntil: reviews.membershipValidUntil,
       profileBundleTitle,
       profileDomain,
+      contactPersonPhone,
+      contactPersonEmail,
     })
     .from(contacts)
     .leftJoin(branches, eq(branches.id, contacts.branchId))

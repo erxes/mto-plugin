@@ -138,6 +138,14 @@ export const profileBundleTitle = sql<
 
 export const profileDomain = registrationAnswer('profileDomain');
 
+export const contactPersonPhone = sql<
+  string | null
+>`coalesce(${registrationAnswer('contactPhone')}, ${registrationAnswer('ownerPhone')})`;
+
+export const contactPersonEmail = sql<
+  string | null
+>`coalesce(${registrationAnswer('contactPersonEmail')}, ${registrationAnswer('contactEmail')})`;
+
 export const paymentStatus = sql<
   z.infer<typeof RegistrationPaymentStatus>
 >`coalesce(${reviews.paymentStatus}, 'unpaid')`;

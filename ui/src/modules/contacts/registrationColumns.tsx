@@ -2,9 +2,9 @@ import {
   IconCalendar,
   IconCalendarDue,
   IconCoin,
-  IconPackage,
+  IconMail,
+  IconPhone,
   IconProgress,
-  IconWorld,
 } from '@tabler/icons-react';
 import { RecordTable, RecordTableInlineCell, TextOverflowTooltip } from 'erxes-ui';
 import type { RecordTableColumnDef, TListFilterField } from 'erxes-ui';
@@ -97,26 +97,20 @@ const useContactProfileColumns = (): RecordTableColumnDef<ContactRow>[] => {
 
   return [
     {
-      id: 'profileBundleTitle',
-      size: 155,
+      id: 'contactPersonPhone',
+      size: 160,
       header: () => (
-        <RecordTable.InlineHead
-          icon={IconPackage}
-          label={t('application.columns.bundle-name', 'Bundle Name')}
-        />
+        <RecordTable.InlineHead icon={IconPhone} label={t('contact-phone', 'Contact phone')} />
       ),
-      cell: ({ row }) => <ProfileValue value={row.original.profileBundleTitle} />,
+      cell: ({ row }) => <ProfileValue value={row.original.contactPersonPhone} />,
     },
     {
-      id: 'profileDomain',
-      size: 175,
+      id: 'contactPersonEmail',
+      size: 220,
       header: () => (
-        <RecordTable.InlineHead
-          icon={IconWorld}
-          label={t('application.profile-domain', 'Domain')}
-        />
+        <RecordTable.InlineHead icon={IconMail} label={t('contact-email', 'Contact email')} />
       ),
-      cell: ({ row }) => <ProfileValue value={row.original.profileDomain} />,
+      cell: ({ row }) => <ProfileValue value={row.original.contactPersonEmail} />,
     },
   ];
 };
