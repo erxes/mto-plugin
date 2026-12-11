@@ -1,12 +1,20 @@
-import { enqueueJob } from '@erxes/plugin-sdk';
+import { enqueueJob, passCoreError } from '@erxes/plugin-sdk';
 import { ORPCError } from '@orpc/server';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { z } from 'zod';
+import { core } from '#/core.ts';
 import { withOrg } from '#/db/client.ts';
-import { contactLinks, LINK_STATUSES, PROVISION_STATES } from '#/db/schema.ts';
+import {
+  contactLinks,
+  LINK_STATUSES,
+  PROVISION_STATES,
+  websiteRegistrations,
+} from '#/db/schema.ts';
 import { newCode } from '#/modules/ingest/code.ts';
+import { companyNameInUse, companyNameTaken, findCompany } from '#/modules/registration/company.ts';
 import {
   getRegistration,
+  ownedRegistrationNamed,
   type RegistrationCustomer,
 } from '#/modules/registration/registrations.ts';
 import {
@@ -34,6 +42,18 @@ export const Workspace = z.object({
     .nullable(),
 });
 
+const systemOf = async (orgId: string, membershipTypeId: string) => {
+  const settings = await workspaceSettings(orgId);
+  const chosen = settings.systems[membershipTypeId];
+  const system = chosen === 'pms' || chosen === 'tms' ? chosen : null;
+  const apiUrl = system === 'pms' ? settings.pmsApiUrl : settings.tmsApiUrl;
+
+  return {
+    system,
+    ready: !!(system && apiUrl && settings.partnerApiUrl && settings.partnerKeySecretId),
+  };
+};
+
 /** The signed-in member's company, the system its type gets, and its workspace so far. */
 export const companyOf = async (customer: RegistrationCustomer) => {
   const { registration } = await getRegistration(customer);
@@ -42,10 +62,7 @@ export const companyOf = async (customer: RegistrationCustomer) => {
     return { registration: null, system: null, link: null, ready: false, removed: false };
   }
 
-  const settings = await workspaceSettings(customer.orgId);
-  const chosen = settings.systems[registration.membershipTypeId];
-  const system = chosen === 'pms' || chosen === 'tms' ? chosen : null;
-  const apiUrl = system === 'pms' ? settings.pmsApiUrl : settings.tmsApiUrl;
+  const { system, ready } = await systemOf(customer.orgId, registration.membershipTypeId);
 
   const link = await withOrg(customer.orgId, async (tx) => {
     const [row] = await tx
@@ -85,7 +102,7 @@ export const companyOf = async (customer: RegistrationCustomer) => {
             status: 'disconnected' as const,
           }
         : link,
-    ready: !!(system && apiUrl && settings.partnerApiUrl && settings.partnerKeySecretId),
+    ready,
     removed,
   };
 };
@@ -179,11 +196,106 @@ const saveWorkspaceLink = async (
   return fields;
 };
 
+const newOrganization = async (
+  orgId: string,
+  ownerToken: string,
+  body: { name: string; subdomain: string; system: 'pms' | 'tms' },
+) => {
+  const { organization } = await partnerCall(orgId, {
+    method: 'POST',
+    path: '/organizations',
+    ownerToken,
+    body: { name: body.name, subdomain: body.subdomain, plugins: [body.system] },
+    answer: z.object({ organization: PartnerOrganization }),
+  });
+
+  return organization;
+};
+
+const releaseCompanyName = async (orgId: string, companyName: string) => {
+  const company = await findCompany(orgId, companyName);
+  const registrationId = company?.sourceDetails.mtoRegistration;
+
+  if (!company || typeof registrationId !== 'string') return false;
+
+  const held = await withOrg(orgId, async (tx) => {
+    const [registration] = await tx
+      .select({ status: websiteRegistrations.status, contactId: websiteRegistrations.contactId })
+      .from(websiteRegistrations)
+      .where(
+        and(eq(websiteRegistrations.id, registrationId), isNull(websiteRegistrations.archivedAt)),
+      );
+
+    if (!registration || registration.status !== 'draft' || !registration.contactId) return null;
+
+    const [link] = await tx
+      .select({ partnerOrgId: contactLinks.partnerOrgId })
+      .from(contactLinks)
+      .where(
+        and(
+          eq(contactLinks.contactType, 'company'),
+          eq(contactLinks.contactId, registration.contactId),
+        ),
+      );
+
+    return { link: link ?? null };
+  });
+
+  if (!held || (held.link && !held.link.partnerOrgId)) return false;
+
+  if (held.link?.partnerOrgId && (await organizationExists(orgId, held.link.partnerOrgId))) {
+    return false;
+  }
+
+  await core
+    .forOrg(orgId)
+    .companies.update({
+      id: company.id,
+      primaryName: `${companyName} (устгагдсан ${new Date().toISOString().slice(0, 10)})`,
+    })
+    .catch(passCoreError('companies'));
+
+  await withOrg(orgId, (tx) =>
+    tx
+      .update(websiteRegistrations)
+      .set({ archivedAt: new Date() })
+      .where(eq(websiteRegistrations.id, registrationId)),
+  );
+
+  return true;
+};
+
+export const organizationForNewCompany = async (
+  owner: RegistrationCustomer,
+  ownerToken: string,
+  input: { membershipTypeId: string; companyName: string; subdomain: string },
+) => {
+  if (await ownedRegistrationNamed(owner, input.companyName)) return undefined;
+
+  if (
+    (await companyNameInUse(owner.orgId, input.companyName)) &&
+    !(await releaseCompanyName(owner.orgId, input.companyName))
+  ) {
+    throw companyNameTaken();
+  }
+
+  const { system, ready } = await systemOf(owner.orgId, input.membershipTypeId);
+
+  if (!system || !ready) return undefined;
+
+  return newOrganization(owner.orgId, ownerToken, {
+    name: input.companyName,
+    subdomain: input.subdomain,
+    system,
+  });
+};
+
 /** Makes the company's erxes.io workspace with the PMS or TMS its type gets, owned by `ownerToken`'s customer. */
 export const makeWorkspace = async (
   customer: RegistrationCustomer,
   ownerToken: string,
   subdomain: string,
+  made?: z.infer<typeof PartnerOrganization>,
 ): Promise<WorkspaceState> => {
   const { orgId } = customer;
   const { registration, system, link, ready } = await companyOf(customer);
@@ -209,17 +321,13 @@ export const makeWorkspace = async (
     });
   }
 
-  const { organization } = await partnerCall(orgId, {
-    method: 'POST',
-    path: '/organizations',
-    ownerToken,
-    body: {
+  const organization =
+    made ??
+    (await newOrganization(orgId, ownerToken, {
       name: registration.companyName ?? subdomain,
-      subdomain: subdomain,
-      plugins: [system],
-    },
-    answer: z.object({ organization: PartnerOrganization }),
-  });
+      subdomain,
+      system,
+    }));
 
   const fields = await saveWorkspaceLink(customer, {
     linkId: link?.id ?? crypto.randomUUID(),

@@ -5,7 +5,7 @@ import type { z } from 'zod';
 import { core } from '#/core.ts';
 import { companyCopy } from '#/modules/sync/copies.ts';
 
-const findCompany = async (orgId: string, companyName: string) => {
+export const findCompany = async (orgId: string, companyName: string) => {
   const filter = {
     match: 'all',
     rules: [{ path: 'subject.primaryName', op: 'eq', value: companyName }],

@@ -92,28 +92,32 @@ export const getRegistration = ({ orgId, customerId, registrationId }: Registrat
     return { registration: isReady(row) ? row : null };
   });
 
+export const ownedRegistrationNamed = (
+  { orgId, customerId }: RegistrationCustomer,
+  companyName: string | null,
+) =>
+  withOrg(orgId, async (tx) => {
+    const [row] = await tx
+      .select()
+      .from(websiteRegistrations)
+      .where(
+        and(
+          ownedBy(customerId),
+          eq(websiteRegistrations.contactType, companyName === null ? 'customer' : 'company'),
+          sql`lower(coalesce(${websiteRegistrations.companyName}, '')) = lower(${companyName ?? ''})`,
+        ),
+      );
+
+    return row;
+  });
+
 const reservationOf = async (
   { orgId, customerId }: RegistrationCustomer,
   input: StartRegistration,
 ) => {
   const companyName = 'companyName' in input ? input.companyName : null;
   const contactType = companyName === null ? 'customer' : 'company';
-
-  const findOwned = () =>
-    withOrg(orgId, async (tx) => {
-      const [row] = await tx
-        .select()
-        .from(websiteRegistrations)
-        .where(
-          and(
-            ownedBy(customerId),
-            eq(websiteRegistrations.contactType, contactType),
-            sql`lower(coalesce(${websiteRegistrations.companyName}, '')) = lower(${companyName ?? ''})`,
-          ),
-        );
-
-      return row;
-    });
+  const findOwned = () => ownedRegistrationNamed({ orgId, customerId }, companyName);
 
   let existing = await findOwned();
 

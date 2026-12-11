@@ -15,7 +15,14 @@ import {
 } from '#/modules/registration/registrations.ts';
 import { websiteCallOf } from '#/modules/website/portal.ts';
 import { FORM_SESSION_SECONDS, newFormSession } from './formSession.ts';
-import { companyOf, makeWorkspace, Subdomain, Workspace, workspaceState } from './make.ts';
+import {
+  companyOf,
+  makeWorkspace,
+  organizationForNewCompany,
+  Subdomain,
+  Workspace,
+  workspaceState,
+} from './make.ts';
 import { customerOfOwner, findCustomerOfOwner, ownerOf } from './owner.ts';
 import { Owner, PartnerOrganization, partnerCall } from './partner.ts';
 
@@ -156,6 +163,7 @@ const create = signupProcedure
   .handler(async ({ input, context }) => {
     const ownerToken = ownerTokenOf(context.ownerToken);
     const owner = await customerOfOwner(context.orgId, ownerToken);
+    const made = await organizationForNewCompany(owner, ownerToken, input);
 
     const { registration } = await startRegistration(owner, {
       membershipTypeId: input.membershipTypeId,
@@ -163,6 +171,7 @@ const create = signupProcedure
     });
 
     const customer = { ...owner, registrationId: registration.id };
+
     const company = await companyOf(customer);
     const current = workspaceState(company);
 
@@ -171,7 +180,7 @@ const create = signupProcedure
     }
 
     return {
-      ...(await makeWorkspace(customer, ownerToken, input.subdomain)),
+      ...(await makeWorkspace(customer, ownerToken, input.subdomain, made)),
       registrationId: registration.id,
     };
   });
