@@ -24,7 +24,7 @@ jobs:
           POSTGRES_USER: ci
           POSTGRES_PASSWORD: ci-only-password
           POSTGRES_DB: postgres
-        ports: ['5432:5432']
+        ports: ['5432']
         options: --health-cmd "pg_isready -U ci" --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@v7
@@ -37,11 +37,11 @@ jobs:
       - run: pnpm exec vp run check
       - run: pnpm exec vp run test
         env:
-          DATA_TEST_URL: postgres://ci:ci-only-password@127.0.0.1:5432/postgres
+          DATA_TEST_URL: postgres://ci:ci-only-password@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
       # What lets queries rely on withOrg() instead of org filters (tools/check-rls.sql).
       - run: pnpm check:rls
         env:
-          DATA_TEST_URL: postgres://ci:ci-only-password@127.0.0.1:5432/postgres
+          DATA_TEST_URL: postgres://ci:ci-only-password@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
       - run: pnpm image:context
       - run: docker build --build-arg VERSION=${{ github.sha }} -t mto-plugin .
       - if: env.PUSH_IMAGE == 'true'
