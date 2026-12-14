@@ -16,6 +16,7 @@ const SettingsFields = createSelectSchema(mtoSettings).pick({
   instanceId: true,
   ceoUserIds: true,
   websitePortalId: true,
+  websiteMessengerUrl: true,
 });
 
 const Settings = SettingsFields.extend({
@@ -104,6 +105,7 @@ const get = reads(PERMISSIONS.settings.view)
       instanceId: member.saas ? member.orgId : (saved?.instanceId ?? ''),
       ceoUserIds: saved?.ceoUserIds ?? [],
       websitePortalId: saved?.websitePortalId ?? null,
+      websiteMessengerUrl: saved?.websiteMessengerUrl ?? '',
       registrationFees: listRegistrationFees(saved?.registrationFees ?? {}),
       canEditSettings,
       canEditCeoUsers: canEditSettings && member.role === 'owner',
@@ -182,6 +184,19 @@ const saveWebsitePortal = callsCore(PERMISSIONS.settings.manage)
     return { websitePortalId: portalId };
   });
 
+const saveWebsiteMessenger = writes(PERMISSIONS.settings.manage)
+  .input(
+    z.strictObject({
+      websiteMessengerUrl: z.union([z.literal(''), z.url({ protocol: /^https$/ }).max(2000)]),
+    }),
+  )
+  .output(SettingsFields.pick({ websiteMessengerUrl: true }))
+  .handler(async ({ input, context: { tx, member } }) => {
+    const { websiteMessengerUrl } = await save(tx, member.orgId, input);
+
+    return { websiteMessengerUrl };
+  });
+
 const saveRegistrationFees = writes(PERMISSIONS.settings.manage)
   .input(
     z
@@ -245,6 +260,7 @@ export const settingsProcedures = {
   saveInstanceId,
   saveCeoUsers,
   saveWebsitePortal,
+  saveWebsiteMessenger,
   saveRegistrationFees,
   registrationForms,
   saveRegistrationForm,

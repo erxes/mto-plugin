@@ -1,7 +1,7 @@
 import { Checkbox, Label, RadioGroup, Select } from 'erxes-ui';
 import type { AriaAttributes } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Field, Option } from './model.ts';
+import type { Field, Option } from '@mto/api/forms/model.ts';
 
 const blank = 'mto:no-answer';
 

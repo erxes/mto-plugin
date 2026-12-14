@@ -59,8 +59,9 @@ and renders `./mto` (the `Mto` export) under `/mto/*`.
   decision, payment, hold, and attachment controls. Staff can edit answers before
   admin approval and maintain the organization's public profile after approval.
   Answer groups use erxes-ui `InfoCard` with labels above the controls.
-  A question's `showWhen` or `hideWhen` in
-  `src/modules/registrationReview/forms/catalogue.json` decides whether it is asked,
+  A question's `showWhen` or `hideWhen` in the API's
+  `api/src/modules/registration/forms/catalogue.json` (imported as `@mto/api/forms/*`)
+  decides whether it is asked,
   and a group with no question to show is left out. An organization's public profile
   is the last section.
   The erxes-ui section tabs use a numbered desktop rail and scroll horizontally on

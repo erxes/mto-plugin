@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import type { RegistrationMembershipTypeId } from '@/contacts/useContacts.ts';
-import { type Field, formForMembership, type Section } from '@/registrationReview/forms/model.ts';
+import { type Field, formForMembership, type Section } from '@mto/api/forms/model.ts';
 import {
   fieldChangeKey,
   groupsAddable,
   questionsAddable,
   type RegistrationSection,
   registrationSections,
-} from '@/registrationReview/forms/sections.ts';
+} from '@mto/api/forms/sections.ts';
 import {
   type RegistrationForm,
   useRegistrationForms,

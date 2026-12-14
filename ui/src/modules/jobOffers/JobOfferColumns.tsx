@@ -7,6 +7,7 @@ import {
   IconCircleCheck,
   IconEdit,
   IconMapPin,
+  IconSitemap,
   IconTag,
   IconTrash,
 } from '@tabler/icons-react';
@@ -26,15 +27,17 @@ import {
 } from 'erxes-ui';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { RecordLinkCell } from '~/components/RecordLinkCell.tsx';
 import { ContentRowMenu } from '~/components/ContentRowMenu.tsx';
 import { orpc } from '~/orpc.ts';
+import { useJobOfferPostedBy } from './JobOfferPostedBy.tsx';
 import {
+  canEditJobOffer,
   isJobClosed,
   type JobOffer,
   JOB_OFFER_TYPE,
   JOB_STATUSES,
+  useJobOfferAccess,
   useJobOfferLabels,
 } from './useJobOffers.ts';
 
@@ -49,7 +52,7 @@ const JobOfferName = ({ offer }: { offer: JobOffer }) => {
 const JobOfferActions = ({ offer }: { offer: JobOffer }) => {
   const { t } = useTranslation('mto');
   const { open } = useOpenRecord();
-  const canManage = useMtoCan()('job_offer.manage');
+  const access = useJobOfferAccess();
   const { confirm } = useConfirm();
   const queryClient = useQueryClient();
 
@@ -74,7 +77,7 @@ const JobOfferActions = ({ offer }: { offer: JobOffer }) => {
       message: t('delete-job-confirm', 'Delete {{name}}?', { name: offer.title }),
     }).then(() => remove.mutate({ id: offer.id }));
 
-  if (!canManage) return null;
+  if (!canEditJobOffer(access.data, offer)) return null;
 
   return (
     <ContentRowMenu label={t('job-actions', 'Job offer actions')}>
@@ -134,8 +137,9 @@ const Salary = ({ offer }: { offer: JobOffer }) => {
   );
 };
 
-const StatusCell = ({ offer, canManage }: { offer: JobOffer; canManage: boolean }) => {
+const StatusCell = ({ offer }: { offer: JobOffer }) => {
   const { t } = useTranslation('mto');
+  const access = useJobOfferAccess();
   const labels = useJobOfferLabels();
   const queryClient = useQueryClient();
   const badgeId = useId();
@@ -164,7 +168,8 @@ const StatusCell = ({ offer, canManage }: { offer: JobOffer; canManage: boolean 
     </Badge>
   );
 
-  if (!canManage) return <RecordTableInlineCell>{badge}</RecordTableInlineCell>;
+  if (!canEditJobOffer(access.data, offer))
+    return <RecordTableInlineCell>{badge}</RecordTableInlineCell>;
 
   const select = (status: JobOffer['status']) => {
     setOpen(false);
@@ -205,6 +210,23 @@ const StatusCell = ({ offer, canManage }: { offer: JobOffer; canManage: boolean 
   );
 };
 
+const PostedByHead = () => {
+  const { t } = useTranslation('mto');
+
+  return <RecordTable.InlineHead label={t('job-posted-by', 'Posted by')} icon={IconSitemap} />;
+};
+
+const PostedByCell = ({ offer }: { offer: JobOffer }) => (
+  <TextCell value={useJobOfferPostedBy()(offer)} />
+);
+
+const postedByColumn: RecordTableColumnDef<JobOffer> = {
+  id: 'postedBy',
+  size: 200,
+  header: () => <PostedByHead />,
+  cell: ({ row }) => <PostedByCell offer={row.original} />,
+};
+
 const moreColumn: RecordTableColumnDef<JobOffer> = {
   id: 'more',
   size: 33,
@@ -234,7 +256,7 @@ export const useJobOfferColumns = (canManage: boolean): RecordTableColumnDef<Job
       header: () => (
         <RecordTable.InlineHead label={t('job-status', 'Status')} icon={IconCircleCheck} />
       ),
-      cell: ({ row }) => <StatusCell offer={row.original} canManage={canManage} />,
+      cell: ({ row }) => <StatusCell offer={row.original} />,
     },
     {
       id: 'companyName',
@@ -245,6 +267,7 @@ export const useJobOfferColumns = (canManage: boolean): RecordTableColumnDef<Job
       ),
       cell: ({ row }) => <TextCell value={row.original.companyName} />,
     },
+    postedByColumn,
     {
       id: 'location',
       accessorKey: 'location',

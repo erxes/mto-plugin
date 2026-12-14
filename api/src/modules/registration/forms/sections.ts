@@ -1,6 +1,6 @@
 import { type Answers, type Field, type Section, withOtherAnswers } from './model.ts';
-import data from './sections.json';
-import type { RegistrationForm } from './useRegistrationForms.ts';
+import type { RegistrationFormValue as RegistrationForm } from '#/modules/settings/forms.ts';
+import data from './sections.json' with { type: 'json' };
 
 type Group = { title: string; section?: string; keys: string[] };
 

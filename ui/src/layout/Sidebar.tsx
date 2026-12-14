@@ -5,7 +5,6 @@ import {
   IconCategory,
   IconChartBar,
   IconChartPie,
-  IconChevronDown,
   IconHeartHandshake,
   IconHome,
   IconLayoutGrid,
@@ -16,16 +15,9 @@ import {
   IconUsersGroup,
   IconWorld,
 } from '@tabler/icons-react';
-import {
-  cn,
-  NavigationMenuGroup,
-  NavigationMenuLinkItem,
-  Sidebar,
-  TextOverflowTooltip,
-} from 'erxes-ui';
-import { useState } from 'react';
+import { NavigationMenuGroup, NavigationMenuLinkItem } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import {
   CONTACT_LIST_PATHS,
   type ContactType,
@@ -40,6 +32,7 @@ import {
 } from '@/registrationReview/queueSummary.ts';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { PLUGIN } from '~/orpc.ts';
+import { NavFold, type NavFoldLink } from './NavFold.tsx';
 
 const CONTACT_TYPES: ContactType[] = ['company', 'customer'];
 const TYPE_ORDER = Object.keys(REGISTRATION_TYPE_ICONS);
@@ -48,60 +41,9 @@ const EVENTS = `/${PLUGIN}/events`;
 const PRIVATE_EVENTS = `/${PLUGIN}/private-events`;
 const CATEGORIES = `/${PLUGIN}/categories`;
 
-const isIn = (pathname: string, section: string) =>
-  pathname === section || pathname.startsWith(`${section}/`);
-
-const EventNavigation = ({
-  name,
-  canEvents,
-  canPublicEvents,
-  canCategories,
-}: {
-  name: string;
-  canEvents: boolean;
-  canPublicEvents: boolean;
-  canCategories: boolean;
-}) => {
-  const { t } = useTranslation('mto');
-
-  return (
-    <NavigationMenuGroup name={name}>
-      {canPublicEvents && (
-        <NavigationMenuLinkItem to={EVENTS} name={name} icon={IconCalendarEvent} />
-      )}
-      {canEvents && (
-        <NavigationMenuLinkItem
-          to={PRIVATE_EVENTS}
-          name={t('private-events', 'Private events')}
-          icon={IconLock}
-        />
-      )}
-      {canCategories && (
-        <NavigationMenuLinkItem
-          to={CATEGORIES}
-          name={t('categories', 'Categories')}
-          icon={IconCategory}
-        />
-      )}
-    </NavigationMenuGroup>
-  );
-};
-
-const useContentLinks = ({
-  canEvents,
-  canPublicEvents,
-  canCategories,
-  isEvents,
-}: {
-  canEvents: boolean;
-  canPublicEvents: boolean;
-  canCategories: boolean;
-  isEvents: boolean;
-}) => {
+const useContentLinks = () => {
   const { t } = useTranslation('mto');
   const can = useMtoCan();
-  const events = t('events', 'Events');
-  const statistics = t('tourist-statistics', 'Tourist statistics');
 
   return [
     {
@@ -132,20 +74,7 @@ const useContentLinks = ({
       to: `/${PLUGIN}/job-offers`,
       name: t('job-offers', 'Job offers'),
       icon: IconBriefcase,
-      visible: can('job_offer.view'),
-    },
-    {
-      to: STATISTICS,
-      name: statistics,
-      icon: IconChartBar,
-      visible: can('tourist_statistics.view'),
-    },
-    {
-      to: canPublicEvents ? EVENTS : canEvents ? PRIVATE_EVENTS : CATEGORIES,
-      name: events,
-      icon: IconCalendarEvent,
-      isActive: isEvents,
-      visible: canEvents || canCategories,
+      visible: can('job_offer.view') || can('job_offer.branch_manage'),
     },
   ].filter((link) => link.visible);
 };
@@ -155,58 +84,68 @@ const ContentNavigation = ({ hasRegistrations }: { hasRegistrations: boolean }) 
   const { pathname } = useLocation();
   const can = useMtoCan();
 
-  const isEvents =
-    isIn(pathname, EVENTS) || isIn(pathname, PRIVATE_EVENTS) || isIn(pathname, CATEGORIES);
-
   // Branch managers (no `event.view`) only have their private events.
   const canPublicEvents = can('event.view');
   const canEvents = canPublicEvents || can('event.branch_manage');
   const canCategories = can('category.view');
   const canStatistics = can('tourist_statistics.view');
-  const events = t('events', 'Events');
   const statistics = t('tourist-statistics', 'Tourist statistics');
 
-  const links = useContentLinks({ canEvents, canPublicEvents, canCategories, isEvents });
+  const links = useContentLinks();
 
-  if (!links.length) return null;
+  const statisticsLinks: NavFoldLink[] = [
+    {
+      to: STATISTICS,
+      name: t('overview', 'Overview'),
+      icon: IconChartBar,
+      isActive: pathname === STATISTICS,
+    },
+    { to: `${STATISTICS}/counts`, name: t('tourist-counts', 'Tourist counts'), icon: IconUsers },
+    { to: `${STATISTICS}/countries`, name: t('countries', 'Countries'), icon: IconWorld },
+  ];
+
+  const eventLinks: NavFoldLink[] = [
+    ...(canPublicEvents
+      ? [{ to: EVENTS, name: t('events', 'Events'), icon: IconCalendarEvent }]
+      : []),
+    ...(canEvents
+      ? [{ to: PRIVATE_EVENTS, name: t('private-events', 'Private events'), icon: IconLock }]
+      : []),
+    ...(canCategories
+      ? [{ to: CATEGORIES, name: t('categories', 'Categories'), icon: IconCategory }]
+      : []),
+  ];
+
+  if (!links.length && !canStatistics && !eventLinks.length) return null;
 
   return (
-    <>
-      <NavigationMenuGroup name={t('content', 'Content')} separate={hasRegistrations}>
-        {links.map(({ to, name, icon, isActive }) => (
-          <NavigationMenuLinkItem
-            key={to}
-            to={to}
-            name={name}
-            icon={icon}
-            isActive={isActive}
-            label={<span className="min-w-0 flex-1 truncate">{name}</span>}
-          />
-        ))}
-      </NavigationMenuGroup>
-      {isEvents && (canEvents || canCategories) && (
-        <EventNavigation
-          name={events}
-          canEvents={canEvents}
-          canPublicEvents={canPublicEvents}
-          canCategories={canCategories}
+    <NavigationMenuGroup name={t('content', 'Content')} separate={hasRegistrations}>
+      {links.map(({ to, name, icon }) => (
+        <NavigationMenuLinkItem
+          key={to}
+          to={to}
+          name={name}
+          icon={icon}
+          label={<span className="min-w-0 flex-1 truncate">{name}</span>}
+        />
+      ))}
+      {canStatistics && (
+        <NavFold
+          icon={IconChartBar}
+          name={statistics}
+          links={statisticsLinks}
+          defaultOpen={false}
         />
       )}
-      {canStatistics && isIn(pathname, STATISTICS) && (
-        <NavigationMenuGroup name={statistics}>
-          <NavigationMenuLinkItem
-            to={`${STATISTICS}/counts`}
-            name={t('tourist-counts', 'Tourist counts')}
-            icon={IconUsers}
-          />
-          <NavigationMenuLinkItem
-            to={`${STATISTICS}/countries`}
-            name={t('countries', 'Countries')}
-            icon={IconWorld}
-          />
-        </NavigationMenuGroup>
+      {eventLinks.length > 0 && (
+        <NavFold
+          icon={IconCalendarEvent}
+          name={t('events', 'Events')}
+          links={eventLinks}
+          defaultOpen={false}
+        />
       )}
-    </>
+    </NavigationMenuGroup>
   );
 };
 
@@ -220,51 +159,27 @@ const RegistrationTypeGroup = ({
   summary?: ApplicationSummaryRow[];
 }) => {
   const { t } = useTranslation('mto');
-  const { pathname } = useLocation();
   const labels = useRegistrationTypeLabels();
-  const [open, setOpen] = useState(true);
-  const Icon = CONTACT_GROUP_ICONS[contactType];
 
   const ids = REGISTRATION_MEMBERSHIP_TYPE_IDS[contactType].toSorted(
     (first, second) => TYPE_ORDER.indexOf(first) - TYPE_ORDER.indexOf(second),
   );
 
   return (
-    <Sidebar.MenuItem>
-      <Sidebar.MenuButton aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-        <Icon className="text-accent-foreground" />
-        <span className="min-w-0 flex-1 truncate">
-          {contactType === 'company'
-            ? t('organizations', 'Organizations')
-            : t('individuals', 'Individuals')}
-        </span>
-        <IconChevronDown
-          className={cn('size-4 text-muted-foreground transition-transform', !open && '-rotate-90')}
-        />
-      </Sidebar.MenuButton>
-      {open && (
-        <Sidebar.Sub>
-          {ids.map((id) => {
-            const to = `${CONTACT_LIST_PATHS[contactType]}/${id}`;
-
-            return (
-              <Sidebar.SubItem key={id}>
-                <Sidebar.SubButton render={<Link to={to} />} isActive={isIn(pathname, to)}>
-                  <span className="flex min-w-0 flex-1">
-                    <TextOverflowTooltip value={labels[id]} />
-                  </span>
-                  {summary && (
-                    <span className="shrink-0 tabular-nums text-muted-foreground">
-                      {applicationCount(summary, id)}
-                    </span>
-                  )}
-                </Sidebar.SubButton>
-              </Sidebar.SubItem>
-            );
-          })}
-        </Sidebar.Sub>
-      )}
-    </Sidebar.MenuItem>
+    <NavFold
+      icon={CONTACT_GROUP_ICONS[contactType]}
+      name={
+        contactType === 'company'
+          ? t('organizations', 'Organizations')
+          : t('individuals', 'Individuals')
+      }
+      links={ids.map((id) => ({
+        to: `${CONTACT_LIST_PATHS[contactType]}/${id}`,
+        name: labels[id],
+        icon: REGISTRATION_TYPE_ICONS[id],
+        count: summary ? applicationCount(summary, id) : undefined,
+      }))}
+    />
   );
 };
 

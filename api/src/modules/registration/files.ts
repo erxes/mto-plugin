@@ -25,7 +25,7 @@ const fileName = z
   .max(255)
   .refine((name) => !['.', '..'].includes(name) && !/[\\/\p{Cc}]/u.test(name));
 
-const decode = (header: string) => {
+export const decode = (header: string) => {
   try {
     return decodeURIComponent(header);
   } catch {

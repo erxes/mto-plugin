@@ -19,10 +19,12 @@ import { PanelField, PanelFormRow, PanelSection, readImage, Select, Switch } fro
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LogoField, type useLogoUpload } from '~/components/LogoField.tsx';
+import { JobOfferPostedByField } from './JobOfferPostedBy.tsx';
 import { LongTextRow, TextRow } from './JobOfferTextRows.tsx';
 import {
   isJobClosed,
   type JobOffer,
+  type JobOfferAccess,
   JOB_EMPLOYMENT_TYPES,
   JOB_STATUSES,
   useJobOfferLabels,
@@ -77,7 +79,11 @@ interface OfferFields {
   readOnly?: boolean;
 }
 
-export const GeneralFields = ({ offer, readOnly }: OfferFields) => {
+export const GeneralFields = ({
+  offer,
+  access,
+  readOnly,
+}: OfferFields & { access?: JobOfferAccess }) => {
   const { t } = useTranslation('mto');
   const labels = useJobOfferLabels();
 
@@ -112,6 +118,7 @@ export const GeneralFields = ({ offer, readOnly }: OfferFields) => {
         options={JOB_STATUSES}
         labels={labels.status}
       />
+      <JobOfferPostedByField offer={offer} access={access} readOnly={readOnly} />
       <Choices
         readOnly={readOnly}
         name="employmentType"

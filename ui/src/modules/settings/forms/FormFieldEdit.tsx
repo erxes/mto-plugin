@@ -1,7 +1,7 @@
 import { Sheet } from 'erxes-ui';
 import { useAtom } from 'jotai';
 import type { RegistrationMembershipTypeId } from '@/contacts/useContacts.ts';
-import { type Field, otherAnswerKey } from '@/registrationReview/forms/model.ts';
+import { type Field, otherAnswerKey } from '@mto/api/forms/model.ts';
 import { hasOptions } from './fieldTypes.ts';
 import { branchKeys, customFieldChange } from './formFieldBranches.ts';
 import { builtInChange, type FormChange } from './formFieldChanges.ts';

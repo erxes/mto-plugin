@@ -129,10 +129,6 @@ export const workspaceState = ({
     : null,
 });
 
-/** The company's workspace so far, and whether MTO can make one for it. */
-export const workspaceOf = async (customer: RegistrationCustomer): Promise<WorkspaceState> =>
-  workspaceState(await companyOf(customer));
-
 export const Subdomain = z
   .string()
   .trim()

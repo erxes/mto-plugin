@@ -67,6 +67,11 @@ export const manifest = {
     { action: PERMISSIONS.partners.manage, label: 'Create and change partners', group: 'MTO' },
     { action: PERMISSIONS.jobOffers.view, label: 'View job offers', group: 'MTO' },
     { action: PERMISSIONS.jobOffers.manage, label: 'Create and change job offers', group: 'MTO' },
+    {
+      action: PERMISSIONS.jobOffers.branchManage,
+      label: 'Manage assigned branch job offers',
+      group: 'MTO',
+    },
     { action: PERMISSIONS.touristStatistics.view, label: 'View tourist statistics', group: 'MTO' },
     {
       action: PERMISSIONS.touristStatistics.manage,
@@ -124,9 +129,10 @@ export const manifest = {
       key: 'branch_manager',
       label: 'MTO Branch Association Manager',
       description:
-        'See assigned branches’ statistics, change their details and manage their private events',
+        'See assigned branches’ statistics, change their details and manage their private events and job offers',
       permissions: [
         PERMISSIONS.events.branchManage,
+        PERMISSIONS.jobOffers.branchManage,
         PERMISSIONS.branchStatistics.view,
         PERMISSIONS.branches.manageOwn,
       ],

@@ -30,6 +30,7 @@ export const mtoSettings = table(
     pmsApiUrl: text().notNull().default(''),
     tmsApiUrl: text().notNull().default(''),
     websiteUrl: text().notNull().default(''),
+    websiteMessengerUrl: text().notNull().default(''),
     /** The system each company membership type gets; a type left out gets its default. */
     workspaceSystems: jsonb()
       .$type<Record<string, 'pms' | 'tms' | 'none'>>()

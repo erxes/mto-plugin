@@ -2,7 +2,13 @@ import { Button, Form } from 'erxes-ui';
 import type { ReactNode } from 'react';
 import type { Control } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { CeoField, FeeFields, InstanceField, WebsitePortalField } from './SettingsFields.tsx';
+import {
+  CeoField,
+  FeeFields,
+  InstanceField,
+  WebsiteMessengerField,
+  WebsitePortalField,
+} from './SettingsFields.tsx';
 import { type Settings, type SettingsValues, useSettingsForm } from './useSettingsForm.ts';
 
 const SettingsCard = ({
@@ -41,6 +47,7 @@ const WebsitePortalCard = ({
       )}
     >
       <WebsitePortalField control={control} disabled={disabled} />
+      <WebsiteMessengerField control={control} disabled={disabled} />
     </SettingsCard>
   );
 };

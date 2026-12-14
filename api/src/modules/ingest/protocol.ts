@@ -48,6 +48,12 @@ export const StatsAnswer = z.object({ status: z.enum(LINK_STATUSES), rows: z.num
 
 export const FormSessionAnswer = z.object({ url: z.url(), expiresIn: z.number().int() });
 
+export const MembershipAnswer = z.object({
+  active: z.boolean(),
+  status: z.string().nullable(),
+  validUntil: z.string().nullable(),
+});
+
 export const StatusAnswer = z.object({
   network: NetworkInfo,
   status: z.enum(LINK_STATUSES),

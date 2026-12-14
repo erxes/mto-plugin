@@ -4,6 +4,13 @@ import { BodyLimitPlugin } from '@orpc/server/node';
 import express, { type Request } from 'express';
 import { z } from 'zod';
 import { logger } from '#/logger.ts';
+import {
+  Apply,
+  applyForJob,
+  attachApplicationFile,
+  JobApplication,
+  myApplications,
+} from '#/modules/jobOffers/applications.ts';
 import { customerEventImage, customerEvents } from '#/modules/website/events.ts';
 import {
   customerEventCollaboration,
@@ -103,7 +110,39 @@ export const registrationRouter = {
     .input(SubmitRenewal)
     .output(registration)
     .handler(({ context, input }) => submitRenewal(context.customer, input)),
+  jobApplication: customerProcedure
+    .route({ method: 'POST', path: '/me/jobs/{id}/application', summary: 'Apply for a job offer' })
+    .input(Apply.extend({ id: z.string().trim().min(1).max(200) }))
+    .output(JobApplication.pick({ id: true, jobOfferId: true, createdAt: true }))
+    .handler(({ context, input: { id, ...input } }) => applyForJob(context.customer, id, input)),
+  jobApplications: customerProcedure
+    .route({ method: 'GET', path: '/me/jobs/applications', summary: 'The jobs I applied for' })
+    .output(z.object({ items: z.array(z.object({ jobOfferId: z.string(), createdAt: z.date() })) }))
+    .handler(async ({ context: { customer } }) => ({
+      items: await myApplications(customer.orgId, customer.customerId),
+    })),
 };
+
+const uploadRoute = (
+  router: express.Router,
+  path: string,
+  store: (customer: RegistrationCustomer, req: Request) => Promise<unknown>,
+) =>
+  router.post(
+    path,
+    express.raw({ type: () => true, limit: MAX_FILE_BYTES, inflate: false }),
+    async (req, res) => {
+      try {
+        const upload = await store(await customerOf(req), req);
+
+        res.set('Cache-Control', 'no-store').json(upload);
+      } catch (error) {
+        if (!(error instanceof ORPCError)) throw error;
+
+        res.status(error.status).json({ code: String(error.code), message: error.message });
+      }
+    },
+  );
 
 export const registrationApi = () => {
   const router = express.Router();
@@ -117,27 +156,18 @@ export const registrationApi = () => {
     ],
   });
 
-  router.post(
-    '/registration/files',
-    express.raw({ type: () => true, limit: MAX_FILE_BYTES, inflate: false }),
-    async (req, res) => {
-      try {
-        const customer = await customerOf(req);
+  uploadRoute(router, '/registration/files', (customer, req) =>
+    uploadRegistrationFile(customer, req.get('x-mto-filename'), req.get('content-type'), req.body),
+  );
 
-        const upload = await uploadRegistrationFile(
-          customer,
-          req.get('x-mto-filename'),
-          req.get('content-type'),
-          req.body,
-        );
-
-        res.set('Cache-Control', 'no-store').json(upload);
-      } catch (error) {
-        if (!(error instanceof ORPCError)) throw error;
-
-        res.status(error.status).json({ code: String(error.code), message: error.message });
-      }
-    },
+  uploadRoute(router, '/jobs/:id/application/files', (customer, req) =>
+    attachApplicationFile(
+      customer,
+      String(req.params.id),
+      req.get('x-mto-filename'),
+      req.get('content-type'),
+      req.body,
+    ),
   );
 
   router.use(async (req, res, next) => {

@@ -38,7 +38,7 @@ export const reads = (action: RequiredAction) => base.use(inOrg(action, false));
 /** A change: like `reads`, and refused while the organisation is read-only. */
 export const writes = (action: RequiredAction) => base.use(inOrg(action, true));
 
-const withCore = (action: string, change: boolean) =>
+const withCore = (action: RequiredAction, change: boolean) =>
   base.use(({ context: { member }, next }) => {
     allow(member, action, change);
 
@@ -47,5 +47,5 @@ const withCore = (action: string, change: boolean) =>
     });
   });
 
-export const callsCore = (action: string) => withCore(action, true);
-export const readsCore = (action: string) => withCore(action, false);
+export const callsCore = (action: RequiredAction) => withCore(action, true);
+export const readsCore = (action: RequiredAction) => withCore(action, false);

@@ -19,6 +19,8 @@ import { imageUrl, publicImages } from './media.ts';
 const Job = createSelectSchema(jobOffers).omit({
   orgId: true,
   status: true,
+  branchId: true,
+  companyId: true,
   createdAt: true,
   updatedAt: true,
 });

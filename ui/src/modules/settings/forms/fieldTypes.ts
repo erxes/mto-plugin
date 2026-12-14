@@ -12,7 +12,7 @@ import {
 } from '@tabler/icons-react';
 import { oneOf } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
-import type { Field } from '@/registrationReview/forms/model.ts';
+import type { Field } from '@mto/api/forms/model.ts';
 import type { RegistrationForm } from '@/registrationReview/forms/useRegistrationForms.ts';
 
 export type CustomField = RegistrationForm['custom'][number];

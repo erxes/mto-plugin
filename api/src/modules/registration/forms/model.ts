@@ -1,4 +1,4 @@
-import catalogue from './catalogue.json';
+import catalogue from './catalogue.json' with { type: 'json' };
 
 export type Answers = Record<string, unknown>;
 

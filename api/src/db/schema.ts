@@ -229,7 +229,7 @@ export {
   events,
 } from '#/modules/events/schema.ts';
 
-export { jobOffers } from '#/modules/jobOffers/schema.ts';
+export { jobApplications, jobOffers } from '#/modules/jobOffers/schema.ts';
 
 export { partners } from '#/modules/partners/schema.ts';
 

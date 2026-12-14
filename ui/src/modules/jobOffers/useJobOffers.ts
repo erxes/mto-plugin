@@ -7,7 +7,10 @@ import { orpc, PLUGIN } from '~/orpc.ts';
 
 export type JobOffer = InferClientOutputs<Client>['jobOffers']['get'];
 
+export type JobOfferAccess = InferClientOutputs<Client>['jobOffers']['access'];
+
 export const JOB_OFFER_TYPE = `${PLUGIN}:job_offer`;
+export const NO_BRANCH = '_none';
 export const JOB_STATUSES: JobOffer['status'][] = ['draft', 'published'];
 
 export const isJobClosed = (offer: JobOffer, now = new Date()) =>
@@ -53,3 +56,15 @@ export const useJobOffers = (filters: ReturnType<typeof useListFilterParams>) =>
 
 export const useJobOffer = (id: string) =>
   useQuery(orpc.jobOffers.get.queryOptions({ input: { id } }));
+
+export const useJobOfferAccess = () => useQuery(orpc.jobOffers.access.queryOptions({ input: {} }));
+
+export const canEditJobOffer = (access: JobOfferAccess | undefined, offer: JobOffer) =>
+  Boolean(
+    access?.canManage &&
+    (access.canManageAll ||
+      (!offer.companyId && access.branches.some(({ id }) => id === offer.branchId))),
+  );
+
+export const useJobOfferApplications = (id: string) =>
+  useQuery(orpc.jobOffers.applications.queryOptions({ input: { id } }));

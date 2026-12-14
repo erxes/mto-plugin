@@ -5,8 +5,8 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { orpc } from '~/orpc.ts';
 import type { ControlMedia } from './media.ts';
-import { answerRows, answerText, type Field } from './model.ts';
-import { profileCopy } from './sections.ts';
+import { answerRows, answerText, type Field } from '@mto/api/forms/model.ts';
+import { profileCopy } from '@mto/api/forms/sections.ts';
 
 const imageFields = new Set([
   'profileIcon',

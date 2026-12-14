@@ -14,7 +14,7 @@ import {
   sectionInvalid,
   type Answers,
   type EditAnswers,
-} from './model.ts';
+} from '@mto/api/forms/model.ts';
 import {
   canEditSection,
   SectionAnswers,
@@ -25,7 +25,7 @@ import {
   registrationSections,
   updateProfileAnswers,
   type RegistrationSection,
-} from './sections.ts';
+} from '@mto/api/forms/sections.ts';
 import { useRegistrationForms } from './useRegistrationForms.ts';
 
 const membershipTypes = Object.values(REGISTRATION_MEMBERSHIP_TYPE_IDS).flat();

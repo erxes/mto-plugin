@@ -2,7 +2,7 @@ import type { Client } from '@mto/api';
 import type { InferClientOutputs } from '@orpc/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'erxes-ui';
-import { useForm } from 'react-hook-form';
+import { type UseFormResetField, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { orpc } from '~/orpc.ts';
 
@@ -12,7 +12,40 @@ export type SettingsValues = {
   instanceId: string;
   ceoUserIds: string[];
   websitePortalId: string;
+  websiteMessengerUrl: string;
   registrationFees: Record<string, number>;
+};
+
+const useWebsiteSaves = (resetField: UseFormResetField<SettingsValues>) => {
+  const saveWebsitePortal = useMutation(
+    orpc.settings.saveWebsitePortal.mutationOptions({
+      onSuccess: ({ websitePortalId }) =>
+        resetField('websitePortalId', { defaultValue: websitePortalId ?? '' }),
+    }),
+  );
+
+  const saveWebsiteMessenger = useMutation(
+    orpc.settings.saveWebsiteMessenger.mutationOptions({
+      onSuccess: ({ websiteMessengerUrl }) =>
+        resetField('websiteMessengerUrl', { defaultValue: websiteMessengerUrl }),
+    }),
+  );
+
+  return (
+    values: SettingsValues,
+    dirtyFields: Partial<Record<keyof SettingsValues, unknown>>,
+  ): Promise<unknown>[] => [
+    ...(dirtyFields.websitePortalId && values.websitePortalId
+      ? [saveWebsitePortal.mutateAsync({ portalId: values.websitePortalId })]
+      : []),
+    ...(dirtyFields.websiteMessengerUrl
+      ? [
+          saveWebsiteMessenger.mutateAsync({
+            websiteMessengerUrl: values.websiteMessengerUrl.trim(),
+          }),
+        ]
+      : []),
+  ];
 };
 
 export const useSettingsForm = (settings: Settings) => {
@@ -24,6 +57,7 @@ export const useSettingsForm = (settings: Settings) => {
       instanceId: settings.instanceId,
       ceoUserIds: settings.ceoUserIds,
       websitePortalId: settings.websitePortalId ?? '',
+      websiteMessengerUrl: settings.websiteMessengerUrl,
       registrationFees: Object.fromEntries(
         settings.registrationFees.map(({ feeKey, amount }) => [feeKey, amount]),
       ),
@@ -47,12 +81,7 @@ export const useSettingsForm = (settings: Settings) => {
     }),
   );
 
-  const saveWebsitePortal = useMutation(
-    orpc.settings.saveWebsitePortal.mutationOptions({
-      onSuccess: ({ websitePortalId }) =>
-        resetField('websitePortalId', { defaultValue: websitePortalId ?? '' }),
-    }),
-  );
+  const websiteSaves = useWebsiteSaves(resetField);
 
   const saveFees = useMutation(
     orpc.settings.saveRegistrationFees.mutationOptions({
@@ -81,9 +110,7 @@ export const useSettingsForm = (settings: Settings) => {
       saves.push(saveCeoUsers.mutateAsync({ ceoUserIds: values.ceoUserIds }));
     }
 
-    if (dirtyFields.websitePortalId && values.websitePortalId) {
-      saves.push(saveWebsitePortal.mutateAsync({ portalId: values.websitePortalId }));
-    }
+    saves.push(...websiteSaves(values, dirtyFields));
 
     const registrationFees = settings.registrationFees.flatMap(({ feeKey }) => {
       const amount = values.registrationFees[feeKey];

@@ -16,7 +16,7 @@ import {
   type Answers,
   type EditAnswers,
   type Field,
-} from './model.ts';
+} from '@mto/api/forms/model.ts';
 
 const AnswerValue = ({
   field,

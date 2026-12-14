@@ -12,7 +12,6 @@ import {
 import { type SubmitEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLogoUpload } from '~/components/LogoField.tsx';
-import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { orpc } from '~/orpc.ts';
 import {
   CompanyFields,
@@ -21,11 +20,22 @@ import {
   GeneralFields,
   SalaryFields,
 } from './JobOfferFields.tsx';
-import { type JobOffer, JOB_EMPLOYMENT_TYPES, JOB_STATUSES, useJobOffer } from './useJobOffers.ts';
+import {
+  canEditJobOffer,
+  type JobOffer,
+  type JobOfferAccess,
+  JOB_EMPLOYMENT_TYPES,
+  JOB_STATUSES,
+  NO_BRANCH,
+  useJobOffer,
+  useJobOfferAccess,
+} from './useJobOffers.ts';
 
 const fieldsOf = (form: FormData) => {
   const text = (name: string) => textOf(form.get(name)).trim();
   const amount = (name: string) => (text(name) === '' ? null : Number(text(name)));
+
+  const branchId = form.has('branchId') ? text('branchId') : undefined;
 
   const lines = (name: string) =>
     text(name)
@@ -52,15 +62,18 @@ const fieldsOf = (form: FormData) => {
     benefits: lines('benefits'),
     contactEmail: text('contactEmail'),
     contactPhone: text('contactPhone'),
+    ...(branchId === undefined ? {} : { branchId: branchId === NO_BRANCH ? null : branchId }),
   };
 };
 
 const JobOfferForm = ({
   offer,
+  access,
   onSaved,
   onCancel,
 }: {
   offer?: JobOffer;
+  access: JobOfferAccess;
   onSaved: (id: string) => void;
   onCancel: () => void;
 }) => {
@@ -102,7 +115,7 @@ const JobOfferForm = ({
   return (
     <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
       <PanelFormLayout onCancel={onCancel} saving={mutation.isPending || image.uploading}>
-        <GeneralFields offer={offer} />
+        <GeneralFields offer={offer} access={access} />
         <CompanyFields offer={offer} image={image} />
         <SalaryFields offer={offer} error={salaryError} />
         <ContentFields offer={offer} />
@@ -119,13 +132,16 @@ const JobOfferForm = ({
 
 export const JobOfferNew = ({ onCreated, onCancel }: TRecordDraftProps) => {
   const { t } = useTranslation('mto');
-  const canManage = useMtoCan()('job_offer.manage');
+  const access = useJobOfferAccess();
 
-  return canManage ? (
-    <JobOfferForm onSaved={onCreated} onCancel={onCancel} />
+  if (access.isPending) return <Spinner area="lg" />;
+
+  return access.data?.canManage ? (
+    <JobOfferForm access={access.data} onSaved={onCreated} onCancel={onCancel} />
   ) : (
     <p role="alert" className="p-3 text-xs text-destructive">
-      {t('manage-permission-required', 'You do not have permission to make this change.')}
+      {access.error?.message ??
+        t('manage-permission-required', 'You do not have permission to make this change.')}
     </p>
   );
 };
@@ -139,12 +155,12 @@ export const JobOfferTitle = ({ contentId }: TRecordSlotProps) => {
 };
 
 export const JobOfferDetail = ({ contentId }: TRecordSlotProps) => {
-  const canManage = useMtoCan()('job_offer.manage');
+  const access = useJobOfferAccess();
   const offer = useJobOffer(contentId);
   const [revision, setRevision] = useState(0);
   const reset = () => setRevision((value) => value + 1);
 
-  if (offer.isPending) return <Spinner area="lg" />;
+  if (offer.isPending || access.isPending) return <Spinner area="lg" />;
 
   if (offer.isError)
     return (
@@ -153,7 +169,7 @@ export const JobOfferDetail = ({ contentId }: TRecordSlotProps) => {
       </p>
     );
 
-  if (!canManage) {
+  if (!access.data || !canEditJobOffer(access.data, offer.data)) {
     return (
       <>
         <GeneralFields offer={offer.data} readOnly />
@@ -169,6 +185,7 @@ export const JobOfferDetail = ({ contentId }: TRecordSlotProps) => {
     <JobOfferForm
       key={`${contentId}:${revision}`}
       offer={offer.data}
+      access={access.data}
       onSaved={reset}
       onCancel={reset}
     />

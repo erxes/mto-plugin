@@ -2,9 +2,9 @@ import { InfoCard, PanelLabel, Sidebar, Tabs, TextOverflowTooltip, Tooltip } fro
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnswerSection } from './Fields.tsx';
-import { answerText, sectionShown, type Answers, type EditAnswers } from './model.ts';
+import { answerText, sectionShown, type Answers, type EditAnswers } from '@mto/api/forms/model.ts';
 import type { ControlMedia } from './media.ts';
-import type { RegistrationSection } from './sections.ts';
+import type { RegistrationSection } from '@mto/api/forms/sections.ts';
 
 export type RegistrationMode = 'view' | 'answers' | 'profile';
 

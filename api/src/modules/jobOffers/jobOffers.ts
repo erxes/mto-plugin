@@ -9,14 +9,33 @@ import { and, desc, eq, getTableColumns, ilike, inArray, or, sql } from 'drizzle
 import { createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
 import { recordActivity } from '#/activity.ts';
-import { PERMISSIONS } from '#/core.ts';
-import { reads, writes } from '#/orpc.ts';
+import type { Tx } from '#/db/client.ts';
+import { branches } from '#/modules/branches/schema.ts';
+import { reads, readsCore, writes } from '#/orpc.ts';
+import {
+  branchForJobOffer,
+  jobOfferAccess,
+  jobOfferReadScope,
+  jobOfferWriteBranches,
+  jobOfferWriteScope,
+  readPermissions,
+  writePermissions,
+} from './access.ts';
+import { applicationFile, applicationsOf, JobApplication } from './applications.ts';
 import { JOB_OFFER_EMPLOYMENT_TYPES, JOB_OFFER_STATUSES, jobOffers } from './schema.ts';
 import { lockJobOfferSlugs, resolveJobOfferSlug, SLUG_MAX_LENGTH } from './slug.ts';
 
 const { orgId, ...columns } = getTableColumns(jobOffers);
 
-const JobOffer = createSelectSchema(jobOffers).omit({ orgId: true });
+const JobOffer = createSelectSchema(jobOffers)
+  .omit({ orgId: true })
+  .extend({ branchName: z.string().nullable() });
+
+const withBranchName = { ...columns, branchName: branches.name };
+
+const offersWithBranch = (tx: Tx) =>
+  tx.select(withBranchName).from(jobOffers).leftJoin(branches, eq(branches.id, jobOffers.branchId));
+
 const Text = z.string().trim().max(200).optional();
 const Amount = z.number().nonnegative().nullable().optional();
 
@@ -26,7 +45,7 @@ const Lines = z
   .transform((lines) => lines.filter(Boolean))
   .optional();
 
-const Fields = z.object({
+export const Fields = z.object({
   title: z.string().trim().min(1).max(200),
   slug: z
     .string()
@@ -66,6 +85,10 @@ const Fields = z.object({
   contactPhone: z.string().trim().max(50).optional(),
 });
 
+const StaffFields = Fields.extend({
+  branchId: z.string().trim().min(1).max(200).nullable().optional(),
+});
+
 const FILTER_FIELDS = {
   'subject.title': { type: 'text', expr: jobOffers.title },
   'subject.status': { type: 'select', expr: jobOffers.status },
@@ -83,7 +106,7 @@ const assertSalaryRange = (min: number | null | undefined, max: number | null | 
   }
 };
 
-const list = reads(PERMISSIONS.jobOffers.view)
+const list = reads(readPermissions)
   .route({ method: 'GET' })
   .input(
     z.object({
@@ -116,11 +139,10 @@ const list = reads(PERMISSIONS.jobOffers.view)
           )
         : undefined,
       compileFilter(FILTER_FIELDS, input.filter, { me: member.userId }),
+      jobOfferReadScope(tx, member),
     );
 
-    const rows = await tx
-      .select(columns)
-      .from(jobOffers)
+    const rows = await offersWithBranch(tx)
       .where(and(condition, after))
       .orderBy(desc(jobOffers.createdAt), desc(jobOffers.id))
       .limit(input.limit + 1);
@@ -134,23 +156,72 @@ const list = reads(PERMISSIONS.jobOffers.view)
     };
   });
 
-const get = reads(PERMISSIONS.jobOffers.view)
+const visibleOffer = async (
+  tx: Parameters<typeof jobOfferReadScope>[0],
+  member: Parameters<typeof jobOfferReadScope>[1],
+  id: string,
+) => {
+  const [jobOffer] = await offersWithBranch(tx).where(
+    and(eq(jobOffers.id, id), jobOfferReadScope(tx, member)),
+  );
+
+  if (!jobOffer) throw new ORPCError('NOT_FOUND', { message: 'No such job offer' });
+
+  return jobOffer;
+};
+
+const access = reads(readPermissions)
+  .route({ method: 'GET' })
+  .input(z.object({}))
+  .output(
+    z.object({
+      canManage: z.boolean(),
+      canManageAll: z.boolean(),
+      branches: z.array(z.object({ id: z.string(), name: z.string() })),
+    }),
+  )
+  .handler(({ context: { tx, member } }) => jobOfferAccess(tx, member));
+
+const get = reads(readPermissions)
   .route({ method: 'GET' })
   .input(z.object({ id: z.string() }))
   .output(JobOffer)
-  .handler(async ({ input, context: { tx } }) => {
-    const [jobOffer] = await tx.select(columns).from(jobOffers).where(eq(jobOffers.id, input.id));
+  .handler(({ input, context: { tx, member } }) => visibleOffer(tx, member, input.id));
 
-    if (!jobOffer) throw new ORPCError('NOT_FOUND', { message: 'No such job offer' });
+const applications = reads(readPermissions)
+  .route({ method: 'GET' })
+  .input(z.object({ id: z.string() }))
+  .output(z.array(JobApplication))
+  .handler(async ({ input, context: { tx, member } }) => {
+    await visibleOffer(tx, member, input.id);
 
-    return jobOffer;
+    return applicationsOf(tx, input.id);
   });
 
-const create = writes(PERMISSIONS.jobOffers.manage)
-  .input(Fields)
+const applicationAttachment = readsCore(readPermissions)
+  .route({ method: 'GET' })
+  .input(z.object({ id: z.string(), applicationId: z.string(), fileId: z.string() }))
+  .output(z.object({ name: z.string(), url: z.url() }))
+  .handler(async ({ input, context: { member, inOrg } }) => {
+    const found = await inOrg(async (tx) => {
+      await visibleOffer(tx, member, input.id);
+
+      return (await applicationsOf(tx, input.id)).find(
+        ({ id, fileIds }) => id === input.applicationId && fileIds.includes(input.fileId),
+      );
+    });
+
+    if (!found) throw new ORPCError('NOT_FOUND', { message: 'Application file not found' });
+
+    return applicationFile(member.orgId, input.fileId);
+  });
+
+const create = writes(writePermissions)
+  .input(StaffFields)
   .output(JobOffer)
-  .handler(async ({ input, context: { tx, member } }) => {
+  .handler(async ({ input: { branchId: requested, ...input }, context: { tx, member } }) => {
     assertSalaryRange(input.salaryMin, input.salaryMax);
+    const branchId = branchForJobOffer(await jobOfferWriteBranches(tx, member), requested ?? null);
     await lockJobOfferSlugs(tx, member.orgId);
     const slug = await resolveJobOfferSlug(tx, input.title, input.slug);
 
@@ -158,6 +229,7 @@ const create = writes(PERMISSIONS.jobOffers.manage)
       .insert(jobOffers)
       .values({
         ...input,
+        branchId,
         slug,
         orgId: member.orgId,
         publishedAt: input.status === 'published' ? new Date() : null,
@@ -174,19 +246,24 @@ const create = writes(PERMISSIONS.jobOffers.manage)
       summary: 'Job offer created',
     });
 
-    return jobOffer;
+    return visibleOffer(tx, member, jobOffer.id);
   });
 
-const update = writes(PERMISSIONS.jobOffers.manage)
-  .input(Fields.partial().extend({ id: z.string() }))
+const update = writes(writePermissions)
+  .input(StaffFields.partial().extend({ id: z.string() }))
   .output(JobOffer)
   .handler(async ({ input: { id, ...fields }, context: { tx, member } }) => {
     if (fields.slug !== undefined) await lockJobOfferSlugs(tx, member.orgId);
 
+    const branchIds = await jobOfferWriteBranches(tx, member);
+
+    if (fields.branchId !== undefined)
+      fields.branchId = branchForJobOffer(branchIds, fields.branchId);
+
     const [existing] = await tx
       .select(columns)
       .from(jobOffers)
-      .where(eq(jobOffers.id, id))
+      .where(and(eq(jobOffers.id, id), jobOfferWriteScope(branchIds)))
       .for('update');
 
     if (!existing) throw new ORPCError('NOT_FOUND', { message: 'No such job offer' });
@@ -219,10 +296,10 @@ const update = writes(PERMISSIONS.jobOffers.manage)
       summary: 'Job offer updated',
     });
 
-    return jobOffer;
+    return visibleOffer(tx, member, jobOffer.id);
   });
 
-const remove = writes(PERMISSIONS.jobOffers.manage)
+const remove = writes(writePermissions)
   .input(
     z.union([z.object({ id: z.string() }), z.object({ ids: z.array(z.string()).min(1).max(500) })]),
   )
@@ -232,7 +309,12 @@ const remove = writes(PERMISSIONS.jobOffers.manage)
 
     const removed = await tx
       .delete(jobOffers)
-      .where(inArray(jobOffers.id, ids))
+      .where(
+        and(
+          inArray(jobOffers.id, ids),
+          jobOfferWriteScope(await jobOfferWriteBranches(tx, member)),
+        ),
+      )
       .returning({ id: jobOffers.id, title: jobOffers.title });
 
     if (removed.length !== ids.length)
@@ -253,4 +335,13 @@ const remove = writes(PERMISSIONS.jobOffers.manage)
     return { ids };
   });
 
-export const jobOfferProcedures = { list, get, create, update, remove };
+export const jobOfferProcedures = {
+  list,
+  access,
+  get,
+  applications,
+  applicationAttachment,
+  create,
+  update,
+  remove,
+};

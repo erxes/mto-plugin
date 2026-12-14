@@ -80,7 +80,7 @@ export const contentRoutes = [
     path: 'job-offers',
     Page: JobOffersPage,
     contentType: JOB_OFFER_TYPE,
-    permission: 'job_offer.view',
+    permission: ['job_offer.view', 'job_offer.branch_manage'],
   },
   {
     path: 'membership-statistics',

@@ -10,7 +10,7 @@ import {
   fieldIssue,
   type Answers,
   type Field,
-} from './model.ts';
+} from '@mto/api/forms/model.ts';
 
 export const display = (value: unknown): string => {
   if (Array.isArray(value)) return value.map(display).filter(Boolean).join(', ');

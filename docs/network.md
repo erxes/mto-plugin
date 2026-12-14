@@ -114,31 +114,71 @@ website's "my company" page). MTO reads the owner's address from the partner API
 /customers/me`, finds or makes the core customer with that address, starts its registration and
 makes the workspace in one call. Like education's centers, one owner may register several
 companies: each company is its own registration (one per company name), `GET /me` lists them as
-`companies`, and `/open` and `/form-session` take the chosen company's `registrationId` (the newest
-when it is left out). The same company name can't be registered twice, or as two types. A later MTO
+`companies`, and `/open` takes the chosen company's `registrationId` (the newest when it is left
+out). The same company name can't be registered twice, or as two types. A later MTO
 website sign-in with the same address reaches the same customer and its own (non-company)
 registration. The website's one login form asks `POST /company-signup/login-code`
 first: for an address with a company registration it emails erxes.io's code and answers `company:
 true`, so the owner signs in with erxes.io and lands on the "my company" page; any other address
-answers `company: false` and signs in with core's portal code. On that page `POST
-/company-signup/form-session` gives the website the same form session a workspace gets (see below),
-so the owner fills the registration form, with up to three branch associations, on the website; the
-workspace opens in a new tab.
+answers `company: false` and signs in with core's portal code. Right after sign-up the website
+signs the owner into the new workspace with `/open`, where the owner fills the registration form
+(see below); the "my company" page shows the form's state and opens the workspace again.
 
-## Registration form (opened from the member's workspace)
+## Members' pages (in the member's workspace)
 
-A member company fills its MTO registration inside its PMS or TMS, never on the website. The
-workspace shows MTO's website form in a frame:
+A member company fills its MTO registration inside its PMS or TMS, never on the website, and posts
+its job offers there. The workspace draws the pages itself from these calls, made by its
+API with the saved code as the bearer token:
 
-1. A workspace user with the plugin's MTO registration permission opens the MTO page. The plugin
-   calls `POST <u>/network/v1/form-session` with the saved code as the bearer token.
-2. MTO answers `{ url, expiresIn }`: `<website>/embed/registration#session=<token>`, valid for two
-   hours. The website address is the `websiteUrl` MTO setting. Refusals: `409 NOT_CONNECTED`,
-   `404 NO_REGISTRATION` (the company did not register on the website), `409 WEBSITE_NOT_SET`.
-3. The plugin shows `url` in an iframe and asks for a new one when it expires. The token never
-   leaves the URL fragment, so it reaches no server log.
-4. The website sends the token as `X-MTO-Session` on the portal registration routes, instead of a
-   signed-in customer. MTO lets it read and submit that registration, read its review and upload
-   its files; every other portal route answers `403`.
+| Call                                        | Body or query                | Answer                                 |
+| ------------------------------------------- | ---------------------------- | -------------------------------------- |
+| `GET /network/v1/membership`                | none                         | `{ "active", "status", "validUntil" }` |
+| `GET /network/v1/registration`              | `?language=mn\|en`           | `RegistrationPage`                     |
+| `PATCH /network/v1/registration`            | `{ "answers", "branchIds" }` | `{ "registration": { id, status } }`   |
+| `PUT /network/v1/registration/renewal`      | `{ "answers", "branchIds" }` | `{ "registration": { id, status } }`   |
+| `POST /network/v1/registration/files`       | the file's bytes             | `{ "key", "name" }`                    |
+| `GET /network/v1/my-jobs`                   | none                         | `{ "items" }`                          |
+| `POST /network/v1/my-jobs`                  | the job offer                | the job offer                          |
+| `PATCH /network/v1/my-jobs/{id}`            | the fields to change         | the job offer                          |
+| `DELETE /network/v1/my-jobs/{id}`           | none                         | `{ "id" }`                             |
+| `GET /network/v1/my-jobs/{id}/applications` | none                         | `{ "items" }`                          |
 
-The applicant edits a draft, or a registration staff rejected; a submitted one is read-only.
+- `membership`: `active` is true once MTO accepted the registration and the membership is paid (or
+  staff set it active by hand). `status` is the registration's staff status (`active`, `pending`,
+  `expired`, `materials_ended`, `suspended`), or `payment_pending` while accepted but unpaid; null
+  when the company has no registration. The workspace unlocks its member pages on `active`.
+- `RegistrationPage` is `{ registration, review, form, renewalForm, branches, locations, fee, bank }`:
+  - `registration`: `status` (`draft` or `submitted`), `answers`, `branchIds`, `fileNames` (file key
+    to name), `renewalAnswers`.
+  - `review`: the applicant's review, as the website shows it (`status` from `admin_pending` to
+    `active`, `paymentStatus`, `rejectionReason`, `renewalForm: due | sent`, an open online
+    `payment`), null for a draft.
+  - `form` and `renewalForm` (the latter only while the renewal is due): `{ tabs: [{ key, title,
+    groups: [{ key, title, repeat, fields }] }] }` in the asked language, with MTO's form settings
+    applied and the questions staff answer left out. A field has `key`, `kind` (`text`,
+    `textarea`, `date`, `boolean`, `select`, `multiselect`, `checkbox_group`, `file`, `file_list`),
+    `label`, `required`, and may have `options`, `radio`, `acknowledgment`, `location` with
+    `locationPrefix` (choices from `locations`), `showWhen`/`hideWhen` (`{ key, value, also? }`) and
+    `otherOf`. A `repeat` group (staff) answers a list of rows under the group's key.
+  - `branches`: the branch associations this membership type may join (up to three, when the
+    answer to `branchAssociationJoin` is `Yes`).
+  - `fee`: `joining` (what the member pays now) and `annual`; `bank`: the account for transfers.
+- `PATCH /registration` sends a draft, or a registration staff rejected; a submitted one answers
+  `409 CONFLICT`. Files go up first, one per call, with the name in `X-MTO-Filename` (URI-encoded)
+  and the type in `Content-Type`, at most 5 MB; the answer's `key` is the answer's value.
+- `my-jobs` are the company's own job offers, answered `403 NOT_A_MEMBER` until `active`. A job
+  offer has `title` (required), `status` (`draft` or `published`), `companyName` (the company's
+  name when empty), `location`, `employmentType`, salary, `deadline`, `summary`, `description`,
+  `responsibilities`, `requirements`, `benefits` and contacts; MTO publishes it on the website's
+  job list. `items` in the list carry `applicationCount`. Individual MTO members apply on the
+  website; an application has `name`, `email`, `phone`, `message`, `createdAt` and `files`
+  (`{ id, name, url }`, the url a short-lived download link). Bad bodies answer
+  `400 INVALID_JOB_OFFER`; another organisation's offer answers `404 NOT_FOUND`.
+- Refusals: `409 NOT_CONNECTED`, `404 NO_REGISTRATION` (the company has no registration), `400
+  INVALID_QUERY`/`INVALID_REGISTRATION`/`INVALID_RENEWAL` with `issues`, and MTO's own codes
+  (`BAD_REQUEST`, `NOT_FOUND`, `CONFLICT`) with their message.
+
+PMS and TMS builds from before these calls open the website's form in a frame instead: `POST
+/network/v1/form-session` answers `{ url, expiresIn }`, `<website>/embed/registration#session=<token>`
+valid for two hours (`409 WEBSITE_NOT_SET` without the `websiteUrl` setting). The website sends the
+token as `X-MTO-Session` on the portal registration routes, which then reach that registration only.

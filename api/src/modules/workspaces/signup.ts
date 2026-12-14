@@ -14,7 +14,6 @@ import {
   startRegistration,
 } from '#/modules/registration/registrations.ts';
 import { websiteCallOf } from '#/modules/website/portal.ts';
-import { FORM_SESSION_SECONDS, newFormSession } from './formSession.ts';
 import {
   companyOf,
   makeWorkspace,
@@ -272,31 +271,6 @@ const open = signupProcedure
     });
   });
 
-const formSession = signupProcedure
-  .route({
-    method: 'POST',
-    path: '/company-signup/form-session',
-    summary: "A 2-hour session for the owner's registration form on the website",
-    description:
-      'The same session a workspace gets from `POST /network/v1/form-session`: the website sends it as X-MTO-Session to read and submit the registration.',
-  })
-  .input(RegistrationChoice)
-  .output(z.object({ session: z.string(), expiresIn: z.number() }))
-  .handler(async ({ input, context }) => {
-    const ownerToken = ownerTokenOf(context.ownerToken);
-
-    const { customer, registration } = await ownerCompany(
-      context.orgId,
-      ownerToken,
-      input.registrationId,
-    );
-
-    return {
-      session: newFormSession(context.orgId, customer.customerId, registration.id),
-      expiresIn: FORM_SESSION_SECONDS,
-    };
-  });
-
 export const companySignupRouter = {
   sendCode,
   loginCode,
@@ -305,7 +279,6 @@ export const companySignupRouter = {
   me,
   owner,
   open,
-  formSession,
 };
 
 /** Company sign-up for the MTO website's server: one erxes.io code, no MTO website account. */

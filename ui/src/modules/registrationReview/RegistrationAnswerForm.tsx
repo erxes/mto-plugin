@@ -15,7 +15,7 @@ import { orpc } from '~/orpc.ts';
 import { ApplicantPicker } from './ApplicationPickers.tsx';
 import { invalidateRegistrationQueries } from './cache.ts';
 import { NewApplicantContact } from './NewApplicantContact.tsx';
-import { formForMembership, type Answers } from './forms/model.ts';
+import { formForMembership, type Answers } from '@mto/api/forms/model.ts';
 import { ApplicationForm, ApplicationFooter } from './forms/ApplicationForm.tsx';
 import type { Application } from './types.ts';
 

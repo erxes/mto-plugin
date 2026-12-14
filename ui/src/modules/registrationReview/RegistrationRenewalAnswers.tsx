@@ -3,8 +3,8 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnswerSection } from './forms/Fields.tsx';
 import type { ControlMedia } from './forms/media.ts';
-import type { Section } from './forms/model.ts';
-import renewal from './forms/renewal.json';
+import type { Section } from '@mto/api/forms/model.ts';
+import renewal from '@mto/api/forms/renewal.json' with { type: 'json' };
 import type { Application } from './types.ts';
 
 const renewalForms: { membershipTypeId: string; sections: Section[] }[] = renewal.forms;

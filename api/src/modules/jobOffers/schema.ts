@@ -3,6 +3,7 @@ import {
   boolean,
   date,
   doublePrecision,
+  foreignKey,
   index,
   text,
   timestamp,
@@ -44,6 +45,8 @@ export const jobOffers = table(
     benefits: text().array().notNull().default([]),
     contactEmail: text().notNull().default(''),
     contactPhone: text().notNull().default(''),
+    branchId: text(),
+    companyId: text(),
     publishedAt: timestamp({ withTimezone: true }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true })
@@ -54,5 +57,37 @@ export const jobOffers = table(
   (t) => [
     index('mto_job_offers_org_created_idx').on(t.orgId, t.createdAt.desc(), t.id.desc()),
     uniqueIndex('mto_job_offers_org_slug_key').on(t.orgId, t.slug),
+    index('mto_job_offers_org_branch_idx').on(t.orgId, t.branchId),
+    index('mto_job_offers_org_company_idx').on(t.orgId, t.companyId),
+  ],
+);
+
+export const jobApplications = table(
+  'job_applications',
+  {
+    id: text().primaryKey().$defaultFn(randomUUID),
+    orgId: text().notNull(),
+    jobOfferId: text().notNull(),
+    customerId: text().notNull(),
+    registrationId: text().notNull(),
+    name: text().notNull(),
+    email: text().notNull().default(''),
+    phone: text().notNull().default(''),
+    message: text().notNull().default(''),
+    fileIds: text().array().notNull().default([]),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'mto_job_applications_job_offer_fk',
+      columns: [t.jobOfferId],
+      foreignColumns: [jobOffers.id],
+    }).onDelete('cascade'),
+    uniqueIndex('mto_job_applications_offer_customer_key').on(t.orgId, t.jobOfferId, t.customerId),
+    index('mto_job_applications_org_offer_created_idx').on(
+      t.orgId,
+      t.jobOfferId,
+      t.createdAt.desc(),
+    ),
   ],
 );

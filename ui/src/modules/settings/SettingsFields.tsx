@@ -38,6 +38,46 @@ export const InstanceField = ({
   );
 };
 
+export const WebsiteMessengerField = ({
+  control,
+  disabled,
+}: {
+  control: Control<SettingsValues>;
+  disabled: boolean;
+}) => {
+  const { t } = useTranslation('mto');
+
+  return (
+    <Form.Field
+      control={control}
+      name="websiteMessengerUrl"
+      render={({ field }) => (
+        <Form.Item>
+          <Form.Label>{t('settings.website.messenger', 'Messenger')}</Form.Label>
+          <Form.Control>
+            <Input
+              {...field}
+              type="url"
+              inputMode="url"
+              placeholder="https://…/widget/messenger.js?key=…"
+              maxLength={2000}
+              readOnly={disabled}
+              variant="bordered"
+            />
+          </Form.Control>
+          <Form.Description>
+            {t(
+              'settings.website.messengerDescription',
+              'The website shows this Frontline messenger in its bottom right corner. Paste the script address from the messenger’s install code. Leave it empty to hide the messenger.',
+            )}
+          </Form.Description>
+          <Form.Message />
+        </Form.Item>
+      )}
+    />
+  );
+};
+
 export const CeoField = ({
   control,
   disabled,

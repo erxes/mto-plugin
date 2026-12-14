@@ -24,7 +24,11 @@ export const PERMISSIONS = {
     manageOwn: 'mto.branch.manage_own',
   },
   partners: { view: 'mto.partner.view', manage: 'mto.partner.manage' },
-  jobOffers: { view: 'mto.job_offer.view', manage: 'mto.job_offer.manage' },
+  jobOffers: {
+    view: 'mto.job_offer.view',
+    manage: 'mto.job_offer.manage',
+    branchManage: 'mto.job_offer.branch_manage',
+  },
   touristStatistics: {
     view: 'mto.tourist_statistics.view',
     manage: 'mto.tourist_statistics.manage',

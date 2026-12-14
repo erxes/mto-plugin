@@ -47,5 +47,17 @@
   "delete-job-confirm": "{{name}} — устгах уу?",
   "delete-job-offers-confirm": "Сонгосон ажлын заруудыг устгах уу?",
   "yes": "Тийм",
-  "no": "Үгүй"
+  "no": "Үгүй",
+  "Applications": "Өргөдлүүд",
+  "job-posted-by": "Нийтэлсэн",
+  "job-posted-by-mto": "МТО",
+  "job-posted-by-company": "Гишүүн байгууллага",
+  "job-posted-by-company-name": "Гишүүн байгууллага: {{name}}",
+  "job-choose-branch": "Салбар холбоо сонгоно уу",
+  "job-no-applications": "Одоогоор өргөдөл ирээгүй байна",
+  "job-applications-received": "Ирсэн өргөдөл: {{count}}",
+  "job-application-message": "Зурвас",
+  "job-application-files": "Файлууд",
+  "job-application-file": "Файл {{number}}",
+  "job-application-file-failed": "Файлыг нээж чадсангүй"
 }

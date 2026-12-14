@@ -11,7 +11,7 @@ import {
   type EditAnswers,
   type Field,
   type Section,
-} from './model.ts';
+} from '@mto/api/forms/model.ts';
 import type { ControlMedia } from './media.ts';
 
 const twoColumnGrid = 'grid gap-x-4 gap-y-5 @lg:grid-cols-2';

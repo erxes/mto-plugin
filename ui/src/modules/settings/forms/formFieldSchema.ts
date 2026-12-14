@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { Field } from '@/registrationReview/forms/model.ts';
+import type { Field } from '@mto/api/forms/model.ts';
 import type { RegistrationForm } from '@/registrationReview/forms/useRegistrationForms.ts';
 import { LABEL_LIMIT } from './constants.ts';
 import {

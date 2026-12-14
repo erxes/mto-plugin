@@ -1,0 +1,1 @@
+ALTER TABLE "mto_settings" ADD COLUMN "website_messenger_url" text DEFAULT '' NOT NULL;

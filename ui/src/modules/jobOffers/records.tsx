@@ -1,4 +1,4 @@
-import { IconBriefcase } from '@tabler/icons-react';
+import { IconBriefcase, IconInbox } from '@tabler/icons-react';
 import type { TPanelRecordType } from 'erxes-ui';
 import { lazy } from 'react';
 import { JOB_OFFER_TYPE } from './useJobOffers.ts';
@@ -14,4 +14,14 @@ export const jobOfferRecords: TPanelRecordType = {
   Title: lazy(async () => ({ default: (await panel()).JobOfferTitle })),
   Detail: lazy(async () => ({ default: (await panel()).JobOfferDetail })),
   New: lazy(async () => ({ default: (await panel()).JobOfferNew })),
+  tabs: [
+    {
+      value: 'applications',
+      label: 'Applications',
+      icon: IconInbox,
+      component: lazy(async () => ({
+        default: (await import('./JobOfferApplications.tsx')).JobOfferApplications,
+      })),
+    },
+  ],
 };

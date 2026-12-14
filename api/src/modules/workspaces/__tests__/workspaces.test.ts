@@ -166,6 +166,7 @@ describe('member workspaces', () => {
   it('offers a hotel a PMS workspace once the partner API is set', async () => {
     expect(await applicant().workspace({})).toEqual({
       available: true,
+      connected: false,
       system: 'pms',
       companyName: 'Blue Sky Hotel',
       workspace: null,

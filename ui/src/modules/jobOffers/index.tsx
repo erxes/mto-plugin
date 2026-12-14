@@ -11,10 +11,14 @@ import { useTranslation } from 'react-i18next';
 import { ContentPageHeader } from '~/components/ContentPageHeader.tsx';
 import { ListFilterBar } from '~/components/ListFilterBar.tsx';
 import { ListTable } from '~/components/ListTable.tsx';
-import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { useJobOfferColumns } from './JobOfferColumns.tsx';
 import { JobOfferCommandBar } from './JobOfferCommandBar.tsx';
-import { JOB_OFFER_TYPE, useJobOfferLabels, useJobOffers } from './useJobOffers.ts';
+import {
+  JOB_OFFER_TYPE,
+  useJobOfferAccess,
+  useJobOfferLabels,
+  useJobOffers,
+} from './useJobOffers.ts';
 
 const useFields = (): TListFilterField[] => {
   const { t } = useTranslation('mto');
@@ -60,7 +64,7 @@ const useFields = (): TListFilterField[] => {
 export const JobOffersPage = () => {
   const { t } = useTranslation('mto');
   const { openNew } = useOpenRecord();
-  const canManage = useMtoCan()('job_offer.manage');
+  const canManage = useJobOfferAccess().data?.canManage ?? false;
   const fields = useFields();
   const filters = useListFilterParams();
   const list = useJobOffers(filters);

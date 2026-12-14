@@ -8,6 +8,7 @@ import { branches, categories, partners } from './directory.ts';
 import { events } from './events.ts';
 import { job, jobs } from './jobs.ts';
 import { member, memberPicture, members } from './members.ts';
+import { messenger } from './messenger.ts';
 import { websiteCallOf } from './portal.ts';
 import { registrationCounts } from './registrationCounts.ts';
 import { registrationFees } from './registrationFees.ts';
@@ -28,6 +29,7 @@ export const websiteRouter = {
   registrationCounts,
   registrationFees,
   registrationForms,
+  messenger,
   cms,
   cmsAsset,
   asset,

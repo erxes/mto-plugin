@@ -102,7 +102,12 @@ Node 26 runs the TypeScript directly; imports carry `.ts` and `#/` is `src/`.
 - Branch editors can assign team members and configure accepted membership
   types. `branches.managers`, `addManager` and `removeManager` (`mto.branch.manage` or
   `mto.settings.manage`) keep `managerUserIds` for MTO settings. The manifest's `branch_manager`
-  set holds `mto.event.branch_manage` and `mto.branch_statistics.view`.
+  set holds `mto.event.branch_manage`, `mto.job_offer.branch_manage` and
+  `mto.branch_statistics.view`. `mto.job_offer.branch_manage` limits job offers and their
+  applications to those whose `branchId` is an assigned branch; `mto.job_offer.manage` sees all,
+  including member companies' offers (`companyId`, posted through the network's `my-jobs`).
+  Individual members whose membership is active apply on the website
+  (`/me/jobs/{id}/application`, CV files through `/jobs/{id}/application/files`).
   `mto.event.branch_manage` scopes event access to assigned branches. Without
   `mto.event.manage`, a manager creates and changes only branch members events shown to their own
   branches. `events.branchSummary` lists a year's events in the member's scope with their audience

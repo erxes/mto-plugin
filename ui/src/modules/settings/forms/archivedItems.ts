@@ -1,4 +1,4 @@
-import type { RegistrationSection } from '@/registrationReview/forms/sections.ts';
+import type { RegistrationSection } from '@mto/api/forms/sections.ts';
 import type { RegistrationForm } from '@/registrationReview/forms/useRegistrationForms.ts';
 
 export type ArchivedFormItem = {

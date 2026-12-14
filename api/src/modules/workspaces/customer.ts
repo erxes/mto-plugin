@@ -1,7 +1,7 @@
 import { ORPCError, os } from '@orpc/server';
 import { z } from 'zod';
 import type { RegistrationCustomer } from '#/modules/registration/registrations.ts';
-import { companyOf, makeWorkspace, Subdomain, Workspace, workspaceOf } from './make.ts';
+import { companyOf, makeWorkspace, Subdomain, Workspace, workspaceState } from './make.ts';
 import { Owner, partnerCall } from './partner.ts';
 
 const customerProcedure = os.$context<{
@@ -28,8 +28,12 @@ const get = customerProcedure
     path: '/me/workspace',
     summary: "My company's PMS or TMS workspace on erxes.io, and whether MTO can make one",
   })
-  .output(Workspace)
-  .handler(({ context }) => workspaceOf(context.customer));
+  .output(Workspace.extend({ connected: z.boolean() }))
+  .handler(async ({ context }) => {
+    const company = await companyOf(context.customer);
+
+    return { ...workspaceState(company), connected: company.link?.status === 'connected' };
+  });
 
 const sendCode = customerProcedure
   .route({
