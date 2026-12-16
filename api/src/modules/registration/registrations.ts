@@ -23,7 +23,7 @@ export const isReady = (
   contactId: string;
 } => row?.contactId != null;
 
-const ownedBy = (customerId: string) =>
+export const ownedBy = (customerId: string) =>
   and(eq(websiteRegistrations.customerId, customerId), isNull(websiteRegistrations.archivedAt));
 
 export const ownedRegistrations = (tx: Tx, customerId: string) =>
@@ -33,20 +33,36 @@ export const ownedRegistrations = (tx: Tx, customerId: string) =>
     .where(ownedBy(customerId))
     .orderBy(desc(websiteRegistrations.createdAt), desc(websiteRegistrations.id));
 
+/**
+ * Who reaches a registration: a website customer through their account, or a connected PMS or TMS
+ * through its company's registration (`customerId` null; the connection code was checked).
+ */
+export type RegistrationCaller =
+  | RegistrationCustomer
+  | { orgId: string; customerId: null; registrationId: string };
+
+const reachable = (customerId: string | null, registrationId?: string) => {
+  if (customerId === null) {
+    return registrationId
+      ? and(eq(websiteRegistrations.id, registrationId), isNull(websiteRegistrations.archivedAt))
+      : sql`false`;
+  }
+
+  return registrationId
+    ? and(ownedBy(customerId), eq(websiteRegistrations.id, registrationId))
+    : ownedBy(customerId);
+};
+
 export const ownedRegistration = async (
   tx: Tx,
-  customerId: string,
+  customerId: string | null,
   lock = false,
   registrationId?: string,
 ) => {
   const query = tx
     .select()
     .from(websiteRegistrations)
-    .where(
-      registrationId
-        ? and(ownedBy(customerId), eq(websiteRegistrations.id, registrationId))
-        : ownedBy(customerId),
-    )
+    .where(reachable(customerId, registrationId))
     .orderBy(desc(websiteRegistrations.createdAt), desc(websiteRegistrations.id))
     .limit(1);
 
@@ -85,7 +101,7 @@ export const isRejected = async (tx: Tx, id: string) => {
 export const applicantMayEdit = async (tx: Tx, row: RegistrationRow) =>
   row.status === 'draft' || isRejected(tx, row.id);
 
-export const getRegistration = ({ orgId, customerId, registrationId }: RegistrationCustomer) =>
+export const getRegistration = ({ orgId, customerId, registrationId }: RegistrationCaller) =>
   withOrg(orgId, async (tx) => {
     const row = await ownedRegistration(tx, customerId, false, registrationId);
 

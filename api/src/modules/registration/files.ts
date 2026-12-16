@@ -12,7 +12,7 @@ import {
   applicantMayEdit,
   isReady,
   ownedRegistration,
-  type RegistrationCustomer,
+  type RegistrationCaller,
 } from './registrations.ts';
 import { openRenewalFor } from './renewalWindow.ts';
 
@@ -97,7 +97,7 @@ const editableForUpload = async (tx: Tx, row: Awaited<ReturnType<typeof ownedReg
 };
 
 export const uploadRegistrationFile = async (
-  { orgId, customerId, registrationId }: RegistrationCustomer,
+  { orgId, customerId, registrationId }: RegistrationCaller,
   encodedName: string | undefined,
   type: string | undefined,
   rawBody: unknown,

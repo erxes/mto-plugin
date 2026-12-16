@@ -13,14 +13,14 @@ import {
   isReady,
   isRejected,
   ownedRegistration,
-  type RegistrationCustomer,
+  type RegistrationCaller,
 } from './registrations.ts';
 
 const noRegistration = () =>
   new ORPCError('NOT_FOUND', { message: 'Start a registration before submitting' });
 
 export const submitRegistration = (
-  { orgId, customerId, registrationId }: RegistrationCustomer,
+  { orgId, customerId, registrationId }: RegistrationCaller,
   input: SubmitRegistration,
 ) =>
   withOrg(orgId, async (tx) => {

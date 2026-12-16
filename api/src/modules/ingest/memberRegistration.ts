@@ -11,7 +11,7 @@ import { mtoSettings } from '#/modules/settings/schema.ts';
 import type { Caller } from './calls.ts';
 import { applicantForm, applicantRenewalForm, locations } from './memberForm.ts';
 import type { Language } from './memberProtocol.ts';
-import { linkedApplicant, NoRegistration } from './membership.ts';
+import { linkedApplicant, NoRegistration, startLinkedRegistration } from './membership.ts';
 
 export const memberRegistration = async (caller: Caller, language: Language) => {
   const applicant = await linkedApplicant(caller);
@@ -62,4 +62,11 @@ export const memberRegistration = async (caller: Caller, language: Language) => 
     },
     bank: BANK_TRANSFER,
   };
+};
+
+/** Starts the connected company's registration when it has none, and answers its page. */
+export const startMemberRegistration = async (caller: Caller, language: Language) => {
+  await startLinkedRegistration(caller);
+
+  return memberRegistration(caller, language);
 };

@@ -8,7 +8,7 @@ import { assertBranchEligibility } from '#/modules/branches/branches.ts';
 import { isContact } from '#/modules/sync/copies.ts';
 import { RegistrationAnswers, RegistrationBranches } from './contracts.ts';
 import { assertOwnedFiles } from './files.ts';
-import { isReady, ownedRegistration, type RegistrationCustomer } from './registrations.ts';
+import { isReady, ownedRegistration, type RegistrationCaller } from './registrations.ts';
 import { openRenewalFor } from './renewalWindow.ts';
 
 export const SubmitRenewal = z.strictObject({
@@ -17,7 +17,7 @@ export const SubmitRenewal = z.strictObject({
 });
 
 export const submitRenewal = (
-  { orgId, customerId, registrationId }: RegistrationCustomer,
+  { orgId, customerId, registrationId }: RegistrationCaller,
   input: z.infer<typeof SubmitRenewal>,
 ) =>
   withOrg(orgId, async (tx) => {

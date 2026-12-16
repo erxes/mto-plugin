@@ -127,13 +127,17 @@ signs the owner into the new workspace with `/open`, where the owner fills the r
 ## Members' pages (in the member's workspace)
 
 A member company fills its MTO registration inside its PMS or TMS, never on the website, and posts
-its job offers there. The workspace draws the pages itself from these calls, made by its
-API with the saved code as the bearer token:
+its job offers there. The connection reaches the company's registration, whoever started it: the
+owner's sign-up on the website, MTO's staff, or the workspace itself with `POST /registration`
+when the company was connected with a code MTO made by hand (as a center that pastes its
+erxes.education code lists itself from its own workspace). The workspace draws the pages itself
+from these calls, made by its API with the saved code as the bearer token:
 
 | Call                                        | Body or query                | Answer                                 |
 | ------------------------------------------- | ---------------------------- | -------------------------------------- |
 | `GET /network/v1/membership`                | none                         | `{ "active", "status", "validUntil" }` |
 | `GET /network/v1/registration`              | `?language=mn\|en`           | `RegistrationPage`                     |
+| `POST /network/v1/registration`             | `?language=mn\|en`           | `RegistrationPage`                     |
 | `PATCH /network/v1/registration`            | `{ "answers", "branchIds" }` | `{ "registration": { id, status } }`   |
 | `PUT /network/v1/registration/renewal`      | `{ "answers", "branchIds" }` | `{ "registration": { id, status } }`   |
 | `POST /network/v1/registration/files`       | the file's bytes             | `{ "key", "name" }`                    |
@@ -163,6 +167,11 @@ API with the saved code as the bearer token:
   - `branches`: the branch associations this membership type may join (up to three, when the
     answer to `branchAssociationJoin` is `Yes`).
   - `fee`: `joining` (what the member pays now) and `annual`; `bank`: the account for transfers.
+- `POST /registration` starts the company's registration as a draft, of the membership type MTO
+  gave the company, and answers its page; a company that already has one gets that one. A type
+  with no registration form answers `400 BAD_REQUEST`. A registration started this way has no
+  website account, so MTO makes no online invoice for it: the member pays by bank transfer and
+  staff mark it paid.
 - `PATCH /registration` sends a draft, or a registration staff rejected; a submitted one answers
   `409 CONFLICT`. Files go up first, one per call, with the name in `X-MTO-Filename` (URI-encoded)
   and the type in `Content-Type`, at most 5 MB; the answer's `key` is the answer's value.
@@ -174,11 +183,12 @@ API with the saved code as the bearer token:
   website; an application has `name`, `email`, `phone`, `message`, `createdAt` and `files`
   (`{ id, name, url }`, the url a short-lived download link). Bad bodies answer
   `400 INVALID_JOB_OFFER`; another organisation's offer answers `404 NOT_FOUND`.
-- Refusals: `409 NOT_CONNECTED`, `404 NO_REGISTRATION` (the company has no registration), `400
+- Refusals: `409 NOT_CONNECTED`, `404 NO_REGISTRATION` (the company has no registration yet: `POST /registration` starts one), `400
   INVALID_QUERY`/`INVALID_REGISTRATION`/`INVALID_RENEWAL` with `issues`, and MTO's own codes
   (`BAD_REQUEST`, `NOT_FOUND`, `CONFLICT`) with their message.
 
 PMS and TMS builds from before these calls open the website's form in a frame instead: `POST
 /network/v1/form-session` answers `{ url, expiresIn }`, `<website>/embed/registration#session=<token>`
-valid for two hours (`409 WEBSITE_NOT_SET` without the `websiteUrl` setting). The website sends the
+valid for two hours (`409 WEBSITE_NOT_SET` without the `websiteUrl` setting; `404 NO_REGISTRATION`
+for a registration with no website account). The website sends the
 token as `X-MTO-Session` on the portal registration routes, which then reach that registration only.

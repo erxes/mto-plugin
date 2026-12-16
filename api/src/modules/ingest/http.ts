@@ -36,7 +36,7 @@ import {
   SentAnswer,
   UploadAnswer,
 } from './memberProtocol.ts';
-import { memberRegistration } from './memberRegistration.ts';
+import { memberRegistration, startMemberRegistration } from './memberRegistration.ts';
 import {
   formSession,
   linkedApplicant,
@@ -177,6 +177,16 @@ const memberRoutes = (router: Router) => {
 
     if (query) {
       res.json(RegistrationAnswer.parse(await memberRegistration(callerOf(req), query.language)));
+    }
+  });
+
+  router.post('/registration', async (req, res) => {
+    const query = queried(LanguageQuery, req, res);
+
+    if (query) {
+      const page = await startMemberRegistration(callerOf(req), query.language);
+
+      res.json(RegistrationAnswer.parse(page));
     }
   });
 

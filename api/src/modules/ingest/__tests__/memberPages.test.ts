@@ -35,15 +35,17 @@ let base = '';
 let server: ReturnType<ReturnType<typeof createApp>['listen']>;
 let code = '';
 
-const call = (method: string, path: string, body?: unknown) =>
+const callWith = (bearer: string, method: string, path: string, body?: unknown) =>
   fetch(`${base}/api/network/v1${path}`, {
     method,
     headers: {
-      authorization: `Bearer ${code}`,
+      authorization: `Bearer ${bearer}`,
       ...(body === undefined ? {} : { 'content-type': 'application/json' }),
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
+
+const call = (method: string, path: string, body?: unknown) => callWith(code, method, path, body);
 
 const Page = z.object({
   registration: z.object({ status: z.string(), membershipTypeId: z.string() }),
@@ -217,5 +219,95 @@ describe("members' pages", () => {
     expect((await call('GET', '/my-jobs/mto-job/applications')).status).toBe(404);
     expect(await (await call('DELETE', `/my-jobs/${made.id}`)).json()).toEqual({ id: made.id });
     expect((await call('DELETE', '/my-jobs/mto-job')).status).toBe(404);
+  });
+});
+
+describe('a company connected with a code MTO made by hand', () => {
+  let handCode = '';
+
+  const hand = (method: string, path: string, body?: unknown) =>
+    callWith(handCode, method, path, body);
+
+  beforeAll(async () => {
+    await withOrg(ORG, (tx) =>
+      tx.insert(contacts).values([
+        {
+          orgId: ORG,
+          contactType: 'company',
+          contactId: 'camp-1',
+          membershipTypeId: 'tourist_camp',
+          name: 'Gobi Camp',
+          createdBy: 'staff-1',
+        },
+        {
+          orgId: ORG,
+          contactType: 'company',
+          contactId: 'guide-co',
+          membershipTypeId: 'tour_guide',
+          name: 'Guide Company',
+          createdBy: 'staff-1',
+        },
+      ]),
+    );
+
+    ({ code: handCode } = await staff.companies.issueCode({ contactId: 'camp-1' }));
+
+    const member = { source: 'tms', sourceOrgId: 'camp-org', name: 'Gobi Camp TMS' };
+
+    const connected = await hand('POST', '/connect', { member });
+
+    if (!connected.ok) throw new Error(`connect answered ${connected.status}`);
+  });
+
+  it('starts its registration in the workspace and fills it there', async () => {
+    expect(await (await hand('GET', '/registration?language=mn')).json()).toMatchObject({
+      code: 'NO_REGISTRATION',
+    });
+    expect(await (await hand('GET', '/membership')).json()).toEqual({
+      active: false,
+      status: null,
+      validUntil: null,
+    });
+
+    const started = Page.parse(await (await hand('POST', '/registration?language=en')).json());
+
+    expect(started).toMatchObject({
+      registration: { status: 'draft', membershipTypeId: 'tourist_camp' },
+      review: null,
+    });
+
+    expect((await hand('POST', '/registration?language=mn')).status).toBe(200);
+
+    const rows = await withOrg(ORG, (tx) =>
+      tx
+        .select({ customerId: websiteRegistrations.customerId })
+        .from(websiteRegistrations)
+        .where(eq(websiteRegistrations.contactId, 'camp-1')),
+    );
+
+    expect(rows).toEqual([{ customerId: null }]);
+
+    const answers = { registrationNumber: '7001001', branchAssociationJoin: 'No' };
+
+    expect((await hand('PATCH', '/registration', { answers, branchIds: [] })).status).toBe(200);
+    expect(await (await hand('GET', '/registration?language=mn')).json()).toMatchObject({
+      registration: { status: 'submitted' },
+      review: { status: 'admin_pending' },
+    });
+    expect(await (await hand('POST', '/form-session')).json()).toMatchObject({
+      code: 'NO_REGISTRATION',
+    });
+  });
+
+  it('refuses a membership type with no registration form', async () => {
+    const { code: guideCode } = await staff.companies.issueCode({ contactId: 'guide-co' });
+    const member = { source: 'tms', sourceOrgId: 'guide-org', name: 'Guide TMS' };
+
+    expect((await callWith(guideCode, 'POST', '/connect', { member })).status).toBe(200);
+
+    const refused = await callWith(guideCode, 'POST', '/registration?language=mn');
+
+    expect(refused.status).toBe(400);
+    expect(await refused.json()).toMatchObject({ code: 'BAD_REQUEST' });
   });
 });

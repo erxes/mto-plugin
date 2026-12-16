@@ -14,7 +14,7 @@ import {
   registrationInvoiceReference,
 } from '#/modules/registrationReview/paymentState.ts';
 import { webUrl } from '#/modules/website/media.ts';
-import { isReady, ownedRegistration, type RegistrationCustomer } from './registrations.ts';
+import { isReady, ownedRegistration, type RegistrationCaller } from './registrations.ts';
 import { openRenewalFor, RENEWAL_FORM_TYPES } from './renewalWindow.ts';
 
 const Status = z.enum([
@@ -89,7 +89,7 @@ const availableAttempt = async (tx: Tx, application: Application, review: Review
     : null;
 };
 
-const readOwnedReview = ({ orgId, customerId, registrationId }: RegistrationCustomer) =>
+const readOwnedReview = ({ orgId, customerId, registrationId }: RegistrationCaller) =>
   withOrg(orgId, async (tx) => {
     const application = await ownedRegistration(tx, customerId, false, registrationId);
 
@@ -158,7 +158,7 @@ const paymentOf = (invoice: Invoice, attempt: PaymentAttempt): z.infer<typeof Pa
     : null;
 };
 
-export async function getCustomerReview(customer: RegistrationCustomer) {
+export async function getCustomerReview(customer: RegistrationCaller) {
   const current = await readOwnedReview(customer);
 
   if (!current?.attempt?.invoiceId) return { review: current?.review ?? null };
