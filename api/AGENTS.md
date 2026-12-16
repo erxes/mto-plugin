@@ -107,7 +107,9 @@ Node 26 runs the TypeScript directly; imports carry `.ts` and `#/` is `src/`.
   applications to those whose `branchId` is an assigned branch; `mto.job_offer.manage` sees all,
   including member companies' offers (`companyId`, posted through the network's `my-jobs`).
   Individual members whose membership is active apply on the website
-  (`/me/jobs/{id}/application`, CV files through `/jobs/{id}/application/files`).
+  (`/me/jobs/{id}/application`, CV files through `/jobs/{id}/application/files`), and set
+  `availableForWork` on their contact through `/me/work-availability`; staff see and change it
+  on the individual's detail (`customers.update`).
   `mto.event.branch_manage` scopes event access to assigned branches. Without
   `mto.event.manage`, a manager creates and changes only branch members events shown to their own
   branches. `events.branchSummary` lists a year's events in the member's scope with their audience

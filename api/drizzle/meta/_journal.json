@@ -176,6 +176,13 @@
       "when": 1797229233450,
       "tag": "0024_mto_website_messenger",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797410628809,
+      "tag": "0025_mto_work_availability",
+      "breakpoints": true
     }
   ]
 }

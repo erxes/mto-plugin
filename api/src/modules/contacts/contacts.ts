@@ -137,11 +137,18 @@ const update = (contactType: ContactType) =>
       ContactId.extend({
         membershipTypeId: membershipTypeIdOf(contactType).optional(),
         branchId: z.string().nullable().optional(),
+        availableForWork: z.boolean().optional(),
       }),
     )
     .output(Contact)
     .handler(async ({ input: { contactId, ...fields }, context: { tx, member } }) => {
-      if (fields.membershipTypeId === undefined && fields.branchId === undefined) {
+      if (contactType === 'company' && fields.availableForWork !== undefined) {
+        throw new ORPCError('BAD_REQUEST', {
+          message: 'Only individuals show availability for work',
+        });
+      }
+
+      if (Object.values(fields).every((value) => value === undefined)) {
         return findContact(tx, contactType, contactId);
       }
 
@@ -172,6 +179,9 @@ const update = (contactType: ContactType) =>
         fields.branchId === undefined
           ? undefined
           : sql`${contacts.branchId} is distinct from ${fields.branchId}`,
+        fields.availableForWork === undefined
+          ? undefined
+          : ne(contacts.availableForWork, fields.availableForWork),
       );
 
       const [updated] = await tx

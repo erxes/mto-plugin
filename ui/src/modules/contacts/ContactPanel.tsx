@@ -27,7 +27,6 @@ import {
 } from 'erxes-ui';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { invalidateRegistrationQueries } from '@/registrationReview/cache.ts';
 import { useMtoCan } from '~/hooks/useMtoCan.ts';
 import { ContactLinkSection } from './ContactLinkSection.tsx';
 import { BranchSelect, NO_BRANCH, RegistrationTypeSelect } from './ContactPickers.tsx';
@@ -40,7 +39,9 @@ import {
   useContact,
   useContactText,
   useRegistrationTypeLabels,
+  useUpdateContact,
 } from './useContacts.ts';
+import { ContactWorkAvailabilityField } from './ContactWorkAvailabilityField.tsx';
 
 const ContactCreatedBy = ({ createdBy }: { createdBy: string }) => {
   const { t } = useTranslation('mto');
@@ -199,24 +200,10 @@ const ContactFields = ({ contact }: { contact: Contact }) => {
   const words = useContactText(contact.contactType);
   const format = useFormat();
   const labels = useRegistrationTypeLabels();
-  const queryClient = useQueryClient();
   const can = useMtoCan();
   const canManage = can(`${contact.contactType}.manage`);
   const canChangeBranch = canManage && can('branch.view');
-  const procedures = contactProcedures(contact.contactType);
-
-  const update = useMutation(
-    procedures.update.mutationOptions({
-      onSuccess: (saved) => {
-        queryClient.setQueryData(
-          procedures.get.queryKey({ input: { contactId: saved.contactId } }),
-          saved,
-        );
-
-        return invalidateRegistrationQueries(queryClient);
-      },
-    }),
-  );
+  const update = useUpdateContact(contact.contactType);
 
   return (
     <PanelSection title={words.one}>
@@ -263,6 +250,9 @@ const ContactFields = ({ contact }: { contact: Contact }) => {
           contact.branchName
         )}
       </PanelField>
+      {contact.contactType === 'customer' && (
+        <ContactWorkAvailabilityField contact={contact} canManage={canManage} />
+      )}
       <PanelField label={t('added-by', 'Added by')} icon={IconUserPlus}>
         <ContactCreatedBy createdBy={contact.createdBy} />
       </PanelField>

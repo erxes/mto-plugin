@@ -30,6 +30,7 @@ import {
 } from './registrations.ts';
 import { SubmitRenewal, submitRenewal } from './renewal.ts';
 import { submitRegistration } from './submit.ts';
+import { WorkAvailability, workAvailability } from './workAvailability.ts';
 
 const customerProcedure = os.$context<{ customer: RegistrationCustomer }>();
 
@@ -121,6 +122,23 @@ export const registrationRouter = {
     .handler(async ({ context: { customer } }) => ({
       items: await myApplications(customer.orgId, customer.customerId),
     })),
+  workAvailability: customerProcedure
+    .route({
+      method: 'GET',
+      path: '/me/work-availability',
+      summary: 'Whether I am available for work',
+    })
+    .output(WorkAvailability)
+    .handler(({ context }) => workAvailability(context.customer)),
+  setWorkAvailability: customerProcedure
+    .route({
+      method: 'PUT',
+      path: '/me/work-availability',
+      summary: 'Show whether I am available for work',
+    })
+    .input(WorkAvailability)
+    .output(WorkAvailability)
+    .handler(({ context, input }) => workAvailability(context.customer, input)),
 };
 
 const uploadRoute = (

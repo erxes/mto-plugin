@@ -1,0 +1,1 @@
+ALTER TABLE "mto_contacts" ADD COLUMN "available_for_work" boolean DEFAULT false NOT NULL;

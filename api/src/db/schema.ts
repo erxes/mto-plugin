@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { isNull, sql } from 'drizzle-orm';
 import {
+  boolean,
   check,
   date,
   foreignKey,
@@ -54,6 +55,7 @@ export const contacts = table(
     phone: text(),
     syncedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     branchId: text().references(() => branches.id, { onDelete: 'set null' }),
+    availableForWork: boolean().notNull().default(false),
     createdBy: text().notNull(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true })

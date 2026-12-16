@@ -16,6 +16,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import type { Client } from '@mto/api';
 import { toast, useListFilterParams } from 'erxes-ui';
 import { useTranslation } from 'react-i18next';
+import { invalidateRegistrationQueries } from '@/registrationReview/cache.ts';
 import { orpc, PLUGIN } from '~/orpc.ts';
 
 export type Contact = InferClientOutputs<Client>['companies']['get'];
@@ -135,6 +136,24 @@ export const useContacts = (
 
 export const useContact = (contactType: ContactType, contactId: string) =>
   useQuery(contactProcedures(contactType).get.queryOptions({ input: { contactId } }));
+
+export const useUpdateContact = (contactType: ContactType) => {
+  const queryClient = useQueryClient();
+  const procedures = contactProcedures(contactType);
+
+  return useMutation(
+    procedures.update.mutationOptions({
+      onSuccess: (saved) => {
+        queryClient.setQueryData(
+          procedures.get.queryKey({ input: { contactId: saved.contactId } }),
+          saved,
+        );
+
+        return invalidateRegistrationQueries(queryClient);
+      },
+    }),
+  );
+};
 
 export const useRemoveContact = (contactType: ContactType) => {
   const { t } = useTranslation('mto');
